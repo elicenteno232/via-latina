@@ -123,16 +123,11 @@ const checklist = (pre, items) => `<ul class="check">${items.map((c,i) => ck(pre
 function theory(){
   const K = L.kasuak;
   const rows = K.cases.map(c => `<tr><td class="k">${caseName(c.k)}</td><td>${md(c.f)}</td><td><i lang="la">${c.ex}</i></td><td>${md(c.tr)}</td></tr>`).join("");
-  const P = K.para;
-  const prow = P.rows.map(r => `<tr><td class="k">${caseName(r[0])}</td>${r.slice(1).map(x => `<td><i lang="la">${x.replace(/\[(.+?)\]/,'<span class="end">$1</span>')}</i></td>`).join("")}</tr>`).join("");
   return phead("c-sky", tx(K.title), md(K.lead), gnav("kasuak")) + `
   <section class="band"><div class="wrap doc">
     ${h2first(tx(K.h1))}${md(K.p1)}
     <h2>${tx(K.h2)}</h2>${md(K.p2)}
     <div class="scroll"><table class="stack"><thead><tr>${K.cols.map(c => `<th>${tx(c)}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>
-    <h2>${tx(K.h3)}</h2>${md(K.p3)}
-    <div class="scroll"><table class="para"><thead><tr><th></th>${P.head.map(h => `<th>${md(h)}</th>`).join("")}</tr></thead><tbody>${prow}</tbody></table></div>
-    <div class="box">${md(K.p3b)}</div>
     <div class="box bridge">${md(K.bridge)}</div>
     <h2>${tx(K.self.h)}</h2>${checklist("th", K.self.items)}
     <div class="btns" style="margin-top:20px"><a class="btn" href="#deklinabideak">${t("toDecl")}</a><a class="btn alt" href="#ariketak">${t("toPractice")}</a></div>
@@ -278,7 +273,7 @@ function utable(T){
 }
 function unit(id){
   const U = L.units[id], GL = LIST(groupOf(id)), i = GL.indexOf(id), T = U.task;
-  const parts = U.parts.map((p,j) => `${j ? `<h2>${md(p.h)}</h2>` : h2first(md(p.h))}${p.p ? md(p.p) : ""}${p.table ? utable(p.table) : ""}${p.p2 ? md(p.p2) : ""}`).join("");
+  const parts = U.parts.map((p,j) => `${j ? `<h2>${md(p.h)}</h2>` : h2first(md(p.h))}${p.p ? md(p.p) : ""}${p.table ? [].concat(p.table).map(utable).join("") : ""}${p.p2 ? md(p.p2) : ""}`).join("");
   const exs = U.ex.map((e,j) => `<h3${j ? ' style="margin-top:28px"' : ""}>${md(e.T)}</h3><p>${md(e.D)}</p>${exSet(e.k)}`).join("");
   const prev = GL[i-1], next = GL[i+1];
   const keys = U.ex.map(e => e.k).concat(T.k).join(",");

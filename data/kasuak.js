@@ -40,31 +40,6 @@ cases:[
   f:{eu:"Zirkunstantzia-osagarriak: konpainia (*cum*), tresna, lekua, denbora… (norekin? zerekin? non?)", es:"Complementos circunstanciales: compañía (*cum*), instrumento, lugar, tiempo…", fr:"Compléments circonstanciels : accompagnement (*cum*), moyen, lieu, temps…", ar:"الظروف والمتعلّقات: المصاحبة (*cum*) والأداة والمكان والزمان…"},
   tr:{eu:"Mutila txakurrarengana doa aitarekin. · Erromatarrek ezpatekin borrokatzen dute.", es:"El niño va junto al perro con su padre. · Los romanos luchan con espadas.", fr:"Le garçon va vers le chien avec son père. · Les Romains combattent avec des épées.", ar:"يذهب الولدُ نحو الكلب مع أبيه. · يقاتل الرومانُ بالسيوف."}}
 ],
-h3:{eu:"Amaierak: 1. eta 2. deklinabidea", es:"Las terminaciones: 1.ª y 2.ª declinación", fr:"Les terminaisons : 1re et 2e déclinaisons", ar:"النهايات: التصريف الأول والثاني"},
-p3:{
- eu:"<p>Latinezko izenak bost taldetan (deklinabideetan) banatzen dira. Hona hemen bi ohikoenak: *puella* (neska, 1. deklinabidea) eta *dominus* (nagusia, jabea, 2. deklinabidea). Gorriz, amaiera.</p>",
- es:"<p>Los sustantivos latinos se agrupan en cinco declinaciones. Aquí tienes las dos más frecuentes: *puella* (niña, 1.ª declinación) y *dominus* (señor, amo, 2.ª declinación). En rojo, la terminación.</p>",
- fr:"<p>Les noms latins se répartissent en cinq déclinaisons. Voici les deux plus fréquentes : *puella* (fille, 1re déclinaison) et *dominus* (maître, 2e déclinaison). En rouge, la terminaison.</p>",
- ar:"<p>تنقسم الأسماء اللاتينية إلى خمسة تصريفات. إليك أكثرها شيوعًا: *puella* (بنت، التصريف الأول) و*dominus* (سيّد، التصريف الثاني). النهاية باللون الأحمر.</p>"},
-para:{
- head:[
-  {eu:"*puella* · sing.",es:"*puella* · sing.",fr:"*puella* · sing.",ar:"*puella* · مفرد"},
-  {eu:"pl.",es:"pl.",fr:"plur.",ar:"جمع"},
-  {eu:"*dominus* · sing.",es:"*dominus* · sing.",fr:"*dominus* · sing.",ar:"*dominus* · مفرد"},
-  {eu:"pl.",es:"pl.",fr:"plur.",ar:"جمع"}],
- rows:[
-  ["nom","puell[a]","puell[ae]","domin[us]","domin[i]"],
-  ["voc","puell[a]","puell[ae]","domin[e]","domin[i]"],
-  ["acc","puell[am]","puell[as]","domin[um]","domin[os]"],
-  ["gen","puell[ae]","puell[arum]","domin[i]","domin[orum]"],
-  ["dat","puell[ae]","puell[is]","domin[o]","domin[is]"],
-  ["abl","puell[ā]","puell[is]","domin[o]","domin[is]"]]
-},
-p3b:{
- eu:"<p style='margin:0'>**Kontuz!** Forma bera kasu batean baino gehiagotan ager daiteke: *puellae* genitiboa (sing.), datiboa (sing.), nominatiboa (pl.) edo bokatiboa (pl.) izan daiteke; *domino*, datiboa edo ablatiboa. Orduan testuingurua da giltza: aditza, beste hitzak eta esanahia. Horixe landuko duzu *Gramatika-detektibea* ariketan.</p>",
- es:"<p style='margin:0'>**¡Atención!** Una misma forma puede corresponder a varios casos: *puellae* puede ser genitivo (sing.), dativo (sing.), nominativo (pl.) o vocativo (pl.); *domino*, dativo o ablativo. Entonces la clave es el contexto: el verbo, las demás palabras y el sentido. Lo trabajarás en el ejercicio *Detective gramatical*.</p>",
- fr:"<p style='margin:0'>**Attention !** Une même forme peut correspondre à plusieurs cas : *puellae* peut être génitif (sing.), datif (sing.), nominatif (plur.) ou vocatif (plur.) ; *domino*, datif ou ablatif. C’est alors le contexte qui tranche : le verbe, les autres mots et le sens. Tu t’y entraîneras dans l’exercice « Détective de grammaire ».</p>",
- ar:"<p style='margin:0'>**انتبه!** قد تدلّ الصيغة نفسها على أكثر من حالة: *puellae* قد تكون مضافًا إليه (مفرد) أو مفعولًا غير مباشر (مفرد) أو فاعلًا (جمع) أو منادى (جمع)؛ و*domino* قد تكون في حالة Dativus أو Ablativus. عندئذٍ يكون السياق هو المفتاح: الفعل والكلمات الأخرى والمعنى. ستتدرّب على ذلك في تمرين «المحقّق النحوي».</p>"},
 bridge:{
  eu:"<h3>Euskara eta latina: bi hizkuntza deklinatuak</h3><p>Euskarak ere kasuak ditu (nor, nork, nori, noren, norekin…), eta horregatik hitzen ordena libreagoa da gaztelanian edo frantsesean baino: «Mutilak txakurra ikusten du» = «Txakurra mutilak ikusten du». Baina badago desberdintasun handi bat: euskara **ergatiboa** da, eta latina ez.</p><div class='scroll'><table class='stack'><thead><tr><th>Latina</th><th>Euskara</th><th>Adibidea</th></tr></thead><tbody><tr><td>Nominatiboa</td><td>Absolutiboa (NOR) aditz iragangaitzarekin; ergatiboa (NORK) aditz iragankorrarekin</td><td>*Puer currit* → «Mutila korrika doa» · *Puer canem videt* → «Mutilak txakurra ikusten du»</td></tr><tr><td>Akusatiboa</td><td>Absolutiboa (NOR); norabidea: adlatiboa</td><td>*canem* → «txakurra» · *ad canem* → «txakurrarengana»</td></tr><tr><td>Genitiboa</td><td>Genitiboa (NOREN)</td><td>*canis puellae* → «neskaren txakurra»</td></tr><tr><td>Datiboa</td><td>Datiboa (NORI)</td><td>*puellae* → «neskari»</td></tr><tr><td>Ablatiboa</td><td>Hainbat kasu: soziatiboa, instrumentala, inesiboa, ablatiboa</td><td>*cum patre* → «aitarekin» · *gladiis* → «ezpatez» · *in horto* → «baratzean» · *ex urbe* → «hiritik»</td></tr><tr><td>Bokatiboa</td><td>Ez dago kasu berezirik: izena bera, koma artean</td><td>*Manete, pueri!* → «Geldi zaitezte, mutilak!»</td></tr></tbody></table></div><p style='margin:0'>Ikasgelan beste hizkuntzarik ba al dago? Arabierak, adibidez, hiru kasu ditu: galdetu eta alderatu!</p>",
  es:"<h3>El castellano y el latín: los casos que quedaron</h3><p>El castellano perdió la declinación: hoy la función la indican el **orden de las palabras** y las **preposiciones**. Compara «El niño ve al perro» y «El perro ve al niño». En latín basta la terminación: *Puer canem videt* = *Canem puer videt*. Pero quedan restos de los casos:</p><ul><li>**Pronombres personales:** «yo» (sujeto, como el nominativo), «me, lo, la» (complemento directo, como el acusativo), «le» (complemento indirecto, como el dativo), «mí» (tras preposición).</li><li>**Preposiciones que sustituyen a los casos:** «de» ≈ genitivo (el perro de la niña), «a, para» ≈ dativo, «con» ≈ ablativo (*cum patre* → con su padre).</li><li>**Palabras con historia:** «cuyo» viene del genitivo *cuius*, y la mayoría de nuestros sustantivos vienen del **acusativo**: *rosam* → rosa, *montem* → monte, *lupum* → lobo.</li></ul><p style='margin:0'>¿Hablas euskera? Allí la declinación sigue viva: *puellae* (dativo) → «neskari».</p>",
@@ -75,7 +50,7 @@ self:{
  items:[
   {eu:"…azaltzen zergatik den latinezko hitz-ordena gure hizkuntzakoa baino libreagoa.", es:"…explicar por qué el orden de palabras latino es más libre que el de mi lengua.", fr:"…expliquer pourquoi l’ordre des mots latin est plus libre que celui de ma langue.", ar:"…أشرح لماذا يكون ترتيب الكلمات في اللاتينية أكثر حرّية منه في لغتي."},
   {eu:"…kasu bakoitzaren funtzioa esaten eta adibide bat ematen.", es:"…decir la función de cada caso y dar un ejemplo.", fr:"…donner la fonction de chaque cas avec un exemple.", ar:"…أذكر وظيفة كل حالة مع مثال."},
-  {eu:"…azaltzen zergatik izan daitekeen *puellae* hainbat kasu, eta zerk erabakitzen duen zein den.", es:"…explicar por qué *puellae* puede ser varios casos y qué decide cuál es.", fr:"…expliquer pourquoi *puellae* peut être plusieurs cas et ce qui permet de choisir.", ar:"…أشرح لماذا قد تكون *puellae* أكثر من حالة، وما الذي يحدّد الحالة الصحيحة."},
+  {eu:"…esaldi batean subjektua (nominatiboa) eta objektu zuzena (akusatiboa) aurkitzen.", es:"…encontrar en una frase el sujeto (nominativo) y el complemento directo (acusativo).", fr:"…trouver dans une phrase le sujet (nominatif) et le COD (accusatif).", ar:"…أجد في الجملة الفاعل (Nominativus) والمفعول به (Accusativus)."},
   {eu:"…gutxienez latinezko bi kasu nire hizkuntzarekin lotzen.", es:"…relacionar al menos dos casos latinos con mi lengua.", fr:"…relier au moins deux cas latins à ma langue.", ar:"…أربط حالتين لاتينيتين على الأقل بلغتي."}]
 }
 };
