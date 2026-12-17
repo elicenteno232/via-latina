@@ -256,3 +256,14 @@ i.nw{white-space:nowrap}
 .myth details.more p{margin:.6em 0 0}
 .exams td a{white-space:nowrap}
 .hero h1 [lang=la]{font-family:var(--serif)}
+.an h3{margin-top:0}
+.atab{width:100%;border-collapse:collapse;margin:6px 0 10px}
+.atab th{font-size:14px;color:var(--soft);text-align:start;padding:4px 6px;border-bottom:1px solid var(--line)}
+.atab td{padding:6px;border-bottom:1px solid var(--line);vertical-align:middle}
+.atab td:first-child{font-size:18px;white-space:nowrap;direction:ltr;text-align:start}
+.atab select{width:100%;min-width:0;font:inherit;font-size:15px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.atab select.ok{border-color:var(--ok);background:var(--ok-bg);color:var(--ok);font-weight:700}
+.atab select.no{border-color:var(--no);background:var(--no-bg);color:var(--no)}
+.an details ul{margin:8px 0;padding-inline-start:20px}
+.an details li{margin:4px 0}
+@media(max-width:600px){.atab thead{display:none}.atab tr{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}.atab td{border:0;padding:0}.atab td:first-child,.atab td:nth-child(4){grid-column:1/-1}}

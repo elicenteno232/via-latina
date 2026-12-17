@@ -191,15 +191,58 @@ function writing(id, prompt, model, crit){
 }
 
 /* ---------- praktika: kasuak ---------- */
+/* ---------- esaldien analisia / análisis de oraciones ---------- */
+const AFORMS = [...CASES, "v","inf","prep","conj","adv"], ANUM = ["sg","pl","-"], AFN = ["suj","v","cd","ci","cn","cc","atr","ady","voc","ag","nx"];
+const aClean = w => w.replace(/[,.!?;:]+$/,"");
+const aLab = (k, x) => k === "form" ? (CASES.includes(x) ? caseName(x) : tx(L.anL.form[x])) : k === "num" ? tx(L.anL.num[x]) : tx(L.anL.func[x]);
+const declName = n => tx({eu:`${n}. deklinabidea`, es:`${n}.ª declinación`, fr:`${n === 1 ? "1re" : n+"e"} déclinaison`, ar:`التصريف ${n}`});
+function anDesc(w){
+  const A = L.anL, c = w.code.split(" "), k = c[0], l = S.lang;
+  const num = w.num !== "-" ? tx(A.num[w.num]).toLowerCase() : "";
+  const lem = `<i lang="la">${esc(w.lem)}</i>`;
+  const cs = CASES.includes(w.form) ? `${caseName(w.form)} ${num}` : "";
+  if(k === "n") return `${cs} · ${lem} (${tx(A.g[c[1]])}, ${declName(+c[2])})`;
+  if(k === "a") return `${cs} ${tx(A.g[c[1]])} · ${tx(A.adj)} ${lem}`;
+  if(k === "pr") return `${cs} ${tx(A.g[c[2]])} · ${tx(A.pr[c[1]])} ${lem}`;
+  if(k === "pt") return `${cs} ${tx(A.g[c[2]])} · ${tx(A.pt[c[1]])} · ${lem}`;
+  if(k === "inf") return `${tx(A.inf[c[1]])} · ${lem}`;
+  if(k === "p") return `${tx(A.form.prep)} (+ ${caseName(c[1])}) · ${lem}`;
+  if(k === "c") return `${tx(A.form.conj)} · ${lem}`;
+  if(k === "ad") return `${tx(A.form.adv)} · ${lem}`;
+  const [, tn, md_, vc, pe] = c, T = tx(A.tense[tn]), M = tx(A.mood[md_]), V = vc !== "-" ? ` (${tx(A.voice[vc])})` : "";
+  const P = {eu:`${pe}. pertsona ${num}`, es:`${pe}.ª persona del ${num}`, fr:`${pe === "1" ? "1re" : pe+"e"} personne du ${num}`, ar:`الشخص ${pe} ${num}`}[l];
+  const TM = {eu:`${M} ${T}`, es:`${T} ${M}`, fr:`${T} ${M}`, ar:`${T} · ${M}`}[l];
+  return `${P} · ${TM}${V} · ${lem}`;
+}
+function aSel(i, j, k, list){
+  const key = `ans-${i}-${j}-${k}`, v = S.r[key] || "", done = S.r["an-"+i];
+  return `<select data-an="${key}" aria-label="${esc(t("an_"+k))}"${done ? ' class="ok"' : ""}><option value="">${t("an_"+k)}…</option>${list.map(x => `<option value="${x}"${x === v ? " selected" : ""}>${aLab(k,x)}</option>`).join("")}</select>`;
+}
+function anBlock(i){
+  const it = L.analisia[i], A = L.anL, done = S.r["an-"+i];
+  let sent = it.w.map(w => esc(w.f)).join(" "); if(!/[.!?]$/.test(sent)) sent += ".";
+  const rows = it.w.map((w,j) => `<tr><td lang="la"><b>${esc(aClean(w.f))}</b></td><td>${aSel(i,j,"form",AFORMS)}</td><td>${aSel(i,j,"num",ANUM)}</td><td>${aSel(i,j,"fn",AFN)}</td></tr>`).join("");
+  const sol = it.w.map(w => `<li><b lang="la">${esc(aClean(w.f))}</b>: ${anDesc(w)} — <b>${tx(A.func[w.fn])}</b></li>`).join("");
+  return `<div class="ex an" id="an-${i}"><div class="s" lang="la"><bdi>${i+1}.</bdi> ${sent}</div>
+    <div class="scroll"><table class="atab"><thead><tr><th>${t("an_word")}</th><th>${t("an_form")}</th><th>${t("an_num")}</th><th>${t("an_fn")}</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <div class="btns"><button class="btn" type="button" data-ancheck="${i}">${t("an_check")}</button></div>
+    <div class="fb ok" aria-live="polite">${done ? t("an_ok") : ""}</div>
+    <details><summary>${t("an_show")}</summary><ul>${sol}</ul><div class="box">${md(it.n)}</div><p><b>${t("an_tr")}:</b> «${md(it.tr)}»</p></details></div>`;
+}
+function anSet(){
+  const N = L.analisia;
+  return meter("an", N.length) + [0,1,2].map(lv => `<h3>${tx(L.anL.lvl[lv])}</h3>` + N.map((it,i) => it.lv === lv ? anBlock(i) : "").join("")).join("");
+}
 function practice(){
   const A = L.ariketak, E3 = A.e3;
   return phead("c-mint", t("p_title"), t("p_lead")) + `
   <section class="band"><div class="wrap doc">
     ${h2first(t("p_e1T"))}<p>${t("p_e1D")}</p>${exSet("e1")}
     <h2>${t("p_e2T")}</h2><p>${t("p_e2D")}</p>${exSet("e2")}
+    <h2>${t("an_T")}</h2><p>${t("an_D")}</p>${anSet()}
     <h2>${t("p_e3T")}</h2><p>${t("p_e3D")}</p>
     ${writing("e3", E3.prompt, E3.model, E3.crit)}
-    <div class="btns" style="margin-top:20px"><a class="btn alt" href="#kasuak">${t("toTheory")}</a><a class="btn alt" href="#deklinabideak">${t("toDecl")}</a>${resetBtn("e1,e2,e3")}</div>
+    <div class="btns" style="margin-top:20px"><a class="btn alt" href="#kasuak">${t("toTheory")}</a><a class="btn alt" href="#deklinabideak">${t("toDecl")}</a>${resetBtn("e1,e2,e3,an,ans")}</div>
   </div></section>`;
 }
 
@@ -452,6 +495,20 @@ main.addEventListener("click", e => {
     }
     return;
   }
+  const ac = e.target.closest("button[data-ancheck]");
+  if(ac){
+    const i = +ac.dataset.ancheck, it = L.analisia[i], box = document.getElementById("an-"+i), fb = box.querySelector(".fb");
+    let ok = 0, all = 0;
+    it.w.forEach((w,j) => ["form","num","fn"].forEach(k => {
+      const el = box.querySelector(`select[data-an="ans-${i}-${j}-${k}"]`), good = el.value === w[k];
+      all++; if(good) ok++;
+      el.classList.toggle("ok", good); el.classList.toggle("no", !!el.value && !good);
+    }));
+    if(ok === all){ S.r["an-"+i] = 1; fb.className = "fb ok"; fb.innerHTML = t("an_ok"); }
+    else{ delete S.r["an-"+i]; fb.className = "fb no"; fb.innerHTML = t("an_some").replace("{n}", ok).replace("{m}", all); }
+    save(); document.getElementById("m-an").outerHTML = meter("an", L.analisia.length);
+    return;
+  }
   const mb = e.target.closest("button[data-model]");
   if(mb){
     S.model = +mb.dataset.model; save();
@@ -483,6 +540,7 @@ main.addEventListener("input", e => {
 main.addEventListener("change", e => {
   const el = e.target;
   if(el.dataset.ck){ S.checks[el.dataset.ck] = el.checked; save(); }
+  if(el.dataset.an){ if(el.value) S.r[el.dataset.an] = el.value; else delete S.r[el.dataset.an]; el.classList.remove("ok","no"); save(); }
 });
 addEventListener("claude:export", e => {
   if(document.getElementById("list")) e.detail.setRows("#list", latinRows().map(x => ({Latin:x.la, [t("l_title")]:tx(x.lit), Use:tx(x.use), [t("l_src")]:x.src || "", Cat:t("cat_"+x.c)})));
