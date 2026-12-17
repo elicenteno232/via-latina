@@ -1,0 +1,499 @@
+{
+const L = window.LATINA;
+const LANGS = ["eu","es","fr","ar"];
+const KEY = "via-latina-v1";
+const S = {lang:"eu", r:{}, notes:{}, checks:{}, cat:"*", model:0};
+const main = document.getElementById("main");
+
+/* ---------- egoera / estado ---------- */
+function load(d){
+  try{ Object.assign(S, JSON.parse(localStorage.getItem(KEY) || "{}")); }catch(e){}
+  if(d && typeof d === "object") Object.assign(S, d);
+  if(!LANGS.includes(S.lang)){
+    const n = (navigator.language || "eu").slice(0,2);
+    S.lang = LANGS.includes(n) ? n : "eu";
+  }
+}
+function save(){
+  try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){}
+}
+window.claude?.hot?.snapshot?.(() => JSON.parse(JSON.stringify(S)));
+
+/* ---------- laguntzaileak / utilidades ---------- */
+const t = k => (L.ui[S.lang] && L.ui[S.lang][k] != null) ? L.ui[S.lang][k] : (L.ui.eu[k] ?? k);
+const tx = o => o == null ? "" : typeof o === "string" ? o : (o[S.lang] ?? o.es ?? o.eu ?? "");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+/* arabieraz: «→» arabiar testuaren ondoan → «←»; latinezko formulak (*x* → y) LTR isolatuan */
+const AR = "\u0600-\u06FF";
+function arFlow(src){
+  src = src.replace(new RegExp(`([${AR}][\\s*]*)→`, "g"), "$1←").replace(new RegExp(`→([\\s*]*[${AR}])`, "g"), "←$1");
+  return src.replace(new RegExp(`[^${AR}<>]*→[^${AR}<>]*`, "g"), m => {
+    let pre = "", post = "", c = m;
+    const lead = c.match(/^[\s.,:;!)]*/)[0]; pre = lead; c = c.slice(lead.length);
+    const tail = c.match(/[\s.,:;!(]*$/)[0]; post = tail; c = c.slice(0, c.length - tail.length);
+    if(c.startsWith("(") && !c.includes(")")){ pre += "("; c = c.slice(1); }
+    while(c.endsWith(")") && (c.split("(").length < c.split(")").length)){ post = ")" + post; c = c.slice(0, -1); }
+    return c ? `${pre}<bdi dir="ltr">${c}</bdi>${post}` : m;
+  });
+}
+const md = s => {
+  const h = (S.lang === "ar" ? arFlow(tx(s)) : tx(s)).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\*(.+?)\*/g,(m,x) => `<i lang="la"${x.length < 28 ? ' class="nw"' : ""}>${x}</i>`);
+  /* arabieraz: latinezko laburdurak parentesi artean (+ Abl.) ez daitezen buelta ematen */
+  return S.lang === "ar" ? h.replace(/\(([^()؀-ۿ]+)\)/g, '<bdi dir="ltr">($1)</bdi>') : h;
+};
+const norm = s => String(s).toLowerCase().normalize("NFD").replace(/[̀-ًͯ-ْ]/g,"");
+const CASES = ["nom","voc","acc","gen","dat","abl"];
+const caseName = k => tx(L.cases[k]);
+const DCOL = ["","c-rose","c-sky","c-mint","c-lav","c-butter"];
+
+/* ---------- irudia / ilustración (fresko pastela) ---------- */
+const WALL = `<svg class="art" viewBox="0 0 600 430" role="img" aria-label="Horma pompeiarra eta harrizko inskripzioa: VIA LATINA. NON SCHOLAE, SED VITAE DISCIMVS">
+<defs>
+ <linearGradient id="wl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f9dcd6"/><stop offset="1" stop-color="#f2c6c3"/></linearGradient>
+ <linearGradient id="st" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaf2"/><stop offset="1" stop-color="#f1e6d6"/></linearGradient>
+ <linearGradient id="col" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f1ebf7"/><stop offset="1" stop-color="#d9cfe8"/></linearGradient>
+</defs>
+<rect width="600" height="430" rx="18" fill="#e2d8f3"/>
+<rect x="18" y="18" width="564" height="300" rx="6" fill="url(#wl)"/>
+<rect x="34" y="34" width="532" height="268" fill="none" stroke="#e5be6a" stroke-width="3"/>
+<rect x="44" y="44" width="512" height="248" fill="none" stroke="#e5be6a" stroke-width="1" opacity=".7"/>
+<rect x="18" y="318" width="564" height="94" rx="4" fill="#cfe5f5"/>
+<rect x="18" y="318" width="564" height="5" fill="#e5be6a"/>
+<path d="M60 352h480M60 372h480M60 392h480" stroke="#b6d3ea" stroke-width="2"/>
+<g fill="#d6efe2"><circle cx="150" cy="362" r="7"/><circle cx="300" cy="362" r="7"/><circle cx="450" cy="362" r="7"/></g>
+<g>
+ <rect x="62" y="74" width="54" height="244" fill="url(#col)"/>
+ <path d="M75 82v230M89 82v230M103 82v230" stroke="#ddd3ea" stroke-width="2"/>
+ <rect x="52" y="58" width="74" height="18" rx="3" fill="#fdf6e6"/><rect x="52" y="70" width="74" height="6" fill="#efe0bd"/>
+ <rect x="56" y="310" width="66" height="10" fill="#efe6f6"/>
+</g>
+<g>
+ <rect x="484" y="74" width="54" height="244" fill="url(#col)"/>
+ <path d="M497 82v230M511 82v230M525 82v230" stroke="#ddd3ea" stroke-width="2"/>
+ <rect x="474" y="58" width="74" height="18" rx="3" fill="#fdf6e6"/><rect x="474" y="70" width="74" height="6" fill="#efe0bd"/>
+ <rect x="478" y="310" width="66" height="10" fill="#efe6f6"/>
+</g>
+<path d="M186 120h228l36 52-36 52H186l-36-52z" fill="#a54a63" opacity=".12" transform="translate(8 10)"/>
+<path d="M186 120h228l36 52-36 52H186l-36-52z" fill="url(#st)"/>
+<rect x="196" y="132" width="208" height="80" fill="none" stroke="#ead9bf" stroke-width="2"/>
+<text x="300" y="164" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-weight="700" font-size="32" fill="#a54a63" letter-spacing="3">VIA·LATINA</text>
+<text x="300" y="186" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-weight="500" font-size="13" fill="#6a54a3" letter-spacing="2">NON·SCHOLAE·SED</text>
+<text x="300" y="203" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-weight="500" font-size="13" fill="#6a54a3" letter-spacing="2">VITAE·DISCIMVS</text>
+<circle cx="300" cy="262" r="20" fill="#fcf0c8" stroke="#e5be6a" stroke-width="3"/>
+<path d="M280 262h-60M320 262h60" stroke="#e5be6a" stroke-width="3"/>
+<path d="M220 262l-14-8v16zM380 262l14-8v16z" fill="#e5be6a"/>
+<g fill="#d6efe2" stroke="#b5dcc6" stroke-width="2"><ellipse cx="160" cy="252" rx="14" ry="7" transform="rotate(-25 160 252)"/><ellipse cx="440" cy="252" rx="14" ry="7" transform="rotate(25 440 252)"/></g>
+</svg>`;
+
+/* ---------- ikuspegiak / vistas ---------- */
+const SECTIONS = [
+  {id:"gramatika", ins:"GRAMMATICA", n:"s_gram", d:"d_gram", c:"c-sky", ok:1},
+  {id:"ariketak", ins:"EXERCITATIO", n:"s_praktika", d:"d_praktika", c:"c-mint", ok:1},
+  {id:"mitologia", ins:"FABVLAE", n:"s_mito", d:"d_mito", c:"c-rose", ok:1},
+  {id:"bilbo", ins:"OPVS", n:"s_egoera", d:"d_egoera", c:"c-lav", ok:1},
+  {id:"latinismoak", ins:"VERBA", n:"s_latin", d:"d_latin", c:"c-butter", ok:1},
+  {id:"fonetika", ins:"VOX", n:"s_fon", d:"d_fon", c:"c-peach", ok:1},
+  {id:"ebau", ins:"PROBATIO", n:"s_ebau", d:"d_ebau", c:"c-sky", ok:1},
+  {ins:"LITTERAE", n:"s_lit", d:"d_lit"},
+  {ins:"HISTORIA", n:"s_hist", d:"d_hist"},
+  {ins:"ARS", n:"s_arte", d:"d_arte"},
+];
+
+function home(){
+  const cards = SECTIONS.map(s => {
+    const inner = `<div class="ins">${s.ins}</div><div class="tx"><b>${t(s.n)}</b><span>${t(s.d)}</span><em>${s.ok ? t("ready") : t("soon")}</em></div>`;
+    return s.ok ? `<a class="card ready ${s.c}" href="#${s.id}">${inner}</a>` : `<div class="card soon" aria-disabled="true">${inner}</div>`;
+  }).join("");
+  return `<section class="hero"><div class="wrap">
+    <div><h1><span lang="la" dir="ltr">${t("heroT")}</span></h1><p>${t("heroL")}</p>
+    <div class="btns"><a class="btn" href="#kasuak">${t("heroB1")}</a><a class="btn alt" href="#latinismoak">${t("heroB2")}</a></div></div>
+    <div>${WALL}</div></div></section>
+  <section class="band stone"><div class="wrap"><h2 style="margin-top:0">${t("secT")}</h2><div class="cards">${cards}</div></div></section>`;
+}
+
+const tags = (lv = ["lvl_dbh","lvl_b1"]) => `<div class="tags">${lv.map(k => `<span class="tag">${t(k)}</span>`).join("")}</div>`;
+const phead = (c, title, lead, extra="", lv) => `<section class="phead ${c}"><div class="wrap">${tags(lv)}<h1>${title}</h1><p class="lead">${lead}</p>${extra}</div></section>`;
+const h2first = s => `<h2 style="margin-top:0;border:0;padding:0">${s}</h2>`;
+function ck(id, label){
+  return `<li><label class="ck"><input type="checkbox" id="${id}" data-ck="${id}"${S.checks[id] ? " checked" : ""}><span>${label}</span></label></li>`;
+}
+const checklist = (pre, items) => `<ul class="check">${items.map((c,i) => ck(pre+i, md(c))).join("")}</ul>`;
+
+/* ---------- teoria: kasuak ---------- */
+function theory(){
+  const K = L.kasuak;
+  const rows = K.cases.map(c => `<tr><td class="k">${caseName(c.k)}</td><td>${md(c.f)}</td><td><i lang="la">${c.ex}</i></td><td>${md(c.tr)}</td></tr>`).join("");
+  const P = K.para;
+  const prow = P.rows.map(r => `<tr><td class="k">${caseName(r[0])}</td>${r.slice(1).map(x => `<td><i lang="la">${x.replace(/\[(.+?)\]/,'<span class="end">$1</span>')}</i></td>`).join("")}</tr>`).join("");
+  return phead("c-sky", tx(K.title), md(K.lead), gnav("kasuak")) + `
+  <section class="band"><div class="wrap doc">
+    ${h2first(tx(K.h1))}${md(K.p1)}
+    <h2>${tx(K.h2)}</h2>${md(K.p2)}
+    <div class="scroll"><table class="stack"><thead><tr>${K.cols.map(c => `<th>${tx(c)}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>
+    <h2>${tx(K.h3)}</h2>${md(K.p3)}
+    <div class="scroll"><table class="para"><thead><tr><th></th>${P.head.map(h => `<th>${md(h)}</th>`).join("")}</tr></thead><tbody>${prow}</tbody></table></div>
+    <div class="box">${md(K.p3b)}</div>
+    <div class="box bridge">${md(K.bridge)}</div>
+    <h2>${tx(K.self.h)}</h2>${checklist("th", K.self.items)}
+    <div class="btns" style="margin-top:20px"><a class="btn" href="#deklinabideak">${t("toDecl")}</a><a class="btn alt" href="#ariketak">${t("toPractice")}</a></div>
+  </div></section>`;
+}
+
+/* ---------- ariketa-motorra / motor de ejercicios ---------- */
+const item = (ex,i) => L.ariketak[ex][i];
+function optLabel(ex, it, j){
+  if(ex === "e1") return caseName(CASES[j] ?? j);
+  const o = it.o[j];
+  if(typeof o === "object") return md(o);
+  if(ex === "d1") return esc(o);
+  return `<span class="la-opt" lang="la">${esc(o)}</span>`;
+}
+function opts(ex, i, it){
+  const done = S.r[ex+"-"+i];
+  const list = ex === "e1" ? CASES : it.o;
+  return list.map((o,j) => {
+    const val = ex === "e1" ? o : String(j);
+    const ok = done && val === String(it.a);
+    const lab = ex === "e1" ? caseName(o) : optLabel(ex, it, j);
+    return `<button type="button" data-ex="${ex}" data-i="${i}" data-v="${val}"${ok ? ' class="ok"' : ""}>${lab}</button>`;
+  }).join("");
+}
+function okText(ex, it){
+  const gap = !it.nl && it.s.includes("___");
+  let lab = "";
+  if(ex === "e1") lab = caseName(it.a);
+  else if(!gap && ex !== "d1") lab = optLabel(ex, it, it.a);
+  const quote = ex === "e1" || gap;
+  const tr = it.tr && it.tr !== it.o?.[it.a] ? `<span class="tr">${quote ? "«"+md(it.tr)+"»" : md(it.tr)}</span>` : "";
+  return `${t("ok")} ${lab ? "<b>"+lab+"</b>" : ""}${tr}`;
+}
+function exBlock(ex, i){
+  const it = item(ex,i), done = S.r[ex+"-"+i];
+  let s;
+  if(it.nl) s = `<div class="s nl">${md(it.s)}</div>`;
+  else{
+    let h = esc(it.s);
+    if(h.includes("___")) h = h.replace("___", `<mark class="gap">${done ? esc(it.o[it.a]) : "_____"}</mark>`);
+    else if(it.w) h = h.replace(new RegExp("(^|[^\\p{L}])(" + esc(it.w).replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")(?!\\p{L})", "iu"), "$1<mark>$2</mark>");
+    s = `<div class="s" lang="la">${ex === "e1" || ex === "e2" ? h : "<i>"+h+"</i>"}</div>`;
+  }
+  const cue = it.cue ? `<div class="cue">${md(it.cue)}</div>` : "";
+  return `<div class="ex" id="${ex}-${i}">${s}${cue}<div class="opts">${opts(ex,i,it)}</div><div class="fb ok" aria-live="polite">${done ? okText(ex,it) : ""}</div></div>`;
+}
+const exSet = ex => meter(ex, L.ariketak[ex].length) + L.ariketak[ex].map((_,i) => exBlock(ex,i)).join("");
+function meter(ex, n){
+  const k = Object.keys(S.r).filter(x => x.startsWith(ex+"-")).length;
+  return `<div class="score" id="m-${ex}"><b>${t("score")}: ${k} / ${n}</b><div class="meter"><i style="width:${Math.round(k/n*100)}%"></i></div></div>`;
+}
+const resetBtn = keys => `<button class="reset" type="button" data-reset="${keys}">${t("reset")}</button>`;
+function writing(id, prompt, model, crit){
+  return `<div class="box q">${md(prompt)}</div>
+    <label for="${id}txt"><b>${t("yours")}</b></label>
+    <textarea id="${id}txt" data-note="${id}">${esc(S.notes[id] || "")}</textarea>
+    <div class="saved">${t("saved")}</div>
+    <details><summary>${t("model")}</summary>${md(model)}</details>
+    <p><b>${t("check")}</b></p>${checklist(id+"c", crit)}`;
+}
+
+/* ---------- praktika: kasuak ---------- */
+function practice(){
+  const A = L.ariketak, E3 = A.e3;
+  return phead("c-mint", t("p_title"), t("p_lead")) + `
+  <section class="band"><div class="wrap doc">
+    ${h2first(t("p_e1T"))}<p>${t("p_e1D")}</p>${exSet("e1")}
+    <h2>${t("p_e2T")}</h2><p>${t("p_e2D")}</p>${exSet("e2")}
+    <h2>${t("p_e3T")}</h2><p>${t("p_e3D")}</p>
+    ${writing("e3", E3.prompt, E3.model, E3.crit)}
+    <div class="btns" style="margin-top:20px"><a class="btn alt" href="#kasuak">${t("toTheory")}</a><a class="btn alt" href="#deklinabideak">${t("toDecl")}</a>${resetBtn("e1,e2,e3")}</div>
+  </div></section>`;
+}
+
+/* ---------- deklinabideak ---------- */
+function paradigm(mi, live = true){
+  const D = L.decl, m = mi || D.models[S.model] || D.models[0];
+  const f = x => x.includes("|") ? x.replace(/^(.*)\|(.*)$/, '$1<span class="end">$2</span>') : x;
+  const rows = CASES.map((c,j) => `<tr><td class="k">${caseName(c)}</td><td><i lang="la">${f(m.sg[j])}</i></td><td><i lang="la">${f(m.pl[j])}</i></td></tr>`).join("");
+  return `<div class="paradigm ${DCOL[m.d]}"${live ? ' aria-live="polite"' : ""}><div class="ph"><b><i lang="la">${m.la}</i></b><span>${tx(D.gen[m.g])} · ${m.d}. · «${tx(m.m)}»</span></div>
+    <div class="scroll"><table class="para"><thead><tr><th></th><th>${tx(D.sg)}</th><th>${tx(D.pl)}</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+}
+function decl(){
+  const D = L.decl;
+  const ids = D.ids.map(d => `<div class="${d.c}"><span class="num"><bdi>${d.n}.</bdi></span><span class="gen" lang="la">${d.gen}</span><i lang="la">${d.ex}</i><small>${md(d.g)}</small></div>`).join("");
+  const pick = D.models.map((m,j) => `<button type="button" class="${DCOL[m.d]}" data-model="${j}" aria-pressed="${S.model === j}"><i lang="la">${m.la.split(",")[0]}</i></button>`).join("");
+  const notes = D.notes.map(n => `<div class="dcard ${n.c}"><h3><bdi>${n.n}.</bdi></h3><ul>${n.li.map(l => `<li>${md(l)}</li>`).join("")}</ul></div>`).join("");
+  const all = [1,2,3,4,5].map(n => `<h3 class="dhead ${DCOL[n]}">${tx({eu:`${n}. deklinabidea`, es:`${n}.ª declinación`, fr:`${n}${n === 1 ? "re" : "e"} déclinaison`, ar:`التصريف ${n}`})} · <span lang="la">${D.ids[n-1].gen}</span></h3><div class="tgrid">${D.models.filter(m => m.d === n).map(m => paradigm(m, false)).join("")}</div>`).join("");
+  return phead("c-peach", tx(D.title), md(D.lead), gnav("deklinabideak")) + `
+  <section class="band"><div class="wrap">
+    ${h2first(tx(D.hAll))}${md(D.pAll)}${all}
+  </div></section>
+  <section class="band stone"><div class="wrap doc">
+    ${h2first(tx(D.h1))}${md(D.p1)}
+    <div class="decl-id">${ids}</div>
+    <h2>${tx(D.h2)}</h2>${md(D.p2)}
+    <div class="pick" role="group">${pick}</div>
+    <div id="paradigm">${paradigm()}</div>
+    <div class="box tip">${md(D.tip)}</div>
+    <h2>${tx(D.h3)}</h2><div class="dgrid">${notes}</div>
+    <div class="box bridge">${md(D.bridge)}</div>
+    <h2>${tx(D.self.h)}</h2>${checklist("dk", D.self.items)}
+  </div></section>
+  <section class="band"><div class="wrap doc">
+    ${h2first(tx(D.pT))}
+    <h3>${tx(D.d1T)}</h3><p>${md(D.d1D)}</p>${exSet("d1")}
+    <h3 style="margin-top:28px">${tx(D.d2T)}</h3><p>${md(D.d2D)}</p>${exSet("d2")}
+    <h3 style="margin-top:28px">${tx(D.d3T)}</h3><p>${md(D.d3D)}</p>${exSet("d3")}
+    <h3 style="margin-top:28px">${tx(D.d4T)}</h3><p>${md(D.d4D)}</p>
+    <p class="big" lang="la" style="direction:ltr;text-align:start;unicode-bidi:isolate"><i>${D.text}</i></p>
+    ${writing("d4", D.prompt, D.model, D.crit)}
+    <div class="btns" style="margin-top:20px"><a class="btn alt" href="#kasuak">${t("toTheory")}</a>${resetBtn("d1,d2,d3,d4")}</div>
+  </div></section>`;
+}
+
+/* ---------- gramatika: aurkibidea eta unitateak ---------- */
+const GRAM = ["kasuak","deklinabideak","agintera","infinitiboak","erlatiboak","cum","ut","quod","partizipioak","absolutua"];
+const FON = ["ahoskera","bilakaera","hitzak"];
+const groupOf = id => FON.includes(id) ? "fonetika" : "gramatika";
+const LIST = g => g === "fonetika" ? FON : GRAM;
+const GMETA = {kasuak:{ins:"CASVS", c:"c-sky", d:"d_teoria"}, deklinabideak:{ins:"DECLINATIO", c:"c-peach", d:"d_decl"}};
+const gShort = id => id === "kasuak" ? t("nav_theory") : id === "deklinabideak" ? t("nav_decl") : md(L.units[id].short);
+const gnav = id => { const G = groupOf(id); return `<nav class="gnav" aria-label="${esc(t(G === "fonetika" ? "nav_fon" : "nav_gram"))}"><a href="#${G}">${t("toGram")}</a>${LIST(G).map(g => `<a href="#${g}"${g === id ? ' aria-current="page"' : ""}>${gShort(g)}</a>`).join("")}</nav>`; };
+function gram(grp = "gramatika"){
+  const G = grp === "fonetika" ? L.fon : L.gram;
+  const cards = LIST(grp).map((g,n) => {
+    const U = L.units[g], m = GMETA[g];
+    const lv = U ? U.lv : ["lvl_dbh","lvl_b1"];
+    return `<a class="card ready ${m ? m.c : U.c}" href="#${g}"><div class="ins">${m ? m.ins : U.ins}</div><div class="tx"><b><bdi>${n+1}.</bdi> ${gShort(g)}</b><span>${m ? t(m.d) : md(U.title)}</span><em>${lv.map(t).join(" · ")}</em></div></a>`;
+  }).join("");
+  return phead("c-sky", tx(G.title), md(G.lead)) + `
+  <section class="band"><div class="wrap">${h2first(tx(G.unitsH))}<div class="cards">${cards}</div></div></section>
+  <section class="band stone"><div class="wrap doc">${h2first(tx(G.howH))}<div class="box tip">${md(G.how)}</div></div></section>`;
+}
+function cell(x){
+  if(typeof x === "string" && x[0] === "#") return caseName(x.slice(1));
+  return md(x).replace(/\|([^<\s|]+)/g, '<span class="end">$1</span>');
+}
+function utable(T){
+  const para = !tx(T.head[0]);
+  return `<div class="scroll"><table class="${para ? "para" : "stack"}"><thead><tr>${T.head.map(h => `<th>${cell(h)}</th>`).join("")}</tr></thead><tbody>${T.rows.map(r => `<tr>${r.map((c,j) => `<td${j || !para ? "" : ' class="k"'}>${cell(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+}
+function unit(id){
+  const U = L.units[id], GL = LIST(groupOf(id)), i = GL.indexOf(id), T = U.task;
+  const parts = U.parts.map((p,j) => `${j ? `<h2>${md(p.h)}</h2>` : h2first(md(p.h))}${p.p ? md(p.p) : ""}${p.table ? utable(p.table) : ""}${p.p2 ? md(p.p2) : ""}`).join("");
+  const exs = U.ex.map((e,j) => `<h3${j ? ' style="margin-top:28px"' : ""}>${md(e.T)}</h3><p>${md(e.D)}</p>${exSet(e.k)}`).join("");
+  const prev = GL[i-1], next = GL[i+1];
+  const keys = U.ex.map(e => e.k).concat(T.k).join(",");
+  return phead(U.c, md(U.title), md(U.lead), gnav(id), U.lv) + `
+  <section class="band"><div class="wrap doc">${parts}
+    <div class="box bridge">${md(U.bridge)}</div>
+    <h2>${t("u_self")}</h2>${checklist("u"+id, U.self)}
+  </div></section>
+  <section class="band stone"><div class="wrap doc">
+    ${h2first(t("u_prac"))}${exs}
+    <h3 style="margin-top:28px">${md(T.T)}</h3>
+    ${T.text ? `<p class="big" lang="la" style="direction:ltr;text-align:start;unicode-bidi:isolate"><i>${T.text}</i></p>` : ""}
+    ${writing(T.k, T.prompt, T.model, T.crit)}
+    <div class="btns" style="margin-top:20px">${prev ? `<a class="btn alt" href="#${prev}">${t("u_prev")}: ${gShort(prev)}</a>` : ""}${next ? `<a class="btn" href="#${next}">${t("u_next")}: ${gShort(next)}</a>` : ""}${resetBtn(keys)}</div>
+  </div></section>`;
+}
+
+/* ---------- mitologia ---------- */
+function myth(){
+  const M = L.mito;
+  const gods = M.gods.map(g => `<tr><td>${g[0]}</td><td><i lang="la">${g[1]}</i></td><td>${md(g[2])}</td><td>${md(g[3])}</td><td>${md(g[4])}</td></tr>`).join("");
+  const cards = M.myths.map(m => `<article class="myth ${m.c}"><div class="mh"><h3>${md(m.t)}</h3><small lang="la">${m.n}</small></div>
+    <div class="mb"><p>${md(m.s)}</p>${L.mitoLong?.[m.n] ? `<details class="more"><summary>${t("mFull")}</summary>${md(L.mitoLong[m.n])}</details>` : ""}
+    <div class="leg"><b>${tx(M.legL)}:</b> ${md(m.l)}</div>
+    <div class="note"><b>${tx(M.srcL)}:</b> <i lang="la">${m.src}</i></div>
+    <div class="mq">${md(m.q)}</div></div></article>`).join("");
+  const gq = `<div class="box q" style="margin-bottom:0"><div class="note" style="font-weight:700">${tx(M.gqL)}</div><p class="big" style="margin:0">${md(M.gq)}</p></div>`;
+  return phead("c-rose", tx(M.title), md(M.lead), gq) + `
+  <section class="band"><div class="wrap">
+    ${h2first(tx(M.h1))}${md(M.p1)}
+    <div class="scroll"><table class="stack gods"><thead><tr>${M.cols.map(c => `<th>${tx(c)}</th>`).join("")}</tr></thead><tbody>${gods}</tbody></table></div>
+    <h2>${tx(M.h2)}</h2>${md(M.p2)}
+    <div class="myths">${cards}</div>
+    <div class="box lav doc">${md(M.cplx)}</div>
+  </div></section>
+  <section class="band stone"><div class="wrap doc">
+    ${h2first(tx(M.m1T))}<p>${md(M.m1D)}</p>${exSet("m1")}
+    <h2>${tx(M.m2T)}</h2>
+    ${writing("m2", M.m2P, M.m2M, M.m2C)}
+    <div class="btns" style="margin-top:20px"><a class="btn alt" href="#bilbo">${t("nav_sa")}</a>${resetBtn("m1,m2")}</div>
+  </div></section>`;
+}
+
+/* ---------- ikas-egoera ---------- */
+function sa(){
+  const B = L.bilbo;
+  const row = r => `<tr><th scope="row">${tx(r[0])}</th><td>${md(r[1])}</td></tr>`;
+  const stops = B.stops.map(s => `<div class="stop"><span class="n">${s.n}</span><span class="who">${esc(s.who)}</span><span>${md(s.dom)}</span><span class="sym">${md(s.sym)}</span><span class="meta">${esc(s.place)}<br>${esc(s.by)} <span class="chk">${t("verify")}</span></span></div>`).join("");
+  const line = B.stops.map(s => `<li><b>${s.n}</b> ${esc(s.who)}</li>`).join("");
+  const acts = B.acts.map(a => `<li><h3>${md(a.t)}</h3>${md(a.d)}<div class="m">${a.m.map(m => `<span><b>${tx(B.lab[m[0]])}:</b> ${md(m[1])}</span>`).join("")}</div></li>`).join("");
+  const C = B.curr;
+  return `<section class="sa-hero"><div class="wrap">
+    <div>${tags()}<h1>${tx(B.title)}</h1><p>${md(B.desc)}</p>
+    <div class="lbl">${tx(B.gqL)}</div><p class="gq">${md(B.gq)}</p></div>
+    <ol class="route" aria-label="${tx(B.h.stops)}">${line}</ol>
+  </div></section>
+  <section class="band"><div class="wrap">
+    ${h2first(tx(B.h.facts))}
+    <div class="facts">${B.facts.map(f => `<div><b>${tx(f[0])}</b>${md(f[1])}</div>`).join("")}</div>
+    <h2>${tx(B.h.route)}</h2>
+    <div class="scroll"><table class="stack"><tbody>${B.route.map(row).join("")}</tbody></table></div>
+    <h2>${tx(B.h.curr)}</h2>
+    <div class="cols">
+      <div><h3>${tx(C.keH)}</h3><ul>${C.ke.map(k => `<li>${md(k)}</li>`).join("")}</ul><p class="note">${md(C.critNote)}</p></div>
+      <div><h3>${tx(C.sbH)}</h3><ul>${C.sb.map(k => `<li>${md(k)}</li>`).join("")}</ul>
+      <h3>${tx(C.iduH)}</h3><p>${md(C.idu)}</p><h3>${tx(C.gjhH)}</h3><p>${md(C.gjh)}</p></div>
+    </div>
+    <h2>${tx(B.h.stops)}</h2><p>${md(B.stopsNote)}</p>
+    <div class="stops">${stops}</div>
+    <h2>${tx(B.h.acts)}</h2><ol class="steps">${acts}</ol>
+  </div></section>
+  <section class="band stone"><div class="wrap doc">
+    ${h2first(tx(B.h.eval))}<p>${md(B.evalP)}</p>
+    ${checklist("sa", B.crit)}
+    <h3 style="margin-top:24px">${tx(B.h.student)}</h3>
+    <label for="hip1"><b>${md(B.hip1)}</b></label>
+    <textarea id="hip1" data-note="hip1">${esc(S.notes.hip1 || "")}</textarea>
+    <label for="hip2" style="display:block;margin-top:14px"><b>${md(B.hip2)}</b></label>
+    <textarea id="hip2" data-note="hip2">${esc(S.notes.hip2 || "")}</textarea>
+    <div class="saved">${t("saved")}</div>
+    <h2>${tx(B.h.cred)}</h2>
+    <div class="scroll"><table class="stack"><tbody>${B.cred.map(row).join("")}</tbody></table></div>
+  </div></section>`;
+}
+
+/* ---------- latinismoak ---------- */
+const CATC = {d:"c-mint", z:"c-sky", e:"c-lav", k:"c-rose"};
+function latin(){
+  const cats = ["*","d","z","e","k"];
+  const chips = cats.map(c => `<button type="button" data-cat="${c}" aria-pressed="${S.cat === c}">${c === "*" ? t("l_all") : t("cat_"+c)}</button>`).join("");
+  return `<section class="phead c-butter"><div class="wrap"><h1>${t("l_title")}</h1><p class="lead">${t("l_lead")}</p>
+    <div class="tools"><input id="bilatu" type="search" placeholder="${esc(t("l_search"))}" aria-label="${esc(t("l_search"))}" autocomplete="off"></div>
+    <div class="chips" role="group">${chips}</div></div></section>
+  <section class="band"><div class="wrap"><p class="count" id="lcount" aria-live="polite"></p><div class="lat" id="list"></div><div class="box tip" style="margin-top:24px">${md(t("l_fon"))}</div></div></section>`;
+}
+function latinRows(){
+  const q = norm(document.getElementById("bilatu")?.value || "");
+  return L.latin.filter(x => (S.cat === "*" || x.c === S.cat) &&
+    (!q || norm(x.la + " " + tx(x.lit) + " " + tx(x.use)).includes(q)));
+}
+function drawLatin(){
+  const list = document.getElementById("list");
+  if(!list) return;
+  const rows = latinRows();
+  document.getElementById("lcount").textContent = rows.length + " " + t("l_count");
+  list.innerHTML = rows.length ? rows.map(x => `<article class="lt"><h3 lang="la">${esc(x.la)}</h3>
+    <div class="lit">«${esc(tx(x.lit))}»</div><p class="use">${esc(tx(x.use))}</p>
+    <div class="src"><span class="cat ${CATC[x.c]}">${t("cat_"+x.c)}</span>${x.src ? `<span>${t("l_src")}: ${esc(x.src)}</span>` : ""}</div></article>`).join("")
+    : `<p class="empty">${t("l_none")}</p>`;
+}
+
+/* ---------- EBAU / PAU ---------- */
+function ebau(){
+  const E = L.ebau;
+  const lk = (p, lab) => `<a href="${EHU}${p}" target="_blank" rel="noopener">${tx(lab)}</a>`;
+  const cell = c => `${lk(c[0], E.exam)}${c[1] ? " · " + lk(c[1], E.sol) : ""}`;
+  const rows = E.years.map(([y,o,x]) => `<tr><td class="k"><bdi>${y}</bdi></td><td>${cell(o)}</td><td>${cell(x)}</td></tr>`).join("");
+  return phead("c-sky", tx(E.title), md(E.lead), "", ["lvl_b2"]) + `
+  <section class="band"><div class="wrap doc">
+    ${h2first(tx(E.hS))}${md(E.struct)}
+    <h2>${tx(E.hP)}</h2><div class="box tip">${md(E.prep)}</div>
+    <h2>${tx(E.hY)}</h2>
+    <div class="scroll"><table class="stack exams"><thead><tr>${E.cols.map(c => `<th>${tx(c)}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>
+    ${md(E.note)}
+  </div></section>`;
+}
+
+/* ---------- bideratzailea / router ---------- */
+const VIEWS = {hasiera:home, gramatika:() => gram("gramatika"), fonetika:() => gram("fonetika"), kasuak:theory, deklinabideak:decl, ariketak:practice, mitologia:myth, bilbo:sa, latinismoak:latin, ebau};
+Object.keys(L.units).forEach(k => VIEWS[k] = () => unit(k));
+function route(scroll){
+  const id = VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : "hasiera";
+  main.innerHTML = VIEWS[id]();
+  const navId = GRAM.includes(id) ? "gramatika" : FON.includes(id) ? "fonetika" : id;
+  document.querySelectorAll(".nav a").forEach(a => {
+    if(a.getAttribute("href") === "#"+navId) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");
+  });
+  if(id === "latinismoak") drawLatin();
+  main.querySelectorAll("table.stack").forEach(tb => {
+    const heads = [...tb.querySelectorAll("thead th")].map(th => th.textContent.trim());
+    if(heads.length) tb.querySelectorAll("tbody tr").forEach(tr => [...tr.cells].forEach((td, i) => td.dataset.l = heads[i] || ""));
+  });
+  if(scroll) window.scrollTo(0,0);
+}
+
+function setLang(l){
+  S.lang = l; save();
+  const h = document.documentElement;
+  h.lang = l; h.dir = l === "ar" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-i]").forEach(e => e.textContent = t(e.dataset.i));
+  document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === l));
+  route(false);
+}
+
+/* ---------- ekintzak / eventos ---------- */
+document.querySelector(".langs").addEventListener("click", e => {
+  const b = e.target.closest("button[data-l]"); if(b) setLang(b.dataset.l);
+});
+window.addEventListener("hashchange", () => route(true));
+
+main.addEventListener("click", e => {
+  const b = e.target.closest("button[data-ex]");
+  if(b){
+    const ex = b.dataset.ex, i = +b.dataset.i, it = item(ex,i);
+    const box = document.getElementById(ex+"-"+i), fb = box.querySelector(".fb");
+    if(b.dataset.v === String(it.a)){
+      box.querySelectorAll("button").forEach(x => x.classList.remove("no"));
+      b.classList.add("ok");
+      S.r[ex+"-"+i] = 1; save();
+      fb.className = "fb ok"; fb.innerHTML = okText(ex,it);
+      const gp = box.querySelector("mark.gap"); if(gp) gp.textContent = it.o[it.a];
+      document.getElementById("m-"+ex).outerHTML = meter(ex, L.ariketak[ex].length);
+    }else{
+      b.classList.add("no");
+      fb.className = "fb no"; fb.innerHTML = `<b>${t("hint")}:</b> ${md(it.h)}`;
+    }
+    return;
+  }
+  const mb = e.target.closest("button[data-model]");
+  if(mb){
+    S.model = +mb.dataset.model; save();
+    document.querySelectorAll("button[data-model]").forEach(x => x.setAttribute("aria-pressed", x === mb));
+    document.getElementById("paradigm").innerHTML = paradigm();
+    return;
+  }
+  const c = e.target.closest("button[data-cat]");
+  if(c){
+    S.cat = c.dataset.cat; save();
+    document.querySelectorAll("button[data-cat]").forEach(x => x.setAttribute("aria-pressed", x === c));
+    drawLatin(); return;
+  }
+  const r = e.target.closest("button[data-reset]");
+  if(r){
+    const keys = r.dataset.reset.split(",");
+    const hit = k => keys.some(p => k.startsWith(p+"-") || k.startsWith(p+"c") || k === p);
+    Object.keys(S.r).filter(hit).forEach(k => delete S.r[k]);
+    keys.forEach(k => delete S.notes[k]);
+    Object.keys(S.checks).filter(hit).forEach(k => delete S.checks[k]);
+    save(); route(false);
+  }
+});
+main.addEventListener("input", e => {
+  const el = e.target;
+  if(el.dataset.note){ S.notes[el.dataset.note] = el.value; save(); }
+  if(el.id === "bilatu") drawLatin();
+});
+main.addEventListener("change", e => {
+  const el = e.target;
+  if(el.dataset.ck){ S.checks[el.dataset.ck] = el.checked; save(); }
+});
+addEventListener("claude:export", e => {
+  if(document.getElementById("list")) e.detail.setRows("#list", latinRows().map(x => ({Latin:x.la, [t("l_title")]:tx(x.lit), Use:tx(x.use), [t("l_src")]:x.src || "", Cat:t("cat_"+x.c)})));
+});
+
+/* ---------- abiarazi / arranque ---------- */
+const start = d => { load(d); setLang(S.lang); };
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
