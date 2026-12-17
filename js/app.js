@@ -193,7 +193,7 @@ function writing(id, prompt, model, crit){
 /* ---------- praktika: kasuak ---------- */
 /* ---------- esaldien analisia / análisis de oraciones ---------- */
 const AFN = ["suj","v","cd","ci","cn","cc","atr","ady","voc","ag","nx"];
-const ALIST = {form:[...CASES, "v","inf","prep","conj","adv"], num:["sg","pl","-"], gen:["m","f","n","-"], tense:["pres","impf","fut","perf","pqp","-"], mood:["ind","subj","imp","inf","ptc","-"], voice:["act","pas","dep","-"], fn:AFN, stype:["inf","utc","rel","ptc","abl","cumt","quod","utf","utk"], sfn:["suj","cd","cc","ady"]};
+const ALIST = {form:[...CASES, "v","inf","prep","conj","adv"], num:["sg","pl","-"], gen:["m","f","n","-"], tense:["pres","impf","fut","perf","pqp","-"], mood:["ind","subj","imp","inf","ptc","-"], voice:["act","pas","dep","-"], fn:AFN, stype:["inf","utc","rel","ptc","abl","cumt","quod","utf","utk"], sfn:["suj","cd","adj","ptc","adv"]};
 const ACOLS = ["form","num","gen","tense","mood","voice","fn"];
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 const aClean = w => w.replace(/[,.!?;:]+$/,"");
@@ -207,6 +207,7 @@ function aLab(k, x){
   if(k === "mood") return tx(A.moodS[x]);
   if(k === "voice") return cap(tx(A.voice[x]));
   if(k === "stype") return tx(A.sub[x]);
+  if(k === "sfn") return tx(A.sfn[x]);
   return tx(A.func[x]);
 }
 const aGood = (ans, v) => String(ans).split("/").includes(v);
@@ -238,7 +239,7 @@ function anBlock(i){
   let sent = it.w.map(w => esc(w.f)).join(" "); if(!/[.!?]$/.test(sent)) sent += ".";
   const rows = it.w.map((w,j) => `<tr><td lang="la"><b>${esc(aClean(w.f))}</b></td>${ACOLS.map(k => `<td data-l="${esc(t("an_"+k))}">${aSel(i,j,k)}</td>`).join("")}</tr>`).join("");
   const subs = it.sub.length ? `<h4>${t("an_sub")}</h4><div class="scroll"><table class="atab asub"><thead><tr><th>${t("an_clause")}</th><th>${t("an_stype")}</th><th>${t("an_sfn")}</th></tr></thead><tbody>${it.sub.map((x,m) => `<tr><td lang="la"><i>${esc(x.f)}</i></td><td data-l="${esc(t("an_stype"))}">${aSel(i,"s"+m,"stype")}</td><td data-l="${esc(t("an_sfn"))}">${aSel(i,"s"+m,"sfn")}</td></tr>`).join("")}</tbody></table></div>` : "";
-  const subSol = it.sub.map(x => `<li><i lang="la">${esc(x.f)}</i>: ${tx(A.sub[x.type])} — <b>${tx(A.func[x.fn])}</b></li>`).join("");
+  const subSol = it.sub.map(x => `<li><i lang="la">${esc(x.f)}</i>: ${tx(A.sub[x.type])} — <b>${tx(A.sfn[x.fn])}</b></li>`).join("");
   const sol = it.w.map(w => `<li><b lang="la">${esc(aClean(w.f))}</b>: ${anDesc(w)} — <b>${tx(A.func[w.fn])}</b></li>`).join("");
   return `<div class="ex an" id="an-${i}"><div class="s" lang="la"><bdi>${i+1}.</bdi> ${sent}</div>
     <div class="scroll"><table class="atab"><thead><tr><th>${t("an_word")}</th>${ACOLS.map(k => `<th>${t("an_"+k)}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>
