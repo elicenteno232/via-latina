@@ -192,9 +192,24 @@ function writing(id, prompt, model, crit){
 
 /* ---------- praktika: kasuak ---------- */
 /* ---------- esaldien analisia / análisis de oraciones ---------- */
-const AFORMS = [...CASES, "v","inf","prep","conj","adv"], ANUM = ["sg","pl","-"], AFN = ["suj","v","cd","ci","cn","cc","atr","ady","voc","ag","nx"];
+const AFN = ["suj","v","cd","ci","cn","cc","atr","ady","voc","ag","nx"];
+const ALIST = {form:[...CASES, "v","inf","prep","conj","adv"], num:["sg","pl","-"], gen:["m","f","n","-"], tense:["pres","impf","fut","perf","pqp","-"], mood:["ind","subj","imp","inf","ptc","-"], voice:["act","pas","dep","-"], fn:AFN, stype:["inf","utc","rel","ptc","abl","cumt","quod","utf","utk"], sfn:["suj","cd","cc","ady"]};
+const ACOLS = ["form","num","gen","tense","mood","voice","fn"];
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 const aClean = w => w.replace(/[,.!?;:]+$/,"");
-const aLab = (k, x) => k === "form" ? (CASES.includes(x) ? caseName(x) : tx(L.anL.form[x])) : k === "num" ? tx(L.anL.num[x]) : tx(L.anL.func[x]);
+function aLab(k, x){
+  const A = L.anL;
+  if(x === "-") return tx(A.num["-"]);
+  if(k === "form") return CASES.includes(x) ? caseName(x) : tx(A.form[x]);
+  if(k === "num") return tx(A.num[x]);
+  if(k === "gen") return cap(tx(A.g[x]));
+  if(k === "tense") return cap(tx(A.tense[x]));
+  if(k === "mood") return tx(A.moodS[x]);
+  if(k === "voice") return cap(tx(A.voice[x]));
+  if(k === "stype") return tx(A.sub[x]);
+  return tx(A.func[x]);
+}
+const aGood = (ans, v) => String(ans).split("/").includes(v);
 const declName = n => tx({eu:`${n}. deklinabidea`, es:`${n}.ª declinación`, fr:`${n === 1 ? "1re" : n+"e"} déclinaison`, ar:`التصريف ${n}`});
 function anDesc(w){
   const A = L.anL, c = w.code.split(" "), k = c[0], l = S.lang;
@@ -214,20 +229,22 @@ function anDesc(w){
   const TM = {eu:`${M} ${T}`, es:`${T} ${M}`, fr:`${T} ${M}`, ar:`${T} · ${M}`}[l];
   return `${P} · ${TM}${V} · ${lem}`;
 }
-function aSel(i, j, k, list){
+function aSel(i, j, k, list = ALIST[k]){
   const key = `ans-${i}-${j}-${k}`, v = S.r[key] || "", done = S.r["an-"+i];
   return `<select data-an="${key}" aria-label="${esc(t("an_"+k))}"${done ? ' class="ok"' : ""}><option value="">${t("an_"+k)}…</option>${list.map(x => `<option value="${x}"${x === v ? " selected" : ""}>${aLab(k,x)}</option>`).join("")}</select>`;
 }
 function anBlock(i){
   const it = L.analisia[i], A = L.anL, done = S.r["an-"+i];
   let sent = it.w.map(w => esc(w.f)).join(" "); if(!/[.!?]$/.test(sent)) sent += ".";
-  const rows = it.w.map((w,j) => `<tr><td lang="la"><b>${esc(aClean(w.f))}</b></td><td>${aSel(i,j,"form",AFORMS)}</td><td>${aSel(i,j,"num",ANUM)}</td><td>${aSel(i,j,"fn",AFN)}</td></tr>`).join("");
+  const rows = it.w.map((w,j) => `<tr><td lang="la"><b>${esc(aClean(w.f))}</b></td>${ACOLS.map(k => `<td data-l="${esc(t("an_"+k))}">${aSel(i,j,k)}</td>`).join("")}</tr>`).join("");
+  const subs = it.sub.length ? `<h4>${t("an_sub")}</h4><div class="scroll"><table class="atab asub"><thead><tr><th>${t("an_clause")}</th><th>${t("an_stype")}</th><th>${t("an_sfn")}</th></tr></thead><tbody>${it.sub.map((x,m) => `<tr><td lang="la"><i>${esc(x.f)}</i></td><td data-l="${esc(t("an_stype"))}">${aSel(i,"s"+m,"stype")}</td><td data-l="${esc(t("an_sfn"))}">${aSel(i,"s"+m,"sfn")}</td></tr>`).join("")}</tbody></table></div>` : "";
+  const subSol = it.sub.map(x => `<li><i lang="la">${esc(x.f)}</i>: ${tx(A.sub[x.type])} — <b>${tx(A.func[x.fn])}</b></li>`).join("");
   const sol = it.w.map(w => `<li><b lang="la">${esc(aClean(w.f))}</b>: ${anDesc(w)} — <b>${tx(A.func[w.fn])}</b></li>`).join("");
   return `<div class="ex an" id="an-${i}"><div class="s" lang="la"><bdi>${i+1}.</bdi> ${sent}</div>
-    <div class="scroll"><table class="atab"><thead><tr><th>${t("an_word")}</th><th>${t("an_form")}</th><th>${t("an_num")}</th><th>${t("an_fn")}</th></tr></thead><tbody>${rows}</tbody></table></div>
-    <div class="btns"><button class="btn" type="button" data-ancheck="${i}">${t("an_check")}</button></div>
+    <div class="scroll"><table class="atab"><thead><tr><th>${t("an_word")}</th>${ACOLS.map(k => `<th>${t("an_"+k)}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>
+    ${subs}<div class="btns"><button class="btn" type="button" data-ancheck="${i}">${t("an_check")}</button></div>
     <div class="fb ok" aria-live="polite">${done ? t("an_ok") : ""}</div>
-    <details><summary>${t("an_show")}</summary><ul>${sol}</ul><div class="box">${md(it.n)}</div><p><b>${t("an_tr")}:</b> «${md(it.tr)}»</p></details></div>`;
+    <details><summary>${t("an_show")}</summary><ul>${sol}</ul>${subSol ? `<p><b>${t("an_sub")}</b></p><ul>${subSol}</ul>` : ""}<div class="box">${md(it.n)}</div><p><b>${t("an_tr")}:</b> «${md(it.tr)}»</p></details></div>`;
 }
 function anSet(){
   const N = L.analisia;
@@ -499,11 +516,13 @@ main.addEventListener("click", e => {
   if(ac){
     const i = +ac.dataset.ancheck, it = L.analisia[i], box = document.getElementById("an-"+i), fb = box.querySelector(".fb");
     let ok = 0, all = 0;
-    it.w.forEach((w,j) => ["form","num","fn"].forEach(k => {
-      const el = box.querySelector(`select[data-an="ans-${i}-${j}-${k}"]`), good = el.value === w[k];
+    const mark = (key, ans) => {
+      const el = box.querySelector(`select[data-an="${key}"]`), good = aGood(ans, el.value);
       all++; if(good) ok++;
       el.classList.toggle("ok", good); el.classList.toggle("no", !!el.value && !good);
-    }));
+    };
+    it.w.forEach((w,j) => ACOLS.forEach(k => mark(`ans-${i}-${j}-${k}`, w[k])));
+    it.sub.forEach((x,m) => { mark(`ans-${i}-s${m}-stype`, x.type); mark(`ans-${i}-s${m}-sfn`, x.fn); });
     if(ok === all){ S.r["an-"+i] = 1; fb.className = "fb ok"; fb.innerHTML = t("an_ok"); }
     else{ delete S.r["an-"+i]; fb.className = "fb no"; fb.innerHTML = t("an_some").replace("{n}", ok).replace("{m}", all); }
     save(); document.getElementById("m-an").outerHTML = meter("an", L.analisia.length);
