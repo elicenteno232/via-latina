@@ -127,7 +127,7 @@ function theory(){
   <section class="band"><div class="wrap doc">
     ${h2first(tx(K.h1))}${md(K.p1)}
     <h2>${tx(K.h2)}</h2>${md(K.p2)}
-    <div class="scroll"><table class="stack"><thead><tr>${K.cols.map(c => `<th>${tx(c)}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>
+    <div class="scroll"><table class="stack"><thead><tr>${K.cols.map(c => `<th>${tx(c)}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>${K.p3 ? md(K.p3) : ""}
     <div class="box bridge">${md(K.bridge)}</div>
     <h2>${tx(K.self.h)}</h2>${checklist("th", K.self.items)}
     <div class="btns" style="margin-top:20px"><a class="btn" href="#deklinabideak">${t("toDecl")}</a><a class="btn alt" href="#ariketak">${t("toPractice")}</a></div>
@@ -284,7 +284,7 @@ function decl(){
   </div></section>
   <section class="band stone"><div class="wrap doc">
     ${h2first(tx(D.h1))}${md(D.p1)}
-    <div class="decl-id">${ids}</div>
+    <div class="decl-id">${ids}</div>${D.pScheme ? md(D.pScheme) : ""}
     <h2>${tx(D.h2)}</h2>${md(D.p2)}
     <div class="pick" role="group">${pick}</div>
     <div id="paradigm">${paradigm()}</div>
