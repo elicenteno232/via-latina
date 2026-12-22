@@ -227,6 +227,7 @@ function anDesc(w){
   if(k === "a") return `${cs} ${tx(A.g[c[1]])} · ${tx(A.adj)} ${lem}`;
   if(k === "pr") return `${cs} ${tx(A.g[c[2]])} · ${tx(A.pr[c[1]])} ${lem}`;
   if(k === "pt") return `${cs} ${tx(A.g[c[2]])} · ${tx(A.pt[c[1]])} · ${lem}`;
+  if(k === "loc") return `${tx(A.loc)} ${num} · ${lem} (${[tx(A.g[c[1]]), declName(+c[2])].join(", ")})`;
   if(k === "inf") return `${tx(A.inf[c[1]])} · ${lem}`;
   if(k === "p") return `${tx(A.form.prep)} (+ ${caseName(c[1])}) · ${lem}`;
   if(k === "c") return `${tx(A.form.conj)} · ${lem}`;
@@ -557,21 +558,32 @@ function itzText(T){
     <div class="btns" style="margin-top:20px"><a class="btn" href="#ebau">${tx(I.next)}</a><a class="btn alt" href="#gramatika">${t("nav_gram")}</a>${resetBtn([T.id, xk, ...T.s.map((_,p) => T.id+"t"+p)].join(","))}</div>
   </div></section>`;
 }
-let ITX = 0;
+const ITX = {};
+const itzOf = g => L.testuak.map((T,i) => [T,i]).filter(([T]) => T.g === g);
+const itzNav = id => `<nav class="gnav" aria-label="${esc(t("nav_itz"))}"><a href="#itzulpena">${tx(L.itz.title)}</a>${Object.entries(L.itz.groups).map(([g,X]) => `<a href="#${g}"${g === id ? ' aria-current="page"' : ""}>${tx(X.name)}</a>`).join("")}</nav>`;
 function itzuli(){
   const I = L.itz;
+  const cards = Object.entries(I.groups).map(([g,X]) => `<a class="card ready ${X.c}" href="#${g}"><div class="ins">${X.ins}</div><div class="tx"><b>${tx(X.name)}</b><span>${md(X.d)}</span><em><bdi>${itzOf(g).length}</bdi> ${tx(I.texts)}</em></div></a>`).join("");
   return phead("c-peach", tx(I.title), tx(I.lead), "", ["lvl_b1","lvl_b2"]) + `
-  <section class="band"><div class="wrap doc">${h2first(tx(I.hM))}<div class="box tip">${md(I.method)}</div>
-    <h2>${tx(I.pick)}</h2><div class="pick" role="group" aria-label="${esc(tx(I.pick))}">${L.testuak.map((T,i) => `<button type="button" class="c-butter" data-itx="${i}" aria-pressed="${ITX === i}"><bdi>${i+1}.</bdi> ${tx(T.title)}</button>`).join("")}</div></div></section><div id="itzB">${itzText(L.testuak[ITX])}</div>`;
+  <section class="band stone"><div class="wrap"><h2 style="margin-top:0">${tx(I.secs)}</h2><div class="cards">${cards}</div></div></section>
+  <section class="band"><div class="wrap doc">${h2first(tx(I.hM))}<div class="box tip">${md(I.method)}</div></div></section>`;
+}
+function itzGroup(g){
+  const I = L.itz, X = I.groups[g], G = itzOf(g);
+  ITX[g] ??= G[0][1];
+  const bt = X.works.map(([o,n]) => `<h3>${typeof n === "string" ? `<i lang="la">${n}</i>` : tx(n)}</h3><div class="pick" role="group" aria-label="${esc(typeof n === "string" ? n : tx(n))}">${G.map(([T,i],k) => T.o === o ? `<button type="button" class="c-butter" data-itx="${i}" aria-pressed="${ITX[g] === i}"><bdi>${k+1}.</bdi> ${tx(T.title)}</button>` : "").join("")}</div>`).join("");
+  return phead(X.c, md(X.title), md(X.d), itzNav(g), [...new Set(G.flatMap(([T]) => T.lv))].sort()) + `
+  <section class="band"><div class="wrap doc">${h2first(tx(I.who))}${md(X.who)}
+    <details><summary>${tx(I.hM)}</summary><div class="box tip">${md(I.method)}</div></details>
+    <h2>${tx(I.pick)}</h2>${bt}</div></section><div id="itzB">${itzText(L.testuak[ITX[g]])}</div>`;
 }
 
-/* ---------- bideratzailea / router ---------- */
-const VIEWS = {hasiera:home, gramatika:() => gram("gramatika"), fonetika:() => gram("fonetika"), kasuak:theory, deklinabideak:decl, ariketak:practice, mitologia:myth, bilbo:sa, latinismoak:latin, ebau, itzulpena:itzuli};
+const VIEWS = {hasiera:home, gramatika:() => gram("gramatika"), fonetika:() => gram("fonetika"), kasuak:theory, deklinabideak:decl, ariketak:practice, mitologia:myth, bilbo:sa, latinismoak:latin, ebau, itzulpena:itzuli, caesar:() => itzGroup("caesar"), eutropius:() => itzGroup("eutropius")};
 Object.keys(L.units).forEach(k => VIEWS[k] = () => unit(k));
 function route(scroll){
   const id = VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : "hasiera";
   main.innerHTML = VIEWS[id]();
-  const navId = GRAM.includes(id) ? "gramatika" : FON.includes(id) ? "fonetika" : id;
+  const navId = GRAM.includes(id) ? "gramatika" : FON.includes(id) ? "fonetika" : L.itz.groups[id] ? "itzulpena" : id;
   document.querySelectorAll(".nav a").forEach(a => {
     if(a.getAttribute("href") === "#"+navId) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");
   });
@@ -618,9 +630,10 @@ main.addEventListener("click", e => {
   }
   const ix = e.target.closest("button[data-itx]");
   if(ix){
-    ITX = +ix.dataset.itx;
+    const i = +ix.dataset.itx;
+    ITX[L.testuak[i].g] = i;
     document.querySelectorAll("button[data-itx]").forEach(x => x.setAttribute("aria-pressed", x === ix));
-    document.getElementById("itzB").innerHTML = itzText(L.testuak[ITX]);
+    document.getElementById("itzB").innerHTML = itzText(L.testuak[i]);
     return;
   }
   const tw = e.target.closest("button[data-tw]");
