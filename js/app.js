@@ -525,7 +525,7 @@ const itzNotes = T => T.s.map((_,p) => (S.notes[`${T.id}t${p}`] || "").trim()).f
 const itzAll = T => { const n = itzNotes(T); return n.length ? `<p>${n.map(esc).join(" ")}</p>` : `<p class="note">${tx(L.itz.empty)}</p>`; };
 function itzWord(T, p, j){
   const w = T.s[p].w[j], I = L.itz;
-  return `<div><b lang="la" dir="ltr">${esc(aClean(w.f))}</b> <i lang="la" dir="ltr">${esc(w.lem)}</i> — «${tx(w.m)}»</div>
+  return `<div><b lang="la" dir="ltr">${esc(/^[A-Z]\.$/.test(w.f) ? w.f : aClean(w.f))}</b> <i lang="la" dir="ltr">${esc(w.lem)}</i> — «${md(w.m)}»</div>
     <details><summary>${tx(I.morph)}</summary><p>${anDesc(w)} — <b>${tx(L.anL.func[w.fn])}</b></p>${w.n ? `<p>${md(w.n)}</p>` : ""}</details>`;
 }
 function itzText(T){
@@ -544,7 +544,7 @@ function itzText(T){
   }).join("");
   const xk = T.id + "x";
   return `<section class="band stone"><div class="wrap doc">
-    ${h2first(tx(T.title))}<p class="note" dir="ltr" lang="la">${T.src}</p>${md(T.ctx)}
+    <h2 id="itzT" style="margin-top:0;border:0;padding:0">${tx(T.title)}</h2><p class="note" dir="ltr" lang="la">${T.src}</p>${md(T.ctx)}
     <div class="box q"><p class="ttext" lang="la" dir="ltr">${T.s.map(P => P.w.map(w => esc(w.f)).join(" ")).join(" ")}</p></div>
   </div></section>
   <section class="band"><div class="wrap doc">
@@ -557,10 +557,12 @@ function itzText(T){
     <div class="btns" style="margin-top:20px"><a class="btn" href="#ebau">${tx(I.next)}</a><a class="btn alt" href="#gramatika">${t("nav_gram")}</a>${resetBtn([T.id, xk, ...T.s.map((_,p) => T.id+"t"+p)].join(","))}</div>
   </div></section>`;
 }
+let ITX = 0;
 function itzuli(){
   const I = L.itz;
   return phead("c-peach", tx(I.title), tx(I.lead), "", ["lvl_b1","lvl_b2"]) + `
-  <section class="band"><div class="wrap doc">${h2first(tx(I.hM))}<div class="box tip">${md(I.method)}</div></div></section>` + L.testuak.map(itzText).join("");
+  <section class="band"><div class="wrap doc">${h2first(tx(I.hM))}<div class="box tip">${md(I.method)}</div>
+    <h2>${tx(I.pick)}</h2><div class="pick" role="group" aria-label="${esc(tx(I.pick))}">${L.testuak.map((T,i) => `<button type="button" class="c-butter" data-itx="${i}" aria-pressed="${ITX === i}"><bdi>${i+1}.</bdi> ${tx(T.title)}</button>`).join("")}</div></div></section><div id="itzB">${itzText(L.testuak[ITX])}</div>`;
 }
 
 /* ---------- bideratzailea / router ---------- */
@@ -612,6 +614,13 @@ main.addEventListener("click", e => {
       b.classList.add("no");
       fb.className = "fb no"; fb.innerHTML = `<b>${t("hint")}:</b> ${md(it.h)}`;
     }
+    return;
+  }
+  const ix = e.target.closest("button[data-itx]");
+  if(ix){
+    ITX = +ix.dataset.itx;
+    document.querySelectorAll("button[data-itx]").forEach(x => x.setAttribute("aria-pressed", x === ix));
+    document.getElementById("itzB").innerHTML = itzText(L.testuak[ITX]);
     return;
   }
   const tw = e.target.closest("button[data-tw]");
