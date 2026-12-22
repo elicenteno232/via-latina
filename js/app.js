@@ -89,6 +89,7 @@ const WALL = `<svg class="art" viewBox="0 0 600 430" role="img" aria-label="Horm
 const SECTIONS = [
   {id:"gramatika", ins:"GRAMMATICA", n:"s_gram", d:"d_gram", c:"c-sky", ok:1},
   {id:"ariketak", ins:"EXERCITATIO", n:"s_praktika", d:"d_praktika", c:"c-mint", ok:1},
+  {id:"itzulpena", ins:"TEXTVS", n:"s_itz", d:"d_itz", c:"c-peach", ok:1},
   {id:"mitologia", ins:"FABVLAE", n:"s_mito", d:"d_mito", c:"c-rose", ok:1},
   {id:"bilbo", ins:"OPVS", n:"s_egoera", d:"d_egoera", c:"c-lav", ok:1},
   {id:"latinismoak", ins:"VERBA", n:"s_latin", d:"d_latin", c:"c-butter", ok:1},
@@ -222,7 +223,7 @@ function anDesc(w){
   const num = w.num !== "-" ? tx(A.num[w.num]).toLowerCase() : "";
   const lem = `<i lang="la">${esc(w.lem)}</i>`;
   const cs = CASES.includes(w.form) ? `${caseName(w.form)} ${num}` : "";
-  if(k === "n") return `${cs} · ${lem} (${tx(A.g[c[1]])}, ${declName(+c[2])})`;
+  if(k === "n") return `${cs} · ${lem} (${[tx(A.g[c[1]]), declName(+c[2])].filter(Boolean).join(", ")})`;
   if(k === "a") return `${cs} ${tx(A.g[c[1]])} · ${tx(A.adj)} ${lem}`;
   if(k === "pr") return `${cs} ${tx(A.g[c[2]])} · ${tx(A.pr[c[1]])} ${lem}`;
   if(k === "pt") return `${cs} ${tx(A.g[c[2]])} · ${tx(A.pt[c[1]])} · ${lem}`;
@@ -519,8 +520,51 @@ function ebau(){
   </div></section>`;
 }
 
+/* ---------- itzulpen gidatua / traducción guiada ---------- */
+const itzNotes = T => T.s.map((_,p) => (S.notes[`${T.id}t${p}`] || "").trim()).filter(Boolean);
+const itzAll = T => { const n = itzNotes(T); return n.length ? `<p>${n.map(esc).join(" ")}</p>` : `<p class="note">${tx(L.itz.empty)}</p>`; };
+function itzWord(T, p, j){
+  const w = T.s[p].w[j], I = L.itz;
+  return `<div><b lang="la" dir="ltr">${esc(aClean(w.f))}</b> <i lang="la" dir="ltr">${esc(w.lem)}</i> — «${tx(w.m)}»</div>
+    <details><summary>${tx(I.morph)}</summary><p>${anDesc(w)} — <b>${tx(L.anL.func[w.fn])}</b></p>${w.n ? `<p>${md(w.n)}</p>` : ""}</details>`;
+}
+function itzText(T){
+  const I = L.itz, Q = L.ariketak[T.id];
+  const parts = T.s.map((P,p) => {
+    const nk = `${T.id}t${p}`, lab = S.lang === "eu" ? `${p+1}. ${tx(I.sent)}` : `${tx(I.sent)} ${p+1}`;
+    return `<section class="tsent"><h3>${lab}</h3>
+    <div class="twords" dir="ltr" lang="la">${P.w.map((w,j) => `<button type="button" data-tw="${T.id}:${p}:${j}" aria-pressed="false">${esc(w.f)}</button>`).join(" ")}</div>
+    <div class="tcard" id="tw-${T.id}-${p}" aria-live="polite"><span class="note">${tx(I.tap)}</span></div>
+    ${Q.map((q,i) => q.p === p ? exBlock(T.id, i) : "").join("")}
+    <details><summary>${tx(I.ord)}</summary><p class="tord" lang="la" dir="ltr"><i>${P.ord}</i></p></details>
+    <label for="${nk}"><b>${tx(I.yours)}</b></label>
+    <textarea id="${nk}" class="tshort" data-note="${nk}" data-join="${T.id}">${esc(S.notes[nk] || "")}</textarea>
+    <div class="saved">${t("saved")}</div>
+    <details><summary>${tx(I.sol)}</summary><p><b>${tx(I.lit)}:</b> ${tx(P.lit)}</p><p><b>${tx(I.free)}:</b> ${tx(P.free)}</p><div class="box">${md(P.n)}</div></details></section>`;
+  }).join("");
+  const xk = T.id + "x";
+  return `<section class="band stone"><div class="wrap doc">
+    ${h2first(tx(T.title))}<p class="note" dir="ltr" lang="la">${T.src}</p>${md(T.ctx)}
+    <div class="box q"><p class="ttext" lang="la" dir="ltr">${T.s.map(P => P.w.map(w => esc(w.f)).join(" ")).join(" ")}</p></div>
+  </div></section>
+  <section class="band"><div class="wrap doc">
+    ${h2first(tx(I.hF))}${meter(T.id, Q.length)}${parts}
+    <h2>${tx(I.hA)}</h2><p>${tx(I.pA)}</p><div class="box lav" id="all-${T.id}">${itzAll(T)}</div>
+    <p><b>${t("check")}</b></p>${checklist(T.id+"c", T.crit)}
+    <h2>${tx(I.hE)}</h2>${md(T.exam.p)}
+    <label for="${xk}"><b>${t("yours")}</b></label><textarea id="${xk}" data-note="${xk}">${esc(S.notes[xk] || "")}</textarea><div class="saved">${t("saved")}</div>
+    <details><summary>${tx(I.solE)}</summary>${md(T.exam.sol)}</details>
+    <div class="btns" style="margin-top:20px"><a class="btn" href="#ebau">${tx(I.next)}</a><a class="btn alt" href="#gramatika">${t("nav_gram")}</a>${resetBtn([T.id, xk, ...T.s.map((_,p) => T.id+"t"+p)].join(","))}</div>
+  </div></section>`;
+}
+function itzuli(){
+  const I = L.itz;
+  return phead("c-peach", tx(I.title), tx(I.lead), "", ["lvl_b1","lvl_b2"]) + `
+  <section class="band"><div class="wrap doc">${h2first(tx(I.hM))}<div class="box tip">${md(I.method)}</div></div></section>` + L.testuak.map(itzText).join("");
+}
+
 /* ---------- bideratzailea / router ---------- */
-const VIEWS = {hasiera:home, gramatika:() => gram("gramatika"), fonetika:() => gram("fonetika"), kasuak:theory, deklinabideak:decl, ariketak:practice, mitologia:myth, bilbo:sa, latinismoak:latin, ebau};
+const VIEWS = {hasiera:home, gramatika:() => gram("gramatika"), fonetika:() => gram("fonetika"), kasuak:theory, deklinabideak:decl, ariketak:practice, mitologia:myth, bilbo:sa, latinismoak:latin, ebau, itzulpena:itzuli};
 Object.keys(L.units).forEach(k => VIEWS[k] = () => unit(k));
 function route(scroll){
   const id = VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : "hasiera";
@@ -568,6 +612,15 @@ main.addEventListener("click", e => {
       b.classList.add("no");
       fb.className = "fb no"; fb.innerHTML = `<b>${t("hint")}:</b> ${md(it.h)}`;
     }
+    return;
+  }
+  const tw = e.target.closest("button[data-tw]");
+  if(tw){
+    const [id,p,j] = tw.dataset.tw.split(":");
+    tw.parentElement.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === tw));
+    const card = document.getElementById(`tw-${id}-${p}`), open = card.querySelector("details")?.open;
+    card.innerHTML = itzWord(L.testuak.find(x => x.id === id), +p, +j);
+    if(open) card.querySelector("details").open = true;
     return;
   }
   const ac = e.target.closest("button[data-ancheck]");
@@ -628,6 +681,7 @@ main.addEventListener("click", e => {
 main.addEventListener("input", e => {
   const el = e.target;
   if(el.dataset.note){ S.notes[el.dataset.note] = el.value; save(); }
+  if(el.dataset.join) document.getElementById("all-"+el.dataset.join).innerHTML = itzAll(L.testuak.find(x => x.id === el.dataset.join));
   if(el.id === "bilatu") drawLatin();
 });
 main.addEventListener("change", e => {

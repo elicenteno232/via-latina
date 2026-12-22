@@ -296,3 +296,17 @@ i.nw{white-space:nowrap}
 .gt td:nth-child(5),.gt tr:nth-child(2) th:nth-child(5){border-inline-start:1px solid var(--line)}
 .gt td:first-child{position:sticky;inset-inline-start:0;background:var(--bg)}
 @media(max-width:900px){.gt{font-size:14px}.gt td,.gt th{padding:5px 4px}}
+
+/* itzulpen gidatua */
+.ttext{font-size:20px;line-height:1.7;margin:0;text-align:left;font-style:italic}
+.tsent{border-top:1px solid var(--line);margin-top:28px;padding-top:4px}
+.twords{display:flex;flex-wrap:wrap;gap:4px 2px;text-align:left}
+.twords button{font:inherit;font-size:21px;font-style:italic;min-height:40px;padding:4px 7px;border:0;border-bottom:2px dotted var(--gold);background:none;color:var(--ink);border-radius:6px 6px 0 0;cursor:pointer}
+.twords button:hover{background:var(--stone)}
+.twords button[aria-pressed=true]{background:var(--butter);border-bottom-style:solid}
+.tcard{border-radius:12px;background:var(--stone);padding:12px 16px;margin:12px 0;min-height:48px}
+.tcard details{background:none;margin:8px 0 0;padding:6px 12px}
+.tcard p{margin:.4em 0}
+.tord{font-size:19px;text-align:left}
+textarea.tshort{min-height:84px}
+.tcard i[lang=la],.tcard b[lang=la]{white-space:nowrap;unicode-bidi:isolate}
