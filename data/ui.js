@@ -3,7 +3,7 @@
 window.LATINA = window.LATINA || {};
 LATINA.ui = {
 eu:{
-  v_formula:"Nola osatzen da?", v_mean:"Esanahia (paro)", nav_gram:"Gramatika", nav_fon:"Fonetika", nav_ebau:"EBAU", s_ebau:"EBAU: azterketak", d_ebau:"Latina II-ren azterketa ofizialak (UPV/EHU), 2010etik gaur arte.", mFull:"Irakurri mito osoa", l_fon:"**Latinismoa, kultismoa ala hitz herrikoia?** Ikusi aldea <a href=\"#hitzak\">Fonetikako 3. unitatean</a>.", s_gram:"Gramatika", d_gram:"Kasuak, deklinabideak, aditza, pasiboa, agintera, infinitiboa, erlatiboak, cum, ut, quod, partizipioak eta ablatibo absolutua.", lvl_b2:"Latina II", u_self:"Gai naiz…", u_prac:"Praktika", u_prev:"Aurrekoa", u_next:"Hurrengoa", toGram:"Aurkibidea",
+  v_formula:"Nola osatzen da?", v_mean:"Esanahia (paro)", nav_gram:"Gramatika", nav_fon:"Fonetika", nav_ebau:"EBAU", s_ebau:"EBAU: azterketak", d_ebau:"Latina II-ren azterketa ofizialak (UPV/EHU), 2010etik gaur arte.", mFull:"Irakurri mito osoa", l_fon:"**Latinismoa, kultismoa ala hitz herrikoia?** Ikusi aldea <a href=\"#hitzak\">Fonetikako 3. unitatean</a>.", s_gram:"Gramatika", d_gram:"Kasuak, deklinabideak, izenondoak, izenordainak, aditza, pasiboa, agintera, infinitiboa, erlatiboak, cum, ut, quod, partizipioak eta ablatibo absolutua.", lvl_b2:"Latina II", u_self:"Gai naiz…", u_prac:"Praktika", u_prev:"Aurrekoa", u_next:"Hurrengoa", toGram:"Aurkibidea",
   nav_decl:"Deklinabideak", nav_myth:"Mitologia", s_decl:"Deklinabideak", d_decl:"Bost deklinabideak, ereduak eta hiztegia erabiltzeko giltzak.", toDecl:"Deklinabideetara",
   nav_theory:"Kasuak", nav_practice:"Praktika", nav_sa:"Ikas-egoera", nav_latin:"Latinismoak",
   foot:"Prototipoa · Edukiak CC BY-SA 4.0 lizentziapean",
@@ -36,7 +36,7 @@ eu:{
   verify:"egiaztatzeko", trPending:""
 },
 es:{
-  v_formula:"¿Cómo se forma?", v_mean:"Significado (paro)", nav_gram:"Gramática", nav_fon:"Fonética", nav_ebau:"PAU", s_ebau:"PAU: exámenes", d_ebau:"Los exámenes oficiales de Latín II (UPV/EHU), de 2010 a hoy.", mFull:"Leer el mito completo", l_fon:"**¿Latinismo, cultismo o palabra patrimonial?** Mira la diferencia en la <a href=\"#hitzak\">unidad 3 de Fonética</a>.", s_gram:"Gramática", d_gram:"Casos, declinaciones, verbo, pasiva, imperativo, infinitivo, relativos, cum, ut, quod, participios y ablativo absoluto.", lvl_b2:"Latín II", u_self:"Soy capaz de…", u_prac:"Práctica", u_prev:"Anterior", u_next:"Siguiente", toGram:"Índice",
+  v_formula:"¿Cómo se forma?", v_mean:"Significado (paro)", nav_gram:"Gramática", nav_fon:"Fonética", nav_ebau:"PAU", s_ebau:"PAU: exámenes", d_ebau:"Los exámenes oficiales de Latín II (UPV/EHU), de 2010 a hoy.", mFull:"Leer el mito completo", l_fon:"**¿Latinismo, cultismo o palabra patrimonial?** Mira la diferencia en la <a href=\"#hitzak\">unidad 3 de Fonética</a>.", s_gram:"Gramática", d_gram:"Casos, declinaciones, adjetivos, pronombres, verbo, pasiva, imperativo, infinitivo, relativos, cum, ut, quod, participios y ablativo absoluto.", lvl_b2:"Latín II", u_self:"Soy capaz de…", u_prac:"Práctica", u_prev:"Anterior", u_next:"Siguiente", toGram:"Índice",
   nav_decl:"Declinaciones", nav_myth:"Mitología", s_decl:"Declinaciones", d_decl:"Las cinco declinaciones, los modelos y las claves para usar el diccionario.", toDecl:"Ir a las declinaciones",
   nav_theory:"Casos", nav_practice:"Práctica", nav_sa:"Situación de aprendizaje", nav_latin:"Latinismos",
   foot:"Prototipo · Contenidos bajo licencia CC BY-SA 4.0",
@@ -69,7 +69,7 @@ es:{
   verify:"por verificar"
 },
 fr:{
-  v_formula:"Formation", v_mean:"Sens (paro)", nav_gram:"Grammaire", nav_fon:"Phonétique", nav_ebau:"Examens", s_ebau:"Examens d’accès", d_ebau:"Les examens officiels de Latin II (UPV/EHU), de 2010 à aujourd’hui.", mFull:"Lire le mythe en entier", l_fon:"**Latinisme, mot savant ou mot populaire ?** Vois la différence dans l’<a href=\"#hitzak\">unité 3 de Phonétique</a>.", s_gram:"Grammaire", d_gram:"Cas, déclinaisons, verbe, passif, impératif, infinitif, relatifs, cum, ut, quod, participes et ablatif absolu.", lvl_b2:"Latin II (lycée)", u_self:"Je suis capable de…", u_prac:"Pratique", u_prev:"Précédent", u_next:"Suivant", toGram:"Sommaire",
+  v_formula:"Formation", v_mean:"Sens (paro)", nav_gram:"Grammaire", nav_fon:"Phonétique", nav_ebau:"Examens", s_ebau:"Examens d’accès", d_ebau:"Les examens officiels de Latin II (UPV/EHU), de 2010 à aujourd’hui.", mFull:"Lire le mythe en entier", l_fon:"**Latinisme, mot savant ou mot populaire ?** Vois la différence dans l’<a href=\"#hitzak\">unité 3 de Phonétique</a>.", s_gram:"Grammaire", d_gram:"Cas, déclinaisons, adjectifs, pronoms, verbe, passif, impératif, infinitif, relatifs, cum, ut, quod, participes et ablatif absolu.", lvl_b2:"Latin II (lycée)", u_self:"Je suis capable de…", u_prac:"Pratique", u_prev:"Précédent", u_next:"Suivant", toGram:"Sommaire",
   nav_decl:"Déclinaisons", nav_myth:"Mythologie", s_decl:"Déclinaisons", d_decl:"Les cinq déclinaisons, les modèles et les clés pour utiliser le dictionnaire.", toDecl:"Aller aux déclinaisons",
   nav_theory:"Les cas", nav_practice:"Pratique", nav_sa:"Situation d’apprentissage", nav_latin:"Latinismes",
   foot:"Prototype · Contenus sous licence CC BY-SA 4.0",
@@ -102,7 +102,7 @@ fr:{
   verify:"à vérifier"
 },
 ar:{
-  v_formula:"كيف يُصاغ؟", v_mean:"المعنى (paro)", nav_gram:"القواعد", nav_fon:"الصوتيات", nav_ebau:"الامتحانات", s_ebau:"امتحانات الولوج", d_ebau:"امتحانات اللاتينية 2 الرسمية (UPV/EHU) من 2010 إلى اليوم.", mFull:"اقرأ الأسطورة كاملة", l_fon:"**عبارة لاتينية أم كلمة عالِمة أم كلمة موروثة؟** انظر الفرق في <a href=\"#hitzak\">الوحدة 3 من الصوتيات</a>.", s_gram:"القواعد", d_gram:"الحالات والتصريفات والفعل والمجهول والأمر والمصدر والموصول و cum و ut و quod والاسم المشتقّ و Ablativus absolutus.", lvl_b2:"اللاتينية 2", u_self:"أستطيع أن…", u_prac:"التمارين", u_prev:"السابق", u_next:"التالي", toGram:"الفهرس",
+  v_formula:"كيف يُصاغ؟", v_mean:"المعنى (paro)", nav_gram:"القواعد", nav_fon:"الصوتيات", nav_ebau:"الامتحانات", s_ebau:"امتحانات الولوج", d_ebau:"امتحانات اللاتينية 2 الرسمية (UPV/EHU) من 2010 إلى اليوم.", mFull:"اقرأ الأسطورة كاملة", l_fon:"**عبارة لاتينية أم كلمة عالِمة أم كلمة موروثة؟** انظر الفرق في <a href=\"#hitzak\">الوحدة 3 من الصوتيات</a>.", s_gram:"القواعد", d_gram:"الحالات والتصريفات والصفات والضمائر والفعل والمجهول والأمر والمصدر والموصول و cum و ut و quod والاسم المشتقّ و Ablativus absolutus.", lvl_b2:"اللاتينية 2", u_self:"أستطيع أن…", u_prac:"التمارين", u_prev:"السابق", u_next:"التالي", toGram:"الفهرس",
   nav_decl:"التصريفات", nav_myth:"الأساطير", s_decl:"التصريفات", d_decl:"التصريفات الخمسة والنماذج ومفاتيح استعمال المعجم.", toDecl:"إلى التصريفات",
   nav_theory:"الحالات", nav_practice:"التمارين", nav_sa:"وضعية تعلّمية", nav_latin:"العبارات اللاتينية",
   foot:"نموذج أولي · المحتوى مرخّص بموجب CC BY-SA 4.0",

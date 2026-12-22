@@ -290,3 +290,9 @@ i.nw{white-space:nowrap}
 .vall .para{font-size:16px}
 @media(min-width:601px){.vall .para td,.vall .para td *{white-space:normal}}
 @media(max-width:600px){.vall .para{font-size:14px}.vall .para td:not(:first-child){white-space:nowrap}}
+.gt{font-size:16px}
+.gt td,.gt th{padding:5px 6px}
+.gt th[colspan]{border-inline-start:1px solid var(--line)}
+.gt td:nth-child(5),.gt tr:nth-child(2) th:nth-child(5){border-inline-start:1px solid var(--line)}
+.gt td:first-child{position:sticky;inset-inline-start:0;background:var(--bg)}
+@media(max-width:900px){.gt{font-size:14px}.gt td,.gt th{padding:5px 4px}}

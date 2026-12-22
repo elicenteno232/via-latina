@@ -37,7 +37,7 @@ function arFlow(src){
   });
 }
 const md = s => {
-  const h = (S.lang === "ar" ? arFlow(tx(s)) : tx(s)).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\*(.+?)\*/g,(m,x) => `<i lang="la"${x.length < 28 ? ' class="nw"' : ""}>${x}</i>`);
+  const h = (S.lang === "ar" ? arFlow(tx(s)) : tx(s)).replace(/\*\*\*([^*]+)\*\*\*/g,"<b>*$1*</b>").replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\*(.+?)\*/g,(m,x) => `<i lang="la"${x.length < 28 ? ' class="nw"' : ""}>${x}</i>`);
   /* arabieraz: latinezko laburdurak parentesi artean (+ Abl.) ez daitezen buelta ematen */
   return S.lang === "ar" ? h.replace(/\(([^()؀-ۿ]+)\)/g, '<bdi dir="ltr">($1)</bdi>') : h;
 };
@@ -313,7 +313,7 @@ function decl(){
 }
 
 /* ---------- gramatika: aurkibidea eta unitateak ---------- */
-const GRAM = ["kasuak","deklinabideak","aditza","pasiboa","agintera","infinitiboak","erlatiboak","cum","ut","quod","partizipioak","absolutua"];
+const GRAM = ["kasuak","deklinabideak","izenondoak","izenordainak","aditza","pasiboa","agintera","infinitiboak","erlatiboak","cum","ut","quod","partizipioak","absolutua"];
 const FON = ["ahoskera","bilakaera","hitzak"];
 const groupOf = id => FON.includes(id) ? "fonetika" : "gramatika";
 const LIST = g => g === "fonetika" ? FON : GRAM;
@@ -370,6 +370,18 @@ const CX = {
       <div id="conj" aria-live="polite">${conjOut(u)}</div>`;
   }
 };
+/* izenondoen eta izenordainen taulak / tablas de adjetivos y pronombres */
+const GTS = {izenondoak:0, izenordainak:0};
+function gtable(m){
+  const T = L.gt, g = tx(T.gen).split(","), parts = ["sg","pl"].filter(n => m[n]), n = m[parts[0]][0].length;
+  const cs = n === 6 ? CASES : CASES.filter(c => c !== "voc");
+  return `<div class="scroll"><table class="para gt"><thead><tr><th></th>${parts.map(p => `<th colspan="3">${tx(T[p])}</th>`).join("")}</tr><tr><th></th>${parts.map(() => g.map(x => `<th>${x}</th>`).join("")).join("")}</tr></thead><tbody>${
+    cs.map((c,i) => `<tr><td class="k">${caseName(c)}</td>${parts.map(p => m[p].map(col => `<td>${cell("*"+col[i]+"*")}</td>`).join("")).join("")}</tr>`).join("")}</tbody></table></div>`;
+}
+const gtHead = m => `<div class="paradigm c-butter vhd"><div class="ph"><b><i lang="la">${m.la}</i></b><span>«${tx(m.m)}»</span></div></div>`;
+CX.gtAll = u => [...new Set(L.gt[u].map(m => m.g))].map((g,i) => `<details class="vall"${i ? "" : " open"}><summary>${tx(L.gt.G[g])}</summary>${L.gt[u].filter(m => m.g === g).map(m => gtHead(m) + gtable(m)).join("")}</details>`).join("");
+CX.gtPick = u => `<div class="pick" role="group" aria-label="${esc(tx(L.gt.pick))}">${L.gt[u].map((m,i) => `<button type="button" class="c-butter" data-gt="${u}:${i}" aria-pressed="${GTS[u] === i}"><i lang="la">${m.la.split(",")[0]}</i></button>`).join("")}</div><div id="gt" class="vgt" aria-live="polite">${gtOut(u)}</div>`;
+function gtOut(u){ const m = L.gt[u][GTS[u]]; return gtHead(m) + gtable(m); }
 function conjOut(u){
   const C = L.conj, W = CV[u], v = C.verbs[W.v], P = pron();
   const kind = [v.n ? tx(C.cj[v.n]) : tx(C.irr), v.dep ? tx(C.dep) : ""].filter(Boolean).join(" · ");
@@ -579,6 +591,14 @@ main.addEventListener("click", e => {
     S.model = +mb.dataset.model; save();
     document.querySelectorAll("button[data-model]").forEach(x => x.setAttribute("aria-pressed", x === mb));
     document.getElementById("paradigm").innerHTML = paradigm();
+    return;
+  }
+  const gt = e.target.closest("button[data-gt]");
+  if(gt){
+    const [u,i] = gt.dataset.gt.split(":");
+    GTS[u] = +i;
+    document.querySelectorAll("button[data-gt]").forEach(x => x.setAttribute("aria-pressed", x === gt));
+    document.getElementById("gt").innerHTML = gtOut(u);
     return;
   }
   const cv = e.target.closest("button[data-cv]");
