@@ -316,7 +316,7 @@ function decl(){
 
 /* ---------- gramatika: aurkibidea eta unitateak ---------- */
 const GRAM = ["kasuak","deklinabideak","izenondoak","izenordainak","aditza","pasiboa","agintera","infinitiboak","erlatiboak","cum","ut","quod","partizipioak","absolutua"];
-const FON = ["ahoskera","bilakaera","hitzak"];
+const FON = ["ahoskera","bilakaera","hitzak","euskara"];
 const groupOf = id => FON.includes(id) ? "fonetika" : "gramatika";
 const LIST = g => g === "fonetika" ? FON : GRAM;
 const GMETA = {kasuak:{ins:"CASVS", c:"c-sky", d:"d_teoria"}, deklinabideak:{ins:"DECLINATIO", c:"c-peach", d:"d_decl"}};
@@ -384,6 +384,24 @@ const gtHead = m => `<div class="paradigm c-butter vhd"><div class="ph"><b><i la
 CX.gtAll = u => [...new Set(L.gt[u].map(m => m.g))].map((g,i) => `<details class="vall"${i ? "" : " open"}><summary>${tx(L.gt.G[g])}</summary>${L.gt[u].filter(m => m.g === g).map(m => gtHead(m) + gtable(m)).join("")}</details>`).join("");
 CX.gtPick = u => `<div class="pick" role="group" aria-label="${esc(tx(L.gt.pick))}">${L.gt[u].map((m,i) => `<button type="button" class="c-butter" data-gt="${u}:${i}" aria-pressed="${GTS[u] === i}"><i lang="la">${m.la.split(",")[0]}</i></button>`).join("")}</div><div id="gt" class="vgt" aria-live="polite">${gtOut(u)}</div>`;
 function gtOut(u){ const m = L.gt[u][GTS[u]]; return gtHead(m) + gtable(m); }
+/* latinetik euskarara: hitz-zerrenda / lista de palabras vascas */
+const EHF = {law:"ini", q:""};
+const ehRows = () => { const q = norm(EHF.q.trim());
+  return L.eh.words.filter(w => q ? norm([w.la, w.eu, w.m.eu, tx(w.m), w.cs].join(" ")).includes(q) : EHF.law === "*" || w.st.some(s => s.k === EHF.law)); };
+function ehOut(){
+  const E = L.eh, rows = ehRows();
+  const mark = s => S.lang === "ar" ? `<bdi dir="ltr">${s}</bdi>` : s;
+  return `<p class="count">${rows.length} ${tx(E.ui.n)}</p>` + (rows.length ? `<div class="lat">${rows.map(w => {
+    const g = tx(w.m), cs = w.cs && !(S.lang === "es" && w.cs === g) ? w.cs : "";
+    return `<article class="lt eh"><h3><span lang="la">${esc(w.la)}</span> → <b lang="eu">${esc(w.eu)}</b></h3>
+      ${g ? `<div class="lit">«${esc(g)}»</div>` : ""}
+      <ul>${w.st.map(s => `<li${s.k === EHF.law && !EHF.q ? ' class="on"' : ""}>${mark(`<i lang="la">${esc(s.a)}</i> ${s.op === "=" ? "=" : "→"} <b>${esc(s.b)}</b>`)} · <span>${md(E.law[s.k])}</span></li>`).join("")}</ul>
+      ${cs ? `<p class="use">${tx(E.ui.cs)}: <bdi lang="es">${esc(cs)}</bdi></p>` : ""}${w.q ? `<p class="use">(?) ${tx(E.ui.q)}</p>` : ""}</article>`; }).join("")}</div>` : `<p class="empty">${tx(E.ui.none)}</p>`);
+}
+CX.eh = () => { const E = L.eh; EHF.q = "";
+  const plain = s => esc(tx(s).replace(/\*/g, ""));
+  return `<div class="tools"><select id="ehLaw" aria-label="${esc(tx(E.ui.pick))}"><option value="*"${EHF.law === "*" ? " selected" : ""}>${tx(E.ui.all)}</option>${Object.keys(E.law).map(k => `<option value="${k}"${EHF.law === k ? " selected" : ""}>${plain(E.law[k])}</option>`).join("")}</select>
+    <input id="ehFind" type="search" placeholder="${esc(tx(E.ui.find))}" aria-label="${esc(tx(E.ui.find))}" autocomplete="off"></div><div id="ehList" aria-live="polite">${ehOut()}</div>`; };
 function conjOut(u){
   const C = L.conj, W = CV[u], v = C.verbs[W.v], P = pron();
   const kind = [v.n ? tx(C.cj[v.n]) : tx(C.irr), v.dep ? tx(C.dep) : ""].filter(Boolean).join(" · ");
@@ -706,9 +724,11 @@ main.addEventListener("input", e => {
   if(el.dataset.note){ S.notes[el.dataset.note] = el.value; save(); }
   if(el.dataset.join) document.getElementById("all-"+el.dataset.join).innerHTML = itzAll(L.testuak.find(x => x.id === el.dataset.join));
   if(el.id === "bilatu") drawLatin();
+  if(el.id === "ehFind"){ EHF.q = el.value; document.getElementById("ehList").innerHTML = ehOut(); }
 });
 main.addEventListener("change", e => {
   const el = e.target;
+  if(el.id === "ehLaw"){ EHF.law = el.value; EHF.q = document.getElementById("ehFind").value = ""; document.getElementById("ehList").innerHTML = ehOut(); }
   if(el.dataset.ck){ S.checks[el.dataset.ck] = el.checked; save(); }
   if(el.dataset.an){ if(el.value) S.r[el.dataset.an] = el.value; else delete S.r[el.dataset.an]; el.classList.remove("ok","no"); save(); }
 });

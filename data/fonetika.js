@@ -6,10 +6,10 @@ const W = s => ({es:s});   /* gaztelaniazko hitza: hizkuntza guztietan berdin */
 
 LATINA.fon = {
 title:O("Fonetika: latinaren hotsak eta bilakaera","Fonética: los sonidos del latín y su evolución","Phonétique : les sons du latin et leur évolution","الصوتيات: أصوات اللاتينية وتطوّرها"),
-lead:O("Hiru unitate: nola ahoskatzen zen latina eta non zeukan azentua; nola bihurtu ziren latinezko hitzak gaztelaniazko (eta frantsesezko eta euskarazko) hitz; eta nola bereizten diren hitz herrikoiak eta kultismoak.",
- "Tres unidades: cómo se pronunciaba el latín y dónde llevaba el acento; cómo se convirtieron las palabras latinas en palabras castellanas (y francesas y vascas); y cómo se distinguen las palabras patrimoniales de los cultismos.",
- "Trois unités : comment on prononçait le latin et où tombait l’accent ; comment les mots latins sont devenus des mots castillans (et français, et basques) ; et comment distinguer mots populaires et mots savants.",
- "ثلاث وحدات: كيف كانت تُنطق اللاتينية وأين يقع النبر؛ وكيف تحوّلت الكلمات اللاتينية إلى كلمات قشتالية (وفرنسية وباسكية)؛ وكيف نميّز الكلمات الموروثة من الكلمات العالِمة."),
+lead:O("Lau unitate: nola ahoskatzen zen latina eta non zeukan azentua; nola bihurtu ziren latinezko hitzak gaztelaniazko (eta frantsesezko eta euskarazko) hitz; nola bereizten diren hitz herrikoiak eta kultismoak; eta nola pasatu ziren latinezko hitzak euskarara.",
+ "Cuatro unidades: cómo se pronunciaba el latín y dónde llevaba el acento; cómo se convirtieron las palabras latinas en palabras castellanas (y francesas y vascas); cómo se distinguen las palabras patrimoniales de los cultismos; y cómo pasaron las palabras latinas al euskera.",
+ "Quatre unités : comment on prononçait le latin et où tombait l’accent ; comment les mots latins sont devenus des mots castillans (et français, et basques) ; comment distinguer mots populaires et mots savants ; et comment les mots latins sont passés au basque.",
+ "أربع وحدات: كيف كانت تُنطق اللاتينية وأين يقع النبر؛ وكيف تحوّلت الكلمات اللاتينية إلى كلمات قشتالية (وفرنسية وباسكية)؛ وكيف نميّز الكلمات الموروثة من الكلمات العالِمة؛ وكيف انتقلت الكلمات اللاتينية إلى الباسكية."),
 unitsH:O("Unitateak","Unidades","Unités","الوحدات"),
 howH:O("Nola landu","Cómo trabajarla","Comment travailler","كيف نعمل"),
 how:O("<ol><li>Hasi **ahoskerarekin**: azentua jakin gabe ezin da bilakaera ulertu, silaba tonikoa baita hobekien gordetzen dena.</li><li>Hitz bat aztertzean, abiatu beti **akusatibotik** (*filium*, ez *filius*).</li><li>Aplikatu legeak **banan-banan** eta eman izena bakoitzari: hori eskatzen da EBAU-n.</li><li>Bilatu **familia osoa**: hitz herrikoia, kultismoak eta eratorriak.</li></ol>",

@@ -217,6 +217,7 @@ html[lang=ar] .myth .mh h3{font-family:var(--ar)}
 
 /* latinismoak */
 .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0 6px}
+.tools select{flex:1 1 260px;min-width:0;max-width:100%;min-height:46px;font:inherit;font-size:16px;padding:8px 10px;border-radius:10px;border:2px solid color-mix(in srgb,var(--ink) 20%,transparent);background:var(--bg);color:var(--ink)}
 .tools input{flex:1 1 260px;min-height:46px;font:inherit;font-size:17px;padding:8px 14px;border-radius:10px;border:2px solid color-mix(in srgb,var(--ink) 20%,transparent);background:var(--bg);color:var(--ink)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips button{min-height:40px;padding:6px 12px;border-radius:99px;border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);background:var(--bg);color:var(--ink);font-size:15px}
@@ -229,6 +230,12 @@ html[lang=ar] .myth .mh h3{font-family:var(--ar)}
 .lt .use{margin:0;color:var(--soft);font-size:16px}
 .lt .src{font-size:14px;margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .cat{font-size:13px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--c,var(--butter))}
+.lt.eh h3{font-style:normal}
+.lt.eh h3 span{font-style:italic}
+.lt.eh ul{margin:0 0 6px;padding-inline-start:18px;font-size:16px}
+.lt.eh li{margin:2px 0}
+.lt.eh li span{color:var(--soft);font-size:15px}
+.lt.eh li.on{font-weight:600}
 .empty{padding:30px 0;color:var(--soft)}
 
 .note{font-size:14px;color:var(--soft)}
