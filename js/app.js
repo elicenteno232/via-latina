@@ -544,7 +544,7 @@ function itzText(T){
   }).join("");
   const xk = T.id + "x";
   return `<section class="band stone"><div class="wrap doc">
-    <h2 id="itzT" style="margin-top:0;border:0;padding:0">${tx(T.title)}</h2><p class="note" dir="ltr" lang="la">${T.src}</p>${md(T.ctx)}
+    <h2 id="itzT" style="margin-top:0;border:0;padding:0">${tx(T.title)}</h2><p class="note"${typeof T.src === "string" ? ' dir="ltr" lang="la"' : ""}>${tx(T.src)}</p>${md(T.ctx)}
     <div class="box q"><p class="ttext" lang="la" dir="ltr">${T.s.map(P => P.w.map(w => esc(w.f)).join(" ")).join(" ")}</p></div>
   </div></section>
   <section class="band"><div class="wrap doc">
