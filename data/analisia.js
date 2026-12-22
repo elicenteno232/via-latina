@@ -48,6 +48,7 @@ LATINA.anL = {
   adj:O("Menpeko perpaus adjektiboa","Subordinada adjetiva","Subordonnée adjective (relative)","جملة تابعة وصفية"),
   ptc:O("Partizipio kontzertatua","Participio concertado","Participe apposé","Participium مطابق"),
   adv:O("Menpeko perpaus adberbiala","Oración subordinada adverbial","Subordonnée adverbiale (circonstancielle)","جملة تابعة ظرفية")},
+ pers:{1:O("1. pertsona","1.ª persona","1re personne","المتكلّم (1)"), 2:O("2. pertsona","2.ª persona","2e personne","المخاطَب (2)"), 3:O("3. pertsona","3.ª persona","3e personne","الغائب (3)")},
  voice:{act:O("aktiboa","activa","actif","معلوم"), pas:O("pasiboa","pasiva","passif","مجهول"), dep:O("deponentea","deponente","déponent","Deponens")},
  lvl:[O("1. maila: perpaus bakunak","Nivel 1: oraciones simples","Niveau 1 : phrases simples","المستوى 1: جمل بسيطة"),
   O("2. maila: preposizioak, ablatiboa eta pasiboa","Nivel 2: preposiciones, ablativo y pasiva","Niveau 2 : prépositions, ablatif et passif","المستوى 2: حروف الجرّ وAblativus والمجهول"),
@@ -150,5 +151,6 @@ LATINA.analisia = [
     const tense = k === "v" || k === "pt" || k === "inf" ? c[1] : "-";
     const mood = k === "v" ? c[2] : k === "pt" ? "ptc" : k === "inf" ? "inf" : "-";
     const voice = k === "v" ? (c[3] === "-" ? "-/act" : c[3] === "dep" ? "dep/pas" : c[3]) : k === "pt" ? (c[1] === "pres" ? "act" : "pas") : k === "inf" ? "act" : "-";
-    return {f, form, num, gen, tense, mood, voice, fn, lem, code};
+    const pers = k === "v" ? c[4] : "-";
+    return {f, form, num, gen, pers, tense, mood, voice, fn, lem, code};
   })}));

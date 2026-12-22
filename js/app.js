@@ -193,8 +193,12 @@ function writing(id, prompt, model, crit){
 /* ---------- praktika: kasuak ---------- */
 /* ---------- esaldien analisia / análisis de oraciones ---------- */
 const AFN = ["suj","v","cd","ci","cn","cc","atr","ady","voc","ag","nx"];
-const ALIST = {form:[...CASES, "v","inf","prep","conj","adv"], num:["sg","pl","-"], gen:["m","f","n","-"], tense:["pres","impf","fut","perf","pqp","-"], mood:["ind","subj","imp","inf","ptc","-"], voice:["act","pas","dep","-"], fn:AFN, stype:["inf","utc","rel","ptc","abl","cumt","quod","utf","utk"], sfn:["suj","cd","adj","ptc","adv"]};
-const ACOLS = ["form","num","gen","tense","mood","voice","fn"];
+const ALIST = {form:CASES, inv:["prep","conj","adv"], pers:["1","2","3"], num:["sg","pl"], gen:["m","f","n"], tense:["pres","impf","fut","perf","pqp"], mood:["ind","subj","imp","inf","ptc"], voice:["act","pas","dep","-"], fn:AFN, stype:["inf","utc","rel","ptc","abl","cumt","quod","utf","utk"], sfn:["suj","cd","adj","ptc","adv"]};
+/* hitz mota bakoitzari dagozkion laukiak / casillas según el tipo de palabra */
+const AIZEN = ["form","num","gen","fn"], AINV = ["form","fn"];
+const AKEYS = {n:AIZEN, a:AIZEN, pr:AIZEN, v:["pers","num","tense","mood","voice"], inf:["tense","mood","voice"], pt:["form","num","gen","tense","mood","voice","fn"], p:AINV, c:AINV, ad:AINV};
+const aKeys = w => AKEYS[w.code.split(" ")[0]];
+const aList = (w, k) => k === "form" && aKeys(w) === AINV ? ALIST.inv : ALIST[k];
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 const aClean = w => w.replace(/[,.!?;:]+$/,"");
 function aLab(k, x){
@@ -202,6 +206,7 @@ function aLab(k, x){
   if(x === "-") return tx(A.num["-"]);
   if(k === "form") return CASES.includes(x) ? caseName(x) : tx(A.form[x]);
   if(k === "num") return tx(A.num[x]);
+  if(k === "pers") return tx(A.pers[x]);
   if(k === "gen") return cap(tx(A.g[x]));
   if(k === "tense") return cap(tx(A.tense[x]));
   if(k === "mood") return tx(A.moodS[x]);
@@ -237,18 +242,20 @@ function aSel(i, j, k, list = ALIST[k]){
 function anBlock(i){
   const it = L.analisia[i], A = L.anL, done = S.r["an-"+i];
   let sent = it.w.map(w => esc(w.f)).join(" "); if(!/[.!?]$/.test(sent)) sent += ".";
-  const rows = it.w.map((w,j) => `<tr><td lang="la"><b>${esc(aClean(w.f))}</b></td>${ACOLS.map(k => `<td data-l="${esc(t("an_"+k))}">${aSel(i,j,k)}</td>`).join("")}</tr>`).join("");
+  const rows = it.w.map((w,j) => `<div class="aw"><b lang="la" dir="ltr">${esc(aClean(w.f))}</b><div class="af">${aKeys(w).map(k => `<div><span>${t("an_"+k)}</span>${aSel(i,j,k,aList(w,k))}</div>`).join("")}</div></div>`).join("");
   const subs = it.sub.length ? `<h4>${t("an_sub")}</h4><div class="scroll"><table class="atab asub"><thead><tr><th>${t("an_clause")}</th><th>${t("an_stype")}</th><th>${t("an_sfn")}</th></tr></thead><tbody>${it.sub.map((x,m) => `<tr><td lang="la"><i>${esc(x.f)}</i></td><td data-l="${esc(t("an_stype"))}">${aSel(i,"s"+m,"stype")}</td><td data-l="${esc(t("an_sfn"))}">${aSel(i,"s"+m,"sfn")}</td></tr>`).join("")}</tbody></table></div>` : "";
   const subSol = it.sub.map(x => `<li><i lang="la">${esc(x.f)}</i>: ${tx(A.sub[x.type])} — <b>${tx(A.sfn[x.fn])}</b></li>`).join("");
   const sol = it.w.map(w => `<li><b lang="la">${esc(aClean(w.f))}</b>: ${anDesc(w)} — <b>${tx(A.func[w.fn])}</b></li>`).join("");
   return `<div class="ex an" id="an-${i}"><div class="s" lang="la"><bdi>${i+1}.</bdi> ${sent}</div>
-    <div class="scroll"><table class="atab"><thead><tr><th>${t("an_word")}</th>${ACOLS.map(k => `<th>${t("an_"+k)}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>
+    <div class="aws">${rows}</div>
     ${subs}<div class="btns"><button class="btn" type="button" data-ancheck="${i}">${t("an_check")}</button></div>
     <div class="fb ok" aria-live="polite">${done ? t("an_ok") : ""}</div>
     <details><summary>${t("an_show")}</summary><ul>${sol}</ul>${subSol ? `<p><b>${t("an_sub")}</b></p><ul>${subSol}</ul>` : ""}<div class="box">${md(it.n)}</div><p><b>${t("an_tr")}:</b> «${md(it.tr)}»</p></details></div>`;
 }
 function anSet(){
   const N = L.analisia;
+  /* lauki berriak falta dituen esaldia ez dago eginda / si faltan casillas nuevas, no cuenta como hecha */
+  N.forEach((it,i) => { if(S.r["an-"+i] && it.w.some((w,j) => aKeys(w).some(k => !S.r[`ans-${i}-${j}-${k}`]))) delete S.r["an-"+i]; });
   return meter("an", N.length) + [0,1,2].map(lv => `<h3>${tx(L.anL.lvl[lv])}</h3>` + N.map((it,i) => it.lv === lv ? anBlock(i) : "").join("")).join("");
 }
 function practice(){
@@ -522,7 +529,7 @@ main.addEventListener("click", e => {
       all++; if(good) ok++;
       el.classList.toggle("ok", good); el.classList.toggle("no", !!el.value && !good);
     };
-    it.w.forEach((w,j) => ACOLS.forEach(k => mark(`ans-${i}-${j}-${k}`, w[k])));
+    it.w.forEach((w,j) => aKeys(w).forEach(k => mark(`ans-${i}-${j}-${k}`, w[k])));
     it.sub.forEach((x,m) => { mark(`ans-${i}-s${m}-stype`, x.type); mark(`ans-${i}-s${m}-sfn`, x.fn); });
     if(ok === all){ S.r["an-"+i] = 1; fb.className = "fb ok"; fb.innerHTML = t("an_ok"); }
     else{ delete S.r["an-"+i]; fb.className = "fb no"; fb.innerHTML = t("an_some").replace("{n}", ok).replace("{m}", all); }
