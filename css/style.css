@@ -276,3 +276,17 @@ i.nw{white-space:nowrap}
 .af span{display:block;font-size:13px;color:var(--soft);margin-bottom:2px}
 @media(max-width:600px){.aw{grid-template-columns:1fr}}
 @media(max-width:860px){.atab td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:var(--soft);margin-bottom:2px}}
+
+/* aditza */
+.vall{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:0 14px;margin:10px 0}
+.vall>summary{cursor:pointer;font-weight:700;padding:12px 0;font-size:17px}
+.vall[open]{padding-bottom:12px}
+.vt{margin:18px 0 2px;font-size:17px}
+.vall .note{margin:0 0 6px}
+.vhd{margin:10px 0 14px}
+.vhd .ph b{font-size:19px}
+.vall .para td,.vall .para th{padding:5px 6px}
+.vall .para td:first-child{position:sticky;inset-inline-start:0;background:var(--bg)}
+.vall .para{font-size:16px}
+@media(min-width:601px){.vall .para td,.vall .para td *{white-space:normal}}
+@media(max-width:600px){.vall .para{font-size:14px}.vall .para td:not(:first-child){white-space:nowrap}}

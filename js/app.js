@@ -267,7 +267,7 @@ function practice(){
     <h2>${t("an_T")}</h2><p>${t("an_D")}</p>${anSet()}
     <h2>${t("p_e3T")}</h2><p>${t("p_e3D")}</p>
     ${writing("e3", E3.prompt, E3.model, E3.crit)}
-    <div class="btns" style="margin-top:20px"><a class="btn alt" href="#kasuak">${t("toTheory")}</a><a class="btn alt" href="#deklinabideak">${t("toDecl")}</a>${resetBtn("e1,e2,e3,an,ans")}</div>
+    <div class="btns" style="margin-top:20px"><a class="btn alt" href="#kasuak">${t("toTheory")}</a><a class="btn alt" href="#deklinabideak">${t("toDecl")}</a><a class="btn alt" href="#aditza">${gShort("aditza")}</a>${resetBtn("e1,e2,e3,an,ans")}</div>
   </div></section>`;
 }
 
@@ -313,7 +313,7 @@ function decl(){
 }
 
 /* ---------- gramatika: aurkibidea eta unitateak ---------- */
-const GRAM = ["kasuak","deklinabideak","agintera","infinitiboak","erlatiboak","cum","ut","quod","partizipioak","absolutua"];
+const GRAM = ["kasuak","deklinabideak","aditza","pasiboa","agintera","infinitiboak","erlatiboak","cum","ut","quod","partizipioak","absolutua"];
 const FON = ["ahoskera","bilakaera","hitzak"];
 const groupOf = id => FON.includes(id) ? "fonetika" : "gramatika";
 const LIST = g => g === "fonetika" ? FON : GRAM;
@@ -339,9 +339,47 @@ function utable(T){
   const para = !tx(T.head[0]);
   return `<div class="scroll"><table class="${para ? "para" : "stack"}"><thead><tr>${T.head.map(h => `<th>${cell(h)}</th>`).join("")}</tr></thead><tbody>${T.rows.map(r => `<tr>${r.map((c,j) => `<td${j || !para ? "" : ' class="k"'}>${cell(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 }
+/* ---------- aditza: taulak eta jokatzailea / tablas y conjugador ---------- */
+const CV = {aditza:{voice:"act", v:0, m:"ind"}, pasiboa:{voice:"pas", v:0, m:"ind"}};
+const cVerbs = u => L.conj.verbs.map((v,i) => [v,i]).filter(([v]) => u === "aditza" ? !v.dep : v.pas || v.dep);
+const pron = () => tx(L.conj.pers).split(",");
+const cFx = (voice, k, brk = " · ") => { const C = L.conj, f = C.fx[voice][k];
+  return `${tx(f.r)} + ` + f.e.map(([lab, e]) => `${lab ? `<bdi>(${tx(lab)})</bdi> ` : ""}<i lang="la">${voice === "pas" && f.r.es.startsWith("part") ? e.split(" ").join(", ") : C.list(e)}</i>`).join(brk); };
+const CX = {
+  formula(){
+    const C = L.conj, tb = m => `<h3>${tx(C.mood[m])}</h3><div class="scroll"><table class="stack"><thead><tr><th>${t("an_tense")}</th><th>${t("v_formula")}</th>${m === "ind" ? `<th>${t("v_mean")}</th>` : ""}</tr></thead><tbody>${
+      C.TENSES[m].map(k => `<tr><td><b>${tx(C.tn[k])}</b></td><td>${cFx("act", k, "<br>")}</td>${m === "ind" ? `<td>${tx(C.tr.act[k])}</td>` : ""}</tr>`).join("")}</tbody></table></div>`;
+    return tb("ind") + tb("subj");
+  },
+  sum(){
+    const C = L.conj, v = C.verbs.find(x => x.la.startsWith("sum")), ks = ["pres","impf","fut","perf"], P = pron();
+    return utable({head:[""].concat(ks.map(k => C.tn[k])), rows:P.map((p,i) => [p].concat(ks.map(k => "*"+C.forms(v,k,"act")[i]+"*")))});
+  },
+  all(u){
+    const C = L.conj, voice = CV[u].voice, R = C.verbs.filter(v => v.reg), P = pron(), head = [""].concat(R.map(v => v.n === "m" ? C.cj.m : v.n + (S.lang === "es" ? ".ª" : S.lang === "fr" ? (v.n === "1" ? "re" : "e") : S.lang === "ar" ? "" : ".")));
+    const one = k => `<h4 class="vt">${tx(C.tn[k])}</h4><p class="note">${cFx(voice, k)}${C.tr[voice][k] ? ` — «${tx(C.tr[voice][k])}»` : ""}</p>` + utable({head, rows:P.map((p,i) => [p].concat(R.map(v => "*"+C.forms(v,k,voice)[i]+"*")))});
+    const nf = R.map(v => C.nonFinite(v, voice));
+    const box = (m, body, open) => `<details class="vall"${open ? " open" : ""}><summary>${tx(C.mood[m])}</summary>${body}</details>`;
+    return box("ind", C.TENSES.ind.map(one).join(""), 1) + box("subj", C.TENSES.subj.map(one).join("")) +
+      box("nf", utable({head, rows:nf[0].map(([k],i) => [C.nf[k]].concat(nf.map(n => "*"+n[i][1]+"*")))}));
+  },
+  conj(u){
+    const C = L.conj, W = CV[u];
+    return `<div class="pick" role="group" aria-label="${esc(tx(C.pickV))}">${cVerbs(u).map(([v,i]) => `<button type="button" class="c-butter" data-cv="${u}:v:${i}" aria-pressed="${W.v === i}"><i lang="la">${v.la.split(",")[0]}</i></button>`).join("")}</div>
+      <div class="pick" role="group" aria-label="${esc(tx(C.pickM))}">${["ind","subj","nf"].map(m => `<button type="button" class="c-sky" data-cv="${u}:m:${m}" aria-pressed="${W.m === m}">${tx(C.mood[m])}</button>`).join("")}</div>
+      <div id="conj" aria-live="polite">${conjOut(u)}</div>`;
+  }
+};
+function conjOut(u){
+  const C = L.conj, W = CV[u], v = C.verbs[W.v], P = pron();
+  const kind = [v.n ? tx(C.cj[v.n]) : tx(C.irr), v.dep ? tx(C.dep) : ""].filter(Boolean).join(" · ");
+  const hd = `<div class="paradigm c-butter vhd"><div class="ph"><b><i lang="la">${v.la}</i></b><span>${kind} · «${tx(v.m)}»</span></div></div>`;
+  if(W.m === "nf") return hd + utable({head:["", ""], rows:C.nonFinite(v, W.voice).map(([k,f]) => [C.nf[k], "*"+f+"*"])});
+  return hd + `<div class="tgrid">${C.TENSES[W.m].map(k => `<div class="paradigm c-sky"><div class="ph"><b>${tx(C.tn[k])}</b></div><table class="para"><tbody>${C.forms(v,k,W.voice).map((f,i) => `<tr><td class="k">${P[i]}</td><td>${cell("*"+f+"*")}</td></tr>`).join("")}</tbody></table></div>`).join("")}</div>`;
+}
 function unit(id){
   const U = L.units[id], GL = LIST(groupOf(id)), i = GL.indexOf(id), T = U.task;
-  const parts = U.parts.map((p,j) => `${j ? `<h2>${md(p.h)}</h2>` : h2first(md(p.h))}${p.p ? md(p.p) : ""}${p.table ? [].concat(p.table).map(utable).join("") : ""}${p.p2 ? md(p.p2) : ""}`).join("");
+  const parts = U.parts.map((p,j) => `${j ? `<h2>${md(p.h)}</h2>` : h2first(md(p.h))}${p.p ? md(p.p) : ""}${p.table ? [].concat(p.table).map(utable).join("") : ""}${p.x ? CX[p.x](id) : ""}${p.p2 ? md(p.p2) : ""}`).join("");
   const exs = U.ex.map((e,j) => `<h3${j ? ' style="margin-top:28px"' : ""}>${md(e.T)}</h3><p>${md(e.D)}</p>${exSet(e.k)}`).join("");
   const prev = GL[i-1], next = GL[i+1];
   const keys = U.ex.map(e => e.k).concat(T.k).join(",");
@@ -541,6 +579,14 @@ main.addEventListener("click", e => {
     S.model = +mb.dataset.model; save();
     document.querySelectorAll("button[data-model]").forEach(x => x.setAttribute("aria-pressed", x === mb));
     document.getElementById("paradigm").innerHTML = paradigm();
+    return;
+  }
+  const cv = e.target.closest("button[data-cv]");
+  if(cv){
+    const [u,k,val] = cv.dataset.cv.split(":");
+    CV[u][k] = k === "v" ? +val : val;
+    document.querySelectorAll(`button[data-cv^="${u}:${k}:"]`).forEach(x => x.setAttribute("aria-pressed", x === cv));
+    document.getElementById("conj").innerHTML = conjOut(u);
     return;
   }
   const c = e.target.closest("button[data-cat]");
