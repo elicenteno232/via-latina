@@ -3,7 +3,7 @@
 window.LATINA = window.LATINA || {};
 LATINA.ui = {
 eu:{
-  v_formula:"Nola osatzen da?", v_mean:"Esanahia (paro)", nav_gram:"Gramatika", nav_fon:"Fonetika", nav_ebau:"EBAU", nav_itz:"Itzulpena", s_itz:"Itzulpen gidatua", d_itz:"Zesar eta Eutropio, esaldiz esaldi: pistak, hiztegia eta eredua.", s_ebau:"EBAU: azterketak", d_ebau:"Latina II-ren azterketa ofizialak (UPV/EHU), 2010etik gaur arte.", mFull:"Irakurri mito osoa", l_fon:"**Latinismoa, kultismoa ala hitz herrikoia?** Ikusi aldea <a href=\"#hitzak\">Fonetikako 3. unitatean</a>.", s_gram:"Gramatika", d_gram:"Kasuak, deklinabideak, izenondoak, izenordainak, aditza, pasiboa, agintera, infinitiboa, erlatiboak, cum, ut, quod, partizipioak eta ablatibo absolutua.", lvl_b2:"Latina II", u_self:"Gai naiz…", u_prac:"Praktika", u_prev:"Aurrekoa", u_next:"Hurrengoa", toGram:"Aurkibidea",
+  v_formula:"Nola osatzen da?", v_mean:"Esanahia (paro)", nav_gram:"Gramatika", nav_fon:"Fonetika", nav_lit:"Literatura", nav_ebau:"EBAU", nav_itz:"Itzulpena", s_itz:"Itzulpen gidatua", d_itz:"Zesar eta Eutropio, esaldiz esaldi: pistak, hiztegia eta eredua.", s_ebau:"EBAU: azterketak", d_ebau:"Latina II-ren azterketa ofizialak (UPV/EHU), 2010etik gaur arte.", mFull:"Irakurri mito osoa", l_fon:"**Latinismoa, kultismoa ala hitz herrikoia?** Ikusi aldea <a href=\"#hitzak\">Fonetikako 3. unitatean</a>.", s_gram:"Gramatika", d_gram:"Kasuak, deklinabideak, izenondoak, izenordainak, aditza, pasiboa, agintera, infinitiboa, erlatiboak, cum, ut, quod, partizipioak eta ablatibo absolutua.", lvl_b2:"Latina II", u_self:"Gai naiz…", u_prac:"Praktika", u_prev:"Aurrekoa", u_next:"Hurrengoa", toGram:"Aurkibidea",
   nav_decl:"Deklinabideak", nav_myth:"Mitologia", s_decl:"Deklinabideak", d_decl:"Bost deklinabideak, ereduak eta hiztegia erabiltzeko giltzak.", toDecl:"Deklinabideetara",
   nav_theory:"Kasuak", nav_practice:"Praktika", nav_sa:"Ikas-egoera", nav_latin:"Latinismoak",
   foot:"Prototipoa · Edukiak CC BY-SA 4.0 lizentziapean",
@@ -16,10 +16,10 @@ eu:{
   s_egoera:"Ikas-egoera", d_egoera:"Jainkoak Bilboko fatxadetan: ikerketa gidatua eta adituen puzzlea.",
   s_latin:"Latinismoak", d_latin:"92 esamolde, esanahia, jatorria eta gaurko erabilera. EBAU 2027ko 60ak barne.",
   s_mito:"Mitologia", d_mito:"Jainkoak, heroiak eta mitoak artean eta gaur.",
-  s_lit:"Literatura", d_lit:"Antzerkia, epika, historiografia, oratoria eta lirika.",
+  s_lit:"Literatura", d_lit:"Erromatar antzerkia: Plauto, Terentzio eta Miles gloriosus, EBAUrako prestatuta.",
   s_hist:"Historia", d_hist:"Erromaren sorreratik Inperioaren amaierara.",
   s_arte:"Artea", d_arte:"Arkitektura, eskultura eta mosaikoa.",
-  s_fon:"Fonetika", d_fon:"Ahoskera eta azentua, bilakaera fonetikoa, hitz herrikoiak eta kultismoak, latinetik euskarara.",
+  s_fon:"Fonetika", d_fon:"Ahoskera eta azentua, latinetik gaztelaniara, hitz herrikoiak eta kultismoak, latinetik euskarara.",
   lvl_dbh:"DBH 4", lvl_b1:"Latina I",
   toPractice:"Joan praktikara", toTheory:"Berrikusi teoria",
   p_title:"Praktika", p_lead:"Huts egitea ikastea da: erantzun okerraren ondoren pista bat jasoko duzu, ez erantzuna. Saiatu berriro.", an_T:"Esaldien analisi morfosintaktikoa", an_D:"Izenetan (eta izenondo eta izenordainetan), aukeratu forma (kasua), zenbakia, generoa eta funtzioa. Aditzetan, pertsona, zenbakia, aditz-denbora, modua eta boza. Perpaus konposatuetan, adierazi menpeko perpaus bakoitzaren mota eta funtzioa. Sakatu «Egiaztatu»: zuzena berdez agertuko da, eta okerra gorriz. Gero, ireki analisi osoa. Menpeko perpausetan, hitzaren funtzioa bere perpausaren barrukoa da.", an_word:"Hitza", an_form:"Forma", an_pers:"Pertsona", an_num:"Zenbakia", an_fn:"Funtzioa", an_check:"Egiaztatu", an_show:"Ikusi analisi osoa", an_tr:"Itzulpena", an_ok:"Dena zuzen! Ireki analisi osoa eta itzulpena.", an_some:"{n} / {m} zuzen. Berrikusi gorriz dagoena edo hutsik utzitakoa.", an_gen:"Generoa", an_tense:"Aditz-denbora", an_mood:"Modua", an_voice:"Boza", an_sub:"Menpeko perpausak", an_clause:"Perpausa", an_stype:"Mota", an_sfn:"Funtzioa",
@@ -37,7 +37,7 @@ eu:{
   verify:"egiaztatzeko", trPending:""
 },
 es:{
-  v_formula:"¿Cómo se forma?", v_mean:"Significado (paro)", nav_gram:"Gramática", nav_fon:"Fonética", nav_ebau:"PAU", nav_itz:"Traducción", s_itz:"Traducción guiada", d_itz:"César y Eutropio, frase a frase: pistas, vocabulario y modelo.", s_ebau:"PAU: exámenes", d_ebau:"Los exámenes oficiales de Latín II (UPV/EHU), de 2010 a hoy.", mFull:"Leer el mito completo", l_fon:"**¿Latinismo, cultismo o palabra patrimonial?** Mira la diferencia en la <a href=\"#hitzak\">unidad 3 de Fonética</a>.", s_gram:"Gramática", d_gram:"Casos, declinaciones, adjetivos, pronombres, verbo, pasiva, imperativo, infinitivo, relativos, cum, ut, quod, participios y ablativo absoluto.", lvl_b2:"Latín II", u_self:"Soy capaz de…", u_prac:"Práctica", u_prev:"Anterior", u_next:"Siguiente", toGram:"Índice",
+  v_formula:"¿Cómo se forma?", v_mean:"Significado (paro)", nav_gram:"Gramática", nav_fon:"Fonética", nav_lit:"Literatura", nav_ebau:"PAU", nav_itz:"Traducción", s_itz:"Traducción guiada", d_itz:"César y Eutropio, frase a frase: pistas, vocabulario y modelo.", s_ebau:"PAU: exámenes", d_ebau:"Los exámenes oficiales de Latín II (UPV/EHU), de 2010 a hoy.", mFull:"Leer el mito completo", l_fon:"**¿Latinismo, cultismo o palabra patrimonial?** Mira la diferencia en la <a href=\"#hitzak\">unidad 3 de Fonética</a>.", s_gram:"Gramática", d_gram:"Casos, declinaciones, adjetivos, pronombres, verbo, pasiva, imperativo, infinitivo, relativos, cum, ut, quod, participios y ablativo absoluto.", lvl_b2:"Latín II", u_self:"Soy capaz de…", u_prac:"Práctica", u_prev:"Anterior", u_next:"Siguiente", toGram:"Índice",
   nav_decl:"Declinaciones", nav_myth:"Mitología", s_decl:"Declinaciones", d_decl:"Las cinco declinaciones, los modelos y las claves para usar el diccionario.", toDecl:"Ir a las declinaciones",
   nav_theory:"Casos", nav_practice:"Práctica", nav_sa:"Situación de aprendizaje", nav_latin:"Latinismos",
   foot:"Prototipo · Contenidos bajo licencia CC BY-SA 4.0",
@@ -50,10 +50,10 @@ es:{
   s_egoera:"Situación de aprendizaje", d_egoera:"Dioses en las fachadas de Bilbao: investigación guiada y puzle de expertos.",
   s_latin:"Latinismos", d_latin:"92 expresiones con su significado, origen y uso actual, incluidas las 60 de la PAU 2027.",
   s_mito:"Mitología", d_mito:"Dioses, héroes y mitos en el arte y hoy.",
-  s_lit:"Literatura", d_lit:"Teatro, épica, historiografía, oratoria y lírica.",
+  s_lit:"Literatura", d_lit:"El teatro romano: Plauto, Terencio y el Miles gloriosus, preparado para la PAU.",
   s_hist:"Historia", d_hist:"De la fundación de Roma al fin del Imperio.",
   s_arte:"Arte", d_arte:"Arquitectura, escultura y mosaico.",
-  s_fon:"Fonética", d_fon:"Pronunciación y acento, evolución fonética, palabras patrimoniales y cultismos, del latín al euskera.",
+  s_fon:"Fonética", d_fon:"Pronunciación y acento, del latín al castellano, palabras patrimoniales y cultismos, del latín al euskera.",
   lvl_dbh:"4º ESO", lvl_b1:"Latín I",
   toPractice:"Ir a la práctica", toTheory:"Repasar la teoría",
   p_title:"Práctica", p_lead:"Equivocarse es aprender: tras una respuesta incorrecta recibirás una pista, no la solución. Vuelve a intentarlo.", an_T:"Análisis morfosintáctico de oraciones", an_D:"En los nombres (y en los adjetivos y pronombres), elige la forma (el caso), el número, el género y la función. En los verbos, la persona, el número, el tiempo verbal, el modo y la voz. En las oraciones compuestas, indica también el tipo y la función de cada subordinada. Pulsa «Comprobar»: lo correcto se pone en verde y lo incorrecto en rojo. Después, abre el análisis completo. En las subordinadas, la función de cada palabra es la que tiene dentro de su propia oración.", an_word:"Palabra", an_form:"Forma", an_pers:"Persona", an_num:"Número", an_fn:"Función", an_check:"Comprobar", an_show:"Ver el análisis completo", an_tr:"Traducción", an_ok:"¡Todo correcto! Abre el análisis completo y la traducción.", an_some:"{n} de {m} correctas. Revisa lo que está en rojo o sin responder.", an_gen:"Género", an_tense:"Tiempo verbal", an_mood:"Modo", an_voice:"Voz", an_sub:"Oraciones subordinadas", an_clause:"Oración", an_stype:"Tipo", an_sfn:"Función",
@@ -71,7 +71,7 @@ es:{
   verify:"por verificar"
 },
 fr:{
-  v_formula:"Formation", v_mean:"Sens (paro)", nav_gram:"Grammaire", nav_fon:"Phonétique", nav_ebau:"Examens", nav_itz:"Traduction", s_itz:"Traduction guidée", d_itz:"César et Eutrope, phrase par phrase : indices, vocabulaire et modèle.", s_ebau:"Examens d’accès", d_ebau:"Les examens officiels de Latin II (UPV/EHU), de 2010 à aujourd’hui.", mFull:"Lire le mythe en entier", l_fon:"**Latinisme, mot savant ou mot populaire ?** Vois la différence dans l’<a href=\"#hitzak\">unité 3 de Phonétique</a>.", s_gram:"Grammaire", d_gram:"Cas, déclinaisons, adjectifs, pronoms, verbe, passif, impératif, infinitif, relatifs, cum, ut, quod, participes et ablatif absolu.", lvl_b2:"Latin II (lycée)", u_self:"Je suis capable de…", u_prac:"Pratique", u_prev:"Précédent", u_next:"Suivant", toGram:"Sommaire",
+  v_formula:"Formation", v_mean:"Sens (paro)", nav_gram:"Grammaire", nav_fon:"Phonétique", nav_lit:"Littérature", nav_ebau:"Examens", nav_itz:"Traduction", s_itz:"Traduction guidée", d_itz:"César et Eutrope, phrase par phrase : indices, vocabulaire et modèle.", s_ebau:"Examens d’accès", d_ebau:"Les examens officiels de Latin II (UPV/EHU), de 2010 à aujourd’hui.", mFull:"Lire le mythe en entier", l_fon:"**Latinisme, mot savant ou mot populaire ?** Vois la différence dans l’<a href=\"#hitzak\">unité 3 de Phonétique</a>.", s_gram:"Grammaire", d_gram:"Cas, déclinaisons, adjectifs, pronoms, verbe, passif, impératif, infinitif, relatifs, cum, ut, quod, participes et ablatif absolu.", lvl_b2:"Latin II (lycée)", u_self:"Je suis capable de…", u_prac:"Pratique", u_prev:"Précédent", u_next:"Suivant", toGram:"Sommaire",
   nav_decl:"Déclinaisons", nav_myth:"Mythologie", s_decl:"Déclinaisons", d_decl:"Les cinq déclinaisons, les modèles et les clés pour utiliser le dictionnaire.", toDecl:"Aller aux déclinaisons",
   nav_theory:"Les cas", nav_practice:"Pratique", nav_sa:"Situation d’apprentissage", nav_latin:"Latinismes",
   foot:"Prototype · Contenus sous licence CC BY-SA 4.0",
@@ -84,10 +84,10 @@ fr:{
   s_egoera:"Situation d’apprentissage", d_egoera:"Des dieux sur les façades de Bilbao : enquête guidée et puzzle d’experts.",
   s_latin:"Latinismes", d_latin:"92 expressions : sens, origine et usage actuel, dont les 60 de la PAU 2027.",
   s_mito:"Mythologie", d_mito:"Dieux, héros et mythes dans l’art et aujourd’hui.",
-  s_lit:"Littérature", d_lit:"Théâtre, épopée, histoire, éloquence et poésie lyrique.",
+  s_lit:"Littérature", d_lit:"Le théâtre romain : Plaute, Térence et le Miles gloriosus.",
   s_hist:"Histoire", d_hist:"De la fondation de Rome à la fin de l’Empire.",
   s_arte:"Art", d_arte:"Architecture, sculpture et mosaïque.",
-  s_fon:"Phonétique", d_fon:"Prononciation et accent, évolution phonétique, mots populaires et savants, du latin au basque.",
+  s_fon:"Phonétique", d_fon:"Prononciation et accent, du latin au castillan, mots populaires et savants, du latin au basque.",
   lvl_dbh:"Collège (15-16 ans)", lvl_b1:"Latin I (lycée)",
   toPractice:"Aller à la pratique", toTheory:"Revoir la théorie",
   p_title:"Pratique", p_lead:"Se tromper, c’est apprendre : après une erreur, tu reçois un indice, pas la solution. Réessaie.", an_T:"Analyse morphosyntaxique de phrases", an_D:"Pour les noms (ainsi que les adjectifs et les pronoms), choisis la forme (le cas), le nombre, le genre et la fonction. Pour les verbes, la personne, le nombre, le temps, le mode et la voix. Dans les phrases complexes, indique aussi le type et la fonction de chaque subordonnée. Clique sur « Vérifier » : ce qui est juste devient vert, ce qui est faux devient rouge. Ensuite, ouvre l’analyse complète. Dans les subordonnées, la fonction d’un mot est celle qu’il a dans sa propre proposition.", an_word:"Mot", an_form:"Forme", an_pers:"Personne", an_num:"Nombre", an_fn:"Fonction", an_check:"Vérifier", an_show:"Voir l’analyse complète", an_tr:"Traduction", an_ok:"Tout est juste ! Ouvre l’analyse complète et la traduction.", an_some:"{n} sur {m} justes. Revois ce qui est en rouge ou sans réponse.", an_gen:"Genre", an_tense:"Temps", an_mood:"Mode", an_voice:"Voix", an_sub:"Propositions subordonnées", an_clause:"Proposition", an_stype:"Type", an_sfn:"Fonction",
@@ -105,7 +105,7 @@ fr:{
   verify:"à vérifier"
 },
 ar:{
-  v_formula:"كيف يُصاغ؟", v_mean:"المعنى (paro)", nav_gram:"القواعد", nav_fon:"الصوتيات", nav_ebau:"الامتحانات", nav_itz:"الترجمة", s_itz:"الترجمة الموجَّهة", d_itz:"قيصر وأوتروبيوس جملةً جملة: تلميحات ومفردات ونموذج.", s_ebau:"امتحانات الولوج", d_ebau:"امتحانات اللاتينية 2 الرسمية (UPV/EHU) من 2010 إلى اليوم.", mFull:"اقرأ الأسطورة كاملة", l_fon:"**عبارة لاتينية أم كلمة عالِمة أم كلمة موروثة؟** انظر الفرق في <a href=\"#hitzak\">الوحدة 3 من الصوتيات</a>.", s_gram:"القواعد", d_gram:"الحالات والتصريفات والصفات والضمائر والفعل والمجهول والأمر والمصدر والموصول و cum و ut و quod والاسم المشتقّ و Ablativus absolutus.", lvl_b2:"اللاتينية 2", u_self:"أستطيع أن…", u_prac:"التمارين", u_prev:"السابق", u_next:"التالي", toGram:"الفهرس",
+  v_formula:"كيف يُصاغ؟", v_mean:"المعنى (paro)", nav_gram:"القواعد", nav_fon:"الصوتيات", nav_lit:"الأدب", nav_ebau:"الامتحانات", nav_itz:"الترجمة", s_itz:"الترجمة الموجَّهة", d_itz:"قيصر وأوتروبيوس جملةً جملة: تلميحات ومفردات ونموذج.", s_ebau:"امتحانات الولوج", d_ebau:"امتحانات اللاتينية 2 الرسمية (UPV/EHU) من 2010 إلى اليوم.", mFull:"اقرأ الأسطورة كاملة", l_fon:"**عبارة لاتينية أم كلمة عالِمة أم كلمة موروثة؟** انظر الفرق في <a href=\"#hitzak\">الوحدة 3 من الصوتيات</a>.", s_gram:"القواعد", d_gram:"الحالات والتصريفات والصفات والضمائر والفعل والمجهول والأمر والمصدر والموصول و cum و ut و quod والاسم المشتقّ و Ablativus absolutus.", lvl_b2:"اللاتينية 2", u_self:"أستطيع أن…", u_prac:"التمارين", u_prev:"السابق", u_next:"التالي", toGram:"الفهرس",
   nav_decl:"التصريفات", nav_myth:"الأساطير", s_decl:"التصريفات", d_decl:"التصريفات الخمسة والنماذج ومفاتيح استعمال المعجم.", toDecl:"إلى التصريفات",
   nav_theory:"الحالات", nav_practice:"التمارين", nav_sa:"وضعية تعلّمية", nav_latin:"العبارات اللاتينية",
   foot:"نموذج أولي · المحتوى مرخّص بموجب CC BY-SA 4.0",
@@ -118,10 +118,10 @@ ar:{
   s_egoera:"وضعية تعلّمية", d_egoera:"آلهة على واجهات بلباو: بحث موجَّه وأحجية الخبراء.",
   s_latin:"العبارات اللاتينية", d_latin:"92 عبارة: معناها وأصلها واستعمالها اليوم، منها 60 لامتحان PAU 2027.",
   s_mito:"الأساطير", d_mito:"الآلهة والأبطال والأساطير في الفن واليوم.",
-  s_lit:"الأدب", d_lit:"المسرح والملحمة والتاريخ والخطابة والشعر الغنائي.",
+  s_lit:"الأدب", d_lit:"المسرح الروماني: بلاوتوس وتيرينتيوس ومسرحية Miles gloriosus.",
   s_hist:"التاريخ", d_hist:"من تأسيس روما إلى نهاية الإمبراطورية.",
   s_arte:"الفن", d_arte:"العمارة والنحت والفسيفساء.",
-  s_fon:"الصوتيات", d_fon:"النطق والنبر، والتطوّر الصوتي، والكلمات الموروثة والعالِمة، ومن اللاتينية إلى الباسكية.",
+  s_fon:"الصوتيات", d_fon:"النطق والنبر، ومن اللاتينية إلى القشتالية، والكلمات الموروثة والعالِمة، ومن اللاتينية إلى الباسكية.",
   lvl_dbh:"الصف الرابع الثانوي", lvl_b1:"اللاتينية 1",
   toPractice:"انتقل إلى التمارين", toTheory:"راجع النظرية",
   p_title:"التمارين", p_lead:"الخطأ طريق إلى التعلّم: بعد كل إجابة خاطئة ستحصل على تلميح لا على الحل. حاول من جديد.", an_T:"التحليل الصرفي والنحوي للجمل", an_D:"في الأسماء (والصفات والضمائر) اختر الصيغة (الحالة) والعدد والجنس والوظيفة. وفي الأفعال اختر الشخص والعدد والزمن والنمط والبناء. وفي الجمل المركّبة حدّد أيضًا نوع كل جملة تابعة ووظيفتها. اضغط «تحقّق»: يصير الصحيح أخضر والخطأ أحمر، ثم افتح التحليل الكامل. في الجمل التابعة، وظيفة الكلمة هي وظيفتها داخل جملتها.", an_word:"الكلمة", an_form:"الصيغة", an_pers:"الشخص", an_num:"العدد", an_fn:"الوظيفة", an_check:"تحقّق", an_show:"اعرض التحليل الكامل", an_tr:"الترجمة", an_ok:"كلّه صحيح! افتح التحليل الكامل والترجمة.", an_some:"{n} من {m} صحيحة. راجع ما هو بالأحمر أو بلا جواب.", an_gen:"الجنس", an_tense:"الزمن", an_mood:"النمط", an_voice:"البناء", an_sub:"الجمل التابعة", an_clause:"الجملة", an_stype:"النوع", an_sfn:"الوظيفة",

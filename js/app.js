@@ -95,7 +95,7 @@ const SECTIONS = [
   {id:"latinismoak", ins:"VERBA", n:"s_latin", d:"d_latin", c:"c-butter", ok:1},
   {id:"fonetika", ins:"VOX", n:"s_fon", d:"d_fon", c:"c-peach", ok:1},
   {id:"ebau", ins:"PROBATIO", n:"s_ebau", d:"d_ebau", c:"c-sky", ok:1},
-  {ins:"LITTERAE", n:"s_lit", d:"d_lit"},
+  {id:"literatura", ins:"LITTERAE", n:"s_lit", d:"d_lit", c:"c-rose", ok:1},
   {ins:"HISTORIA", n:"s_hist", d:"d_hist"},
   {ins:"ARS", n:"s_arte", d:"d_arte"},
 ];
@@ -317,13 +317,14 @@ function decl(){
 /* ---------- gramatika: aurkibidea eta unitateak ---------- */
 const GRAM = ["kasuak","deklinabideak","izenondoak","izenordainak","aditza","pasiboa","agintera","infinitiboak","erlatiboak","cum","ut","quod","partizipioak","absolutua"];
 const FON = ["ahoskera","bilakaera","hitzak","euskara"];
-const groupOf = id => FON.includes(id) ? "fonetika" : "gramatika";
-const LIST = g => g === "fonetika" ? FON : GRAM;
+const LIT = ["antzerkia","miles"];
+const groupOf = id => FON.includes(id) ? "fonetika" : LIT.includes(id) ? "literatura" : "gramatika";
+const LIST = g => ({fonetika:FON, literatura:LIT})[g] || GRAM;
 const GMETA = {kasuak:{ins:"CASVS", c:"c-sky", d:"d_teoria"}, deklinabideak:{ins:"DECLINATIO", c:"c-peach", d:"d_decl"}};
 const gShort = id => id === "kasuak" ? t("nav_theory") : id === "deklinabideak" ? t("nav_decl") : md(L.units[id].short);
-const gnav = id => { const G = groupOf(id); return `<nav class="gnav" aria-label="${esc(t(G === "fonetika" ? "nav_fon" : "nav_gram"))}"><a href="#${G}">${t("toGram")}</a>${LIST(G).map(g => `<a href="#${g}"${g === id ? ' aria-current="page"' : ""}>${gShort(g)}</a>`).join("")}</nav>`; };
+const gnav = id => { const G = groupOf(id); return `<nav class="gnav" aria-label="${esc(t({fonetika:"nav_fon", literatura:"nav_lit"}[G] || "nav_gram"))}"><a href="#${G}">${t("toGram")}</a>${LIST(G).map(g => `<a href="#${g}"${g === id ? ' aria-current="page"' : ""}>${gShort(g)}</a>`).join("")}</nav>`; };
 function gram(grp = "gramatika"){
-  const G = grp === "fonetika" ? L.fon : L.gram;
+  const G = {fonetika:L.fon, literatura:L.lit}[grp] || L.gram;
   const cards = LIST(grp).map((g,n) => {
     const U = L.units[g], m = GMETA[g];
     const lv = U ? U.lv : ["lvl_dbh","lvl_b1"];
@@ -385,23 +386,27 @@ CX.gtAll = u => [...new Set(L.gt[u].map(m => m.g))].map((g,i) => `<details class
 CX.gtPick = u => `<div class="pick" role="group" aria-label="${esc(tx(L.gt.pick))}">${L.gt[u].map((m,i) => `<button type="button" class="c-butter" data-gt="${u}:${i}" aria-pressed="${GTS[u] === i}"><i lang="la">${m.la.split(",")[0]}</i></button>`).join("")}</div><div id="gt" class="vgt" aria-live="polite">${gtOut(u)}</div>`;
 function gtOut(u){ const m = L.gt[u][GTS[u]]; return gtHead(m) + gtable(m); }
 /* latinetik euskarara: hitz-zerrenda / lista de palabras vascas */
-const EHF = {law:"ini", q:""};
+const EHF = {bank:"eh", law:"ini", q:""};
 const ehRows = () => { const q = norm(EHF.q.trim());
-  return L.eh.words.filter(w => q ? norm([w.la, w.eu, w.m.eu, tx(w.m), w.cs].join(" ")).includes(q) : EHF.law === "*" || w.st.some(s => s.k === EHF.law)); };
+  return L[EHF.bank].words.filter(w => q ? norm([w.la, w.eu, w.m.eu, tx(w.m), w.cs].join(" ")).includes(q) : EHF.law === "*" || w.st.some(s => s.k === EHF.law)); };
 function ehOut(){
-  const E = L.eh, rows = ehRows();
+  const E = L[EHF.bank], wl = E.wl || "eu", rows = ehRows();
   const mark = s => S.lang === "ar" ? `<bdi dir="ltr">${s}</bdi>` : s;
   return `<p class="count">${rows.length} ${tx(E.ui.n)}</p>` + (rows.length ? `<div class="lat">${rows.map(w => {
     const g = tx(w.m), cs = w.cs && !(S.lang === "es" && w.cs === g) ? w.cs : "";
-    return `<article class="lt eh"><h3><span lang="la">${esc(w.la)}</span> → <b lang="eu">${esc(w.eu)}</b></h3>
+    return `<article class="lt eh"><h3><span lang="la">${esc(w.la)}</span> → <b lang="${wl}">${esc(w.eu)}</b></h3>
       ${g ? `<div class="lit">«${esc(g)}»</div>` : ""}
-      <ul>${w.st.map(s => `<li${s.k === EHF.law && !EHF.q ? ' class="on"' : ""}>${mark(`<i lang="la">${esc(s.a)}</i> ${s.op === "=" ? "=" : "→"} <b>${esc(s.b)}</b>`)} · <span>${md(E.law[s.k])}</span></li>`).join("")}</ul>
+      <ul>${w.st.map(s => `<li${s.k === EHF.law && !EHF.q ? ' class="on"' : ""}>${mark(`<i lang="la">${esc(s.a)}</i>${s.op ? ` ${s.op === "=" ? "=" : "→"} <b>${esc(s.b)}</b>` : ""}`)} · <span>${md(E.law[s.k])}</span></li>`).join("")}</ul>
       ${cs ? `<p class="use">${tx(E.ui.cs)}: <bdi lang="es">${esc(cs)}</bdi></p>` : ""}${w.q ? `<p class="use">(?) ${tx(E.ui.q)}</p>` : ""}</article>`; }).join("")}</div>` : `<p class="empty">${tx(E.ui.none)}</p>`);
 }
-CX.eh = () => { const E = L.eh; EHF.q = "";
+const ehBank = (bank, first) => { const E = L[bank]; if(EHF.bank !== bank){ EHF.bank = bank; EHF.law = first; } EHF.q = "";
   const plain = s => esc(tx(s).replace(/\*/g, ""));
   return `<div class="tools"><select id="ehLaw" aria-label="${esc(tx(E.ui.pick))}"><option value="*"${EHF.law === "*" ? " selected" : ""}>${tx(E.ui.all)}</option>${Object.keys(E.law).map(k => `<option value="${k}"${EHF.law === k ? " selected" : ""}>${plain(E.law[k])}</option>`).join("")}</select>
     <input id="ehFind" type="search" placeholder="${esc(tx(E.ui.find))}" aria-label="${esc(tx(E.ui.find))}" autocomplete="off"></div><div id="ehList" aria-live="polite">${ehOut()}</div>`; };
+CX.eh = () => ehBank("eh", "ini");
+CX.gz = () => ehBank("gz", "o");
+/* literatura: pasarteak / pasajes (latina, testuingurua, itzulpen propioa) */
+CX.mil = () => `<div class="lat pas">${L.mil.map(p => `<article class="lt eh"><h3>${tx(p.h)}</h3><p class="use">${tx(p.v)}</p><p class="lv" lang="la" dir="ltr">${p.la.map(esc).join("<br>")}</p><details><summary>${tx(L.lit.trT)}</summary><p>${md(p.tr)}</p></details><p>${md(p.c)}</p></article>`).join("")}</div>`;
 function conjOut(u){
   const C = L.conj, W = CV[u], v = C.verbs[W.v], P = pron();
   const kind = [v.n ? tx(C.cj[v.n]) : tx(C.irr), v.dep ? tx(C.dep) : ""].filter(Boolean).join(" · ");
@@ -597,12 +602,12 @@ function itzGroup(g){
     <h2>${tx(I.pick)}</h2>${bt}</div></section><div id="itzB">${itzText(L.testuak[ITX[g]])}</div>`;
 }
 
-const VIEWS = {hasiera:home, gramatika:() => gram("gramatika"), fonetika:() => gram("fonetika"), kasuak:theory, deklinabideak:decl, ariketak:practice, mitologia:myth, bilbo:sa, latinismoak:latin, ebau, itzulpena:itzuli, caesar:() => itzGroup("caesar"), eutropius:() => itzGroup("eutropius")};
+const VIEWS = {hasiera:home, gramatika:() => gram("gramatika"), fonetika:() => gram("fonetika"), literatura:() => gram("literatura"), kasuak:theory, deklinabideak:decl, ariketak:practice, mitologia:myth, bilbo:sa, latinismoak:latin, ebau, itzulpena:itzuli, caesar:() => itzGroup("caesar"), eutropius:() => itzGroup("eutropius")};
 Object.keys(L.units).forEach(k => VIEWS[k] = () => unit(k));
 function route(scroll){
   const id = VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : "hasiera";
   main.innerHTML = VIEWS[id]();
-  const navId = GRAM.includes(id) ? "gramatika" : FON.includes(id) ? "fonetika" : L.itz.groups[id] ? "itzulpena" : id;
+  const navId = GRAM.includes(id) ? "gramatika" : FON.includes(id) ? "fonetika" : LIT.includes(id) ? "literatura" : L.itz.groups[id] ? "itzulpena" : id;
   document.querySelectorAll(".nav a").forEach(a => {
     if(a.getAttribute("href") === "#"+navId) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");
   });
