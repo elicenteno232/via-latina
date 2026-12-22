@@ -482,26 +482,27 @@ function sa(){
 /* ---------- latinismoak ---------- */
 const CATC = {d:"c-mint", z:"c-sky", e:"c-lav", k:"c-rose"};
 function latin(){
-  const cats = ["*","d","z","e","k"];
+  const cats = ["*","p","d","z","e","k"];
   const chips = cats.map(c => `<button type="button" data-cat="${c}" aria-pressed="${S.cat === c}">${c === "*" ? t("l_all") : t("cat_"+c)}</button>`).join("");
   return `<section class="phead c-butter"><div class="wrap"><h1>${t("l_title")}</h1><p class="lead">${t("l_lead")}</p>
     <div class="tools"><input id="bilatu" type="search" placeholder="${esc(t("l_search"))}" aria-label="${esc(t("l_search"))}" autocomplete="off"></div>
     <div class="chips" role="group">${chips}</div></div></section>
-  <section class="band"><div class="wrap"><p class="count" id="lcount" aria-live="polite"></p><div class="lat" id="list"></div><div class="box tip" style="margin-top:24px">${md(t("l_fon"))}</div></div></section>`;
+  <section class="band"><div class="wrap"><div class="box tip" id="lpau" hidden>${md(t("l_b2"))}<p style="margin-top:12px"><b>${t("l_b2m")}:</b> ${md(t("l_b2x"))}</p></div><p class="count" id="lcount" aria-live="polite"></p><div class="lat" id="list"></div><div class="box tip" style="margin-top:24px">${md(t("l_fon"))}</div></div></section>`;
 }
 function latinRows(){
   const q = norm(document.getElementById("bilatu")?.value || "");
-  return L.latin.filter(x => (S.cat === "*" || x.c === S.cat) &&
-    (!q || norm(x.la + " " + tx(x.lit) + " " + tx(x.use)).includes(q)));
+  return L.latin.filter(x => (S.cat === "*" || (S.cat === "p" ? x.pau : x.c === S.cat)) &&
+    (!q || norm(x.la + " " + tx(x.lit) + " " + tx(x.use).replace(/\*/g,"")).includes(q)));
 }
 function drawLatin(){
   const list = document.getElementById("list");
   if(!list) return;
   const rows = latinRows();
+  document.getElementById("lpau").hidden = S.cat !== "p";
   document.getElementById("lcount").textContent = rows.length + " " + t("l_count");
   list.innerHTML = rows.length ? rows.map(x => `<article class="lt"><h3 lang="la">${esc(x.la)}</h3>
-    <div class="lit">«${esc(tx(x.lit))}»</div><p class="use">${esc(tx(x.use))}</p>
-    <div class="src"><span class="cat ${CATC[x.c]}">${t("cat_"+x.c)}</span>${x.src ? `<span>${t("l_src")}: ${esc(x.src)}</span>` : ""}</div></article>`).join("")
+    <div class="lit">«${esc(tx(x.lit))}»</div><p class="use">${md(esc(tx(x.use)))}</p>
+    <div class="src"><span class="cat ${CATC[x.c]}">${t("cat_"+x.c)}</span>${x.pau ? `<span class="cat">${t("cat_p")}</span>` : ""}${x.src ? `<span>${t("l_src")}: ${esc(x.src)}</span>` : ""}</div></article>`).join("")
     : `<p class="empty">${t("l_none")}</p>`;
 }
 
@@ -712,7 +713,7 @@ main.addEventListener("change", e => {
   if(el.dataset.an){ if(el.value) S.r[el.dataset.an] = el.value; else delete S.r[el.dataset.an]; el.classList.remove("ok","no"); save(); }
 });
 addEventListener("claude:export", e => {
-  if(document.getElementById("list")) e.detail.setRows("#list", latinRows().map(x => ({Latin:x.la, [t("l_title")]:tx(x.lit), Use:tx(x.use), [t("l_src")]:x.src || "", Cat:t("cat_"+x.c)})));
+  if(document.getElementById("list")) e.detail.setRows("#list", latinRows().map(x => ({Latin:x.la, [t("l_title")]:tx(x.lit), Use:tx(x.use).replace(/\*/g,""), [t("l_src")]:x.src || "", Cat:t("cat_"+x.c)})));
 });
 
 /* ---------- abiarazi / arranque ---------- */
