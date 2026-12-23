@@ -320,7 +320,7 @@ function decl(){
 const GRAM = ["kasuak","deklinabideak","izenondoak","izenordainak","aditza","pasiboa","agintera","infinitiboak","erlatiboak","cum","ut","quod","baldintzak","denborazkoak","kausazkoak","konparaziozkoak","partizipioak","absolutua","gerundioa","eraketa","grekoa","errepasoa"];
 const FON = ["ahoskera","prozesuak","bilakaera","tailerra","hitzak","euskara"];
 const LIT = ["antzerkia","miles","poesia","prosa","idazleak"];
-const HIST = ["aroak","exempla","gizartea","foroa","armada","erlijioa","bizimodua","ikuskizunak","hispania","euskalerroma"];
+const HIST = ["aroak","exempla","gizartea","foroa","armada","erlijioa","bizimodua","ikuskizunak","hispania","euskalerroma","historiamix"];
 const groupOf = id => FON.includes(id) ? "fonetika" : LIT.includes(id) ? "literatura" : HIST.includes(id) ? "historia" : "gramatika";
 const LIST = g => ({fonetika:FON, literatura:LIT, historia:HIST})[g] || GRAM;
 const GMETA = {kasuak:{ins:"CASVS", c:"c-sky", d:"d_teoria"}, deklinabideak:{ins:"DECLINATIO", c:"c-peach", d:"d_decl"}};
@@ -591,6 +591,18 @@ function conjOut(u){
   if(W.m === "nf") return hd + utable({head:["", ""], rows:C.nonFinite(v, W.voice).map(([k,f]) => [C.nf[k], "*"+f+"*"])});
   return hd + `<div class="tgrid">${C.TENSES[W.m].map(k => `<div class="paradigm c-sky"><div class="ph"><b>${tx(C.tn[k])}</b></div><table class="para"><tbody>${C.forms(v,k,W.voice).map((f,i) => `<tr><td class="k">${P[i]}</td><td>${cell("*"+f+"*")}</td></tr>`).join("")}</tbody></table></div>`).join("")}</div>`;
 }
+/* historiako errepaso mistoa: huts egindako unitateak / repaso mixto de Historia: unidades falladas */
+const hxLinks = it => it.u ? ` <span class="hxl">${tx(L.hx.rev)}: ${it.u.map(u => `<a href="#${u}">${gShort(u)}</a>`).join(" · ")}</span>` : "";
+function hxPanel(){
+  const K = ["hx1","hx2","hx3","hx4"], P = L.hx, C = {}; let n = 0, done = 0;
+  K.forEach(k => L.ariketak[k].forEach((q,i) => { const id = k+"-"+i; n++; if(S.r[id]) done++; if(S.w[id]) q.u.forEach(u => C[u] = (C[u] || 0) + 1); }));
+  const bad = Object.keys(C).sort((a,b) => C[b] - C[a] || HIST.indexOf(a) - HIST.indexOf(b));
+  const body = bad.length ? `<p>${tx(P.bad)}</p><ol>${bad.map(u => `<li><a href="#${u}">${gShort(u)}</a> — ${tx(P.n)}: <bdi>${C[u]}</bdi></li>`).join("")}</ol><button type="button" class="reset" data-prtry="historiamix">${tx(P.re)}</button>`
+    : `<p style="margin-bottom:0">${md(tx(!done ? P.none : done === n ? P.all : P.good))}</p>`;
+  return `<h3 style="margin-top:0">${tx(P.pT)}</h3>${body}`;
+}
+CX.hx = () => exSet("hx4") + `<div class="box tip" id="hxP" aria-live="polite">${hxPanel()}</div>`;
+const hxDraw = () => { const p = document.getElementById("hxP"); if(p) p.innerHTML = hxPanel(); };
 /* errepaso mistoa: esaldi bakoitza hiru urratsetan / repaso mixto: cada oración en tres pasos */
 CX.mx = lv => { const X = L.mx, K = ["mx1","mx2","mx3"], n = X.it.length;
   const step = (k,i) => { const it = item(k,i), done = S.r[k+"-"+i];
@@ -966,7 +978,9 @@ function prTry(id){
   const u = prUnits().find(x => x.id === id), bad = u.keys.flatMap(k => Array.from({length:exSize(k)}, (_,i) => k+"-"+i)).filter(k => S.w[k]);
   bad.forEach(k => { delete S.r[k]; delete S.w[k]; }); save();
   if(u.i != null) ITX[u.href] = u.i;
-  PRGO = bad[0] || ""; location.hash = u.href;
+  PRGO = bad[0] || "";
+  if(location.hash === "#"+u.href){ route(false); document.getElementById(PRGO)?.scrollIntoView({block:"center"}); PRGO = ""; }
+  else location.hash = u.href;
 }
 
 /* ---------- inprimatzeko orriak / fichas para imprimir ---------- */
@@ -981,7 +995,7 @@ const prtTask = (k, text, prompt, model) => (text && !k ? `<p class="big" lang="
 /* ariketa bat: orrian aukerak laukitxoekin; erantzunetan, zuzena bakarrik */
 function prtItem(ex, i, key){
   const it = item(ex,i), lab = optLabel(ex, it, it.a);
-  if(key) return `<b>${lab}</b>${it.tr && it.tr !== it.o?.[it.a] ? ` — ${md(it.tr)}` : ""}`;
+  if(key) return `<b>${lab}</b>${it.tr && it.tr !== it.o?.[it.a] ? ` — ${md(it.tr)}` : ""}${it.u ? ` <span class="note">(${it.u.map(gShort).join(" · ")})</span>` : ""}`;
   const h = it.nl ? md(it.s) : (() => { let s = esc(it.s);
     if(s.includes("___")) s = s.replace("___", "__________");
     else if(it.w) s = s.replace(new RegExp("(^|[^\\p{L}])(" + esc(it.w).replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")(?!\\p{L})", "iu"), "$1<u>$2</u>");
@@ -1103,9 +1117,11 @@ main.addEventListener("click", e => {
       fb.className = "fb ok"; fb.innerHTML = okText(ex,it);
       const gp = box.querySelector("mark.gap"); if(gp) gp.textContent = it.o[it.a];
       document.getElementById("m-"+ex).outerHTML = meter(ex, L.ariketak[ex].length);
+      if(it.u) hxDraw();
     }else{
       b.classList.add("no"); prMark(ex+"-"+i, 0); save();
-      fb.className = "fb no"; fb.innerHTML = `<b>${t("hint")}:</b> ${md(it.h)}`;
+      fb.className = "fb no"; fb.innerHTML = `<b>${t("hint")}:</b> ${md(it.h)}${hxLinks(it)}`;
+      if(it.u) hxDraw();
     }
     return;
   }

@@ -355,6 +355,8 @@ textarea.tshort{min-height:84px}
 .mx .st{margin-top:14px}
 .mx .q{font-weight:600;margin:0 0 8px}
 .mx .fb:empty{display:none}
+.hxl{display:block;margin-top:4px;font-weight:600}
+.hxl a,#hxP li a{display:inline-block;padding:8px 0}
 .mxm{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:4px 20px;margin:8px 0 14px}
 /* oinarrizko hiztegia */
 .hzc{border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:14px 0;background:var(--stone);max-width:640px}
