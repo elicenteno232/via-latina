@@ -86,7 +86,7 @@ Z.words = [
 ];
 Z.words.forEach(g => g.it.forEach(w => { w.st.forEach(([f,k,e]) => { if(!N[k] && !X[k]) throw new Error("urratsez " + w.la + " " + k); if(!e) throw new Error("urratsez " + f); });
  const last = w.st[w.st.length-1][0].replace(/[{}]/g,""); if(last !== w.es) throw new Error("urratsez " + w.la + ": " + last); }));
-Z.extra = X;
+Z.extra = X; Z.T = T;
 Object.assign(Z.ui, {
  key:S("Zer ikasten dugu hitz honekin¦Qué aprendemos con esta palabra¦Ce que ce mot nous apprend¦ماذا نتعلّم من هذه الكلمة"),
  cu:S("Familia bereko hitzak, aldaketa horiek gabe¦De la misma familia, sin esos cambios¦De la même famille, sans ces changements¦من العائلة نفسها دون هذه التغيّرات"),

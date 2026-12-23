@@ -316,7 +316,7 @@ function decl(){
 
 /* ---------- gramatika: aurkibidea eta unitateak ---------- */
 const GRAM = ["kasuak","deklinabideak","izenondoak","izenordainak","aditza","pasiboa","agintera","infinitiboak","erlatiboak","cum","ut","quod","partizipioak","absolutua"];
-const FON = ["ahoskera","prozesuak","bilakaera","hitzak","euskara"];
+const FON = ["ahoskera","prozesuak","bilakaera","tailerra","hitzak","euskara"];
 const LIT = ["antzerkia","miles","poesia","prosa","idazleak"];
 const groupOf = id => FON.includes(id) ? "fonetika" : LIT.includes(id) ? "literatura" : "gramatika";
 const LIST = g => ({fonetika:FON, literatura:LIT})[g] || GRAM;
@@ -414,9 +414,66 @@ CX.proz = () => { const Z = L.proz, u = Z.ui, d = (k,p) => `<p><b>${tx(u[k])}.</
     <p><b>${tx(u.ex)}.</b> ${md(p.ex)}</p>${d("ojo",p)}${d("cmp",p)}${p.law.map(k => `<p class="use"><a href="#bilakaera" data-gzlaw="${k}">${tx(u.list)}: ${md(L.gz.law[k])}</a></p>`).join("")}</details>`).join("")}`).join(""); };
 /* hainbat prozesu hitz berean: urratsak azalpenarekin; {…} = aldatutakoa */
 const pzForm = f => esc(f).replace(/\{(.+?)\}/g, '<b class="hl">$1</b>');
+const pzLi = ([f,k,e]) => { const Z = L.proz; return `<li><div class="pzf" dir="ltr" lang="la">${pzForm(f)}</div><div>${Z.by[k] ? `<button type="button" class="plink" data-pz="${k}" title="${esc(tx(Z.ui.open))}">${md(Z.by[k].n)}</button>` : `<b>${md(Z.extra[k])}</b>`}<p>${md(e)}</p></div></li>`; };
+const pzOpen = k => { const d = document.getElementById("pz-"+k); if(!d) return; d.open = true; const s = d.querySelector("summary"); s.focus({preventScroll:true}); s.scrollIntoView({block:"center"}); };
+let PZGO = "";
+/* bilakaera-tailerra: ikasleak urrats bakoitza idazten du */
+let TL = {};
+const tlSt = i => TL[i] ??= {n:S.r["tl-"+i] ? L.tl.all[i].st.length : 0, ph:"", h:0, msg:"", cls:"", val:""};
+const tlName = k => (L.proz.by[k]?.n) || L.proz.extra[k];
+function tlCard(i){
+  const w = L.tl.all[i], u = L.tl.ui, s = tlSt(i), N = w.st.length, done = s.n >= N, cur = w.st[s.n];
+  let body = "";
+  if(done) body = `<div class="fb ok" role="status"><b>${tx(u.done)}</b> · «${tx(w.m)}»</div><p><b>${tx(u.learn)}.</b> ${md(w.key)}</p>
+    <details><summary>${tx(u.think)}</summary><p><b>${tx(u.pat)}:</b> ${w.p ? `<bdi lang="es">${esc(w.p)}</bdi>` : tx(u.none)}<br><b>${tx(u.cul)}:</b> ${w.c ? `<bdi lang="es">${esc(w.c)}</bdi>` : tx(u.none)}</p></details>
+    <button type="button" class="reset" data-tla="${i}:again">${tx(u.again)}</button>`;
+  else if(s.ph === "name"){
+    const k = cur[1], o = [...L.tl.near[k]]; o.splice((i + s.n) % 3, 0, k);
+    body = `<p class="pzf" dir="ltr" lang="la">${pzForm(cur[0])}</p><p><b>${tx(u.name)}</b></p><div class="opts">${o.map(x => `<button type="button" data-tla="${i}:name:${x}">${md(tlName(x))}</button>`).join("")}</div><div class="fb ${s.cls}" role="status">${s.msg}</div>`;
+  }else{
+    const label = tx(u.step).replace("{i}", s.n+1).replace("{n}", N);
+    body = `<form class="tlf" data-tl="${i}"><label for="tli-${i}"><b>${label}.</b> ${w.named ? md(tlName(cur[1])) : tx(u.write)}</label>
+      <div class="tlr"><input id="tli-${i}" type="text" lang="la" dir="ltr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="30" value="${esc(s.val)}" aria-describedby="tlm-${i}"><button type="submit" class="btn">${tx(u.check)}</button><button type="button" class="btn alt" data-tla="${i}:hint">${tx(s.h >= (w.named ? 1 : 2) ? u.show : u.hint)}</button></div></form>
+      <div class="fb ${s.cls}" id="tlm-${i}" role="status">${s.msg}</div>`;
+  }
+  return `<div class="ex tl" id="tl-${i}"><div class="s nl"><bdi dir="ltr"><i lang="la">${w.la}</i> → ${done ? `<b lang="es">${w.es}</b>` : "?"}</bdi></div>${s.n ? `<ol class="pzsteps">${w.st.slice(0, s.n).map(pzLi).join("")}</ol>` : ""}${body}</div>`;
+}
+function tlDraw(i, focus = true){
+  const y = document.getElementById("tl-"+i); y.outerHTML = tlCard(i);
+  const el = document.querySelector(`#tl-${i} input, #tl-${i} .opts button, #tl-${i} details summary`);
+  if(focus && el) el.focus({preventScroll:true});
+  document.getElementById("m-tl").outerHTML = meter("tl", L.tl.all.length);
+}
+function tlNext(i){
+  const s = tlSt(i), w = L.tl.all[i];
+  Object.assign(s, {n:s.n+1, ph:"", h:0, msg:"", cls:"", val:""});
+  if(s.n >= w.st.length){ S.r["tl-"+i] = 1; save(); }
+}
+function tlTry(i, val){
+  const s = tlSt(i), w = L.tl.all[i], u = L.tl.ui, K = L.tl.key, v = K(val), F = w.st.map(x => K(x[0])), at = F.indexOf(v);
+  const say = m => Object.assign(s, {msg:m, cls:"no", val});
+  if(!v) say(tx(u.empty));
+  else if(v === F[s.n]){ if(!w.named && L.tl.near[w.st[s.n][1]]) Object.assign(s, {ph:"name", msg:"", cls:""}); else tlNext(i); }
+  else if(v === (s.n ? F[s.n-1] : K(w.la))) say(tx(u.same));
+  else if(at === F.length-1) say(tx(u.end));
+  else if(at > s.n) say(tx(u.ahead));
+  else if(w.alt.some(a => K(a) === v)) say(tx(u.alt));
+  else{ say(`${tx(u.no)} `); tlHint(i, true); }
+  tlDraw(i);
+}
+function tlHint(i, soft){
+  const s = tlSt(i), w = L.tl.all[i], u = L.tl.ui, [f,k,e] = w.st[s.n], max = w.named ? 1 : 2, pre = soft ? tx(u.no)+" " : "";
+  if(!soft && s.h >= max){ tlNext(i); return; }
+  if(!soft || !s.h) s.h++;
+  const rule = L.proz.by[k] ? ` <span class="rule">${pzRule(L.proz.by[k].r)}</span>` : "";
+  s.cls = "no";
+  s.msg = pre + (s.h >= max ? `<b>${t("hint")}:</b> ${md(e)}` : `<b>${tx(u.find)}:</b> ${md(tlName(k))}${rule}`);
+}
+CX.tlEx = () => pzChain([["lupum",""],["lupu","m"],["lubu","son"],["lobu","ti"],["lobo","uo"]]);
+CX.tl = () => { let i = 0; return meter("tl", L.tl.all.length) + L.tl.levels.map(g => `<h3>${tx(g.h)}</h3><p>${md(g.p)}</p>${g.it.map(() => tlCard(i++)).join("")}`).join(""); };
 CX.urrats = () => { const Z = L.proz, u = Z.ui; let n = 0;
   return Z.words.map(g => `<h3>${md(g.h)}</h3><p>${md(g.p)}</p>${g.it.map(w => `<details class="vall proz"${n++ ? "" : " open"}><summary><bdi dir="ltr"><i lang="la">${w.la}</i> → ${w.es}</bdi> <span class="rule">«${tx(w.m)}» · ${w.st.length} ${tx(u.st)}</span></summary>
-    <ol class="pzsteps">${w.st.map(([f,k,e]) => `<li><div class="pzf" dir="ltr" lang="la">${pzForm(f)}</div><div>${Z.by[k] ? `<button type="button" class="plink" data-pz="${k}" title="${esc(tx(u.open))}">${md(Z.by[k].n)}</button>` : `<b>${md(Z.extra[k])}</b>`}<p>${md(e)}</p></div></li>`).join("")}</ol>
+    <ol class="pzsteps">${w.st.map(pzLi).join("")}</ol>
     <p><b>${tx(u.key)}.</b> ${md(w.key)}</p>${w.cu ? `<p class="use">${tx(u.cu)}: <bdi lang="es">${esc(w.cu)}</bdi></p>` : ""}</details>`).join("")}`).join(""); };
 /* literatura: pasarteak / pasajes (latina, testuingurua, itzulpen propioa) */
 const pasList = A => `<div class="lat pas">${A.map(p => `<article class="lt eh"><h3>${md(p.h)}</h3><p class="use">${md(p.v)}</p><p class="lv" lang="la" dir="ltr">${p.la.map(esc).join("<br>")}</p><details><summary>${tx(L.lit.trT)}</summary><p>${md(p.tr)}</p></details><p>${md(p.c)}</p></article>`).join("")}</div>`;
@@ -436,7 +493,7 @@ function unit(id){
   const parts = U.parts.map((p,j) => `${j ? `<h2>${md(p.h)}</h2>` : h2first(md(p.h))}${p.p ? md(p.p) : ""}${p.table ? [].concat(p.table).map(utable).join("") : ""}${p.x ? CX[p.x](id) : ""}${p.p2 ? md(p.p2) : ""}`).join("");
   const exs = U.ex.map((e,j) => `<h3${j ? ' style="margin-top:28px"' : ""}>${md(e.T)}</h3><p>${md(e.D)}</p>${exSet(e.k)}`).join("");
   const prev = GL[i-1], next = GL[i+1];
-  const keys = U.ex.map(e => e.k).concat(T.k).join(",");
+  const keys = U.ex.map(e => e.k).concat(T.k, U.rk || []).join(",");
   return phead(U.c, md(U.title), md(U.lead), gnav(id), U.lv) + `
   <section class="band"><div class="wrap doc">${parts}
     <div class="box bridge">${md(U.bridge)}</div>
@@ -637,7 +694,7 @@ function route(scroll){
 }
 
 function setLang(l){
-  S.lang = l; save();
+  S.lang = l; save(); Object.values(TL).forEach(s => { s.msg = ""; s.cls = ""; s.h = 0; });
   const h = document.documentElement;
   h.lang = l; h.dir = l === "ar" ? "rtl" : "ltr";
   document.querySelectorAll("[data-i]").forEach(e => e.textContent = t(e.dataset.i));
@@ -649,11 +706,20 @@ function setLang(l){
 document.querySelector(".langs").addEventListener("click", e => {
   const b = e.target.closest("button[data-l]"); if(b) setLang(b.dataset.l);
 });
-window.addEventListener("hashchange", () => { route(true); if(EHF.go){ EHF.go = 0; document.getElementById("ehLaw")?.scrollIntoView({block:"center"}); } });
+window.addEventListener("hashchange", () => { route(true); if(PZGO){ pzOpen(PZGO); PZGO = ""; } if(EHF.go){ EHF.go = 0; document.getElementById("ehLaw")?.scrollIntoView({block:"center"}); } });
 
 main.addEventListener("click", e => {
   const pz = e.target.closest("button[data-pz]");
-  if(pz){ const d = document.getElementById("pz-"+pz.dataset.pz); d.open = true; const s = d.querySelector("summary"); s.focus({preventScroll:true}); s.scrollIntoView({block:"center"}); return; }
+  if(pz){ if(document.getElementById("pz-"+pz.dataset.pz)) pzOpen(pz.dataset.pz); else{ PZGO = pz.dataset.pz; location.hash = "prozesuak"; } return; }
+  const ta = e.target.closest("button[data-tla]");
+  if(ta){
+    const [i,a,x] = ta.dataset.tla.split(":"), s = tlSt(i), u = L.tl.ui;
+    if(a === "again"){ delete S.r["tl-"+i]; delete TL[i]; save(); }
+    else if(a === "hint"){ s.val = document.getElementById("tli-"+i).value; tlHint(i); }
+    else if(x === L.tl.all[i].st[s.n][1]) tlNext(i);
+    else Object.assign(s, {msg:tx(u.noName), cls:"no"});
+    tlDraw(i); return;
+  }
   const gz = e.target.closest("a[data-gzlaw]"); if(gz) Object.assign(EHF, {bank:"gz", law:gz.dataset.gzlaw, q:"", go:1});
   const b = e.target.closest("button[data-ex]");
   if(b){
@@ -739,11 +805,12 @@ main.addEventListener("click", e => {
     const keys = r.dataset.reset.split(",");
     const hit = k => keys.some(p => k.startsWith(p+"-") || k.startsWith(p+"c") || k === p);
     Object.keys(S.r).filter(hit).forEach(k => delete S.r[k]);
-    keys.forEach(k => delete S.notes[k]);
+    keys.forEach(k => delete S.notes[k]); if(keys.includes("tl")) TL = {};
     Object.keys(S.checks).filter(hit).forEach(k => delete S.checks[k]);
     save(); route(false);
   }
 });
+main.addEventListener("submit", e => { const f = e.target.closest("form[data-tl]"); if(f){ e.preventDefault(); tlTry(f.dataset.tl, f.querySelector("input").value); } });
 main.addEventListener("input", e => {
   const el = e.target;
   if(el.dataset.note){ S.notes[el.dataset.note] = el.value; save(); }
