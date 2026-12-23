@@ -161,7 +161,7 @@ voluntatem¦borondate¦¦voluntad¦volonté¦إرادة¦¦oth:v- > b-;vow:u > o
   st:c[7].split(";").map(s => { const k = s.indexOf(":"), p = s.slice(k+1).split(/ ([>=]) /); return {k:s.slice(0,k), a:p[0], op:p[1], b:p[2]}; })}; });
 
 LATINA.units.euskara = {
-ins:"VASCONES", c:"c-mint", lv:["lvl_b2"],
+ins:"VASCONES", c:"c-mint", lv:["lvl_b1","lvl_b2"],
 short:O("Latinetik euskarara","Del latín al euskera","Du latin au basque","من اللاتينية إلى الباسكية"),
 title:O("Latinetik euskarara: EBAUko B.1 galdera","Del latín al euskera: la pregunta B.1 de la PAU","Du latin au basque : la question B.1 de l’examen","من اللاتينية إلى الباسكية: السؤال B.1 في الامتحان"),
 lead:O("Euskara ez dator latinetik, baina mende askoan hitz ugari hartu zizkion. Hitz horiek euskararen ahoskerara moldatu ziren, lege jakin batzuen arabera: haiek ezagututa, *castellum* eta **gaztelu** lotzea erraza da.",

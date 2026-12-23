@@ -496,7 +496,7 @@ LATINA.testuak = [{
     "*his*: erakuslea; ablatibo plurala, maskulinoa; *hic, haec, hoc*.¦*his*: pronombre demostrativo; ablativo plural masculino de *hic, haec, hoc*.¦*his* : pronom démonstratif ; ablatif pluriel masculin de *hic, haec, hoc*.¦*his*: اسم إشارة؛ Ablativus جمع مذكّر من *hic, haec, hoc*."])}
 },
 {
- id:"eu12", g:"eutropius", o:"br", lv:["lvl_b2"],
+ id:"eu12", g:"eutropius", o:"br", lv:["lvl_b1","lvl_b2"],
  title:S4("Romulok Erroma sortu du¦Rómulo funda Roma¦Romulus fonde Rome¦رومولوس يؤسّس روما"),
  src:EU("I, 2"),
  ctx:S4("<p>Tradizioaren arabera, Romulok K. a. 753an sortu zuen Erroma. Hiri berriak biztanleak behar zituen, agintariak eta familiak. Eutropiok lerro gutxitan kontatzen du nola lortu zituen; azkena, indarrez: sabinar emakumeen bahiketa da, artean askotan irudikatua.</p>¦<p>Según la tradición, Rómulo fundó Roma en el 753 a. C. La ciudad nueva necesitaba habitantes, gobernantes y familias. Eutropio cuenta en pocas líneas cómo los consiguió; lo último, por la fuerza: es el rapto de las sabinas, muy representado en el arte.</p>¦<p>Selon la tradition, Romulus fonda Rome en 753 av. J.-C. La ville nouvelle avait besoin d’habitants, de dirigeants et de familles. Eutrope raconte en quelques lignes comment il les obtint ; pour finir, par la force : c’est l’enlèvement des Sabines, souvent représenté dans l’art.</p>¦<p>تقول الرواية إنّ رومولوس أسّس روما سنة 753 ق.م. كانت المدينة الجديدة بحاجة إلى سكّان وحكّام وعائلات. يروي أوتروبيوس في أسطر قليلة كيف حصل عليهم، وفي النهاية بالقوّة: إنه اختطاف السابينيات الذي صُوّر كثيرًا في الفنّ.</p>"),
@@ -700,7 +700,7 @@ LATINA.testuak = [{
     "*cursu*: substantiboa; ablatibo singularra; *cursus, -us*.¦*cursu*: sustantivo; ablativo singular de *cursus, -us*.¦*cursu* : nom ; ablatif singulier de *cursus, -us*.¦*cursu*: اسم؛ Ablativus مفرد من *cursus, -us*."])}
 },
 {
- id:"eu721", g:"eutropius", o:"br", lv:["lvl_b2"],
+ id:"eu721", g:"eutropius", o:"br", lv:["lvl_b1","lvl_b2"],
  title:S4("Tito: «Eguna galdu dut»¦Tito: «He perdido el día»¦Titus : « J’ai perdu ma journée »¦تيتوس: «أضعتُ يومي»"),
  src:EU("VII, 21"),
  ctx:S4("<p>Tito K. o. 79tik 81era izan zen enperadorea, Vespasiano aitaren ondoren. Bere agintaldian lehertu zen Vesubio eta inauguratu zen Koliseoa. Erromako historialariek eskuzabaltasunaren eredu gisa aurkezten dute; Judeako gerran, ordea, Jerusalem suntsitu zuen.</p>¦<p>Tito fue emperador del 79 al 81 d. C., después de su padre, Vespasiano. En su reinado estalló el Vesubio y se inauguró el Coliseo. Los historiadores romanos lo presentan como modelo de generosidad; en la guerra de Judea, sin embargo, había destruido Jerusalén.</p>¦<p>Titus fut empereur de 79 à 81 apr. J.-C., après son père Vespasien. Sous son règne, le Vésuve entra en éruption et le Colisée fut inauguré. Les historiens romains en font un modèle de générosité ; pendant la guerre de Judée, il avait pourtant détruit Jérusalem.</p>¦<p>كان تيتوس إمبراطورًا من 79 إلى 81 م بعد أبيه فسبازيان. في عهده ثار فيزوف وافتُتح الكولوسيوم. يقدّمه المؤرّخون الرومان مثالًا للكرم، غير أنه كان قد دمّر القدس في حرب يهودا.</p>"),

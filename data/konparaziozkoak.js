@@ -7,7 +7,7 @@ const H = {c:S("Bikotea¦Pareja¦Couple¦الزوج"), t:S("Itzulpena¦Traducci�
 const X = (la, tr) => { const o = S(tr); return Object.fromEntries(Object.entries(o).map(([k,v]) => [k, `*${la}*<br>${v}`])); };
 
 LATINA.units.konparaziozkoak = {
-ins:"TAM · QVAM", c:"c-sky", lv:["lvl_b1","lvl_b2"],
+ins:"TAM · QVAM", c:"c-sky", lv:["lvl_dbh","lvl_b1","lvl_b2"],
 short:S("Konparaziozkoak¦Comparativas¦Comparatives¦المقارنة"),
 title:S("Konparaziozko perpausak¦Las oraciones comparativas¦Les propositions comparatives¦جمل المقارنة"),
 lead:S("Bezain, baino, bezala, zenbat eta… Konparaziozkoek bi piezako egitura dute: bat perpaus nagusian eta bestea menpekoan. Bata ikusi, eta bestea bilatu.¦Tan… como, más… que, así como, cuanto más… Las comparativas tienen dos piezas: una en la principal y otra en la subordinada. Si ves una, busca la otra.¦Aussi… que, plus… que, comme, plus… plus… Les comparatives ont deux pièces : l’une dans la principale, l’autre dans la subordonnée. Si tu vois l’une, cherche l’autre.¦بقدر ما، أكثر من، كما، كلّما… لجمل المقارنة قطعتان: واحدة في الرئيسية وأخرى في التابعة. إذا رأيت إحداهما فابحث عن الأخرى."),
