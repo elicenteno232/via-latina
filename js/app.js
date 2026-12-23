@@ -318,7 +318,7 @@ function decl(){
 
 /* ---------- gramatika: aurkibidea eta unitateak ---------- */
 const GRAM = ["kasuak","deklinabideak","izenondoak","izenordainak","aditza","pasiboa","agintera","infinitiboak","erlatiboak","cum","ut","quod","baldintzak","denborazkoak","kausazkoak","konparaziozkoak","partizipioak","absolutua","gerundioa","eraketa","grekoa","errepasoa"];
-const FON = ["ahoskera","prozesuak","bilakaera","tailerra","hitzak","euskara"];
+const FON = ["ahoskera","prozesuak","bilakaera","tailerra","hitzak","euskara","fonetikamix"];
 const LIT = ["antzerkia","miles","poesia","prosa","idazleak","literaturamix"];
 const HIST = ["aroak","exempla","gizartea","foroa","armada","erlijioa","bizimodua","ikuskizunak","hispania","euskalerroma","historiamix"];
 const groupOf = id => FON.includes(id) ? "fonetika" : LIT.includes(id) ? "literatura" : HIST.includes(id) ? "historia" : "gramatika";
@@ -591,8 +591,8 @@ function conjOut(u){
   if(W.m === "nf") return hd + utable({head:["", ""], rows:C.nonFinite(v, W.voice).map(([k,f]) => [C.nf[k], "*"+f+"*"])});
   return hd + `<div class="tgrid">${C.TENSES[W.m].map(k => `<div class="paradigm c-sky"><div class="ph"><b>${tx(C.tn[k])}</b></div><table class="para"><tbody>${C.forms(v,k,W.voice).map((f,i) => `<tr><td class="k">${P[i]}</td><td>${cell("*"+f+"*")}</td></tr>`).join("")}</tbody></table></div>`).join("")}</div>`;
 }
-/* errepaso mistoak (Historia: hx, Literatura: lx): huts egindako unitateak / repasos mixtos: unidades falladas */
-const MIXU = {hx:"historiamix", lx:"literaturamix"};
+/* errepaso mistoak (Historia: hx, Literatura: lx, Fonetika: fx): huts egindako unitateak / repasos mixtos: unidades falladas */
+const MIXU = {hx:"historiamix", lx:"literaturamix", fx:"fonetikamix"};
 const hxLinks = it => it.u ? ` <span class="hxl">${tx(L.hx.rev)}: ${it.u.map(u => `<a href="#${u}">${gShort(u)}</a>`).join(" · ")}</span>` : "";
 function hxPanel(p){
   const K = L.units[MIXU[p]].ex.map(e => e.k), P = L.hx, C = {}; let n = 0, done = 0;
@@ -605,6 +605,7 @@ function hxPanel(p){
 const hxBox = (p, k) => exSet(k) + `<div class="box tip" id="hxP" aria-live="polite">${hxPanel(p)}</div>`;
 CX.hx = () => hxBox("hx", "hx4");
 CX.lx = () => hxBox("lx", "lx5");
+CX.fx = () => hxBox("fx", "fx6");
 const hxDraw = p => { const b = document.getElementById("hxP"); if(b) b.innerHTML = hxPanel(p); };
 /* errepaso mistoa: esaldi bakoitza hiru urratsetan / repaso mixto: cada oración en tres pasos */
 CX.mx = lv => { const X = L.mx, K = ["mx1","mx2","mx3"], n = X.it.length;
