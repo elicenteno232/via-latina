@@ -455,3 +455,8 @@ body.prn>*:not(#prn){display:none!important}
 .aro div:first-child{border-start-start-radius:16px;border-end-start-radius:16px} .aro div:last-child{border-start-end-radius:16px;border-end-end-radius:16px}
 .aro b{display:block;font-size:17px} .aro span{font-size:14px;color:var(--soft)}
 @media(max-width:560px){.aro div{padding:10px 7px}.aro b{font-size:15px}.aro span{font-size:13px}}
+.cur{list-style:none;margin:18px 0;padding:0;display:flex;flex-direction:column-reverse;gap:8px;max-width:760px}
+.cur li{margin:0;margin-inline-start:calc(var(--s)*11%);padding:11px 16px;border-radius:12px;background:var(--butter);border-inline-start:6px solid var(--gold)}
+.cur li:nth-child(even){background:var(--mint)}
+.cur b{font-size:19px} .cur b span{font-weight:600;font-size:16px;color:var(--soft)} .cur p{margin:2px 0} .cur small{font-size:14.5px;color:var(--soft)}
+@media(max-width:560px){.cur li{margin-inline-start:calc(var(--s)*5%)}}

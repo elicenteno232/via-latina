@@ -15,7 +15,7 @@ how:O("<p>Historia lantzeko, bi galdera: **nola dakigu hori?** eta **ziurra ala 
  "<p>لدراسة التاريخ سؤالان: **كيف نعرف ذلك؟** و**هل هو مؤكَّد أم موضع نقاش؟** تعتمد هذه الوحدات على المصادر الآتية:</p>")
 };
 { const src = `<ul>
-<li><a href="https://www.thelatinlibrary.com/" target="_blank" rel="noopener">The Latin Library</a>: Livius, Plinius, Caesar, Eutropius, Tacitus, Iordanes · <a href="https://la.wikisource.org/wiki/Res_Gestae_Divi_Augusti" target="_blank" rel="noopener">Vicifons</a>: Augustus, <i>Res gestae</i></li>
+<li><a href="https://www.thelatinlibrary.com/" target="_blank" rel="noopener">The Latin Library</a>: Livius, Plinius, Caesar, Eutropius, Tacitus, Iordanes, Gaius, Ulpianus, Seneca, Lex XII Tabularum · <a href="https://la.wikisource.org/wiki/Res_Gestae_Divi_Augusti" target="_blank" rel="noopener">Vicifons</a>: Augustus, <i>Res gestae</i></li>
 <li><a href="https://www.euskadi.eus/web01-a2lurent/eu/contenidos/articulo/c0102/eu_d0102001/0102001.html" target="_blank" rel="noopener">Eusko Jaurlaritza · Lurralde</a></li>
 <li><a href="https://www.gipuzkoa.eus/documents/4558908/17474628/VI_AQUELLOSROMANOS_Aspectos+lingu%CC%88i%CC%81sticos+de+la+romanizacio%CC%81n+del+Pai%CC%81s+Vasco.pdf/b51888b6-d074-06a7-6a1e-28e19ee7c965" target="_blank" rel="noopener">J. Gorrochategui · Romanización y lengua (PDF)</a></li>
 <li><a href="https://turismo.euskadi.eus/es/museos/museo-romano-oiasso/webtur00-content/es/" target="_blank" rel="noopener">Oiasso (Irun)</a> · <a href="https://www.bizkaia.eus/es/tema-detalle/-/edukia/dt/4543" target="_blank" rel="noopener">Forua</a> · <a href="https://turismo.euskadi.eus/es/patrimonio-cultural/conjunto-arqueologico-de-iruna-veleia/webtur00-content/es/" target="_blank" rel="noopener">Iruña-Veleia</a></li>
