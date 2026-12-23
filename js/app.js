@@ -495,6 +495,7 @@ CX.ema = () => pasList(L.ema);
 /* hitzen eraketa: zatiak eta familiak / piezas y familias */
 CX.hkp = () => `<div class="hkp">${L.hkp.map(k => `<div><p class="hkw" lang="la" dir="ltr">${k.w.map(([x,c]) => `<span class="${c}"><b>${x}</b><small>${tx(L.hkL[c])}</small></span>`).join("")}</p><p>${md(k.m)}</p></div>`).join("")}</div>`;
 CX.hkf = () => L.hkf.map((g,i) => `<details class="vall"${i ? "" : " open"}><summary><i lang="la"><bdi>${g.la}</bdi></i> «${tx(g.m)}»</summary>${utable({head:[L.hkL.w, L.hkL.p, L.hkL.m, L.hkL.t], rows:g.it.map(([w,p,m,d]) => ["**<bdi lang=\"la\">"+w+"</bdi>**", "*"+p+"*", SPLIT(m), `<bdi>${d.replace(/(es|fr|eu) /g, '<small class="hkl">$1</small> ')}</bdi>`])})}</details>`).join("");
+CX.gab = () => `<div class="gab" dir="ltr">${L.gab.map(([A,a,t,n]) => `<div><b lang="el">${A} ${a.replace(",", "/")}</b><span>${t}</span><small>${n}</small></div>`).join("")}</div>`;
 CX.hkg = () => `<div class="hkp">${L.hkg.map(k => `<div><p class="hkw" dir="ltr">${k.w.map(([x,c,t]) => `<span class="${c}"><b lang="el">${x}</b><small>${t}</small></span>`).join("")}</p><p>${md(k.m)}</p></div>`).join("")}</div>`;
 CX.hkr = () => L.hkr.map((g,i) => `<details class="vall"${i ? "" : " open"}><summary>${tx(g.t)}</summary>${utable({head:L.hkrL, rows:g.it.map(([k,t,m,d]) => [`<bdi dir="ltr"><b lang="el">${k}</b> *${t}*</bdi>`, SPLIT(m), `<bdi dir="ltr">${d.replace(/(^| · )(es|fr|eu) /g, '$1<small class="hkl">$2</small> ')}</bdi>`])})}</details>`).join("");
 /* historia: pasarteak, denbora-lerroa eta mapa eskematikoak / pasajes, línea del tiempo y mapas esquemáticos */
@@ -514,17 +515,18 @@ function hmapSvg(k, mute){
   const P = (a, b) => [((a-x0)*q*z).toFixed(1), ((y1-b)*z).toFixed(1)], D = (A, c = "") => "M" + A.map(p => P(...p).join(" ")).join("L") + c;
   const T = (s, x, y, c, r = "") => `<text class="${c}" x="${x}" y="${y}" text-anchor="middle"${r}>${s}</text>`;
   return `<svg class="hmap" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(tx(M.alt))}"><rect class="sea" width="${W}" height="${H}"/>
-    <path class="land" d="${M.land.map(a => D(a,"Z")).join("")}"/>${M.bor.map(a => `<path class="bor" d="${D(a)}"/>`).join("")}
+    <path class="land" d="${M.land.map(a => D(a,"Z")).join("")}"/>${M.eh ? `<clipPath id="ehc${k}${mute ? "m" : ""}"><path d="${M.land.map(a => D(a,"Z")).join("")}"/></clipPath><g clip-path="url(#ehc${k}${mute ? "m" : ""})"><path class="eho" d="${M.eh.map(a => D(a,"Z")).join("")}"/><path class="ehf" d="${M.eh.map(a => D(a,"Z")).join("")}"/></g>${M.ehn.map(([n,a,b]) => T(n, ...P(a,b), "ehn")).join("")}` : ""}${M.bor.map(a => `<path class="bor" d="${D(a)}"/>`).join("")}
     ${M.riv.map(([n,a]) => `<path class="riv" d="${D(a)}"/>`).join("")}${M.road ? `<path class="road" d="${D(M.road)}"/>` : ""}
     ${(M.rn || []).map(([n,a,b]) => T(tx(n), ...P(a,b), "rn")).join("")}
     ${M.tag.map(([n,a,b],i) => { const [x,y] = P(a,b), e = typeof n === "string"; return mute && !e ? `<circle class="lt0" cx="${x}" cy="${y}" r="13"/>` + T("ABCDEF"[i], x, +y+5.5, "let") : T(e ? n : tx(n), x, y, e ? "prov" : "trib"); }).join("")}
     ${M.pin.map(([,,a,b],i) => { const [x,y] = P(a,b); return `<circle class="pin" cx="${x}" cy="${y}" r="9"/>` + T(i+1, x, +y+4.3, "num"); }).join("")}</svg>`;
 }
-const HMT = {n:O("Mapa eskematikoa: kokapenak eta mugak gutxi gorabeherakoak dira.","Mapa esquemático: las posiciones y los límites son aproximados.","Carte schématique : les positions et les limites sont approximatives.","خريطة تخطيطية: المواقع والحدود تقريبية."),
+const HMT = {e:O("<b>Gaurko Euskal Herria</b> (mugak: © OpenStreetMap).","<b>Euskal Herria actual</b> (límites: © OpenStreetMap).","<b>Pays basque actuel</b> (limites : © OpenStreetMap).","<b>بلاد الباسك اليوم</b> (الحدود: OpenStreetMap ©)."),
+  n:O("Mapa eskematikoa: kokapenak eta mugak gutxi gorabeherakoak dira.","Mapa esquemático: las posiciones y los límites son aproximados.","Carte schématique : les positions et les limites sont approximatives.","خريطة تخطيطية: المواقع والحدود تقريبية."),
   r:O("Marra etena: *Asturica – Burdigala* galtzada.","Línea discontinua: la calzada *Asturica – Burdigala*.","Ligne pointillée : la voie *Asturica – Burdigala*.","الخطّ المتقطّع: طريق *Asturica – Burdigala*.")};
 CX.hmap = id => { const k = HMK[id], M = L.hmap[k];
-  return `<figure class="hfig">${hmapSvg(k)}<figcaption>${tx(HMT.n)}${M.road ? " " + md(HMT.r) : ""}</figcaption></figure><ol class="hleg">${M.pin.map(([la,now],i) => `<li><b>${i+1}</b><span><i lang="la">${la}</i><small><bdi>${now}</bdi></small></span></li>`).join("")}</ol>`; };
-const hmMute = k => `<figure class="hfig">${hmapSvg(k, 1)}</figure>`;
+  return `<figure class="hfig">${hmapSvg(k)}<figcaption>${M.eh ? `<span class="ehk"></span>${tx(HMT.e)} ` : ""}${tx(HMT.n)}${M.road ? " " + md(HMT.r) : ""}</figcaption></figure><ol class="hleg">${M.pin.map(([la,now],i) => `<li><b>${i+1}</b><span><i lang="la">${la}</i><small><bdi>${now}</bdi></small></span></li>`).join("")}</ol>`; };
+const hmMute = k => `<figure class="hfig">${hmapSvg(k, 1)}${L.hmap[k].eh ? `<figcaption><span class="ehk"></span>${tx(HMT.e)}</figcaption>` : ""}</figure>`;
 CX.hq_hs = () => hmMute("hs") + exSet("hs2");
 CX.hq_eb = () => hmMute("eb") + exSet("eb1");
 function conjOut(u){
