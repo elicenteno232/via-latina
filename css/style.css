@@ -258,8 +258,13 @@ html[lang=ar] .myth .mh h3{font-family:var(--ar)}
 i.nw{white-space:nowrap}
 
 .tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin:0 0 22px}
+.tdec{grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
 .tgrid .paradigm .ph b{font-size:19px}
 .tgrid .paradigm td{font-size:16px;padding:5px 10px}
+.tdec td.k,#paradigm td.k{white-space:normal}
+.tdec .paradigm td,.tdec .paradigm th{padding-inline:7px}
+@media(max-width:900px){.para td,.para th,#paradigm td,#paradigm th{padding-inline:6px}}
+@media(max-width:360px){.tdec .paradigm td,.tdec .paradigm th{padding-inline:4px;font-size:15px}}
 .dhead{margin:18px 0 10px;padding:6px 14px;border-radius:10px;background:var(--c);display:inline-block}
 .myth details.more{border-top:1px dashed var(--line);padding-top:6px}
 .myth details.more summary{cursor:pointer;font-weight:700;color:var(--accent);font-size:15px}
@@ -306,6 +311,9 @@ i.nw{white-space:nowrap}
 .gt td:nth-child(5),.gt tr:nth-child(2) th:nth-child(5){border-inline-start:1px solid var(--line)}
 .gt td:first-child{position:sticky;inset-inline-start:0;background:var(--bg)}
 @media(max-width:900px){.gt{font-size:14px}.gt td,.gt th{padding:5px 4px}}
+.gt2{display:none}
+@media(max-width:760px){.gt1{display:none}.gt2{display:block}.gt2 td,.gt2 th{width:22%}.gt2 td:first-child,.gt2 th:first-child{width:34%}}
+@media(max-width:430px){.gt2 td.k{white-space:normal}.gt2 .gt{font-size:13px}.gt2 td,.gt2 th{padding-inline:2px;width:auto}.gt2 td:first-child,.gt2 th:first-child{width:auto}.para:not(.gt) td,.para:not(.gt) th{padding-inline:4px}}
 
 /* itzulpen gidatua */
 .ttext{font-size:20px;line-height:1.7;margin:0;text-align:left;font-style:italic}

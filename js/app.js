@@ -288,7 +288,7 @@ function decl(){
   const ids = D.ids.map(d => `<div class="${d.c}"><span class="num"><bdi>${d.n}.</bdi></span><span class="gen" lang="la">${d.gen}</span><i lang="la">${d.ex}</i><small>${md(d.g)}</small></div>`).join("");
   const pick = D.models.map((m,j) => `<button type="button" class="${DCOL[m.d]}" data-model="${j}" aria-pressed="${S.model === j}"><i lang="la">${m.la.split(",")[0]}</i></button>`).join("");
   const notes = D.notes.map(n => `<div class="dcard ${n.c}"><h3><bdi>${n.n}.</bdi></h3><ul>${n.li.map(l => `<li>${md(l)}</li>`).join("")}</ul></div>`).join("");
-  const all = [1,2,3,4,5].map(n => `<h3 class="dhead ${DCOL[n]}">${tx({eu:`${n}. deklinabidea`, es:`${n}.ª declinación`, fr:`${n}${n === 1 ? "re" : "e"} déclinaison`, ar:`التصريف ${n}`})} · <span lang="la">${D.ids[n-1].gen}</span></h3><div class="tgrid">${D.models.filter(m => m.d === n).map(m => paradigm(m, false)).join("")}</div>`).join("");
+  const all = [1,2,3,4,5].map(n => `<h3 class="dhead ${DCOL[n]}">${tx({eu:`${n}. deklinabidea`, es:`${n}.ª declinación`, fr:`${n}${n === 1 ? "re" : "e"} déclinaison`, ar:`التصريف ${n}`})} · <span lang="la">${D.ids[n-1].gen}</span></h3><div class="tgrid tdec">${D.models.filter(m => m.d === n).map(m => paradigm(m, false)).join("")}</div>`).join("");
   return phead("c-peach", tx(D.title), md(D.lead), gnav("deklinabideak")) + `
   <section class="band"><div class="wrap">
     ${h2first(tx(D.hAll))}${md(D.pAll)}${all}
@@ -381,8 +381,10 @@ const GTS = {izenondoak:0, izenordainak:0};
 function gtable(m){
   const T = L.gt, g = tx(T.gen).split(","), parts = ["sg","pl"].filter(n => m[n]), n = m[parts[0]][0].length;
   const cs = n === 6 ? CASES : CASES.filter(c => c !== "voc");
-  return `<div class="scroll"><table class="para gt"><thead><tr><th></th>${parts.map(p => `<th colspan="3">${tx(T[p])}</th>`).join("")}</tr><tr><th></th>${parts.map(() => g.map(x => `<th>${x}</th>`).join("")).join("")}</tr></thead><tbody>${
-    cs.map((c,i) => `<tr><td class="k">${caseName(c)}</td>${parts.map(p => m[p].map(col => `<td>${cell("*"+col[i]+"*")}</td>`).join("")).join("")}</tr>`).join("")}</tbody></table></div>`;
+  const tab = ps => `<div class="scroll"><table class="para gt"><thead><tr><th></th>${ps.map(p => `<th colspan="3">${tx(T[p])}</th>`).join("")}</tr><tr><th></th>${ps.map(() => g.map(x => `<th>${x}</th>`).join("")).join("")}</tr></thead><tbody>${
+    cs.map((c,i) => `<tr><td class="k">${caseName(c)}</td>${ps.map(p => m[p].map(col => `<td>${cell("*"+col[i]+"*")}</td>`).join("")).join("")}</tr>`).join("")}</tbody></table></div>`;
+  /* leiho estuan, singularra eta plurala banatuta / en ventana estrecha, singular y plural por separado */
+  return parts.length < 2 ? tab(parts) : `<div class="gt1">${tab(parts)}</div><div class="gt2">${parts.map(p => tab([p])).join("")}</div>`;
 }
 const gtHead = m => `<div class="paradigm c-butter vhd"><div class="ph"><b><i lang="la">${m.la}</i></b><span>«${tx(m.m)}»</span></div></div>`;
 CX.gtAll = u => [...new Set(L.gt[u].map(m => m.g))].map((g,i) => `<details class="vall"${i ? "" : " open"}><summary>${tx(L.gt.G[g])}</summary>${L.gt[u].filter(m => m.g === g).map(m => gtHead(m) + gtable(m)).join("")}</details>`).join("");
