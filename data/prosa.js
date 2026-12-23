@@ -51,9 +51,9 @@ LATINA.pro = [
    "César sabe contar historias: presente histórico, frases breves, tensión. Ensalza el valor de sus soldados… y, de paso, el suyo. *Compluribus interfectis*: ablativo absoluto.",
    "César sait raconter : présent historique, phrases brèves, tension. Il exalte le courage de ses soldats… et, au passage, le sien. *Compluribus interfectis* : ablatif absolu.",
    "يُحسن قيصر رواية القصص: مضارع تاريخي وجمل قصيرة وتوتّر. يمجّد شجاعة جنوده… ومعها شجاعته. *Compluribus interfectis*: ablativus absolutus.")},
- {h:SPLIT("6. Vercingetorix errenditzen da|6. La rendición de Vercingétorix|6. La reddition de Vercingétorix|6. استسلام فرسينجيتوريكس"), v:SPLIT("Zesar, *De bello Gallico* VII, 89|César, *Guerra de las Galias* VII, 89|César, *Guerre des Gaules* VII, 89|قيصر، *De bello Gallico* VII، 89"),
+ {h:SPLIT("6. Vertzingetorix errenditzen da|6. La rendición de Vercingétorix|6. La reddition de Vercingétorix|6. استسلام فرسينجيتوريكس"), v:SPLIT("Zesar, *De bello Gallico* VII, 89|César, *Guerra de las Galias* VII, 89|César, *Guerre des Gaules* VII, 89|قيصر، *De bello Gallico* VII، 89"),
   la:["Ipse in munitione pro castris consedit:","eo duces producuntur;","Vercingetorix deditur, arma proiciuntur."],
-  tr:O("Bera gotorlekuan jarri zen, kanpalekuaren aurrean: hara eramaten dituzte buruzagiak; Vercingetorix entregatzen dute, armak lurrera botatzen dituzte.",
+  tr:O("Bera gotorlekuan jarri zen, kanpalekuaren aurrean: hara eramaten dituzte buruzagiak; Vertzingetorix entregatzen dute, armak lurrera botatzen dituzte.",
    "Él se sentó en la fortificación, delante del campamento: allí son llevados los jefes; Vercingétorix es entregado, las armas son arrojadas al suelo.",
    "Lui-même s’assit dans le retranchement, devant le camp : on y conduit les chefs ; Vercingétorix est livré, les armes sont jetées à terre.",
    "جلس هو نفسه في التحصين أمام المعسكر: يُقاد إليه الزعماء، ويُسلَّم فرسينجيتوريكس، وتُلقى الأسلحة."),
@@ -87,7 +87,7 @@ LATINA.pro = [
    "Esto es lo más saludable y provechoso del conocimiento de la historia: contemplar ejemplos de todo tipo, puestos en un monumento luminoso. De ahí puedes tomar, para ti y para tu Estado, lo que debes imitar; de ahí, lo que debes evitar, porque es vergonzoso en su comienzo y en su final.",
    "Voici ce qu’il y a de plus salutaire et de plus fécond dans la connaissance de l’histoire : contempler des exemples de toutes sortes, placés dans un monument éclatant. Tu peux y prendre, pour toi et pour ton État, ce qu’il faut imiter, et y voir ce qu’il faut éviter, parce que honteux au début comme à la fin.",
    "هذا أنفع وأخصب ما في معرفة التاريخ: أن تتأمّل نماذج من كلّ نوع موضوعة في صرح مضيء. فمنها تأخذ لنفسك ولدولتك ما ينبغي أن تقتدي به، ومنها ما ينبغي أن تتجنّبه لأنّه قبيح في بدايته ونهايته."),
-  c:O("Historia **eredu moral** gisa: iraganeko *exempla* (Lukrezia, Zinzinato, Horazio Kokles…) irakaspen dira. *Imitere* = *imiteris*, subjuntiboa.",
+  c:O("Historia **eredu moral** gisa: iraganeko *exempla* (Lukrezia, Zintzinato, Horazio Kokles…) irakaspen dira. *Imitere* = *imiteris*, subjuntiboa.",
    "La historia como **modelo moral**: los *exempla* del pasado (Lucrecia, Cincinato, Horacio Cocles…) enseñan cómo vivir. *Imitere* = *imiteris*, subjuntivo.",
    "L’histoire comme **modèle moral** : les *exempla* du passé (Lucrèce, Cincinnatus, Horatius Coclès…) apprennent à vivre. *Imitere* = *imiteris*, subjonctif.",
    "التاريخ **قدوة أخلاقية**: *exempla* الماضي (لوكريتيا، سينسيناتوس، هوراتيوس كوكليس…) تعلّمنا كيف نعيش. و*imitere* = *imiteris*، صيغة الشرط (subiunctivus).")},
@@ -230,7 +230,7 @@ LATINA.ariketak.pr1 = [
  [2,"Esaldi laburrak, arkaismoak eta erretratu zorrotzak maite ditu.|Le gustan las frases breves, los arcaísmos y los retratos afilados.|Il aime les phrases brèves, les archaïsmes et les portraits incisifs.|يحبّ الجمل القصيرة والألفاظ القديمة والصور الحادّة.","Tuzidides du eredu.|Su modelo es Tucídides.|Son modèle est Thucydide.|قدوته ثوقيديدس."],
  [1,"Haren lanak *Commentarii* deitzen dira.|Sus obras se llaman *Commentarii*.|Ses œuvres s’appellent *Commentarii*.|تُسمّى أعماله *Commentarii*.","Kanpainetako oharrak.|Notas de campaña.|Des notes de campagne.|مذكّرات حملات."],
  [0,"*Homo novus* bat zen, Arpinokoa.|Era un *homo novus* de Arpino.|C’était un *homo novus*, d’Arpinum.|كان *homo novus* من أربينوم.","Abokatu gisa egin zen ospetsu.|Se hizo famoso como abogado.|Il devint célèbre comme avocat.|اشتهر محاميًا."],
- [3,"Iraganeko bertuteak eredu gisa jartzen ditu.|Presenta como modelo las virtudes del pasado.|Il donne en modèle les vertus du passé.|يقدّم فضائل الماضي قدوةً.","*Exempla*: Lukrezia, Zinzinato…|*Exempla*: Lucrecia, Cincinato…|*Exempla* : Lucrèce, Cincinnatus…|*exempla*: لوكريتيا، سينسيناتوس…"],
+ [3,"Iraganeko bertuteak eredu gisa jartzen ditu.|Presenta como modelo las virtudes del pasado.|Il donne en modèle les vertus du passé.|يقدّم فضائل الماضي قدوةً.","*Exempla*: Lukrezia, Zintzinato…|*Exempla*: Lucrecia, Cincinato…|*Exempla* : Lucrèce, Cincinnatus…|*exempla*: لوكريتيا، سينسيناتوس…"],
  [2,"Erroma aberastasunak eta anbizioak hondatu dutela dio.|Dice que la riqueza y la ambición han echado a perder Roma.|Il dit que la richesse et l’ambition ont corrompu Rome.|يقول إنّ الثروة والطموح أفسدا روما.","*Urbem venalem*…|*Urbem venalem*…|*Urbem venalem*…|*Urbem venalem*…"],
  [1,"Ponpeioren aurkako gerra kontatu zuen, irabazlearen ikuspuntutik.|Contó la guerra contra Pompeyo desde el punto de vista del vencedor.|Il raconta la guerre contre Pompée du point de vue du vainqueur.|روى الحرب ضدّ بومبيوس من وجهة نظر المنتصر.","*De bello civili*.|*De bello civili*.|*De bello civili*.|*De bello civili*."]
 ].map(([a,s,h]) => ({s:SPLIT(s), nl:1, o:A4, a, h:SPLIT(h)}));
@@ -261,7 +261,7 @@ LATINA.ariketak.pr2 = [
  ["condita urbs conditoris nomine appellata",["Sallustius, Historiae","Caesar, De bello Gallico","Livius, Ab urbe condita"],2,"Romulo eta Erromaren sorrera.|Rómulo y la fundación de Roma.|Romulus et la fondation de Rome.|رومولوس وتأسيس روما."],
  ["Ego minus saepe do ad vos litteras, quam possum",["Cicero, Ad familiares","Cicero, De oratore","Livius, Ab urbe condita"],0,"*Litterae* = gutuna.|*Litterae* = carta.|*Litterae* = lettre.|*litterae* = رسالة."],
  ["Historia vero testis temporum, lux veritatis, vita memoriae, magistra vitae",["Livius, Ab urbe condita","Sallustius, Historiae","Cicero, De oratore"],2,"Hizlariaz ari den lan batekoa da.|Es de una obra que trata del orador.|Elle vient d’une œuvre qui parle de l’orateur.|من عمل يتحدّث عن الخطيب."],
- ["Vercingetorix deditur, arma proiciuntur",["Caesar, De bello civili","Caesar, De bello Gallico","Sallustius, Bellum Iugurthinum"],1,"Vercingetorix galiarren buruzagia zen.|Vercingétorix era el jefe de los galos.|Vercingétorix était le chef des Gaulois.|كان فرسينجيتوريكس زعيم الغال."]
+ ["Vercingetorix deditur, arma proiciuntur",["Caesar, De bello civili","Caesar, De bello Gallico","Sallustius, Bellum Iugurthinum"],1,"Vertzingetorix galiarren buruzagia zen.|Vercingétorix era el jefe de los galos.|Vercingétorix était le chef des Gaulois.|كان فرسينجيتوريكس زعيم الغال."]
 ].map(([s,o,a,h]) => ({s:"*" + s + "*", nl:1, o, a, h:SPLIT(h)}));
 
 LATINA.ariketak.pr3 = [

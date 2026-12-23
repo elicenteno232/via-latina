@@ -1,6 +1,6 @@
 /* FONETIKA · Ahoskera eta azentua, bilakaera fonetikoa, hitz herrikoiak eta kultismoak.
    Irakaslearen «EVOLUCIÓN FONÉTICA DEL LATÍN AL CASTELLANO» eta «Eutropio Selektibitatea» (B multzoa) dokumentuetan
-   eta EBAU-ko galdera-ereduan oinarritua; testuak berriak dira. «1. ahozkera eta azentoa» (beste irakasle batena) erreferentzia gisa soilik.
+   eta EBAUko galdera-ereduan oinarritua; testuak berriak dira. «1. ahozkera eta azentoa» (beste irakasle batena) erreferentzia gisa soilik.
    (O() sintaxia1.js-en eta SPLIT() sintaxia3.js-en daude.) */
 const W = s => ({es:s});   /* gaztelaniazko hitza: hizkuntza guztietan berdin */
 
@@ -251,7 +251,7 @@ LATINA.units.hitzak = {
 ins:"VERBA DVPLICIA", c:"c-mint", lv:["lvl_b1","lvl_b2"],
 short:O("Herrikoiak eta kultismoak","Patrimoniales y cultismos","Mots populaires et savants","الموروثة والعالِمة"),
 title:O("Hitz herrikoiak, kultismoak eta hitz-familiak","Palabras patrimoniales, cultismos y familias de palabras","Mots populaires, mots savants et familles de mots","الكلمات الموروثة والكلمات العالِمة وعائلات الكلمات"),
-lead:O("Latinezko hitz batek bi bide izan ditzake gaztelaniara iristeko: herriaren ahotik, mendez mende aldatuz, edo idatziz, ia aldatu gabe. Horregatik ditugu *habla* eta *fábula*, *lleno* eta *pleno*. Bikote horiek ulertzea da EBAU-ko B multzoko galderaren gakoa.",
+lead:O("Latinezko hitz batek bi bide izan ditzake gaztelaniara iristeko: herriaren ahotik, mendez mende aldatuz, edo idatziz, ia aldatu gabe. Horregatik ditugu *habla* eta *fábula*, *lleno* eta *pleno*. Bikote horiek ulertzea da EBAUko B multzoko galderaren gakoa.",
  "Una palabra latina puede llegar al castellano por dos caminos: de boca en boca, cambiando siglo tras siglo, o por escrito, casi sin cambios. Por eso tenemos *habla* y *fábula*, *lleno* y *pleno*. Entender estas parejas es la clave de la pregunta de léxico de la PAU.",
  "Un mot latin peut arriver dans nos langues par deux chemins : de bouche à oreille, en changeant siècle après siècle, ou par l’écrit, presque sans changement. C’est pourquoi le castillan a *habla* et *fábula*, et le français *chose* et *cause*.",
  "يمكن للكلمة اللاتينية أن تصل إلى القشتالية بطريقين: من فم إلى فم، فتتغيّر قرنًا بعد قرن، أو عبر الكتابة، فتبقى تقريبًا كما هي. لذلك نجد *habla* و*fábula*، و*lleno* و*pleno*."),
