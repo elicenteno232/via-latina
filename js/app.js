@@ -96,7 +96,7 @@ const SECTIONS = [
   {id:"fonetika", ins:"VOX", n:"s_fon", d:"d_fon", c:"c-peach", ok:1},
   {id:"ebau", ins:"PROBATIO", n:"s_ebau", d:"d_ebau", c:"c-sky", ok:1},
   {id:"literatura", ins:"LITTERAE", n:"s_lit", d:"d_lit", c:"c-rose", ok:1},
-  {ins:"HISTORIA", n:"s_hist", d:"d_hist"},
+  {id:"historia", ins:"HISTORIA", n:"s_hist", d:"d_hist", c:"c-mint", ok:1},
   {ins:"ARS", n:"s_arte", d:"d_arte"},
 ];
 
@@ -320,14 +320,15 @@ function decl(){
 const GRAM = ["kasuak","deklinabideak","izenondoak","izenordainak","aditza","pasiboa","agintera","infinitiboak","erlatiboak","cum","ut","quod","baldintzak","denborazkoak","kausazkoak","konparaziozkoak","partizipioak","absolutua","gerundioa","errepasoa"];
 const FON = ["ahoskera","prozesuak","bilakaera","tailerra","hitzak","euskara"];
 const LIT = ["antzerkia","miles","poesia","prosa","idazleak"];
-const groupOf = id => FON.includes(id) ? "fonetika" : LIT.includes(id) ? "literatura" : "gramatika";
-const LIST = g => ({fonetika:FON, literatura:LIT})[g] || GRAM;
+const HIST = ["hispania","euskalerroma"];
+const groupOf = id => FON.includes(id) ? "fonetika" : LIT.includes(id) ? "literatura" : HIST.includes(id) ? "historia" : "gramatika";
+const LIST = g => ({fonetika:FON, literatura:LIT, historia:HIST})[g] || GRAM;
 const GMETA = {kasuak:{ins:"CASVS", c:"c-sky", d:"d_teoria"}, deklinabideak:{ins:"DECLINATIO", c:"c-peach", d:"d_decl"}};
 const gShort = id => id === "kasuak" ? t("nav_theory") : id === "deklinabideak" ? t("nav_decl") : md(L.units[id].short);
-const gnav = id => { const G = groupOf(id); return `<nav class="gnav" aria-label="${esc(t({fonetika:"nav_fon", literatura:"nav_lit"}[G] || "nav_gram"))}"><a href="#${G}">${t("toGram")}</a>${LIST(G).map(g => `<a href="#${g}"${g === id ? ' aria-current="page"' : ""}>${gShort(g)}</a>`).join("")}</nav>`; };
+const gnav = id => { const G = groupOf(id); return `<nav class="gnav" aria-label="${esc(t({fonetika:"nav_fon", literatura:"nav_lit", historia:"nav_hist"}[G] || "nav_gram"))}"><a href="#${G}">${t("toGram")}</a>${LIST(G).map(g => `<a href="#${g}"${g === id ? ' aria-current="page"' : ""}>${gShort(g)}</a>`).join("")}</nav>`; };
 const prOf = id => { const u = prUnits().find(x => x.id === id), c = u && prCount(u); return c && c.any ? ` · <bdi>${c.k === c.n ? "✓ " : ""}${c.k}/${c.n}</bdi>` : ""; };
 function gram(grp = "gramatika"){
-  const G = {fonetika:L.fon, literatura:L.lit}[grp] || L.gram;
+  const G = {fonetika:L.fon, literatura:L.lit, historia:L.his}[grp] || L.gram;
   const cards = LIST(grp).map((g,n) => {
     const U = L.units[g], m = GMETA[g];
     const lv = U ? U.lv : ["lvl_dbh","lvl_b1"];
@@ -491,6 +492,32 @@ CX.mil = () => pasList(L.mil);
 CX.poe = () => pasList(L.poe);
 CX.pro = () => pasList(L.pro);
 CX.ema = () => pasList(L.ema);
+/* historia: pasarteak, denbora-lerroa eta mapa eskematikoak / pasajes, línea del tiempo y mapas esquemáticos */
+CX.hsp = () => pasList(L.hsp);
+CX.ebp = () => pasList(L.ebp);
+const htDate = (y, ad) => { const c = /^[IVX-]+$/.test(y), two = y.includes("-"), l = S.lang;
+  if(!c) return l === "eu" ? `K.${ad ? "o" : "a"}. ${y}` : l === "es" ? `${y} ${ad ? "d" : "a"}. C.` : l === "fr" ? `${y} ${ad ? "apr" : "av"}. J.-C.` : `<bdi>${y}</bdi> ${ad ? "م" : "ق.م."}`;
+  return l === "eu" ? `${y}. mende${two ? "ak" : "a"}` : l === "es" ? `siglo${two ? "s" : ""} ${y}` : l === "fr" ? `${y.split("-").map(x => x + (x === "I" ? "ᵉʳ" : "ᵉ")).join("-")} s.` : `${two ? "القرنان" : "القرن"} <bdi>${y}</bdi> م`; };
+CX.htl = id => `<ol class="htl">${L.htl[id].map(([y,ad,x]) => `<li${ad ? ' class="ad"' : ""}><b>${htDate(y,ad)}</b><span>${md(SPLIT(x))}</span></li>`).join("")}</ol>`;
+const HMK = {hispania:"hs", euskalerroma:"eb"};
+function hmapSvg(k, mute){
+  const M = L.hmap[k], [x0,y0,x1,y1] = M.box, W = 420, q = Math.cos((y0+y1)/2*Math.PI/180), z = W/((x1-x0)*q), H = Math.round((y1-y0)*z);
+  const P = (a, b) => [((a-x0)*q*z).toFixed(1), ((y1-b)*z).toFixed(1)], D = (A, c = "") => "M" + A.map(p => P(...p).join(" ")).join("L") + c;
+  const T = (s, x, y, c, r = "") => `<text class="${c}" x="${x}" y="${y}" text-anchor="middle"${r}>${s}</text>`;
+  return `<svg class="hmap" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(tx(M.alt))}"><rect class="sea" width="${W}" height="${H}"/>
+    <path class="land" d="${M.land.map(a => D(a,"Z")).join("")}"/>${M.bor.map(a => `<path class="bor" d="${D(a)}"/>`).join("")}
+    ${M.riv.map(([n,a]) => `<path class="riv" d="${D(a)}"/>`).join("")}${M.road ? `<path class="road" d="${D(M.road)}"/>` : ""}
+    ${(M.rn || []).map(([n,a,b]) => T(tx(n), ...P(a,b), "rn")).join("")}
+    ${M.tag.map(([n,a,b],i) => { const [x,y] = P(a,b), e = typeof n === "string"; return mute && !e ? `<circle class="lt0" cx="${x}" cy="${y}" r="13"/>` + T("ABCDEF"[i], x, +y+5.5, "let") : T(e ? n : tx(n), x, y, e ? "prov" : "trib"); }).join("")}
+    ${M.pin.map(([,,a,b],i) => { const [x,y] = P(a,b); return `<circle class="pin" cx="${x}" cy="${y}" r="9"/>` + T(i+1, x, +y+4.3, "num"); }).join("")}</svg>`;
+}
+const HMT = {n:O("Mapa eskematikoa: kokapenak eta mugak gutxi gorabeherakoak dira.","Mapa esquemático: las posiciones y los límites son aproximados.","Carte schématique : les positions et les limites sont approximatives.","خريطة تخطيطية: المواقع والحدود تقريبية."),
+  r:O("Marra etena: *Asturica – Burdigala* galtzada.","Línea discontinua: la calzada *Asturica – Burdigala*.","Ligne pointillée : la voie *Asturica – Burdigala*.","الخطّ المتقطّع: طريق *Asturica – Burdigala*.")};
+CX.hmap = id => { const k = HMK[id], M = L.hmap[k];
+  return `<figure class="hfig">${hmapSvg(k)}<figcaption>${tx(HMT.n)}${M.road ? " " + md(HMT.r) : ""}</figcaption></figure><ol class="hleg">${M.pin.map(([la,now],i) => `<li><b>${i+1}</b><span><i lang="la">${la}</i><small><bdi>${now}</bdi></small></span></li>`).join("")}</ol>`; };
+const hmMute = k => `<figure class="hfig">${hmapSvg(k, 1)}</figure>`;
+CX.hq_hs = () => hmMute("hs") + exSet("hs2");
+CX.hq_eb = () => hmMute("eb") + exSet("eb1");
 function conjOut(u){
   const C = L.conj, W = CV[u], v = C.verbs[W.v], P = pron();
   const kind = [v.n ? tx(C.cj[v.n]) : tx(C.irr), v.dep ? tx(C.dep) : ""].filter(Boolean).join(" · ");
@@ -798,6 +825,7 @@ function prCat(){
     gp("hiztegia", () => tx(L.hz.short), [{id:"hzc", href:"hiztegia", voc:1, keys:[], name:() => tx(L.pr.cards)}, {id:"hz", href:"hiztegia", keys:["hz1","hz2"], name:() => tx(L.pr.vex)}]),
     gp("fonetika", () => t("s_fon"), FON.map(un)),
     gp("literatura", () => t("s_lit"), LIT.map(un)),
+    gp("historia", () => t("s_hist"), HIST.map(un)),
     gp("mitologia", () => t("s_mito"), [{id:"m", href:"mitologia", keys:["m1"], name:() => t("s_mito")}])
   ];
 }
@@ -901,7 +929,7 @@ function prtUnit(id, key){
   if(id === "deklinabideak"){ const D = L.decl; return ["d1","d2","d3"].map(k => h(D[k+"T"], D[k+"D"]) + prtSet(k, key)).join("") + h(D.d4T, D.d4D) + prtTask(key, D.text, D.prompt, D.model); }
   if(id === "ariketak"){ const E = L.ariketak.e3; return ["e1","e2"].map(k => h(t(`p_${k}T`), t(`p_${k}D`)) + prtSet(k, key)).join("") + h(t("p_e3T"), t("p_e3D")) + prtTask(key, "", E.prompt, E.model); }
   const U = L.units[id], T = U.task;
-  return U.ex.map(e => h(e.T, e.D) + (e.x === "mx" ? prtMx(e.lv, key) : e.x === "tl" ? prtTl(key) : prtSet(e.k, key))).join("") + h(T.T) + prtTask(key, T.text, T.prompt, T.model);
+  return U.ex.map(e => h(e.T, e.D) + (e.x === "mx" ? prtMx(e.lv, key) : e.x === "tl" ? prtTl(key) : (e.x?.startsWith("hq_") && !key ? hmMute(e.x.slice(3)) : "") + prtSet(e.k, key))).join("") + h(T.T) + prtTask(key, T.text, T.prompt, T.model);
 }
 const prtMx = (lv, key) => L.mx.it.map((c,i) => c.lv !== lv ? "" : `<div class="pit"><p><b>${i+1}.</b> <i lang="la"><bdi>${esc(c.s)}</bdi></i></p>${["mx1","mx2","mx3"].map(k => `<div>${key ? `<span class="note">${md(item(k,i).s)}</span> ` : ""}${prtItem(k, i, key)}</div>`).join("")}</div>`).join("");
 const prtTl = key => { let i = 0; return L.tl.levels.map(g => `<h3>${tx(g.h)}</h3><ol class="pol">${g.it.map(() => { const w = L.tl.all[i++];
@@ -952,12 +980,12 @@ function prtClose(quiet){
 document.addEventListener("keydown", e => { if(e.key === "Escape") prtClose(); });
 window.addEventListener("hashchange", () => prtClose(1));
 
-const VIEWS = {hasiera:home, gramatika:() => gram("gramatika"), fonetika:() => gram("fonetika"), literatura:() => gram("literatura"), kasuak:theory, deklinabideak:decl, ariketak:practice, mitologia:myth, bilbo:sa, latinismoak:latin, ebau, itzulpena:itzuli, caesar:() => itzGroup("caesar"), eutropius:() => itzGroup("eutropius"), hiztegia, aurrerapena};
+const VIEWS = {hasiera:home, gramatika:() => gram("gramatika"), fonetika:() => gram("fonetika"), literatura:() => gram("literatura"), historia:() => gram("historia"), kasuak:theory, deklinabideak:decl, ariketak:practice, mitologia:myth, bilbo:sa, latinismoak:latin, ebau, itzulpena:itzuli, caesar:() => itzGroup("caesar"), eutropius:() => itzGroup("eutropius"), hiztegia, aurrerapena};
 Object.keys(L.units).forEach(k => VIEWS[k] = () => unit(k));
 function route(scroll){
   const id = VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : "hasiera";
   main.innerHTML = VIEWS[id]();
-  const navId = GRAM.includes(id) ? "gramatika" : FON.includes(id) ? "fonetika" : LIT.includes(id) ? "literatura" : L.itz.groups[id] || id === "hiztegia" ? "itzulpena" : id;
+  const navId = GRAM.includes(id) ? "gramatika" : FON.includes(id) ? "fonetika" : LIT.includes(id) ? "literatura" : HIST.includes(id) ? "historia" : L.itz.groups[id] || id === "hiztegia" ? "itzulpena" : id;
   document.querySelectorAll(".nav a").forEach(a => {
     if(a.getAttribute("href") === "#"+navId) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");
   });
