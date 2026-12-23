@@ -316,7 +316,7 @@ function decl(){
 
 /* ---------- gramatika: aurkibidea eta unitateak ---------- */
 const GRAM = ["kasuak","deklinabideak","izenondoak","izenordainak","aditza","pasiboa","agintera","infinitiboak","erlatiboak","cum","ut","quod","partizipioak","absolutua"];
-const FON = ["ahoskera","bilakaera","hitzak","euskara"];
+const FON = ["ahoskera","prozesuak","bilakaera","hitzak","euskara"];
 const LIT = ["antzerkia","miles","poesia","prosa","idazleak"];
 const groupOf = id => FON.includes(id) ? "fonetika" : LIT.includes(id) ? "literatura" : "gramatika";
 const LIST = g => ({fonetika:FON, literatura:LIT})[g] || GRAM;
@@ -405,6 +405,14 @@ const ehBank = (bank, first) => { const E = L[bank]; if(EHF.bank !== bank){ EHF.
     <input id="ehFind" type="search" placeholder="${esc(tx(E.ui.find))}" aria-label="${esc(tx(E.ui.find))}" autocomplete="off"></div><div id="ehList" aria-live="polite">${ehOut()}</div>`; };
 CX.eh = () => ehBank("eh", "ini");
 CX.gz = () => ehBank("gz", "o");
+/* prozesu fonetikoak: azalpen-txartelak eta urratsen katea */
+const pzChain = ch => `<ol class="chain" dir="ltr">${ch.map(([f,k]) => `<li><i lang="la">${esc(f)}</i><small dir="auto">${k ? md(L.proz.by[k].n) : tx(L.proz.ui.start)}</small></li>`).join("")}</ol>`;
+const pzRule = r => typeof r === "string" ? `<bdi dir="ltr">${esc(r)}</bdi>` : md(r);
+CX.proz = () => { const Z = L.proz, u = Z.ui, d = (k,p) => `<p><b>${tx(u[k])}.</b> ${md(p[k])}</p>`;
+  return Z.groups.map((g,i) => `<h3>${md(g.h)}</h3>${g.it.map((p,j) => `<details class="vall proz" id="pz-${p.k}"${i || j ? "" : " open"}><summary>${md(p.n)} <span class="rule">${pzRule(p.r)}</span></summary>
+    ${d("what",p)}${d("why",p)}<p><b>${tx(u.step)}</b></p>${pzChain(p.ch)}
+    <p><b>${tx(u.ex)}.</b> ${md(p.ex)}</p>${d("ojo",p)}${d("cmp",p)}${p.law.map(k => `<p class="use"><a href="#bilakaera" data-gzlaw="${k}">${tx(u.list)}: ${md(L.gz.law[k])}</a></p>`).join("")}</details>`).join("")}`).join(""); };
+CX.prozFull = () => L.proz.full.map(pzChain).join("");
 /* literatura: pasarteak / pasajes (latina, testuingurua, itzulpen propioa) */
 const pasList = A => `<div class="lat pas">${A.map(p => `<article class="lt eh"><h3>${md(p.h)}</h3><p class="use">${md(p.v)}</p><p class="lv" lang="la" dir="ltr">${p.la.map(esc).join("<br>")}</p><details><summary>${tx(L.lit.trT)}</summary><p>${md(p.tr)}</p></details><p>${md(p.c)}</p></article>`).join("")}</div>`;
 CX.mil = () => pasList(L.mil);
@@ -636,9 +644,10 @@ function setLang(l){
 document.querySelector(".langs").addEventListener("click", e => {
   const b = e.target.closest("button[data-l]"); if(b) setLang(b.dataset.l);
 });
-window.addEventListener("hashchange", () => route(true));
+window.addEventListener("hashchange", () => { route(true); if(EHF.go){ EHF.go = 0; document.getElementById("ehLaw")?.scrollIntoView({block:"center"}); } });
 
 main.addEventListener("click", e => {
+  const gz = e.target.closest("a[data-gzlaw]"); if(gz) Object.assign(EHF, {bank:"gz", law:gz.dataset.gzlaw, q:"", go:1});
   const b = e.target.closest("button[data-ex]");
   if(b){
     const ex = b.dataset.ex, i = +b.dataset.i, it = item(ex,i);

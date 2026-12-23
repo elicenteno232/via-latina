@@ -320,3 +320,12 @@ i.nw{white-space:nowrap}
 .tord{font-size:19px;text-align:left}
 textarea.tshort{min-height:84px}
 .tcard i[lang=la],.tcard b[lang=la]{white-space:nowrap;unicode-bidi:isolate}
+
+/* prozesu fonetikoak */
+.proz .rule{display:block;font-weight:400;font-size:15px;color:var(--soft)}
+.proz p{margin:.6em 0}
+.chain{list-style:none;display:flex;flex-wrap:wrap;gap:8px 28px;margin:10px 0 16px;padding:0 22px 0 0;text-align:left}
+.chain li{position:relative;margin:0;background:var(--stone);border:1px solid var(--line);border-radius:10px;padding:6px 12px;max-width:190px}
+.chain li:not(:last-child)::after{content:"→";position:absolute;right:-22px;top:6px}
+.chain li>i{display:block;font-weight:700}
+.chain small{display:block;font-size:13px;line-height:1.3}
