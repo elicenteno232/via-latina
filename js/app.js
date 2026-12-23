@@ -320,7 +320,7 @@ function decl(){
 const GRAM = ["kasuak","deklinabideak","izenondoak","izenordainak","aditza","pasiboa","agintera","infinitiboak","erlatiboak","cum","ut","quod","baldintzak","denborazkoak","kausazkoak","konparaziozkoak","partizipioak","absolutua","gerundioa","errepasoa"];
 const FON = ["ahoskera","prozesuak","bilakaera","tailerra","hitzak","euskara"];
 const LIT = ["antzerkia","miles","poesia","prosa","idazleak"];
-const HIST = ["hispania","euskalerroma"];
+const HIST = ["aroak","hispania","euskalerroma"];
 const groupOf = id => FON.includes(id) ? "fonetika" : LIT.includes(id) ? "literatura" : HIST.includes(id) ? "historia" : "gramatika";
 const LIST = g => ({fonetika:FON, literatura:LIT, historia:HIST})[g] || GRAM;
 const GMETA = {kasuak:{ins:"CASVS", c:"c-sky", d:"d_teoria"}, deklinabideak:{ins:"DECLINATIO", c:"c-peach", d:"d_decl"}};
@@ -495,6 +495,8 @@ CX.ema = () => pasList(L.ema);
 /* historia: pasarteak, denbora-lerroa eta mapa eskematikoak / pasajes, línea del tiempo y mapas esquemáticos */
 CX.hsp = () => pasList(L.hsp);
 CX.ebp = () => pasList(L.ebp);
+CX.arp = () => pasList(L.arp);
+CX.aro = () => `<div class="aro">${L.aro.map(a => `<div style="flex-grow:${a.y};background:${a.c}"><b>${tx(a.n)}</b><span>${tx(a.d)}</span></div>`).join("")}</div>`;
 const htDate = (y, ad) => { const c = /^[IVX-]+$/.test(y), two = y.includes("-"), l = S.lang;
   if(!c) return l === "eu" ? `K.${ad ? "o" : "a"}. ${y}` : l === "es" ? `${y} ${ad ? "d" : "a"}. C.` : l === "fr" ? `${y} ${ad ? "apr" : "av"}. J.-C.` : `<bdi>${y}</bdi> ${ad ? "م" : "ق.م."}`;
   return l === "eu" ? `${y}. mende${two ? "ak" : "a"}` : l === "es" ? `siglo${two ? "s" : ""} ${y}` : l === "fr" ? `${y.split("-").map(x => x + (x === "I" ? "ᵉʳ" : "ᵉ")).join("-")} s.` : `${two ? "القرنان" : "القرن"} <bdi>${y}</bdi> م`; };

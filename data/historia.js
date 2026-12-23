@@ -3,10 +3,10 @@
    Herrien euskarazko izenak: Euskaltzaindiaren 174. araua. (O() sintaxia1.js-en eta SPLIT() sintaxia3.js-en daude.) */
 LATINA.his = {
 title:O("Historia eta gizartea","Historia y sociedad","Histoire et société","التاريخ والمجتمع"),
-lead:O("Nola iritsi zen latina guregana? Hemen hasten da istorioa: Erroma Hispanian eta euskal lurraldeetan.",
- "¿Cómo llegó el latín hasta aquí? La historia empieza en esta sección: Roma en Hispania y en las tierras vascas.",
- "Comment le latin est-il arrivé jusqu’ici ? L’histoire commence dans cette rubrique : Rome en Hispanie et dans les terres basques.",
- "كيف وصلت اللاتينية إلى هنا؟ تبدأ الحكاية في هذا القسم: روما في هسبانيا وفي أراضي الباسك."),
+lead:O("Nola bihurtu zen herrixka bat inperio? Eta nola iritsi zen latina guregana? Erromaren aroak, Hispania eta euskal lurraldeak.",
+ "¿Cómo se convirtió una aldea en un imperio? ¿Y cómo llegó el latín hasta aquí? Las etapas de Roma, Hispania y las tierras vascas.",
+ "Comment un village est-il devenu un empire ? Et comment le latin est-il arrivé jusqu’ici ? Les époques de Rome, l’Hispanie et les terres basques.",
+ "كيف صارت قرية إمبراطورية؟ وكيف وصلت اللاتينية إلى هنا؟ عصور روما وهسبانيا وأراضي الباسك."),
 unitsH:O("Unitateak","Unidades","Unités","الوحدات"),
 howH:O("Iturriak","Fuentes","Sources","المصادر"),
 how:O("<p>Historia lantzeko, bi galdera: **nola dakigu hori?** eta **ziurra ala eztabaidatua da?** Unitate hauek iturri hauetan oinarritzen dira:</p>",
@@ -15,11 +15,11 @@ how:O("<p>Historia lantzeko, bi galdera: **nola dakigu hori?** eta **ziurra ala 
  "<p>لدراسة التاريخ سؤالان: **كيف نعرف ذلك؟** و**هل هو مؤكَّد أم موضع نقاش؟** تعتمد هذه الوحدات على المصادر الآتية:</p>")
 };
 { const src = `<ul>
-<li><a href="https://www.thelatinlibrary.com/" target="_blank" rel="noopener">The Latin Library</a>: Livius, Plinius, Caesar, Eutropius</li>
+<li><a href="https://www.thelatinlibrary.com/" target="_blank" rel="noopener">The Latin Library</a>: Livius, Plinius, Caesar, Eutropius, Tacitus, Iordanes · <a href="https://la.wikisource.org/wiki/Res_Gestae_Divi_Augusti" target="_blank" rel="noopener">Vicifons</a>: Augustus, <i>Res gestae</i></li>
 <li><a href="https://www.euskadi.eus/web01-a2lurent/eu/contenidos/articulo/c0102/eu_d0102001/0102001.html" target="_blank" rel="noopener">Eusko Jaurlaritza · Lurralde</a></li>
 <li><a href="https://www.gipuzkoa.eus/documents/4558908/17474628/VI_AQUELLOSROMANOS_Aspectos+lingu%CC%88i%CC%81sticos+de+la+romanizacio%CC%81n+del+Pai%CC%81s+Vasco.pdf/b51888b6-d074-06a7-6a1e-28e19ee7c965" target="_blank" rel="noopener">J. Gorrochategui · Romanización y lengua (PDF)</a></li>
 <li><a href="https://turismo.euskadi.eus/es/museos/museo-romano-oiasso/webtur00-content/es/" target="_blank" rel="noopener">Oiasso (Irun)</a> · <a href="https://www.bizkaia.eus/es/tema-detalle/-/edukia/dt/4543" target="_blank" rel="noopener">Forua</a> · <a href="https://turismo.euskadi.eus/es/patrimonio-cultural/conjunto-arqueologico-de-iruna-veleia/webtur00-content/es/" target="_blank" rel="noopener">Iruña-Veleia</a></li>
-<li><a href="https://www.euskaltzaindia.eus/dok/arauak/Araua_0174.pdf" target="_blank" rel="noopener">Euskaltzaindia · 174. araua (PDF)</a></li></ul>`;
+<li><a href="https://www.euskaltzaindia.eus/dok/arauak/Araua_0174.pdf" target="_blank" rel="noopener">Euskaltzaindia · 174. araua (PDF)</a> · <a href="https://www.euskaltzaindia.eus/dok/arauak/Araua_0076.pdf" target="_blank" rel="noopener">76. araua (PDF)</a></li></ul>`;
   for(const l in LATINA.his.how) LATINA.his.how[l] += src; }
 
 /* mapak: [lon, lat]. Eskematikoak dira. */

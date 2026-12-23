@@ -450,3 +450,8 @@ body.prn>*:not(#prn){display:none!important}
 .htl li:first-child::after{top:18px} .htl li:last-child::after{bottom:auto;height:18px}
 @media(max-width:560px){.htl li{grid-template-columns:1fr;padding-inline-start:30px;gap:0}.htl li>b{text-align:start}.htl li::before{inset-inline-start:0}.htl li::after{inset-inline-start:7px}}
 #prn .hmap{max-width:430px} #prn .hfig{break-inside:avoid}
+.aro{display:flex;gap:3px;margin:16px 0;max-width:760px}
+.aro div{flex-basis:0;min-width:86px;padding:12px 10px;border-radius:8px;line-height:1.25}
+.aro div:first-child{border-start-start-radius:16px;border-end-start-radius:16px} .aro div:last-child{border-start-end-radius:16px;border-end-end-radius:16px}
+.aro b{display:block;font-size:17px} .aro span{font-size:14px;color:var(--soft)}
+@media(max-width:560px){.aro div{padding:10px 7px}.aro b{font-size:15px}.aro span{font-size:13px}}
