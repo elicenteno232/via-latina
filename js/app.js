@@ -320,7 +320,7 @@ function decl(){
 const GRAM = ["kasuak","deklinabideak","izenondoak","izenordainak","aditza","pasiboa","agintera","infinitiboak","erlatiboak","cum","ut","quod","baldintzak","denborazkoak","kausazkoak","konparaziozkoak","partizipioak","absolutua","gerundioa","eraketa","grekoa","errepasoa"];
 const FON = ["ahoskera","prozesuak","bilakaera","tailerra","hitzak","euskara"];
 const LIT = ["antzerkia","miles","poesia","prosa","idazleak"];
-const HIST = ["aroak","exempla","gizartea","foroa","bizimodua","ikuskizunak","hispania","euskalerroma"];
+const HIST = ["aroak","exempla","gizartea","foroa","armada","bizimodua","ikuskizunak","hispania","euskalerroma"];
 const groupOf = id => FON.includes(id) ? "fonetika" : LIT.includes(id) ? "literatura" : HIST.includes(id) ? "historia" : "gramatika";
 const LIST = g => ({fonetika:FON, literatura:LIT, historia:HIST})[g] || GRAM;
 const GMETA = {kasuak:{ins:"CASVS", c:"c-sky", d:"d_teoria"}, deklinabideak:{ins:"DECLINATIO", c:"c-peach", d:"d_decl"}};
@@ -555,6 +555,14 @@ function foFig(cap){
   return planFig(L.fop, "0 8 440 222", `<path class="hill" d="M0 8H30Q52 60 40 120T34 230H0Z"/><text class="sl" transform="translate(20 119) rotate(-90)" text-anchor="middle">CAPITOLIUM</text><text class="sl" x="350" y="226" text-anchor="middle">PALATIUM</text>
     ${r(108,98,178,64,"at")}<path class="cl" d="M406 134L352 152L286 155H108L62 148L42 138"/>${r(108,22,36,36)}<circle class="rm at" cx="126" cy="77" r="15"/>${r(84,110,18,38,"wa2")}${r(74,81,28,22,"gd")}${r(48,164,36,32)}${r(158,46,114,40)}${r(106,170,118,44)}${r(238,170,38,44)}${r(290,104,26,36)}<circle class="rm wa2" cx="306" cy="180" r="16"/>${r(330,166,62,30,"gd")}${r(402,118,24,32,"gd")}`, cap);
 }
+function lgFig(cap){
+  const r = (x,y,w,h,c = "") => `<rect class="rm ${c}" x="${x}" y="${y}" width="${w}" height="${h}"/>`;
+  const b = [46,64,82,100,238,256,274].map(y => [76,246].map(x => `<rect class="rm gd" style="stroke-width:1.5" x="${x}" y="${y}" width="118" height="11"/>`).join("")).join("");
+  return planFig(L.lgp, "28 4 384 322", `<rect class="rm gd" x="36" y="12" width="368" height="306" rx="30"/><rect class="rm" x="60" y="36" width="320" height="258" rx="16"/><rect class="at" x="62" y="129" width="316" height="22"/><rect class="at" x="209" y="38" width="22" height="92"/><rect class="at" x="209" y="222" width="22" height="70"/>${b}${r(180,160,80,60,"wa2")}${r(272,160,56,60)}${r(112,160,56,60)}${r(203,10,34,28,"at")}${r(203,292,34,28,"at")}${r(34,123,28,34,"at")}${r(378,123,28,34,"at")}`, cap);
+}
+CX.lgp = () => lgFig(1) + planLeg(L.lgp);
+CX.lgt = () => pasList(L.lgt);
+CX.hq_lg = () => hmMute("lg") + exSet("lg1");
 CX.fop = () => foFig(1) + planLeg(L.fop);
 CX.lip = () => pasList(L.lip);
 CX.fot = () => pasList(L.fot);
@@ -564,7 +572,7 @@ CX.crp = () => ciFig(1) + planLeg(L.crp);
 CX.ikp = () => pasList(L.ikp);
 CX.hq_th = () => hmMute("th") + exSet("ik1");
 CX.hq_ci = () => hmMute("ci") + exSet("ik2");
-const hmMute = k => k === "fo" ? foFig() : k === "th" ? thFig() : k === "ci" ? ciFig() : k === "dm" ? `<figure class="hfig">${domSvg(1)}</figure>` : `<figure class="hfig">${hmapSvg(k, 1)}${L.hmap[k].eh ? `<figcaption><span class="ehk"></span>${tx(HMT.e)}</figcaption>` : ""}</figure>`;
+const hmMute = k => k === "lg" ? lgFig() : k === "fo" ? foFig() : k === "th" ? thFig() : k === "ci" ? ciFig() : k === "dm" ? `<figure class="hfig">${domSvg(1)}</figure>` : `<figure class="hfig">${hmapSvg(k, 1)}${L.hmap[k].eh ? `<figcaption><span class="ehk"></span>${tx(HMT.e)}</figcaption>` : ""}</figure>`;
 CX.hq_hs = () => hmMute("hs") + exSet("hs2");
 CX.hq_dm = () => hmMute("dm") + exSet("vi1");
 CX.hq_eb = () => hmMute("eb") + exSet("eb1");
