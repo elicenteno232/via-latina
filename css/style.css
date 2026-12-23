@@ -477,3 +477,6 @@ body.prn>*:not(#prn){display:none!important}
 /* domus: oinplanoa */
 .hmap.dom{max-width:460px;background:var(--bg)} .dom .rm{fill:var(--bg);stroke:var(--ink);stroke-width:3} .dom .at{fill:var(--butter)} .dom .gd{fill:var(--stone)} .dom .g2{fill:#cfe8c9;stroke:none} .dom .wa{fill:var(--sky);stroke:#7fb2d6;stroke-width:2}
 .dom .co{fill:var(--ink)} .dom .st{fill:var(--stone)} .dom .dr{stroke:var(--gold);stroke-width:4;fill:none} .hmap .rl{font:italic 600 13px/1 var(--sans,system-ui)} .hmap .sl{font:700 12px/1 var(--sans,system-ui);letter-spacing:3px;fill:var(--soft);stroke:none}
+/* theatrum, circus */
+.dom .wa2{fill:var(--sky)} .dom .sr{stroke:var(--soft);stroke-width:1.5;fill:none} .dom .cw{fill:var(--bg)} .dom .cl{stroke:var(--accent);stroke-width:4;stroke-dasharray:5 3;fill:none} .dom .ar{stroke:var(--ink);stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ick{display:block;min-width:60px} .ick .a{fill:var(--stone);stroke:var(--ink);stroke-width:2} .ick .b{fill:var(--butter);stroke:var(--ink);stroke-width:2} .ick .d{fill:var(--ink)}

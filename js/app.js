@@ -320,7 +320,7 @@ function decl(){
 const GRAM = ["kasuak","deklinabideak","izenondoak","izenordainak","aditza","pasiboa","agintera","infinitiboak","erlatiboak","cum","ut","quod","baldintzak","denborazkoak","kausazkoak","konparaziozkoak","partizipioak","absolutua","gerundioa","eraketa","grekoa","errepasoa"];
 const FON = ["ahoskera","prozesuak","bilakaera","tailerra","hitzak","euskara"];
 const LIT = ["antzerkia","miles","poesia","prosa","idazleak"];
-const HIST = ["aroak","gizartea","bizimodua","hispania","euskalerroma"];
+const HIST = ["aroak","gizartea","bizimodua","ikuskizunak","hispania","euskalerroma"];
 const groupOf = id => FON.includes(id) ? "fonetika" : LIT.includes(id) ? "literatura" : HIST.includes(id) ? "historia" : "gramatika";
 const LIST = g => ({fonetika:FON, literatura:LIT, historia:HIST})[g] || GRAM;
 const GMETA = {kasuak:{ins:"CASVS", c:"c-sky", d:"d_teoria"}, deklinabideak:{ins:"DECLINATIO", c:"c-peach", d:"d_decl"}};
@@ -538,7 +538,24 @@ function domSvg(mute){
 }
 CX.dom = () => `<figure class="hfig">${domSvg()}<figcaption>${tx(L.dom.cap)}</figcaption></figure><ol class="hleg">${L.dom.r.map(([n,,,m],i) => `<li><b>${i+1}</b><span><i lang="la">${n}</i><small>${tx(SPLIT(m))}</small></span></li>`).join("")}</ol>`;
 CX.vip = () => pasList(L.vip);
-const hmMute = k => k === "dm" ? `<figure class="hfig">${domSvg(1)}</figure>` : `<figure class="hfig">${hmapSvg(k, 1)}${L.hmap[k].eh ? `<figcaption><span class="ehk"></span>${tx(HMT.e)}</figcaption>` : ""}</figure>`;
+/* theatrum eta circus: oinplanoak / planos */
+const planPins = D => D.r.map(([,x,y],i) => `<circle class="pin" cx="${x}" cy="${y}" r="10"/><text class="num" x="${x}" y="${y+4.3}" text-anchor="middle">${i+1}</text>`).join("");
+const planLeg = D => `<ol class="hleg">${D.r.map(([n,,,m],i) => `<li><b>${i+1}</b><span><i lang="la">${n}</i><small>${tx(SPLIT(m))}</small></span></li>`).join("")}</ol>`;
+const planFig = (D,vb,body,cap) => `<figure class="hfig"><svg class="hmap dom" viewBox="${vb}" role="img" aria-label="${esc(tx(D.alt))}">${body}${planPins(D)}</svg>${cap ? `<figcaption>${md(D.cap)}</figcaption>` : ""}</figure>`;
+function thFig(cap){
+  const hc = (r,c) => `<path class="rm ${c}" d="M${230-r} 250A${r} ${r} 0 0 1 ${230+r} 250Z"/>`;
+  const st = [18,45,72,108,135,162].map(a => { const c = Math.cos(a*Math.PI/180), s = Math.sin(a*Math.PI/180); return `M${(230+58*c).toFixed(1)} ${(250-58*s).toFixed(1)}L${(230+200*c).toFixed(1)} ${(250-200*s).toFixed(1)}`; }).join("");
+  return planFig(L.thp, "15 35 430 325", `${hc(200,"gd")}${hc(150,"gd")}${hc(105,"gd")}<path class="sr" d="${st}"/>${hc(58,"at")}<rect class="rm" x="60" y="250" width="50" height="95"/><rect class="rm" x="350" y="250" width="50" height="95"/><rect class="rm wa2" x="110" y="250" width="240" height="35"/><rect class="rm" x="110" y="303" width="240" height="42"/><rect class="co" x="110" y="285" width="240" height="18"/>${[125,150,175,200,260,285,310,335].map(x => `<circle class="cw" cx="${x}" cy="289" r="4"/>`).join("")}`, cap);
+}
+function ciFig(cap){
+  return planFig(L.crp, "15 0 405 180", `<path class="rm gd" d="M45 10H330A80 80 0 0 1 330 170H45Z"/><path class="rm at" d="M45 34H330A56 56 0 0 1 330 146H45Z"/><rect class="rm" x="27" y="34" width="18" height="112"/><path class="sr" d="M27 48H45M27 62H45M27 76H45M27 104H45M27 118H45M27 132H45"/><rect class="rm wa2" x="120" y="83" width="180" height="14" rx="6"/><circle class="co" cx="111" cy="90" r="5"/><circle class="co" cx="309" cy="90" r="5"/><rect class="rm" x="386" y="76" width="24" height="28"/><path class="cl" d="M250 98V145"/><path class="ar" d="M95 122H150M143 116L151 122L143 128M300 58H245M252 52L244 58L252 64"/>`, cap);
+}
+CX.thp = () => thFig(1) + planLeg(L.thp);
+CX.crp = () => ciFig(1) + planLeg(L.crp);
+CX.ikp = () => pasList(L.ikp);
+CX.hq_th = () => hmMute("th") + exSet("ik1");
+CX.hq_ci = () => hmMute("ci") + exSet("ik2");
+const hmMute = k => k === "th" ? thFig() : k === "ci" ? ciFig() : k === "dm" ? `<figure class="hfig">${domSvg(1)}</figure>` : `<figure class="hfig">${hmapSvg(k, 1)}${L.hmap[k].eh ? `<figcaption><span class="ehk"></span>${tx(HMT.e)}</figcaption>` : ""}</figure>`;
 CX.hq_hs = () => hmMute("hs") + exSet("hs2");
 CX.hq_dm = () => hmMute("dm") + exSet("vi1");
 CX.hq_eb = () => hmMute("eb") + exSet("eb1");
