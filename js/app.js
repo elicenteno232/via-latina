@@ -125,7 +125,7 @@ const checklist = (pre, items) => `<ul class="check">${items.map((c,i) => ck(pre
 function theory(){
   const K = L.kasuak;
   const rows = K.cases.map(c => `<tr><td class="k">${caseName(c.k)}</td><td>${md(c.f)}</td><td><i lang="la">${c.ex}</i></td><td>${md(c.tr)}</td></tr>`).join("");
-  return phead("c-sky", tx(K.title), md(K.lead), gnav("kasuak")) + `
+  return phead("c-sky", tx(K.title), md(K.lead), gnav("kasuak") + prtBar(["t"])) + `
   <section class="band"><div class="wrap doc">
     ${h2first(tx(K.h1))}${md(K.p1)}
     <h2>${tx(K.h2)}</h2>${md(K.p2)}
@@ -263,7 +263,7 @@ function anSet(){
 }
 function practice(){
   const A = L.ariketak, E3 = A.e3;
-  return phead("c-mint", t("p_title"), t("p_lead")) + `
+  return phead("c-mint", t("p_title"), t("p_lead"), prtBar(["e","k","a","ak"])) + `
   <section class="band"><div class="wrap doc">
     ${h2first(t("p_e1T"))}<p>${t("p_e1D")}</p>${exSet("e1")}
     <h2>${t("p_e2T")}</h2><p>${t("p_e2D")}</p>${exSet("e2")}
@@ -289,7 +289,7 @@ function decl(){
   const pick = D.models.map((m,j) => `<button type="button" class="${DCOL[m.d]}" data-model="${j}" aria-pressed="${S.model === j}"><i lang="la">${m.la.split(",")[0]}</i></button>`).join("");
   const notes = D.notes.map(n => `<div class="dcard ${n.c}"><h3><bdi>${n.n}.</bdi></h3><ul>${n.li.map(l => `<li>${md(l)}</li>`).join("")}</ul></div>`).join("");
   const all = [1,2,3,4,5].map(n => `<h3 class="dhead ${DCOL[n]}">${tx({eu:`${n}. deklinabidea`, es:`${n}.ª declinación`, fr:`${n}${n === 1 ? "re" : "e"} déclinaison`, ar:`التصريف ${n}`})} · <span lang="la">${D.ids[n-1].gen}</span></h3><div class="tgrid tdec">${D.models.filter(m => m.d === n).map(m => paradigm(m, false)).join("")}</div>`).join("");
-  return phead("c-peach", tx(D.title), md(D.lead), gnav("deklinabideak")) + `
+  return phead("c-peach", tx(D.title), md(D.lead), gnav("deklinabideak") + prtBar(["t","e","k"])) + `
   <section class="band"><div class="wrap">
     ${h2first(tx(D.hAll))}${md(D.pAll)}${all}
   </div></section>
@@ -342,8 +342,13 @@ function cell(x){
   return md(x).replace(/\|([^<\s|]+)/g, '<span class="end">$1</span>');
 }
 function utable(T){
-  const para = !tx(T.head[0]);
-  return `<div class="scroll"><table class="${para ? "para" : "stack"}"><thead><tr>${T.head.map(h => `<th>${cell(h)}</th>`).join("")}</tr></thead><tbody>${T.rows.map(r => `<tr>${r.map((c,j) => `<td${j || !para ? "" : ' class="k"'}>${cell(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  const para = !tx(T.head[0]), n = T.head.length - 1;
+  const one = cs => `<div class="scroll"><table class="${para ? "para" : "stack"}"><thead><tr>${cs.map(j => `<th>${cell(T.head[j])}</th>`).join("")}</tr></thead><tbody>${T.rows.map(r => `<tr>${cs.map(j => `<td${j || !para ? "" : ' class="k"'}>${cell(r[j])}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  const all = [...T.head.keys()];
+  if(!para || n < 4) return one(all);
+  /* leiho estuan, taula zabala bitan / en ventana estrecha, la tabla ancha en dos */
+  const h = Math.ceil(n/2);
+  return `<div class="gt1">${one(all)}</div><div class="ut2">${one([0, ...all.slice(1, h+1)])}${one([0, ...all.slice(h+1)])}</div>`;
 }
 /* ---------- aditza: taulak eta jokatzailea / tablas y conjugador ---------- */
 const CV = {aditza:{voice:"act", v:0, m:"ind"}, pasiboa:{voice:"pas", v:0, m:"ind"}};
@@ -506,7 +511,7 @@ function unit(id){
   const exs = U.ex.map((e,j) => `<h3${j ? ' style="margin-top:28px"' : ""}>${md(e.T)}</h3><p>${md(e.D)}</p>${e.x ? CX[e.x](e.lv) : exSet(e.k)}`).join("");
   const prev = GL[i-1], next = GL[i+1];
   const keys = U.ex.map(e => e.k).concat(T.k, U.rk || []).join(",");
-  return phead(U.c, md(U.title), md(U.lead), gnav(id), U.lv) + `
+  return phead(U.c, md(U.title), md(U.lead), gnav(id) + prtBar(["t","e","k"]), U.lv) + `
   <section class="band"><div class="wrap doc">${parts}
     <div class="box bridge">${md(U.bridge)}</div>
     <h2>${t("u_self")}</h2>${checklist("u"+id, U.self)}
@@ -655,7 +660,7 @@ function itzText(T){
   }).join("");
   const xk = T.id + "x";
   return `<section class="band stone"><div class="wrap doc">
-    ${tags(T.lv)}<h2 id="itzT" style="margin-top:0;border:0;padding:0">${tx(T.title)}</h2><p class="note"${typeof T.src === "string" ? ' dir="ltr" lang="la"' : ""}>${tx(T.src)}</p>${md(T.ctx)}
+    ${tags(T.lv)}<h2 id="itzT" style="margin-top:0;border:0;padding:0">${tx(T.title)}</h2><p class="note"${typeof T.src === "string" ? ' dir="ltr" lang="la"' : ""}>${tx(T.src)}</p>${prtBar(["e","k"], T.id)}${md(T.ctx)}
     <div class="box q"><p class="ttext" lang="la" dir="ltr">${T.s.map(P => P.w.map(w => esc(w.f)).join(" ")).join(" ")}</p></div>
   </div></section>
   <section class="band"><div class="wrap doc">
@@ -870,6 +875,83 @@ function prTry(id){
   PRGO = bad[0] || ""; location.hash = u.href;
 }
 
+/* ---------- inprimatzeko orriak / fichas para imprimir ---------- */
+const PRT = (S => ({
+  b:S("Inprimatu¦Imprimir¦Imprimer¦طباعة"), t:S("Azalpena¦Explicación¦Explication¦الشرح"), e:S("Ariketak¦Ejercicios¦Exercices¦التمارين"), k:S("Erantzunak¦Soluciones¦Corrigé¦الإجابات"),
+  a:S("Esaldiak aztertzeko¦Oraciones para analizar¦Phrases à analyser¦جمل للتحليل"), ak:S("Esaldien analisia: erantzunak¦Análisis de las oraciones: soluciones¦Analyse des phrases : corrigé¦تحليل الجمل: الإجابات"),
+  n:S("Izena¦Nombre¦Nom¦الاسم"), d:S("Data¦Fecha¦Date¦التاريخ"), x:S("Itxi¦Cerrar¦Fermer¦إغلاق"), w:S("Hiztegia¦Vocabulario¦Vocabulaire¦المفردات"), o:S("Hitza¦Palabra¦Mot¦الكلمة")
+}))(s => { const p = s.split("¦"); return {eu:p[0], es:p[1], fr:p[2], ar:p[3]}; });
+const prtBar = (ks, id = "") => `<div class="prb" role="group" aria-label="${esc(tx(PRT.b))}"><span>${tx(PRT.b)}:</span>${ks.map(k => `<button type="button" data-prt="${k}:${id}">${tx(PRT[k])}</button>`).join("")}</div>`;
+const prtLines = n => `<div class="pln">${"<i></i>".repeat(n)}</div>`;
+const prtTask = (k, text, prompt, model) => (text && !k ? `<p class="big" lang="la" dir="ltr"><i>${text}</i></p>` : "") + (k ? md(model) : md(prompt) + prtLines(5));
+/* ariketa bat: orrian aukerak laukitxoekin; erantzunetan, zuzena bakarrik */
+function prtItem(ex, i, key){
+  const it = item(ex,i), lab = optLabel(ex, it, it.a);
+  if(key) return `<b>${lab}</b>${it.tr && it.tr !== it.o?.[it.a] ? ` — ${md(it.tr)}` : ""}`;
+  const h = it.nl ? md(it.s) : (() => { let s = esc(it.s);
+    if(s.includes("___")) s = s.replace("___", "__________");
+    else if(it.w) s = s.replace(new RegExp("(^|[^\\p{L}])(" + esc(it.w).replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")(?!\\p{L})", "iu"), "$1<u>$2</u>");
+    return `<bdi lang="la">${ex === "e1" || ex === "e2" ? s : `<i>${s}</i>`}</bdi>`; })();
+  const o = ex === "e1" ? ' <span class="pbl"></span>' : `<div class="po">${it.o.map((_,j) => `<span>☐ ${optLabel(ex, it, j)}</span>`).join("")}</div>`;
+  return `${h}${it.cue ? ` <span class="note">${md(it.cue)}</span>` : ""}${o}`;
+}
+const prtSet = (ex, key, is) => `<ol class="pol">${(is || [...L.ariketak[ex].keys()]).map(i => `<li>${prtItem(ex, i, key)}</li>`).join("")}</ol>`;
+function prtUnit(id, key){
+  const h = (T, D) => `<h2>${md(T)}</h2>${key || !D ? "" : `<p>${md(D)}</p>`}`;
+  if(id === "deklinabideak"){ const D = L.decl; return ["d1","d2","d3"].map(k => h(D[k+"T"], D[k+"D"]) + prtSet(k, key)).join("") + h(D.d4T, D.d4D) + prtTask(key, D.text, D.prompt, D.model); }
+  if(id === "ariketak"){ const E = L.ariketak.e3; return ["e1","e2"].map(k => h(t(`p_${k}T`), t(`p_${k}D`)) + prtSet(k, key)).join("") + h(t("p_e3T"), t("p_e3D")) + prtTask(key, "", E.prompt, E.model); }
+  const U = L.units[id], T = U.task;
+  return U.ex.map(e => h(e.T, e.D) + (e.x === "mx" ? prtMx(e.lv, key) : e.x === "tl" ? prtTl(key) : prtSet(e.k, key))).join("") + h(T.T) + prtTask(key, T.text, T.prompt, T.model);
+}
+const prtMx = (lv, key) => L.mx.it.map((c,i) => c.lv !== lv ? "" : `<div class="pit"><p><b>${i+1}.</b> <i lang="la"><bdi>${esc(c.s)}</bdi></i></p>${["mx1","mx2","mx3"].map(k => `<div>${key ? `<span class="note">${md(item(k,i).s)}</span> ` : ""}${prtItem(k, i, key)}</div>`).join("")}</div>`).join("");
+const prtTl = key => { let i = 0; return L.tl.levels.map(g => `<h3>${tx(g.h)}</h3><ol class="pol">${g.it.map(() => { const w = L.tl.all[i++];
+  return `<li><bdi dir="ltr"><i lang="la">${w.la}</i> → ${key ? w.st.map(x => pzForm(x[0])).join(" → ") : w.st.map(() => '<span class="pbl s"></span>').join(" → ")}</bdi> «${tx(w.m)}»</li>`; }).join("")}</ol>`).join(""); };
+function prtText(T, key){
+  const I = L.itz, Q = L.ariketak[T.id], sn = p => S.lang === "eu" ? `${p+1}. ${tx(I.sent)}` : `${tx(I.sent)} ${p+1}`, seen = new Set();
+  const la = P => P.w.map(w => esc(w.f)).join(" ");
+  const voc = T.s.flatMap(P => P.w).filter(w => !seen.has(w.lem) && seen.add(w.lem)).map(w => `<span><i lang="la"><bdi>${esc(w.lem)}</bdi></i>: ${md(w.m)}</span>`).join("; ");
+  return (key ? "" : `${md(T.ctx)}<div class="box"><p class="ttext" lang="la" dir="ltr">${T.s.map(la).join(" ")}</p></div>`) + T.s.map((P,p) => { const is = [...Q.keys()].filter(i => Q[i].p === p);
+    return `<div class="pit"><h3>${sn(p)}</h3><p lang="la" dir="ltr"><i>${la(P)}</i></p>${prtSet(T.id, key, is)}${key ? `<p><b>${tx(I.lit)}:</b> ${tx(P.lit)}</p><p><b>${tx(I.free)}:</b> ${tx(P.free)}</p>${md(P.n)}` : `<p><b>${tx(I.yours)}</b></p>${prtLines(2)}`}</div>`; }).join("") +
+    `<h2>${tx(I.hE)}</h2>${key ? md(T.exam.sol) : md(T.exam.p) + prtLines(6) + `<h3>${tx(PRT.w)}</h3><p class="pvo">${voc}</p>`}`;
+}
+/* analisia: hitz bakoitzeko lauki hutsak; ez dagozkionak, grisez */
+function prtAn(key){
+  const A = L.anL, ks = ["form","num","gen","pers","tense","mood","voice","fn"];
+  return [0,1,2].map(lv => `<h2>${tx(A.lvl[lv])}</h2>` + L.analisia.map((it,i) => { if(it.lv !== lv) return "";
+    let s = it.w.map(w => esc(w.f)).join(" "); if(!/[.!?]$/.test(s)) s += ".";
+    const top = `<p><b>${i+1}.</b> <i lang="la"><bdi>${s}</bdi></i></p>`;
+    if(key) return `<div class="pit">${top}<ul>${it.w.map(w => `<li><b lang="la">${esc(aClean(w.f))}</b>: ${anDesc(w)} — <b>${tx(A.func[w.fn])}</b></li>`).join("")}${it.sub.map(x => `<li><i lang="la">${esc(x.f)}</i>: ${tx(A.sub[x.type])} — <b>${tx(A.sfn[x.fn])}</b></li>`).join("")}</ul>${md(it.n)}<p><b>${t("an_tr")}:</b> «${md(it.tr)}»</p></div>`;
+    return `<div class="pit">${top}<table class="pan"><thead><tr><th>${tx(PRT.o)}</th>${ks.map(k => `<th>${t("an_"+k)}</th>`).join("")}</tr></thead><tbody>${it.w.map(w => `<tr><td lang="la">${esc(aClean(w.f))}</td>${ks.map(k => `<td${aKeys(w).includes(k) ? "" : ' class="na"'}></td>`).join("")}</tr>`).join("")}</tbody></table>${it.sub.length ? `<table class="pan"><thead><tr><th>${t("an_clause")}</th><th>${t("an_stype")}</th><th>${t("an_sfn")}</th></tr></thead><tbody>${"<tr><td></td><td></td><td></td></tr>".repeat(it.sub.length)}</tbody></table>` : ""}<p><b>${t("an_tr")}:</b></p>${prtLines(1)}</div>`; }).join("")).join("");
+}
+function prtTheory(id){
+  const d = document.createElement("div");
+  [...main.querySelectorAll("section.band")].slice(0, id === "deklinabideak" ? 2 : 1).forEach(s => d.append(...[...s.querySelector(".wrap").cloneNode(true).childNodes]));
+  d.querySelectorAll(".pick,.btns,.tools,.gt2,.ut2,.prb,#paradigm,#conj,#gt,button.reset").forEach(x => x.remove());
+  d.querySelectorAll("details").forEach(x => x.open = true);
+  d.querySelectorAll("[id]").forEach(x => x.removeAttribute("id"));
+  d.querySelectorAll("input[type=checkbox]").forEach(x => { x.removeAttribute("checked"); x.removeAttribute("data-ck"); x.disabled = true; });
+  return d.innerHTML;
+}
+let PRTY = 0, PRTB = null;
+function prtOpen(k, tid, btn){
+  const id = location.hash.slice(1), T = tid && L.testuak.find(x => x.id === tid), key = k === "k" || k === "ak";
+  const ttl = T ? tx(T.title) : main.querySelector("h1").innerHTML;
+  const body = k === "t" ? prtTheory(id) : k[0] === "a" ? prtAn(key) : T ? prtText(T, key) : prtUnit(id, key);
+  const el = document.createElement("div"); el.id = "prn";
+  el.innerHTML = `<div class="pbar"><button type="button" class="btn" data-prx="p">${tx(PRT.b)}</button><button type="button" class="btn alt" data-prx="x">${tx(PRT.x)}</button></div>
+    <article class="k-${k}"><p class="phd">Via Latina · ${tx(PRT[k])}</p><h1>${ttl}</h1>${k === "e" || k === "a" ? `<p class="pnm">${tx(PRT.n)}: <span></span> ${tx(PRT.d)}: <span class="s"></span></p>` : ""}${body}</article>`;
+  PRTY = scrollY; PRTB = btn; prtClose(1); document.body.append(el); document.body.classList.add("prn"); scrollTo(0,0);
+  el.addEventListener("click", e => { const x = e.target.closest("[data-prx]"); if(x) x.dataset.prx === "p" ? window.print() : prtClose(); else if(e.target.closest("a")) prtClose(1); });
+  el.querySelector("button").focus({preventScroll:true});
+}
+function prtClose(quiet){
+  const el = document.getElementById("prn"); if(!el) return;
+  el.remove(); document.body.classList.remove("prn");
+  if(!quiet){ scrollTo(0, PRTY); PRTB?.focus({preventScroll:true}); }
+}
+document.addEventListener("keydown", e => { if(e.key === "Escape") prtClose(); });
+window.addEventListener("hashchange", () => prtClose(1));
+
 const VIEWS = {hasiera:home, gramatika:() => gram("gramatika"), fonetika:() => gram("fonetika"), literatura:() => gram("literatura"), kasuak:theory, deklinabideak:decl, ariketak:practice, mitologia:myth, bilbo:sa, latinismoak:latin, ebau, itzulpena:itzuli, caesar:() => itzGroup("caesar"), eutropius:() => itzGroup("eutropius"), hiztegia, aurrerapena};
 Object.keys(L.units).forEach(k => VIEWS[k] = () => unit(k));
 function route(scroll){
@@ -903,6 +985,7 @@ document.querySelector(".langs").addEventListener("click", e => {
 window.addEventListener("hashchange", () => { PRDEL = 0; route(true); if(PRGO){ document.getElementById(PRGO)?.scrollIntoView({block:"center"}); PRGO = ""; } if(HZ.go){ HZ.go = 0; document.getElementById("itzT")?.scrollIntoView(); } if(PZGO){ pzOpen(PZGO); PZGO = ""; } if(EHF.go){ EHF.go = 0; document.getElementById("ehLaw")?.scrollIntoView({block:"center"}); } });
 
 main.addEventListener("click", e => {
+  const pr = e.target.closest("button[data-prt]"); if(pr){ prtOpen(...pr.dataset.prt.split(":"), pr); return; }
   const pz = e.target.closest("button[data-pz]");
   if(pz){ if(document.getElementById("pz-"+pz.dataset.pz)) pzOpen(pz.dataset.pz); else{ PZGO = pz.dataset.pz; location.hash = "prozesuak"; } return; }
   const ta = e.target.closest("button[data-tla]");
