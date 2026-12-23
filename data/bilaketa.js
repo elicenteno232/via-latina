@@ -5,7 +5,7 @@ LATINA.bl = {
  nav:S("Bilatu|Buscar|Chercher|بحث"),
  title:S("Bilatu webgunean|Buscar en la web|Chercher sur le site|البحث في الموقع"),
  lead:S("Idatzi hitz bat: kasu bat, egile bat, latinezko hitz bat, prozesu bat… Azalpenetan, testuetan, hiztegian eta latinismoetan bilatzen da. Zuk idatzitakoa ez da inora bidaltzen.|Escribe una palabra: un caso, un autor, una palabra latina, un proceso… Se busca en las explicaciones, los textos, el vocabulario y los latinismos. Lo que escribes no se envía a ningún sitio.|Écris un mot : un cas, un auteur, un mot latin, un processus… La recherche porte sur les explications, les textes, le vocabulaire et les latinismes. Ce que tu écris n’est envoyé nulle part.|اكتب كلمة: حالة إعرابية أو مؤلّفًا أو كلمة لاتينية أو عملية صوتية… يشمل البحث الشروح والنصوص والمفردات والعبارات اللاتينية. ما تكتبه لا يُرسَل إلى أيّ مكان."),
- ph:S("Zer bilatzen duzu?|¿Qué buscas?|Que cherches-tu ?|عمّ تبحث؟"),
+ ph:S("Zer bilatzen ari zara?|¿Qué buscas?|Que cherches-tu ?|عمّ تبحث؟"),
  go:S("Bilatu|Buscar|Chercher|ابحث"),
  ex:S("Adibidez:|Por ejemplo:|Par exemple :|مثلًا:"),
  exs:{eu:["ablatibo absolutua","sinkopa","Plauto","rex","gladiadoreak"], es:["ablativo absoluto","síncopa","Plauto","rex","gladiadores"], fr:["ablatif absolu","syncope","Plaute","rex","gladiateurs"], ar:["الحذف الداخلي","بلاوتوس","rex","المجهول"]},
