@@ -360,3 +360,20 @@ textarea.tshort{min-height:84px}
 .hzf>b{font-size:12px;color:var(--soft);text-transform:uppercase}
 .hzok{color:var(--ok);font-weight:700}
 .linkb{background:none;border:0;padding:8px 0;min-height:44px;font:inherit;color:var(--accent);text-decoration:underline;cursor:pointer;text-align:start}
+/* aurrerapena */
+.prs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 28px;margin:10px 0}
+.prs .meter{max-width:none;margin-top:6px}
+.prr{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.prc{border:1px solid var(--line);border-radius:14px;background:var(--stone);padding:14px 16px;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.prc b{font-size:18px}
+.prg{margin:10px 0}
+.prg summary{font-weight:700}
+.prw{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(60px,1fr) 74px 104px;gap:4px 14px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.prw .meter{min-width:0;max-width:none}
+.prn .linkb{padding:4px 0}
+.prn a{display:inline-block;padding:10px 0}
+.prk{font-variant-numeric:tabular-nums;font-size:15px}
+.pst{font-size:14px;font-weight:700;color:var(--soft)}
+.pst.done{color:var(--ok)}
+.prm{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:15px}
+@media(max-width:560px){.prw{grid-template-columns:minmax(0,1fr) auto auto}.prn{grid-column:1/-1}}
