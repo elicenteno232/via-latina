@@ -480,3 +480,4 @@ body.prn>*:not(#prn){display:none!important}
 /* theatrum, circus */
 .dom .wa2{fill:var(--sky)} .dom .sr{stroke:var(--soft);stroke-width:1.5;fill:none} .dom .cw{fill:var(--bg)} .dom .cl{stroke:var(--accent);stroke-width:4;stroke-dasharray:5 3;fill:none} .dom .ar{stroke:var(--ink);stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .ick{display:block;min-width:60px} .ick .a{fill:var(--stone);stroke:var(--ink);stroke-width:2} .ick .b{fill:var(--butter);stroke:var(--ink);stroke-width:2} .ick .d{fill:var(--ink)}
+.dom .hill{fill:var(--stone)} .dom .sl{font-size:10px;letter-spacing:2px}
