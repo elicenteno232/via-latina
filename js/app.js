@@ -2,7 +2,7 @@
 const L = window.LATINA;
 const LANGS = ["eu","es","fr","ar"];
 const KEY = "via-latina-v1";
-const S = {lang:"eu", r:{}, notes:{}, checks:{}, cat:"*", model:0};
+const S = {lang:"eu", r:{}, notes:{}, checks:{}, v:{}, cat:"*", model:0};
 const main = document.getElementById("main");
 
 /* ---------- egoera / estado ---------- */
@@ -666,10 +666,10 @@ function itzText(T){
 }
 const ITX = {};
 const itzOf = g => L.testuak.map((T,i) => [T,i]).filter(([T]) => T.g === g);
-const itzNav = id => `<nav class="gnav" aria-label="${esc(t("nav_itz"))}"><a href="#itzulpena">${tx(L.itz.title)}</a>${Object.entries(L.itz.groups).map(([g,X]) => `<a href="#${g}"${g === id ? ' aria-current="page"' : ""}>${tx(X.name)}</a>`).join("")}</nav>`;
+const itzNav = id => `<nav class="gnav" aria-label="${esc(t("nav_itz"))}"><a href="#itzulpena">${tx(L.itz.title)}</a>${Object.entries(L.itz.groups).map(([g,X]) => `<a href="#${g}"${g === id ? ' aria-current="page"' : ""}>${tx(X.name)}</a>`).join("")}<a href="#hiztegia"${id === "hiztegia" ? ' aria-current="page"' : ""}>${tx(L.hz.short)}</a></nav>`;
 function itzuli(){
   const I = L.itz;
-  const cards = Object.entries(I.groups).map(([g,X]) => `<a class="card ready ${X.c}" href="#${g}"><div class="ins">${X.ins}</div><div class="tx"><b>${tx(X.name)}</b><span>${md(X.d)}</span><em><bdi>${itzOf(g).length}</bdi> ${tx(I.texts)}</em></div></a>`).join("");
+  const cards = Object.entries(I.groups).map(([g,X]) => `<a class="card ready ${X.c}" href="#${g}"><div class="ins">${X.ins}</div><div class="tx"><b>${tx(X.name)}</b><span>${md(X.d)}</span><em><bdi>${itzOf(g).length}</bdi> ${tx(I.texts)}</em></div></a>`).join("") + `<a class="card ready c-mint" href="#hiztegia"><div class="ins">VOCABVLA</div><div class="tx"><b>${tx(L.hz.short)}</b><span>${tx(L.hz.card)}</span><em><bdi>${L.hz.W.length}</bdi> ${tx(L.hz.words)}</em></div></a>`;
   return phead("c-peach", tx(I.title), tx(I.lead), "", ["lvl_b1","lvl_b2"]) + `
   <section class="band stone"><div class="wrap"><h2 style="margin-top:0">${tx(I.secs)}</h2><div class="cards">${cards}</div></div></section>
   <section class="band"><div class="wrap doc">${h2first(tx(I.hM))}<div class="box tip">${md(I.method)}</div></div></section>`;
@@ -684,12 +684,99 @@ function itzGroup(g){
     <h2>${tx(I.pick)}</h2>${bt}</div></section><div id="itzB">${itzText(L.testuak[ITX[g]])}</div>`;
 }
 
-const VIEWS = {hasiera:home, gramatika:() => gram("gramatika"), fonetika:() => gram("fonetika"), literatura:() => gram("literatura"), kasuak:theory, deklinabideak:decl, ariketak:practice, mitologia:myth, bilbo:sa, latinismoak:latin, ebau, itzulpena:itzuli, caesar:() => itzGroup("caesar"), eutropius:() => itzGroup("eutropius")};
+/* ---------- oinarrizko hiztegia / vocabulario básico ---------- */
+/* S.v[id]: 1 huts egina, 2 behin asmatua, 3 ikasita (bi txandatan asmatua) */
+let HZX = null;
+const HZ = {g:"*", q:"", lg:"*", run:null};
+function hzInfo(){
+  if(HZX) return HZX;
+  const W = L.hz.W, by = {}; W.forEach(x => { (by[x.w] ??= []).push(x); x.n = 0; x.ex = null; });
+  let all = 0, hit = 0;
+  L.testuak.forEach((T,i) => T.s.forEach((P,p) => { const len = P.w.length; P.w.forEach((w,j) => {
+    all++;
+    const c = by[w.lem.split(/[ ,;(]/)[0].toLowerCase()]; if(!c) return;
+    const k = w.code.split(" ")[0], x = c.length > 1 ? c.find(y => y.k[0] === k) || c[0] : c[0];
+    hit++; x.n++; if(!x.ex || len < x.ex.len) x.ex = {i, p, j, len};
+  }); }));
+  return HZX = {p:hit/all, all, hit};
+}
+function hzKind(x){
+  const Z = L.hz, [k,a,b,c] = x.k, A = L.anL;
+  if(k === "n") return `${tx(A.g[a])} · ${declName(+b)}${c ? " · " + tx(Z.pl) : ""}`;
+  if(k === "v") return a === "-" ? tx(L.conj.irr) : `${a === "m" ? tx({eu:"3. jokoa (-io)", es:"3.ª conjugación (-io)", fr:"3e conjugaison (-io)", ar:"التصريف 3 (-io)"}) : tx(L.conj.cj[a])}${b ? " · " + tx(L.conj.dep) : ""}`;
+  if(k === "p") return `${tx(A.form.prep)} + ${x.k.slice(1).map(caseName).join(" / ")}`;
+  return tx({a:Z.adj, num:Z.num, pr:Z.pron, c:A.form.conj, ad:A.form.adv}[k]);
+}
+const hzFam = x => ["eu","es","fr"].filter(l => x.d[l] !== "-").map(l => `<span class="hzf"><b>${l}</b> <bdi lang="${l}">${esc(x.d[l])}</bdi></span>`).join(" ");
+const hzTimes = x => x.n === 1 ? tx(L.hz.once) : `<bdi>${x.n}</bdi> ${tx(L.hz.times)}`;
+const hzPool = g => L.hz.W.filter(x => g === "*" || x.g === g);
+const shuf = a => { for(let i = a.length-1; i > 0; i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; };
+/* txanda: lehenik huts egindakoak, gero behin asmatuak, gero berriak / primero las falladas, luego las acertadas una vez, luego las nuevas */
+function hzDeal(){
+  const P = hzPool(HZ.g), of = b => shuf(P.filter(x => (S.v[x.id] || 0) === b)), bad = of(1), mid = of(2), neu = of(0), old = of(3);
+  const pick = [...bad.splice(0,5), ...mid.splice(0,3), ...neu, ...mid, ...bad, ...old].slice(0,10);
+  HZ.run = {q:shuf(pick), miss:new Set(), n:pick.length, open:false};
+}
+function hzStat(){
+  const Z = L.hz, P = hzPool(HZ.g), c = b => P.filter(x => b.includes(S.v[x.id] || 0)).length, k = c([3]);
+  return `<div class="score"><b>${tx(Z.learned)}: <bdi>${k} / ${P.length}</bdi></b><div class="meter"><i style="width:${Math.round(k/P.length*100)}%"></i></div><span class="note">${tx(Z.doing)}: ${c([1,2])} · ${tx(Z.fresh)}: ${c([0])}</span></div>`;
+}
+function hzCard(){
+  const Z = L.hz, R = HZ.run;
+  if(!R.q.length){
+    const bad = L.hz.W.filter(x => R.miss.has(x.id));
+    return `<div class="hzc done"><p><b>${tx(Z.done)}: <bdi>${R.n - bad.length} / ${R.n}</bdi></b></p>${bad.length ? `<p>${tx(Z.rev)}:</p><ul>${bad.map(x => `<li><b lang="la" dir="ltr">${esc(x.la)}</b>: ${md(x.m)}</li>`).join("")}</ul>` : ""}<div class="btns"><button class="btn" type="button" data-hz="again">${tx(Z.again)}</button></div></div>`;
+  }
+  const x = R.q[0], e = x.ex;
+  const head = `<p class="note">${tx(Z.left)}: <bdi>${R.q.length}</bdi></p><p class="hzw" lang="la" dir="ltr">${esc(x.la)}</p><p class="note">${hzKind(x)}</p>`;
+  if(!R.open) return `<div class="hzc">${head}<div class="btns"><button class="btn" type="button" data-hz="show">${tx(Z.show)}</button></div></div>`;
+  const T = e && L.testuak[e.i], P = e && T.s[e.p], fam = hzFam(x);
+  return `<div class="hzc">${head}<p class="hzm">${md(x.m)}</p>${fam ? `<p><b>${tx(Z.fam)}:</b> ${fam}</p>` : ""}
+    ${e ? `<div class="hze"><p><b>${tx(Z.inT)}:</b> ${hzTimes(x)}</p><p lang="la" dir="ltr"><i>${P.w.map((w,j) => j === e.j ? `<mark>${esc(w.f)}</mark>` : esc(w.f)).join(" ")}</i></p><p>«${tx(P.free)}»</p><p><button type="button" class="linkb" data-hzgo="${e.i}">${tx(Z.go)}: ${tx(T.title)}</button></p></div>` : ""}
+    <div class="btns"><button class="btn alt" type="button" data-hz="no">${tx(Z.no)}</button><button class="btn" type="button" data-hz="yes">${tx(Z.yes)}</button></div></div>`;
+}
+function hzAct(a){
+  const R = HZ.run;
+  if(a === "again") hzDeal();
+  else if(a === "show") R.open = true;
+  else{
+    const x = R.q.shift(); R.open = false;
+    if(a === "yes"){ if(!R.miss.has(x.id)) S.v[x.id] = Math.max(2, Math.min(3, (S.v[x.id] || 1) + 1)); }
+    else{ R.miss.add(x.id); S.v[x.id] = 1; R.q.splice(Math.min(3, R.q.length), 0, x); }
+    save();
+  }
+  hzDraw();
+  document.querySelector("#hzCard .btn:last-child")?.focus({preventScroll:true});
+}
+function hzDraw(){ document.getElementById("hzStat").innerHTML = hzStat(); document.getElementById("hzCard").innerHTML = hzCard(); }
+function hzList(){
+  const Z = L.hz, q = norm(HZ.q.trim());
+  const rows = Z.W.filter(x => (HZ.lg === "*" || x.g === HZ.lg) && (!q || norm([x.la, tx(x.m), ...Object.values(x.d)].join(" ")).includes(q)));
+  if(!rows.length) return `<p class="empty">${tx(Z.none)}</p>`;
+  const H = Z.th.map(tx);
+  return `<p class="note"><bdi>${rows.length}</bdi> ${tx(Z.words)}</p>` + Z.groups.map(g => { const R = rows.filter(x => x.g === g.id); return R.length ? `<h3>${tx(g.n)}</h3><div class="scroll"><table class="stack hzt"><thead><tr>${H.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${R.map(x => `<tr><td data-l="${esc(H[0])}"><b lang="la" dir="ltr">${esc(x.la)}</b>${S.v[x.id] === 3 ? ` <span class="hzok" title="${esc(tx(Z.learned))}">✓</span>` : ""}<br><span class="note">${hzKind(x)}</span></td><td data-l="${esc(H[1])}">${md(x.m)}</td><td data-l="${esc(H[2])}">${hzFam(x) || "—"}</td><td data-l="${esc(H[3])}">${x.n ? hzTimes(x) : "—"}</td></tr>`).join("")}</tbody></table></div>` : ""; }).join("");
+}
+function hiztegia(){
+  const Z = L.hz, I = hzInfo(); if(!HZ.run) hzDeal();
+  const pick = (at, cur) => `<div class="pick" role="group" aria-label="${esc(tx(Z.short))}">${[{id:"*", n:Z.all, c:"c-stone"}, ...Z.groups].map(g => `<button type="button" class="${g.c}" ${at}="${g.id}" aria-pressed="${cur === g.id}">${tx(g.n)}</button>`).join("")}</div>`;
+  return phead("c-mint", tx(Z.title), tx(Z.lead), itzNav("hiztegia"), ["lvl_b1","lvl_b2"]) + `
+  <section class="band"><div class="wrap doc">${h2first(tx(Z.hC))}<p>${md(Z.pC)}</p>
+    <p class="note">${tx(Z.cov).replace("{n}", Z.W.length).replace("{p}", Math.round(I.p*10))}</p>
+    ${pick("data-hzg", HZ.g)}<div id="hzStat">${hzStat()}</div><div id="hzCard" aria-live="polite">${hzCard()}</div><div class="btns">${resetBtn("hzv")}</div></div></section>
+  <section class="band stone"><div class="wrap doc">${h2first(tx(Z.h1))}<p>${md(Z.p1)}</p>${exSet("hz1")}
+    <h2>${tx(Z.h2)}</h2><p>${md(Z.p2)}</p>${exSet("hz2")}
+    <div class="btns" style="margin-top:20px">${resetBtn("hz1,hz2")}</div></div></section>
+  <section class="band"><div class="wrap doc">${h2first(tx(Z.hL))}
+    <div class="tools"><input id="hzFind" type="search" placeholder="${esc(tx(Z.find))}" aria-label="${esc(tx(Z.find))}" autocomplete="off" value="${esc(HZ.q)}"></div>
+    ${pick("data-hzl", HZ.lg)}<div id="hzList">${hzList()}</div></div></section>`;
+}
+
+const VIEWS = {hasiera:home, gramatika:() => gram("gramatika"), fonetika:() => gram("fonetika"), literatura:() => gram("literatura"), kasuak:theory, deklinabideak:decl, ariketak:practice, mitologia:myth, bilbo:sa, latinismoak:latin, ebau, itzulpena:itzuli, caesar:() => itzGroup("caesar"), eutropius:() => itzGroup("eutropius"), hiztegia};
 Object.keys(L.units).forEach(k => VIEWS[k] = () => unit(k));
 function route(scroll){
   const id = VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : "hasiera";
   main.innerHTML = VIEWS[id]();
-  const navId = GRAM.includes(id) ? "gramatika" : FON.includes(id) ? "fonetika" : LIT.includes(id) ? "literatura" : L.itz.groups[id] ? "itzulpena" : id;
+  const navId = GRAM.includes(id) ? "gramatika" : FON.includes(id) ? "fonetika" : LIT.includes(id) ? "literatura" : L.itz.groups[id] || id === "hiztegia" ? "itzulpena" : id;
   document.querySelectorAll(".nav a").forEach(a => {
     if(a.getAttribute("href") === "#"+navId) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");
   });
@@ -714,7 +801,7 @@ function setLang(l){
 document.querySelector(".langs").addEventListener("click", e => {
   const b = e.target.closest("button[data-l]"); if(b) setLang(b.dataset.l);
 });
-window.addEventListener("hashchange", () => { route(true); if(PZGO){ pzOpen(PZGO); PZGO = ""; } if(EHF.go){ EHF.go = 0; document.getElementById("ehLaw")?.scrollIntoView({block:"center"}); } });
+window.addEventListener("hashchange", () => { route(true); if(HZ.go){ HZ.go = 0; document.getElementById("itzT")?.scrollIntoView(); } if(PZGO){ pzOpen(PZGO); PZGO = ""; } if(EHF.go){ EHF.go = 0; document.getElementById("ehLaw")?.scrollIntoView({block:"center"}); } });
 
 main.addEventListener("click", e => {
   const pz = e.target.closest("button[data-pz]");
@@ -754,6 +841,17 @@ main.addEventListener("click", e => {
     document.getElementById("itzB").innerHTML = itzText(L.testuak[i]);
     return;
   }
+  const hz = e.target.closest("button[data-hz]"); if(hz){ hzAct(hz.dataset.hz); return; }
+  const hg = e.target.closest("button[data-hzg],button[data-hzl]");
+  if(hg){
+    const deck = "hzg" in hg.dataset;
+    hg.parentElement.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === hg));
+    if(deck){ HZ.g = hg.dataset.hzg; hzDeal(); hzDraw(); }
+    else{ HZ.lg = hg.dataset.hzl; document.getElementById("hzList").innerHTML = hzList(); }
+    return;
+  }
+  const hgo = e.target.closest("button[data-hzgo]");
+  if(hgo){ const i = +hgo.dataset.hzgo, g = L.testuak[i].g; ITX[g] = i; HZ.go = 1; location.hash = g; return; }
   const tw = e.target.closest("button[data-tw]");
   if(tw){
     const [id,p,j] = tw.dataset.tw.split(":");
@@ -813,7 +911,7 @@ main.addEventListener("click", e => {
     const keys = r.dataset.reset.split(",");
     const hit = k => keys.some(p => k.startsWith(p+"-") || k.startsWith(p+"c") || k === p);
     Object.keys(S.r).filter(hit).forEach(k => delete S.r[k]);
-    keys.forEach(k => delete S.notes[k]); if(keys.includes("tl")) TL = {};
+    keys.forEach(k => delete S.notes[k]); if(keys.includes("tl")) TL = {}; if(keys.includes("hzv")){ S.v = {}; HZ.run = null; }
     Object.keys(S.checks).filter(hit).forEach(k => delete S.checks[k]);
     save(); route(false);
   }
@@ -824,6 +922,7 @@ main.addEventListener("input", e => {
   if(el.dataset.note){ S.notes[el.dataset.note] = el.value; save(); }
   if(el.dataset.join) document.getElementById("all-"+el.dataset.join).innerHTML = itzAll(L.testuak.find(x => x.id === el.dataset.join));
   if(el.id === "bilatu") drawLatin();
+  if(el.id === "hzFind"){ HZ.q = el.value; document.getElementById("hzList").innerHTML = hzList(); }
   if(el.id === "ehFind"){ EHF.q = el.value; document.getElementById("ehList").innerHTML = ehOut(); }
 });
 main.addEventListener("change", e => {
