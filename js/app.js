@@ -267,6 +267,7 @@ function practice(){
     ${h2first(t("p_e1T"))}<p>${t("p_e1D")}</p>${exSet("e1")}
     <h2>${t("p_e2T")}</h2><p>${t("p_e2D")}</p>${exSet("e2")}
     <h2>${t("an_T")}</h2><p>${t("an_D")}</p>${anSet()}
+    <h2>${tx(L.mx.ui.pT)}</h2><p>${tx(L.mx.ui.pD)}</p><div class="btns"><a class="btn" href="#errepasoa">${tx(L.mx.ui.go)}</a></div>
     <h2>${t("p_e3T")}</h2><p>${t("p_e3D")}</p>
     ${writing("e3", E3.prompt, E3.model, E3.crit)}
     <div class="btns" style="margin-top:20px"><a class="btn alt" href="#kasuak">${t("toTheory")}</a><a class="btn alt" href="#deklinabideak">${t("toDecl")}</a><a class="btn alt" href="#aditza">${gShort("aditza")}</a>${resetBtn("e1,e2,e3,an,ans")}</div>
@@ -315,7 +316,7 @@ function decl(){
 }
 
 /* ---------- gramatika: aurkibidea eta unitateak ---------- */
-const GRAM = ["kasuak","deklinabideak","izenondoak","izenordainak","aditza","pasiboa","agintera","infinitiboak","erlatiboak","cum","ut","quod","baldintzak","denborazkoak","kausazkoak","konparaziozkoak","partizipioak","absolutua","gerundioa"];
+const GRAM = ["kasuak","deklinabideak","izenondoak","izenordainak","aditza","pasiboa","agintera","infinitiboak","erlatiboak","cum","ut","quod","baldintzak","denborazkoak","kausazkoak","konparaziozkoak","partizipioak","absolutua","gerundioa","errepasoa"];
 const FON = ["ahoskera","prozesuak","bilakaera","tailerra","hitzak","euskara"];
 const LIT = ["antzerkia","miles","poesia","prosa","idazleak"];
 const groupOf = id => FON.includes(id) ? "fonetika" : LIT.includes(id) ? "literatura" : "gramatika";
@@ -488,10 +489,17 @@ function conjOut(u){
   if(W.m === "nf") return hd + utable({head:["", ""], rows:C.nonFinite(v, W.voice).map(([k,f]) => [C.nf[k], "*"+f+"*"])});
   return hd + `<div class="tgrid">${C.TENSES[W.m].map(k => `<div class="paradigm c-sky"><div class="ph"><b>${tx(C.tn[k])}</b></div><table class="para"><tbody>${C.forms(v,k,W.voice).map((f,i) => `<tr><td class="k">${P[i]}</td><td>${cell("*"+f+"*")}</td></tr>`).join("")}</tbody></table></div>`).join("")}</div>`;
 }
+/* errepaso mistoa: esaldi bakoitza hiru urratsetan / repaso mixto: cada oración en tres pasos */
+CX.mx = lv => { const X = L.mx, K = ["mx1","mx2","mx3"], n = X.it.length;
+  const step = (k,i) => { const it = item(k,i), done = S.r[k+"-"+i];
+    return `<div class="st" id="${k}-${i}"><p class="q">${md(it.s)}</p><div class="opts">${opts(k,i,it)}</div><div class="fb ok" aria-live="polite">${done ? okText(k,it) : ""}</div></div>`; };
+  const top = lv ? "" : `<div class="mxm">${K.map((k,j) => `<div><b>${tx(X.ui.m[j])}</b>${meter(k,n)}</div>`).join("")}</div>`;
+  return top + X.it.map((c,i) => c.lv === lv ? `<div class="ex mx"><div class="s" lang="la"><bdi>${i+1}.</bdi> <i>${esc(c.s)}</i></div>${K.map(k => step(k,i)).join("")}</div>` : "").join("");
+};
 function unit(id){
   const U = L.units[id], GL = LIST(groupOf(id)), i = GL.indexOf(id), T = U.task;
   const parts = U.parts.map((p,j) => `${j ? `<h2>${md(p.h)}</h2>` : h2first(md(p.h))}${p.p ? md(p.p) : ""}${p.table ? [].concat(p.table).map(utable).join("") : ""}${p.x ? CX[p.x](id) : ""}${p.p2 ? md(p.p2) : ""}`).join("");
-  const exs = U.ex.map((e,j) => `<h3${j ? ' style="margin-top:28px"' : ""}>${md(e.T)}</h3><p>${md(e.D)}</p>${exSet(e.k)}`).join("");
+  const exs = U.ex.map((e,j) => `<h3${j ? ' style="margin-top:28px"' : ""}>${md(e.T)}</h3><p>${md(e.D)}</p>${e.x ? CX[e.x](e.lv) : exSet(e.k)}`).join("");
   const prev = GL[i-1], next = GL[i+1];
   const keys = U.ex.map(e => e.k).concat(T.k, U.rk || []).join(",");
   return phead(U.c, md(U.title), md(U.lead), gnav(id), U.lv) + `

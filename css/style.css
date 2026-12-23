@@ -343,3 +343,8 @@ textarea.tshort{min-height:84px}
 .tlr input{flex:1 1 180px;min-width:0;min-height:46px;font:inherit;font-size:19px;font-style:italic;padding:8px 12px;border-radius:10px;border:2px solid color-mix(in srgb,var(--ink) 20%,transparent);background:var(--bg);color:var(--ink)}
 .tl .rule{color:var(--soft)}
 .tl .fb:empty{display:none}
+/* errepaso mistoa */
+.mx .st{margin-top:14px}
+.mx .q{font-weight:600;margin:0 0 8px}
+.mx .fb:empty{display:none}
+.mxm{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:4px 20px;margin:8px 0 14px}
