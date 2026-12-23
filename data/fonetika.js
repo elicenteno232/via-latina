@@ -223,7 +223,7 @@ const LEX = [O("Diptongazioa (*ĕ* → ie, *ŏ* → ue)","Diptongación (*ĕ* �
 LATINA.ariketak.mu1 = [
  ["filium",["hijo","filo","hilo"],0,"*f-* → h- eta *-li-* → j. (*Hilo* *filum*-etik dator.)|*f-* → h- y *-li-* → j. (*Hilo* viene de *filum*.)|*f-* → h- et *-li-* → j. (*Hilo* vient de *filum*.)|*f-* → h- و*-li-* → j. (*hilo* من *filum*.)"],
  ["nŏctem",["noche","nueche","nocte"],0,"*-ct-* → ch; *ct* taldeak diptongazioa eragozten du.|*-ct-* → ch; el grupo *ct* impide la diptongación.|*-ct-* → ch ; le groupe *ct* empêche la diphtongaison.|*-ct-* → ch؛ والمجموعة *ct* تمنع الصائت المزدوج."],
- ["plenum",["pleno","lleno","peleno"],1,"*pl-* → ll-. *Pleno* kultismoa da (3. unitatea).|*pl-* → ll-. *Pleno* es un cultismo (unidad 3).|*pl-* → ll-. *Pleno* est un mot savant (unité 3).|*pl-* → ll-. أمّا *pleno* فكلمة عالِمة (الوحدة 3)."],
+ ["plenum",["pleno","lleno","peleno"],1,"*pl-* → ll-. *Pleno* kultismoa da.|*pl-* → ll-. *Pleno* es un cultismo.|*pl-* → ll-. *Pleno* est un mot savant.|*pl-* → ll-. أمّا *pleno* فكلمة عالِمة."],
  ["pŏrtam",["porta","puerta","pierta"],1,"*ŏ* tonikoa → ue.|*ŏ* tónica → ue.|*ŏ* accentué → ue.|*ŏ* المنبورة → ue."],
  ["lŭpum",["lupo","lobo","lopo"],1,"*p* bokal artean → b; *ŭ* tonikoa → o; *-u* → o.|*p* intervocálica → b; *ŭ* tónica → o; *-u* → o.|*p* entre voyelles → b ; *ŭ* accentué → o ; *-u* → o.|*p* بين صائتين → b؛ *ŭ* → o؛ *-u* → o."],
  ["ŏculum",["ojo","óculo","uejo"],0,"Sinkopa (*oc’lo*) eta *c’l* → j; *c’l* taldeak diptongazioa eragozten du.|Síncopa (*oc’lo*) y *c’l* → j; el grupo *c’l* impide la diptongación.|Syncope (*oc’lo*) et *c’l* → j ; le groupe empêche la diphtongaison.|حذف داخلي (*oc’lo*) ثمّ *c’l* → j."],
