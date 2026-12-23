@@ -237,6 +237,7 @@ html[lang=ar] .myth .mh h3{font-family:var(--ar)}
 .lt.eh li span{color:var(--soft);font-size:15px}
 .lt.eh li.on{font-weight:600}
 .lat.pas{grid-template-columns:1fr}
+[dir=rtl] .lat.pas h3{direction:rtl}
 .lt .lv{font-style:italic;font-size:19px;line-height:1.55;margin:10px 0;direction:ltr;text-align:start;unicode-bidi:isolate}
 .empty{padding:30px 0;color:var(--soft)}
 
