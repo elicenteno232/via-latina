@@ -317,7 +317,7 @@ function decl(){
 /* ---------- gramatika: aurkibidea eta unitateak ---------- */
 const GRAM = ["kasuak","deklinabideak","izenondoak","izenordainak","aditza","pasiboa","agintera","infinitiboak","erlatiboak","cum","ut","quod","partizipioak","absolutua"];
 const FON = ["ahoskera","bilakaera","hitzak","euskara"];
-const LIT = ["antzerkia","miles","poesia"];
+const LIT = ["antzerkia","miles","poesia","prosa"];
 const groupOf = id => FON.includes(id) ? "fonetika" : LIT.includes(id) ? "literatura" : "gramatika";
 const LIST = g => ({fonetika:FON, literatura:LIT})[g] || GRAM;
 const GMETA = {kasuak:{ins:"CASVS", c:"c-sky", d:"d_teoria"}, deklinabideak:{ins:"DECLINATIO", c:"c-peach", d:"d_decl"}};
@@ -409,6 +409,7 @@ CX.gz = () => ehBank("gz", "o");
 const pasList = A => `<div class="lat pas">${A.map(p => `<article class="lt eh"><h3>${md(p.h)}</h3><p class="use">${md(p.v)}</p><p class="lv" lang="la" dir="ltr">${p.la.map(esc).join("<br>")}</p><details><summary>${tx(L.lit.trT)}</summary><p>${md(p.tr)}</p></details><p>${md(p.c)}</p></article>`).join("")}</div>`;
 CX.mil = () => pasList(L.mil);
 CX.poe = () => pasList(L.poe);
+CX.pro = () => pasList(L.pro);
 function conjOut(u){
   const C = L.conj, W = CV[u], v = C.verbs[W.v], P = pron();
   const kind = [v.n ? tx(C.cj[v.n]) : tx(C.irr), v.dep ? tx(C.dep) : ""].filter(Boolean).join(" · ");
