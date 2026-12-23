@@ -412,7 +412,12 @@ CX.proz = () => { const Z = L.proz, u = Z.ui, d = (k,p) => `<p><b>${tx(u[k])}.</
   return Z.groups.map((g,i) => `<h3>${md(g.h)}</h3>${g.it.map((p,j) => `<details class="vall proz" id="pz-${p.k}"${i || j ? "" : " open"}><summary>${md(p.n)} <span class="rule">${pzRule(p.r)}</span></summary>
     ${d("what",p)}${d("why",p)}<p><b>${tx(u.step)}</b></p>${pzChain(p.ch)}
     <p><b>${tx(u.ex)}.</b> ${md(p.ex)}</p>${d("ojo",p)}${d("cmp",p)}${p.law.map(k => `<p class="use"><a href="#bilakaera" data-gzlaw="${k}">${tx(u.list)}: ${md(L.gz.law[k])}</a></p>`).join("")}</details>`).join("")}`).join(""); };
-CX.prozFull = () => L.proz.full.map(pzChain).join("");
+/* hainbat prozesu hitz berean: urratsak azalpenarekin; {…} = aldatutakoa */
+const pzForm = f => esc(f).replace(/\{(.+?)\}/g, '<b class="hl">$1</b>');
+CX.urrats = () => { const Z = L.proz, u = Z.ui; let n = 0;
+  return Z.words.map(g => `<h3>${md(g.h)}</h3><p>${md(g.p)}</p>${g.it.map(w => `<details class="vall proz"${n++ ? "" : " open"}><summary><bdi dir="ltr"><i lang="la">${w.la}</i> → ${w.es}</bdi> <span class="rule">«${tx(w.m)}» · ${w.st.length} ${tx(u.st)}</span></summary>
+    <ol class="pzsteps">${w.st.map(([f,k,e]) => `<li><div class="pzf" dir="ltr" lang="la">${pzForm(f)}</div><div>${Z.by[k] ? `<button type="button" class="plink" data-pz="${k}" title="${esc(tx(u.open))}">${md(Z.by[k].n)}</button>` : `<b>${md(Z.extra[k])}</b>`}<p>${md(e)}</p></div></li>`).join("")}</ol>
+    <p><b>${tx(u.key)}.</b> ${md(w.key)}</p>${w.cu ? `<p class="use">${tx(u.cu)}: <bdi lang="es">${esc(w.cu)}</bdi></p>` : ""}</details>`).join("")}`).join(""); };
 /* literatura: pasarteak / pasajes (latina, testuingurua, itzulpen propioa) */
 const pasList = A => `<div class="lat pas">${A.map(p => `<article class="lt eh"><h3>${md(p.h)}</h3><p class="use">${md(p.v)}</p><p class="lv" lang="la" dir="ltr">${p.la.map(esc).join("<br>")}</p><details><summary>${tx(L.lit.trT)}</summary><p>${md(p.tr)}</p></details><p>${md(p.c)}</p></article>`).join("")}</div>`;
 CX.mil = () => pasList(L.mil);
@@ -647,6 +652,8 @@ document.querySelector(".langs").addEventListener("click", e => {
 window.addEventListener("hashchange", () => { route(true); if(EHF.go){ EHF.go = 0; document.getElementById("ehLaw")?.scrollIntoView({block:"center"}); } });
 
 main.addEventListener("click", e => {
+  const pz = e.target.closest("button[data-pz]");
+  if(pz){ const d = document.getElementById("pz-"+pz.dataset.pz); d.open = true; const s = d.querySelector("summary"); s.focus({preventScroll:true}); s.scrollIntoView({block:"center"}); return; }
   const gz = e.target.closest("a[data-gzlaw]"); if(gz) Object.assign(EHF, {bank:"gz", law:gz.dataset.gzlaw, q:"", go:1});
   const b = e.target.closest("button[data-ex]");
   if(b){

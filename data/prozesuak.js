@@ -178,15 +178,12 @@ P("voc","","Bokalizazioa¦Vocalización¦Vocalisation¦تحوّل الصامت �
  "Askotan *al* gordetzen da: *altum* → alto. Horregatik *otro* eta *alternar* familia berekoak dira: hitz herrikoia eta kultismoa.¦Muchas veces *al* se conserva: *altum* → alto. Por eso *otro* y *alternar* son de la misma familia: palabra patrimonial y cultismo.¦Souvent *al* se conserve : *altum* → alto. C’est pourquoi *otro* et *alternar* sont de la même famille : mot populaire et mot savant.¦كثيرًا ما تبقى *al*: *altum* → alto. لذلك فإنّ *otro* و*alternar* من عائلة واحدة: كلمة موروثة وكلمة عالِمة.",
  "Frantsesez oso ohikoa da: *alterum* → autre, *cheval* / *chevaux*. Euskarak *l* gordetzen du: *altarem* → aldare.¦En francés es muy frecuente: *alterum* → autre, *cheval* / *chevaux*. El euskera conserva la *l*: *altarem* → aldare.¦En français, c’est très fréquent : *alterum* → autre, *cheval* / *chevaux*. Le basque garde le *l* : *altarem* → aldare « autel ».¦في الفرنسية شائع جدًّا: *alterum* → autre، *cheval* / *chevaux*. وتحافظ الباسكية على *l*: *altarem* → aldare.")
 ]}
-],
-/* hainbat prozesu hitz berean */
-full:["apicŭlam|apicula,m|abicula,son|abic’la,sin|abec’la,ti|abeja,j","homĭnem|homine,m|hom’ne,sin|homre,dis|hombre,epe","lĕpŏrem|lepore,m|lep’re,sin|liepre,dip|liebre,son","factum|factu,m|faitu → fechu,ct|fecho,uo|hecho,f"]
- .map(x => x.split("|").map(y => y.split(",")))
+]
 };
 
 const LP = LATINA.proz, ALL = LP.groups.flatMap(g => g.it), N = Object.fromEntries(ALL.map(p => [p.k, p]));
 LP.by = N;
-ALL.concat(LP.full.map(ch => ({ch}))).forEach(p => p.ch.slice(1).forEach(([f,k]) => { if(!N[k]) throw new Error("prozesuak katea: " + f + " " + k); }));
+ALL.forEach(p => p.ch.slice(1).forEach(([f,k]) => { if(!N[k]) throw new Error("prozesuak katea: " + f + " " + k); }));
 ALL.forEach(p => { p.law = p.law ? p.law.split(",") : []; p.law.forEach(l => { if(!LATINA.gz.law[l]) throw new Error("prozesuak legea: " + l); }); if(p.r.includes("¦")) p.r = S(p.r); });
 
 /* =============== UNITATEA =============== */
@@ -207,9 +204,6 @@ parts:[
  {h:S("Prozesuak¦Los procesos¦Les processus¦العمليات"),
   p:S("<p>Sakatu prozesu bat azalpena irekitzeko. Forma guztiak **akusatibotik** abiatzen dira, eta urratsen ordena gutxi gorabeherakoa da: hobeto ulertzeko balio du.</p>¦<p>Pulsa un proceso para abrir su explicación. Todas las formas parten del **acusativo**, y el orden de los pasos es aproximado: sirve para entenderlo mejor.</p>¦<p>Clique sur un processus pour ouvrir son explication. Toutes les formes partent de l’**accusatif**, et l’ordre des étapes est approximatif : il sert à mieux comprendre.</p>¦<p>اضغط على عملية لفتح شرحها. تنطلق كلّ الصيغ من **Accusativus**، وترتيب الخطوات تقريبي وغايته تسهيل الفهم.</p>"),
   x:"proz"},
- {h:S("Hainbat prozesu hitz berean¦Varios procesos en una misma palabra¦Plusieurs processus dans un même mot¦عمليات عدّة في كلمة واحدة"),
-  p:S("<p>Ia inoiz ez da prozesu bakarra gertatzen: batek bestea prestatzen du. Sinkopak, adibidez, kontsonanteak elkartzen ditu, eta hortik dator palatalizazioa edo epentesia.</p>¦<p>Casi nunca actúa un solo proceso: uno prepara el siguiente. La síncopa, por ejemplo, junta consonantes, y de ahí salen la palatalización o la epéntesis.</p>¦<p>Un processus agit rarement seul : l’un prépare l’autre. La syncope, par exemple, rapproche des consonnes, d’où la palatalisation ou l’épenthèse.</p>¦<p>نادرًا ما تعمل عملية واحدة: فكلّ واحدة تمهّد للتالية. فالحذف الداخلي مثلًا يجمع الصوامت، ومنه ينشأ التحنيك أو الإقحام.</p>"),
-  x:"prozFull"},
  {h:S("Nahastu ohi direnak¦Los que se suelen confundir¦Ceux que l’on confond souvent¦ما يكثر الخلط بينه"),
   table:{head:[S("Non?¦¿Dónde?¦Où ?¦أين؟"),S("Galdu¦Se pierde¦Se perd¦يسقط"),S("Gehitu¦Se añade¦S’ajoute¦يُضاف")], rows:[
    [S("Hasieran¦Al principio¦Au début¦في الأوّل"),S("(aferesia, gutxitan)¦(aféresis, poco frecuente)¦(aphérèse, rare)¦(نادر)"),S("**Protesia**: *scutum* → **e**scudo¦**Prótesis**: *scutum* → **e**scudo¦**Prothèse** : *scutum* → **e**scudo¦**إضافة أولى**: *scutum* → **e**scudo")],
