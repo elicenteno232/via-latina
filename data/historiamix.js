@@ -5,7 +5,7 @@
 const S = s => { const p = s.split("|").map(x => x.trim()); if(p.length !== 4) throw new Error("historiamix: " + s.slice(0,60)); return {eu:p[0], es:p[1], fr:p[2], ar:p[3]}; };
 const la = x => S(Array(4).fill("*"+x+"*").join("|"));
 const o = x => x.includes("|") ? S(x) : la(x);
-const lk = id => { const n = LATINA.units[id].short; return Object.fromEntries(["eu","es","fr","ar"].map(l => [l, `<a href="#${id}">${n[l]}</a>`])); };
+const lk = id => { const n = LATINA.units[id].short; return Object.fromEntries(["eu","es","fr","ar"].map(l => [l, `<a href="#${id}">${typeof n === "string" ? n : n[l] || n.es}</a>`])); };
 const row = (id, idea) => [lk(id), S(idea)];
 /* [unitatea(k), galdera, aukerak, zuzena, pista] */
 const Q = ([u, s, os, a, h]) => ({u:[].concat(u), s:S(s), nl:1, o:os.map(o), a, h:h.includes("|") ? S(h) : la(h)});
@@ -91,6 +91,7 @@ A.hx2 = [
 ].map(([u,s,a,h]) => Q([u,s,EG,a,h]));
 
 const W = ([u,w,os,a,h]) => { const q = Q([u, `${w}|${w}|${w}|${w}`, os, a, h]); ["eu","es","fr","ar"].forEach(l => q.s[l] = `<i lang="la"><bdi>${w}</bdi></i>`); return q; };
+LATINA.mixh = {S, la, row, Q, W};
 A.hx3 = [
  ["ikuskizunak","persona",["aktorearen maskara|la máscara del actor|le masque de l’acteur|قناع الممثّل","ikuslea|el espectador|le spectateur|المتفرّج","gladiadorea|el gladiador|le gladiateur|المصارع"],0,"Antzokian erabiltzen zen; gero, «pertsona».|Se usaba en el teatro; después, «persona».|On l’utilisait au théâtre ; ensuite, « personne ».|كان يُستعمل في المسرح، ثمّ صار معناه «شخص»."],
  ["armada","testudo",["tronpeta|la trompeta|la trompette|البوق","legioaren arranoa|el águila de la legión|l’aigle de la légion|نسر الفيلق","ezkutuekin egindako «dortoka»|la «tortuga» hecha con escudos|la « tortue » formée de boucliers|«السلحفاة» المصنوعة من الدروع"],2,"Soldaduek ezkutuak elkartzen zituzten.|Los soldados juntaban los escudos.|Les soldats joignaient leurs boucliers.|كان الجنود يضمّون دروعهم معًا."],
