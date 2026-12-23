@@ -5,11 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f8d9d4">
 <title>Via Latina</title>
+<meta name="description" content="Latina DBH 4 eta Batxilergorako · Latín para 4.º de ESO y Bachillerato: gramática, textos guiados, fonética, literatura, historia y PAU. Euskaraz, en castellano, en français, بالعربية.">
 <meta name="claude:search" content="Latin ikasteko webgune eleaniztuna (euskara, gaztelania, frantsesa eta arabiera) DBH eta Batxilergorako. Teoria (latinaren kasuak), ariketa autozuzentzaileak, deklinabideak, mitologia, ikas-egoera konpetentzial bat eta latinismoen bilatzailea. Web de latín multilingüe con teoría de casos y declinaciones, práctica, mitología, situación de aprendizaje y diccionario de latinismos, con estética de fresco pompeyano en tonos pastel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400;1,700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261224l">
+<link rel="stylesheet" href="css/style.css?v=20261224m">
 </head>
 <body>
 <header class="top">
@@ -26,6 +27,7 @@
       <a href="#literatura" data-i="nav_lit">Literatura</a>
       <a href="#historia" data-i="nav_hist">Historia</a>
       <a href="#ebau" data-i="nav_ebau">EBAU</a>
+      <a class="srch" href="#bilaketa"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15 15l6 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg> <span data-i="nav_bil">Bilatu</span></a>
     </nav>
     <div class="langs" role="group" aria-label="Hizkuntza / Idioma / Langue / اللغة">
       <button data-l="eu" lang="eu">EU</button>
@@ -36,62 +38,64 @@
   </div>
 </header>
 <main id="main" tabindex="-1"><p class="wrap loading">Kargatzen…</p></main>
+<button type="button" id="goTop" hidden>↑</button>
 <footer class="foot">
   <div class="wrap">
     <span class="logo">VIA LATINA</span>
-    <span data-i="foot">Prototipoa · Edukiak CC BY-SA 4.0 lizentziapean</span>
+    <span data-i="foot">Via Latina · Edukiak CC BY-SA 4.0 lizentziapean</span>
   </div>
 </footer>
-<script src="data/ui.js?v=20261224l"></script>
-<script src="data/kasuak.js?v=20261224l"></script>
-<script src="data/ariketak.js?v=20261224l"></script>
-<script src="data/deklinabideak.js?v=20261224l"></script>
-<script src="data/sintaxia1.js?v=20261224l"></script>
-<script src="data/izenondoak.js?v=20261224l"></script>
-<script src="data/aditza.js?v=20261224l"></script>
-<script src="data/sintaxia2.js?v=20261224l"></script>
-<script src="data/baldintzak.js?v=20261224l"></script>
-<script src="data/denborazkoak.js?v=20261224l"></script>
-<script src="data/kausazkoak.js?v=20261224l"></script>
-<script src="data/konparaziozkoak.js?v=20261224l"></script>
-<script src="data/errepasoa.js?v=20261224l"></script>
-<script src="data/sintaxia3.js?v=20261224l"></script>
-<script src="data/gerundioa.js?v=20261224l"></script>
-<script src="data/mitologia.js?v=20261224l"></script>
-<script src="data/mitoak2.js?v=20261224l"></script>
-<script src="data/bilbo.js?v=20261224l"></script>
-<script src="data/latinismoak.js?v=20261224l"></script>
-<script src="data/fonetika.js?v=20261224l"></script>
-<script src="data/euskara.js?v=20261224l"></script>
-<script src="data/gaztelania.js?v=20261224l"></script>
-<script src="data/prozesuak.js?v=20261224l"></script>
-<script src="data/urratsez.js?v=20261224l"></script>
-<script src="data/tailerra.js?v=20261224l"></script>
-<script src="data/literatura.js?v=20261224l"></script>
-<script src="data/poesia.js?v=20261224l"></script>
-<script src="data/prosa.js?v=20261224l"></script>
-<script src="data/idazleak.js?v=20261224l"></script>
-<script src="data/eraketa.js?v=20261224l"></script>
-<script src="data/grekoa.js?v=20261224l"></script>
-<script src="data/historia.js?v=20261224l"></script>
-<script src="data/aroak.js?v=20261224l"></script>
-<script src="data/gizartea.js?v=20261224l"></script>
-<script src="data/bizimodua.js?v=20261224l"></script>
-<script src="data/ikuskizunak.js?v=20261224l"></script>
-<script src="data/foroa.js?v=20261224l"></script>
-<script src="data/armada.js?v=20261224l"></script>
-<script src="data/erlijioa.js?v=20261224l"></script>
-<script src="data/exempla.js?v=20261224l"></script>
-<script src="data/euskalerroma.js?v=20261224l"></script>
-<script src="data/historiamix.js?v=20261224l"></script>
-<script src="data/literaturamix.js?v=20261224l"></script>
-<script src="data/fonetikamix.js?v=20261224l"></script>
-<script src="data/morfologiamix.js?v=20261224l"></script>
-<script src="data/ebau.js?v=20261224l"></script>
-<script src="data/analisia.js?v=20261224l"></script>
-<script src="data/testuak.js?v=20261224l"></script>
-<script src="data/hiztegia.js?v=20261224l"></script>
-<script src="data/aurrerapena.js?v=20261224l"></script>
-<script src="js/app.js?v=20261224l"></script>
+<script src="data/ui.js?v=20261224m"></script>
+<script src="data/kasuak.js?v=20261224m"></script>
+<script src="data/ariketak.js?v=20261224m"></script>
+<script src="data/deklinabideak.js?v=20261224m"></script>
+<script src="data/sintaxia1.js?v=20261224m"></script>
+<script src="data/izenondoak.js?v=20261224m"></script>
+<script src="data/aditza.js?v=20261224m"></script>
+<script src="data/sintaxia2.js?v=20261224m"></script>
+<script src="data/baldintzak.js?v=20261224m"></script>
+<script src="data/denborazkoak.js?v=20261224m"></script>
+<script src="data/kausazkoak.js?v=20261224m"></script>
+<script src="data/konparaziozkoak.js?v=20261224m"></script>
+<script src="data/errepasoa.js?v=20261224m"></script>
+<script src="data/sintaxia3.js?v=20261224m"></script>
+<script src="data/gerundioa.js?v=20261224m"></script>
+<script src="data/mitologia.js?v=20261224m"></script>
+<script src="data/mitoak2.js?v=20261224m"></script>
+<script src="data/bilbo.js?v=20261224m"></script>
+<script src="data/latinismoak.js?v=20261224m"></script>
+<script src="data/fonetika.js?v=20261224m"></script>
+<script src="data/euskara.js?v=20261224m"></script>
+<script src="data/gaztelania.js?v=20261224m"></script>
+<script src="data/prozesuak.js?v=20261224m"></script>
+<script src="data/urratsez.js?v=20261224m"></script>
+<script src="data/tailerra.js?v=20261224m"></script>
+<script src="data/literatura.js?v=20261224m"></script>
+<script src="data/poesia.js?v=20261224m"></script>
+<script src="data/prosa.js?v=20261224m"></script>
+<script src="data/idazleak.js?v=20261224m"></script>
+<script src="data/eraketa.js?v=20261224m"></script>
+<script src="data/grekoa.js?v=20261224m"></script>
+<script src="data/historia.js?v=20261224m"></script>
+<script src="data/aroak.js?v=20261224m"></script>
+<script src="data/gizartea.js?v=20261224m"></script>
+<script src="data/bizimodua.js?v=20261224m"></script>
+<script src="data/ikuskizunak.js?v=20261224m"></script>
+<script src="data/foroa.js?v=20261224m"></script>
+<script src="data/armada.js?v=20261224m"></script>
+<script src="data/erlijioa.js?v=20261224m"></script>
+<script src="data/exempla.js?v=20261224m"></script>
+<script src="data/euskalerroma.js?v=20261224m"></script>
+<script src="data/historiamix.js?v=20261224m"></script>
+<script src="data/literaturamix.js?v=20261224m"></script>
+<script src="data/fonetikamix.js?v=20261224m"></script>
+<script src="data/morfologiamix.js?v=20261224m"></script>
+<script src="data/ebau.js?v=20261224m"></script>
+<script src="data/analisia.js?v=20261224m"></script>
+<script src="data/testuak.js?v=20261224m"></script>
+<script src="data/hiztegia.js?v=20261224m"></script>
+<script src="data/aurrerapena.js?v=20261224m"></script>
+<script src="data/bilaketa.js?v=20261224m"></script>
+<script src="js/app.js?v=20261224m"></script>
 </body>
 </html>

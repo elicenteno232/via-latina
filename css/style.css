@@ -1,26 +1,26 @@
 /* VIA LATINA · paleta pastel (fresco pompeiano suave) */
 :root{
   color-scheme:light;
-  --bg:light-dark(#faf4e8,#1c1a21);
-  --ink:light-dark(#2f2a36,#f2edf5);
-  --soft:light-dark(#655d6e,#bcb3c6);
-  --stone:light-dark(#f3e9d8,#25222b);
-  --line:light-dark(#e6d8c3,#3a3543);
+  --bg:#faf4e8;
+  --ink:#2f2a36;
+  --soft:#655d6e;
+  --stone:#f3e9d8;
+  --line:#e6d8c3;
   /* pastelak */
-  --rose:light-dark(#f8d9d4,#4a2e35);
-  --lav:light-dark(#e6def6,#352f4b);
-  --mint:light-dark(#d6efe2,#213a31);
-  --butter:light-dark(#fcf0c8,#3e3620);
-  --sky:light-dark(#d8e9f8,#22324a);
-  --peach:light-dark(#fde1d0,#45311f);
+  --rose:#f8d9d4;
+  --lav:#e6def6;
+  --mint:#d6efe2;
+  --butter:#fcf0c8;
+  --sky:#d8e9f8;
+  --peach:#fde1d0;
   /* azentuak (testurako, kontraste nahikoarekin) */
-  --accent:light-dark(#a54a63,#f4abbd);
-  --accent-2:light-dark(#6a54a3,#c9b9f2);
-  --gold:light-dark(#d9a94a,#e8c477);
-  --ok:light-dark(#2d7350,#8fdab3);
-  --ok-bg:light-dark(#e1f4e9,#1d3a2c);
-  --no:light-dark(#a8424f,#ffa3ad);
-  --no-bg:light-dark(#fbe6e8,#40222a);
+  --accent:#a54a63;
+  --accent-2:#6a54a3;
+  --gold:#d9a94a;
+  --ok:#2d7350;
+  --ok-bg:#e1f4e9;
+  --no:#a8424f;
+  --no-bg:#fbe6e8;
   --serif:"Cinzel",Georgia,"Times New Roman",serif;
   --sans:"Source Sans 3","Segoe UI",system-ui,-apple-system,sans-serif;
   --ar:"Noto Naskh Arabic","Geeza Pro","Traditional Arabic","Segoe UI",serif;
@@ -410,10 +410,32 @@ body.prn>*:not(#prn){display:none!important}
 .pan .na{background:repeating-linear-gradient(135deg,var(--line) 0 2px,transparent 2px 6px)}
 .pvo{font-size:14px}
 #prn .gt1{display:block}
+/* bilatzailea, orrialdeko aurkibidea, gora */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.srch{display:inline-flex;align-items:center;gap:6px}
+.blf{max-width:560px}.blf .btn{min-height:46px}.hero .blf{margin-top:16px}
+.bl mark,.blon{background:var(--butter);color:inherit;border-radius:3px}
+.bl h2:first-of-type{border:0;padding-top:0}
+.blw,.blp,.blp ul{list-style:none;padding:0;margin:0}
+.blw li{padding:10px 0;border-bottom:1px solid var(--line)}.blw a{font-weight:700}
+.blw small{display:block;color:var(--soft);font-size:14px}
+.blp>li{padding:14px 0;border-bottom:1px solid var(--line)}.blp h3{margin:0 0 6px}
+.blp ul li{padding:5px 0;padding-inline-start:14px;border-inline-start:3px solid var(--line)}
+.blx{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.toc{border:1px solid var(--line);border-radius:12px;background:var(--stone);padding:10px 16px;margin-bottom:26px;max-width:880px}
+.toc summary{font-weight:700}
+.toc ol{columns:2;column-gap:28px;margin:8px 0 4px;padding-inline-start:24px}
+.toc li{break-inside:avoid;padding:2px 0}
+.toc button{background:none;border:0;padding:4px 0;font:inherit;color:var(--accent);text-align:start;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media(max-width:600px){.toc ol{columns:1}}
+#goTop{position:fixed;inset-block-end:18px;inset-inline-end:18px;z-index:4;width:46px;height:46px;border-radius:50%;border:2px solid var(--gold);background:var(--bg);color:var(--ink);font-size:21px;font-weight:700;cursor:pointer}
+#goTop[hidden]{display:none}
+/* mugikorrean goiburuak pantailaren laurdena hartzen zuen: ez da finko geratzen / en móvil la cabecera no se queda fija */
+@media(max-width:760px){.top{position:static}html{scroll-padding-top:14px}}
 @media print{
  @page{margin:15mm}
  body{background:#fff}
- header,.gnav,.prb,.pbar,.btns,.reset,footer{display:none!important}
+ header,#goTop,.toc,.gnav,.prb,.pbar,.btns,.reset,footer{display:none!important}
  #prn{max-width:none;padding:0;font-size:11pt;line-height:1.4}
  #prn table{font-size:9.5pt}#prn .pan{font-size:8.5pt}#prn td,#prn th{padding:3px 5px}
  #prn .scroll{overflow:visible}
