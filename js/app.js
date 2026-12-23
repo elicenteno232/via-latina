@@ -320,7 +320,7 @@ function decl(){
 const GRAM = ["kasuak","deklinabideak","izenondoak","izenordainak","aditza","pasiboa","agintera","infinitiboak","erlatiboak","cum","ut","quod","baldintzak","denborazkoak","kausazkoak","konparaziozkoak","partizipioak","absolutua","gerundioa","eraketa","grekoa","errepasoa"];
 const FON = ["ahoskera","prozesuak","bilakaera","tailerra","hitzak","euskara"];
 const LIT = ["antzerkia","miles","poesia","prosa","idazleak"];
-const HIST = ["aroak","gizartea","hispania","euskalerroma"];
+const HIST = ["aroak","gizartea","bizimodua","hispania","euskalerroma"];
 const groupOf = id => FON.includes(id) ? "fonetika" : LIT.includes(id) ? "literatura" : HIST.includes(id) ? "historia" : "gramatika";
 const LIST = g => ({fonetika:FON, literatura:LIT, historia:HIST})[g] || GRAM;
 const GMETA = {kasuak:{ins:"CASVS", c:"c-sky", d:"d_teoria"}, deklinabideak:{ins:"DECLINATIO", c:"c-peach", d:"d_decl"}};
@@ -526,8 +526,21 @@ const HMT = {e:O("<b>Gaurko Euskal Herria</b> (mugak: © OpenStreetMap).","<b>Eu
   r:O("Marra etena: *Asturica – Burdigala* galtzada.","Línea discontinua: la calzada *Asturica – Burdigala*.","Ligne pointillée : la voie *Asturica – Burdigala*.","الخطّ المتقطّع: طريق *Asturica – Burdigala*.")};
 CX.hmap = id => { const k = HMK[id], M = L.hmap[k];
   return `<figure class="hfig">${hmapSvg(k)}<figcaption>${M.eh ? `<span class="ehk"></span>${tx(HMT.e)} ` : ""}${tx(HMT.n)}${M.road ? " " + md(HMT.r) : ""}</figcaption></figure><ol class="hleg">${M.pin.map(([la,now],i) => `<li><b>${i+1}</b><span><i lang="la">${la}</i><small><bdi>${now}</bdi></small></span></li>`).join("")}</ol>`; };
-const hmMute = k => `<figure class="hfig">${hmapSvg(k, 1)}${L.hmap[k].eh ? `<figcaption><span class="ehk"></span>${tx(HMT.e)}</figcaption>` : ""}</figure>`;
+/* domus: oinplanoa / plano */
+function domSvg(mute){
+  const D = L.dom, R = (x,y,w,h,c = "") => `<rect class="rm ${c}" x="${x}" y="${y}" width="${w}" height="${h}"/>`;
+  return `<svg class="hmap dom" viewBox="0 0 420 500" role="img" aria-label="${esc(tx(D.alt))}"><rect class="st" y="462" width="420" height="38"/>
+    ${R(40,18,340,150,"gd")}${R(75,48,270,90,"g2")}${[75,120,165,210,255,300,345].map(x => `<circle class="co" cx="${x}" cy="48" r="5"/><circle class="co" cx="${x}" cy="138" r="5"/>`).join("")}<circle class="co" cx="75" cy="93" r="5"/><circle class="co" cx="345" cy="93" r="5"/>
+    ${R(40,168,120,62)}${R(160,168,100,62)}${R(260,168,120,62)}${R(120,230,180,160,"at")}${[0,1,2].map(i => R(40,230+i*53.3,80,53.4) + R(300,230+i*53.3,80,53.4)).join("")}
+    ${R(175,288,70,46,"wa")}${R(40,390,130,72)}${R(170,390,80,72,"at")}${R(250,390,130,72)}<path class="dr" d="M170 230h80M190 390h40M190 462h40M185 168h50"/>
+    ${D.r.map(([n,x,y],i) => `<circle class="pin" cx="${x}" cy="${mute ? y : y-9}" r="10"/><text class="num" x="${x}" y="${(mute ? y : y-9)+4.3}" text-anchor="middle">${i+1}</text>${mute ? "" : `<text class="rl" x="${x}" y="${y+14}" text-anchor="middle">${n}</text>`}`).join("")}
+    <text class="sl" x="210" y="487" text-anchor="middle">${tx(D.k)}</text></svg>`;
+}
+CX.dom = () => `<figure class="hfig">${domSvg()}<figcaption>${tx(L.dom.cap)}</figcaption></figure><ol class="hleg">${L.dom.r.map(([n,,,m],i) => `<li><b>${i+1}</b><span><i lang="la">${n}</i><small>${tx(SPLIT(m))}</small></span></li>`).join("")}</ol>`;
+CX.vip = () => pasList(L.vip);
+const hmMute = k => k === "dm" ? `<figure class="hfig">${domSvg(1)}</figure>` : `<figure class="hfig">${hmapSvg(k, 1)}${L.hmap[k].eh ? `<figcaption><span class="ehk"></span>${tx(HMT.e)}</figcaption>` : ""}</figure>`;
 CX.hq_hs = () => hmMute("hs") + exSet("hs2");
+CX.hq_dm = () => hmMute("dm") + exSet("vi1");
 CX.hq_eb = () => hmMute("eb") + exSet("eb1");
 function conjOut(u){
   const C = L.conj, W = CV[u], v = C.verbs[W.v], P = pron();

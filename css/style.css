@@ -474,3 +474,6 @@ body.prn>*:not(#prn){display:none!important}
 .ehk{display:inline-block;width:18px;height:13px;margin-inline-end:7px;border-radius:3px;background:#cfe8c9;border:2px solid #3d7a45;vertical-align:-2px}
 .gab{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;margin:16px 0}
 .gab div{border:1px solid var(--line);border-radius:10px;padding:8px 4px;text-align:center;background:var(--bg)} .gab b{display:block;font-size:22px;line-height:1.3} .gab span{font-size:17px;font-weight:600;color:var(--accent)} .gab small{display:block;font-size:12.5px;color:var(--soft)}
+/* domus: oinplanoa */
+.hmap.dom{max-width:460px;background:var(--bg)} .dom .rm{fill:var(--bg);stroke:var(--ink);stroke-width:3} .dom .at{fill:var(--butter)} .dom .gd{fill:var(--stone)} .dom .g2{fill:#cfe8c9;stroke:none} .dom .wa{fill:var(--sky);stroke:#7fb2d6;stroke-width:2}
+.dom .co{fill:var(--ink)} .dom .st{fill:var(--stone)} .dom .dr{stroke:var(--gold);stroke-width:4;fill:none} .hmap .rl{font:italic 600 13px/1 var(--sans,system-ui)} .hmap .sl{font:700 12px/1 var(--sans,system-ui);letter-spacing:3px;fill:var(--soft);stroke:none}
