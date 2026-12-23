@@ -83,7 +83,7 @@ LATINA.ikp = [
 
 { const ic = b => `<svg viewBox="0 0 76 48" width="76" height="48" aria-hidden="true" class="ick">${b}</svg>`;
 LATINA.units.ikuskizunak = {
-ins:"PANEM·ET·CIRCENSES", c:"c-rose", lv:["lvl_dbh","lvl_b1"],
+ins:"PANEM ET CIRCENSES", c:"c-rose", lv:["lvl_dbh","lvl_b1"],
 short:O("Ikuskizunak: antzokia, anfiteatroa, zirkua","Los espectáculos: teatro, anfiteatro y circo","Les spectacles : théâtre, amphithéâtre, cirque","العروض: المسرح والمدرّج والسيرك"),
 title:O("Erromatar ikuskizunak","Los espectáculos romanos","Les spectacles romains","العروض الرومانية"),
 lead:O("Hiru eraikin, hiru ikuskizun eta galdera bat: jaia zen, ala herria isilik edukitzeko modua?",

@@ -320,7 +320,7 @@ function decl(){
 const GRAM = ["kasuak","deklinabideak","izenondoak","izenordainak","aditza","pasiboa","agintera","infinitiboak","erlatiboak","cum","ut","quod","baldintzak","denborazkoak","kausazkoak","konparaziozkoak","partizipioak","absolutua","gerundioa","eraketa","grekoa","errepasoa"];
 const FON = ["ahoskera","prozesuak","bilakaera","tailerra","hitzak","euskara"];
 const LIT = ["antzerkia","miles","poesia","prosa","idazleak"];
-const HIST = ["aroak","gizartea","foroa","bizimodua","ikuskizunak","hispania","euskalerroma"];
+const HIST = ["aroak","exempla","gizartea","foroa","bizimodua","ikuskizunak","hispania","euskalerroma"];
 const groupOf = id => FON.includes(id) ? "fonetika" : LIT.includes(id) ? "literatura" : HIST.includes(id) ? "historia" : "gramatika";
 const LIST = g => ({fonetika:FON, literatura:LIT, historia:HIST})[g] || GRAM;
 const GMETA = {kasuak:{ins:"CASVS", c:"c-sky", d:"d_teoria"}, deklinabideak:{ins:"DECLINATIO", c:"c-peach", d:"d_decl"}};
@@ -556,6 +556,7 @@ function foFig(cap){
     ${r(108,98,178,64,"at")}<path class="cl" d="M406 134L352 152L286 155H108L62 148L42 138"/>${r(108,22,36,36)}<circle class="rm at" cx="126" cy="77" r="15"/>${r(84,110,18,38,"wa2")}${r(74,81,28,22,"gd")}${r(48,164,36,32)}${r(158,46,114,40)}${r(106,170,118,44)}${r(238,170,38,44)}${r(290,104,26,36)}<circle class="rm wa2" cx="306" cy="180" r="16"/>${r(330,166,62,30,"gd")}${r(402,118,24,32,"gd")}`, cap);
 }
 CX.fop = () => foFig(1) + planLeg(L.fop);
+CX.lip = () => pasList(L.lip);
 CX.fot = () => pasList(L.fot);
 CX.hq_fo = () => hmMute("fo") + exSet("fo1");
 CX.thp = () => thFig(1) + planLeg(L.thp);
