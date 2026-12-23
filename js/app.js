@@ -317,7 +317,7 @@ function decl(){
 }
 
 /* ---------- gramatika: aurkibidea eta unitateak ---------- */
-const GRAM = ["kasuak","deklinabideak","izenondoak","izenordainak","aditza","pasiboa","agintera","infinitiboak","erlatiboak","cum","ut","quod","baldintzak","denborazkoak","kausazkoak","konparaziozkoak","partizipioak","absolutua","gerundioa","eraketa","errepasoa"];
+const GRAM = ["kasuak","deklinabideak","izenondoak","izenordainak","aditza","pasiboa","agintera","infinitiboak","erlatiboak","cum","ut","quod","baldintzak","denborazkoak","kausazkoak","konparaziozkoak","partizipioak","absolutua","gerundioa","eraketa","grekoa","errepasoa"];
 const FON = ["ahoskera","prozesuak","bilakaera","tailerra","hitzak","euskara"];
 const LIT = ["antzerkia","miles","poesia","prosa","idazleak"];
 const HIST = ["aroak","gizartea","hispania","euskalerroma"];
@@ -495,6 +495,8 @@ CX.ema = () => pasList(L.ema);
 /* hitzen eraketa: zatiak eta familiak / piezas y familias */
 CX.hkp = () => `<div class="hkp">${L.hkp.map(k => `<div><p class="hkw" lang="la" dir="ltr">${k.w.map(([x,c]) => `<span class="${c}"><b>${x}</b><small>${tx(L.hkL[c])}</small></span>`).join("")}</p><p>${md(k.m)}</p></div>`).join("")}</div>`;
 CX.hkf = () => L.hkf.map((g,i) => `<details class="vall"${i ? "" : " open"}><summary><i lang="la"><bdi>${g.la}</bdi></i> «${tx(g.m)}»</summary>${utable({head:[L.hkL.w, L.hkL.p, L.hkL.m, L.hkL.t], rows:g.it.map(([w,p,m,d]) => ["**<bdi lang=\"la\">"+w+"</bdi>**", "*"+p+"*", SPLIT(m), `<bdi>${d.replace(/(es|fr|eu) /g, '<small class="hkl">$1</small> ')}</bdi>`])})}</details>`).join("");
+CX.hkg = () => `<div class="hkp">${L.hkg.map(k => `<div><p class="hkw" dir="ltr">${k.w.map(([x,c,t]) => `<span class="${c}"><b lang="el">${x}</b><small>${t}</small></span>`).join("")}</p><p>${md(k.m)}</p></div>`).join("")}</div>`;
+CX.hkr = () => L.hkr.map((g,i) => `<details class="vall"${i ? "" : " open"}><summary>${tx(g.t)}</summary>${utable({head:L.hkrL, rows:g.it.map(([k,t,m,d]) => [`<bdi dir="ltr"><b lang="el">${k}</b> *${t}*</bdi>`, SPLIT(m), `<bdi dir="ltr">${d.replace(/(^| · )(es|fr|eu) /g, '$1<small class="hkl">$2</small> ')}</bdi>`])})}</details>`).join("");
 /* historia: pasarteak, denbora-lerroa eta mapa eskematikoak / pasajes, línea del tiempo y mapas esquemáticos */
 CX.hsp = () => pasList(L.hsp);
 CX.ebp = () => pasList(L.ebp);

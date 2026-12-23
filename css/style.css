@@ -467,3 +467,4 @@ body.prn>*:not(#prn){display:none!important}
 .hkw span{padding:7px 10px 6px;border-radius:8px;text-align:center;background:var(--stone)} .hkw b{display:block;font-size:21px} .hkw small{font-size:13px;color:var(--soft)}
 .hkw .a{background:var(--sky)} .hkw .r{background:var(--butter)} .hkw .s{background:var(--rose)}
 .hkl{color:var(--soft);font-size:.78em;text-transform:uppercase;letter-spacing:.5px}
+.la-h{font-size:21px;padding:12px 18px;border-inline-start:5px solid var(--gold);background:var(--stone);border-radius:10px}
