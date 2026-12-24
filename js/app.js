@@ -1198,7 +1198,7 @@ const prtSet = (ex, key, is) => `<ol class="pol">${(is || [...L.ariketak[ex].key
 function prtUnit(id, key){
   const h = (T, D) => `<h2>${md(T)}</h2>${key || !D ? "" : `<p>${md(D)}</p>`}`;
   if(id === "idatzi") return wrPrint(key);
-  if(id === "latinpraktika") return LNK.map((k,j) => h(L.ln.h[j], tx(L.ln.d).split(/(?<=[?؟]) /)[0]) + prtSet(k, key)).join("") + (key ? "" : h(L.ln.hW) + `<p>${tx(L.ln.pick)} ${LN.q.map(i => `<i lang="la"><bdi>${esc(L.latin[i].la)}</bdi></i>`).join(" · ")}</p>` + prtLines(5));
+  if(id === "latinpraktika") return LNK.map((k,j) => h(L.ln.h[j], tx(L.ln.d).match(/^[^?؟]*[?؟]/)[0]) + prtSet(k, key)).join("") + (key ? "" : h(L.ln.hW) + `<p>${tx(L.ln.pick)} ${LN.q.map(i => `<i lang="la"><bdi>${esc(L.latin[i].la)}</bdi></i>`).join(" · ")}</p>` + prtLines(5));
   if(id === "deklinabideak"){ const D = L.decl; return ["d1","d2","d3"].map(k => h(D[k+"T"], D[k+"D"]) + prtSet(k, key)).join("") + h(D.d4T, D.d4D) + prtTask(key, D.text, D.prompt, D.model); }
   if(id === "ariketak"){ const E = L.ariketak.e3; return ["e1","e2"].map(k => h(t(`p_${k}T`), t(`p_${k}D`)) + prtSet(k, key)).join("") + h(t("p_e3T"), t("p_e3D")) + prtTask(key, "", E.prompt, E.model); }
   const U = L.units[id], T = U.task;
