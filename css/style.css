@@ -662,6 +662,11 @@ a.card.ready:hover{box-shadow:0 12px 24px -14px rgba(70,45,80,.5)}
 .big:hover>svg{background:var(--accent)}
 .god .big{width:auto;flex:none;border-radius:50%}.god .big>svg{width:28px;height:28px;padding:6px;inset-block-end:0;inset-inline-end:0}
 .lnk{padding:4px 0;border:0;background:none;color:var(--accent);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
+.bq{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;align-items:start;margin:14px 0 30px}
+.bq img{display:block;width:100%;height:auto;max-height:460px;object-fit:contain;background:var(--stone);border-radius:14px}.bq figcaption{margin-top:8px}
+.bq p{margin:0 0 12px}.bq summary{cursor:pointer;font-weight:700;color:var(--accent)}.bq details p{margin-top:8px}
+@media(max-width:760px){.bq{grid-template-columns:minmax(0,1fr);gap:12px}}
+@media print{main h2,main h3{break-after:avoid}.bq{break-inside:avoid;grid-template-columns:1fr 1fr}.bq img{max-height:75mm;object-position:left}}
 .beg{font-size:16px;border-top:1px dashed var(--line);padding-top:10px}
 .bigd{width:min(1240px,96vw);max-width:none;max-height:96dvh;padding:0;border:0;border-radius:18px;background:var(--bg);color:var(--ink);overflow:auto}
 .bigd::backdrop{background:rgba(30,22,34,.82)}

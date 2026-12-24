@@ -581,7 +581,7 @@ function unit(id){
   return phead(U.c, md(U.title), md(U.lead), gnav(id) + prtBar(["t","e","k"]), U.lv, L.azala[id](true)) + `
   <section class="band"><div class="wrap doc">${parts}
     <div class="box bridge">${md(U.bridge)}</div>
-    <h2>${t("u_self")}</h2>${checklist("u"+id, U.self)}
+    ${begBox(id)}<h2>${t("u_self")}</h2>${checklist("u"+id, U.self)}
   </div></section>
   <section class="band stone"><div class="wrap doc">
     ${h2first(t("u_prac"))}${exs}
@@ -594,6 +594,10 @@ function unit(id){
 }
 
 /* ---------- argazkiak ---------- */
+/* unitateko argazkia osorik, behaketa-galderarekin / la foto de la unidad entera, con su pregunta */
+const begBox = id => { const q = L.begira[id]; return q ? `<h2>${tx(L.argT.look)}</h2><div class="bq">
+    <figure class="arg">${L.argBtn(id, `<img src="img/argazkiak/osorik/${id}.jpg" alt="" width="${q[2]}" height="${q[3]}" loading="lazy" decoding="async">`)}<figcaption>${L.argOin(id)}</figcaption></figure>
+    <div><p><b>${md(q[0])}</b></p><details><summary>${tx(L.argT.ans)}</summary><p>${md(q[1])}</p></details></div></div>` : ""; };
 /* oina: obra (esteka fitxara) · museoa */
 L.argOin = k => { const f = L.argazki[k]; return `<a href="${esc(f.u)}" target="_blank" rel="noopener" title="${esc(tx(L.argT.n))}">${esc(tx(f.o))}</a>${f.m ? ` · ${esc(tx(f.m))}` : ""}`; };
 L.argIrudi = (k, c, w, h, eager) => `<figure class="arg">${L.argBtn(k, `<img class="${c}" src="${L.argazki[k].src}" alt="" width="${w}" height="${h}"${eager ? "" : ` loading="lazy"`} decoding="async">`)}<figcaption>${L.argOin(k)}</figcaption></figure>`;
