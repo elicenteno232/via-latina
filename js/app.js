@@ -86,7 +86,7 @@ const checklist = (pre, items) => `<ul class="check">${items.map((c,i) => ck(pre
 function theory(){
   const K = L.kasuak;
   const rows = K.cases.map(c => `<tr><td class="k">${caseName(c.k)}</td><td>${md(c.f)}</td><td><i lang="la">${c.ex}</i></td><td>${md(c.tr)}</td></tr>`).join("");
-  return phead("c-sky", tx(K.title), md(K.lead), gnav("kasuak") + prtBar(["t"])) + `
+  return phead("c-sky", tx(K.title), md(K.lead), gnav("kasuak") + prtBar(["t"]), undefined, L.azala.kasuak()) + `
   <section class="band"><div class="wrap doc">
     ${h2first(tx(K.h1))}${md(K.p1)}
     <h2>${tx(K.h2)}</h2>${md(K.p2)}
@@ -250,7 +250,7 @@ function decl(){
   const pick = D.models.map((m,j) => `<button type="button" class="${DCOL[m.d]}" data-model="${j}" aria-pressed="${S.model === j}"><i lang="la">${m.la.split(",")[0]}</i></button>`).join("");
   const notes = D.notes.map(n => `<div class="dcard ${n.c}"><h3><bdi>${n.n}.</bdi></h3><ul>${n.li.map(l => `<li>${md(l)}</li>`).join("")}</ul></div>`).join("");
   const all = [1,2,3,4,5].map(n => `<h3 class="dhead ${DCOL[n]}">${tx({eu:`${n}. deklinabidea`, es:`${n}.ª declinación`, fr:`${n}${n === 1 ? "re" : "e"} déclinaison`, ar:`التصريف ${n}`})} · <span lang="la">${D.ids[n-1].gen}</span></h3><div class="tgrid tdec">${D.models.filter(m => m.d === n).map(m => paradigm(m, false)).join("")}</div>`).join("");
-  return phead("c-peach", tx(D.title), md(D.lead), gnav("deklinabideak") + prtBar(["t","e","k"])) + `
+  return phead("c-peach", tx(D.title), md(D.lead), gnav("deklinabideak") + prtBar(["t","e","k"]), undefined, L.azala.deklinabideak()) + `
   <section class="band"><div class="wrap">
     ${h2first(tx(D.hAll))}${md(D.pAll)}${all}
   </div></section>
@@ -297,10 +297,10 @@ function gram(grp = "gramatika"){
   const cards = LIST(grp).map((g,n) => {
     const U = L.units[g], m = GMETA[g];
     const lv = U ? U.lv : ["lvl_dbh","lvl_b1"];
-    return `<a class="card ready ${m ? m.c : U.c}" href="#${g}"><div class="ins">${m ? m.ins : U.ins}</div><div class="tx"><b><bdi>${n+1}.</bdi> ${gShort(g)}</b><span>${m ? t(m.d) : brief(U.lead)}</span><em>${lv.map(t).join(" · ")}${prOf(g)}</em></div></a>`;
+    return `<a class="card ready cvd ${m ? m.c : U.c}" href="#${g}">${L.azala[g]()}<div class="ins">${m ? m.ins : U.ins}</div><div class="tx"><b><bdi>${n+1}.</bdi> ${gShort(g)}</b><span>${m ? t(m.d) : brief(U.lead)}</span><em>${lv.map(t).join(" · ")}${prOf(g)}</em></div></a>`;
   }).join("");
   return phead(SEC[grp][2], tx(G.title), md(G.lead), "", undefined, L.icon[grp]) + `
-  <section class="band"><div class="wrap">${h2first(tx(G.unitsH))}<div class="cards">${cards}</div></div></section>
+  <section class="band"><div class="wrap">${h2first(tx(G.unitsH))}<div class="cards cvs">${cards}</div></div></section>
   <section class="band stone"><div class="wrap doc">${h2first(tx(G.howH))}<div class="box tip">${md(G.how)}</div></div></section>`;
 }
 function cell(x){
@@ -577,7 +577,7 @@ function unit(id){
   const parts = U.parts.map((p,j) => `${j ? `<h2>${md(p.h)}</h2>` : h2first(md(p.h))}${p.p ? md(p.p) : ""}${p.table ? [].concat(p.table).map(utable).join("") : ""}${p.x ? CX[p.x](id) : ""}${p.p2 ? md(p.p2) : ""}`).join("");
   const exs = U.ex.map((e,j) => `<h3${j ? ' style="margin-top:28px"' : ""}>${md(e.T)}</h3><p>${md(e.D)}</p>${e.x ? CX[e.x](e.lv) : exSet(e.k)}`).join("");
   const keys = U.ex.map(e => e.k).concat(T.k, U.rk || []).join(",");
-  return phead(U.c, md(U.title), md(U.lead), gnav(id) + prtBar(["t","e","k"]), U.lv) + `
+  return phead(U.c, md(U.title), md(U.lead), gnav(id) + prtBar(["t","e","k"]), U.lv, L.azala[id]()) + `
   <section class="band"><div class="wrap doc">${parts}
     <div class="box bridge">${md(U.bridge)}</div>
     <h2>${t("u_self")}</h2>${checklist("u"+id, U.self)}
@@ -596,7 +596,7 @@ function unit(id){
 const mitoImg = n => { const f = L.mitoFig[n]; return f ? `<svg class="mi" viewBox="${f.svg.vb}" role="img" aria-label="${esc(tx(f.alt))}">${f.svg.body}</svg>` : ""; };
 function myth(){
   const M = L.mito;
-  const gods = M.gods.map(g => `<tr><td>${g[0]}</td><td><i lang="la">${g[1]}</i></td><td>${md(g[2])}</td><td>${md(g[3])}</td><td>${md(g[4])}</td></tr>`).join("");
+  const gods = M.gods.map(g => `<li class="god">${L.jainkoa[g[1]]()}<div><h3><i lang="la">${g[1]}</i></h3><p class="gr"><span lang="grc" dir="ltr">${L.web.grc[g[1]]}</span> · <bdi>${g[0]}</bdi></p><p class="am">${md(g[2])}</p><p><b>${tx(M.cols[3])}:</b> ${md(g[3])}</p><p><b>${tx(M.cols[4])}:</b> ${md(g[4])}</p></div></li>`).join("");
   const cards = M.myths.map(m => `<article class="myth ${m.c}">${mitoImg(m.n)}<div class="mh"><h3>${md(m.t)}</h3><small lang="la">${m.n}</small></div>
     <div class="mb"><p>${md(m.s)}</p>${L.mitoLong?.[m.n] ? `<details class="more"><summary>${t("mFull")}</summary>${md(L.mitoLong[m.n])}</details>` : ""}
     <div class="leg"><b>${tx(M.legL)}:</b> ${md(m.l)}</div>
@@ -606,7 +606,7 @@ function myth(){
   return phead("c-rose", tx(M.title), md(M.lead), gq, undefined, L.icon.mitologia) + `
   <section class="band"><div class="wrap">
     ${h2first(tx(M.h1))}${md(M.p1)}
-    <div class="scroll"><table class="stack gods"><thead><tr>${M.cols.map(c => `<th>${tx(c)}</th>`).join("")}</tr></thead><tbody>${gods}</tbody></table></div>
+    <ul class="godl">${gods}</ul>
     <h2>${tx(M.h2)}</h2>${md(M.p2)}
     <div class="myths">${cards}</div>
     <div class="box lav doc">${md(M.cplx)}</div>
@@ -1036,7 +1036,7 @@ function blIndex(){
     const T = document.createElement("template"); T.innerHTML = VIEWS[id]();
     const D = T.content, title = D.querySelector("h1").textContent.trim(), sec = [{h:title, i:-1, x:""}];
     D.querySelectorAll(BLH).forEach((h,i) => h.dataset.hi = i);
-    D.querySelectorAll(".gnav,.crumb,.unav,.pnav,.prb,.pbar,.btns,.ex,.tags,.pick,.meter,.chips,.tools,.check,.saved+details,textarea,button,select,label,svg,h1,#itzB,#hzCard,#hzStat,#hzList,#ehList").forEach(e => e.remove());
+    D.querySelectorAll(".cov,.gnav,.crumb,.unav,.pnav,.prb,.pbar,.btns,.ex,.tags,.pick,.meter,.chips,.tools,.check,.saved+details,textarea,button,select,label,svg,h1,#itzB,#hzCard,#hzStat,#hzList,#ehList").forEach(e => e.remove());
     D.querySelectorAll("p,li,td,th,div,h2,h3,h4,summary,tr,figcaption,br,.hleg b,.hleg i").forEach(e => e.tagName === "BR" ? e.after(" ") : e.append(" "));
     const w = document.createTreeWalker(D, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT); let head = null;
     while(w.nextNode()){

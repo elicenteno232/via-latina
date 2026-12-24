@@ -3,6 +3,8 @@
 const S = s => { const p = s.split("|").map(x => x.trim()); if(p.length !== 4) throw new Error("web: " + s.slice(0,60)); return {eu:p[0], es:p[1], fr:p[2], ar:p[3]}; };
 const L4 = (h,t) => `<a href="${h}" target="_blank" rel="noopener">${t}</a>`;
 LATINA.web = {
+ /* jainkoen izen grekoak / nombres griegos de los dioses */
+ grc:{Iuppiter:"Ζεύς",Iuno:"Ἥρα",Neptunus:"Ποσειδῶν",Ceres:"Δημήτηρ",Minerva:"Ἀθηνᾶ",Apollo:"Ἀπόλλων",Diana:"Ἄρτεμις",Mars:"Ἄρης",Venus:"Ἀφροδίτη",Vulcanus:"Ἥφαιστος",Mercurius:"Ἑρμῆς",Bacchus:"Διόνυσος"},
  skip:S("Joan edukira|Saltar al contenido|Aller au contenu|انتقل إلى المحتوى"),
  menu:S("Menua|Menú|Menu|القائمة"),
  unitN:S("# / @ unitatea|Unidad # de @|Unité # sur @|الوحدة # من @"),
