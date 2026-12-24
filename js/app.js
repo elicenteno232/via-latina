@@ -294,16 +294,29 @@ const gnav = id => { const G = groupOf(id), A = LIST(G), i = A.indexOf(id), W = 
   return `<nav class="crumb" aria-label="${esc(tx(W.here))}"><a href="#hasiera">${tx(W.home)}</a><span aria-hidden="true">›</span><a href="#${G}">${secName(G)}</a><span aria-hidden="true">›</span><span aria-current="page">${gShort(id)}</span></nav><details class="unav"><summary>${un} <span class="mut">· ${tx(W.allU)}</span></summary><ol>${A.map(g => `<li><a href="#${g}"${g === id ? ' aria-current="page"' : ""}>${gShort(g)}${prOf(g)}</a></li>`).join("")}</ol></details>`; };
 const prOf = id => { const u = prUnits().find(x => x.id === id), c = u && prCount(u); return c && c.any ? ` · <bdi>${c.k === c.n ? "✓ " : ""}${c.k}/${c.n}</bdi>` : ""; };
 /* unitatearen sarreratik, lehen esaldiak / primeras frases de la entradilla */
-const brief = o => { const P = md(o).replace(/<(?!\/?i\b)[^>]+>/g, "").replace(/([.?!؟…»])\s+(?=\S)/g, "$1\n").split("\n"); let x = P[0]; for(let i = 1; i < P.length && (x + P[i]).replace(/<[^>]+>/g, "").length < 100; i++) x += " " + P[i]; return x; };
+const brief = o => { const P = md(o).replace(/<(?!\/?i\b)[^>]+>/g, "").replace(/([.?!؟…]»?)\s+(?=\S)/g, "$1\n").split("\n"); let x = P[0]; for(let i = 1; i < P.length && (x + P[i]).replace(/<[^>]+>/g, "").length < 100; i++) x += " " + P[i]; return x; };
+/* multzoak: aurkibideko fitxak gaika / bloques: las fichas del índice, por temas */
+const GSETS = {
+  gramatika:[[4,"Izena|El nombre|Le nom|الاسم"],[4,"Aditza|El verbo|Le verbe|الفعل"],[8,"Menpeko perpausak|Las oraciones subordinadas|Les propositions subordonnées|الجمل التابعة"],[3,"Partizipioak eta gerundioa|Participios y gerundio|Participes et gérondif|اسم الفاعل والمفعول و Gerundium"],[2,"Hitzen eraketa|La formación de las palabras|La formation des mots|تكوين الكلمات"],[2,"Errepasoa|Repaso|Révision|مراجعة"]],
+  historia:[[4,"Historia eta politika|Historia y política|Histoire et politique|التاريخ والسياسة"],[4,"Bizitza Erroman|La vida en Roma|La vie à Rome|الحياة في روما"],[2,"Hispania eta euskal lurraldeak|Hispania y las tierras vascas|L’Hispanie et les terres basques|هسبانيا وأراضي الباسك"],[1,"Errepasoa|Repaso|Révision|مراجعة"]]
+};
+function gsets(grp, cards){
+  if(!GSETS[grp]) return `<div class="cards cvs">${cards.join("")}</div>`;
+  const X = []; let k = 0;
+  GSETS[grp].forEach(([n,T]) => { const p = T.split("|"); X.push({t:{eu:p[0],es:p[1],fr:p[2],ar:p[3]}, a:k, c:cards.slice(k, k += n)}); });
+  if(k !== cards.length) throw new Error("GSETS " + grp);
+  return `<nav class="gjump" aria-label="${esc(tx(L.bl.toc))}">${X.map((x,i) => `<button type="button" data-gj="${i}">${tx(x.t)} <bdi>${x.c.length}</bdi></button>`).join("")}</nav>`
+    + X.map((x,i) => `<section class="gset"><h3 id="gs-${i}">${tx(x.t)}</h3><div class="cards cvs">${x.c.join("")}</div></section>`).join("");
+}
 function gram(grp = "gramatika"){
   const G = {fonetika:L.fon, literatura:L.lit, historia:L.his, artea:L.art}[grp] || L.gram;
   const cards = LIST(grp).map((g,n) => {
     const U = L.units[g], m = GMETA[g];
     const lv = U ? U.lv : ["lvl_dbh","lvl_b1"];
     return `<a class="card ready cvd ${m ? m.c : U.c}" href="#${g}">${L.azala[g]()}<div class="ins">${m ? m.ins : U.ins}</div><div class="tx"><b><bdi>${n+1}.</bdi> ${gShort(g)}</b><span>${m ? t(m.d) : brief(U.lead)}</span><em>${lv.map(t).join(" · ")}${prOf(g)}</em></div></a>`;
-  }).join("");
+  });
   return phead(SEC[grp][2], tx(G.title), md(G.lead), "") + `
-  <section class="band"><div class="wrap">${h2first(tx(G.unitsH))}<div class="cards cvs">${cards}</div></div></section>
+  <section class="band"><div class="wrap">${h2first(tx(G.unitsH))}${gsets(grp, cards)}</div></section>
   <section class="band stone"><div class="wrap doc">${h2first(tx(G.howH))}<div class="box tip">${md(G.how)}</div></div></section>`;
 }
 function cell(x){
@@ -1427,6 +1440,7 @@ main.addEventListener("click", e => {
   const bl = e.target.closest("a[data-bl]");
   if(bl){ const o = BL.go = BL.hit[+bl.dataset.bl]; if(o.inp === "bilatu") S.cat = "*"; if(o.inp === "hzFind") HZ.lg = "*"; if(o.txt != null) ITX[L.testuak[o.txt].g] = o.txt; return; }
   const bq = e.target.closest("button[data-blq]"); if(bq){ BL.q = document.getElementById("blFind").value = bq.dataset.blq; document.getElementById("blOut").innerHTML = blOut(); return; }
+  const gj = e.target.closest("button[data-gj]"); if(gj){ blFlash(document.getElementById("gs-" + gj.dataset.gj)); return; }
   const tc = e.target.closest("button[data-toc]"); if(tc){ blFlash(main.querySelectorAll(".band h2")[+tc.dataset.toc]); return; }
   const gz = e.target.closest("a[data-gzlaw]"); if(gz) Object.assign(EHF, {bank:"gz", law:gz.dataset.gzlaw, q:"", go:1});
   const b = e.target.closest("button[data-ex]");

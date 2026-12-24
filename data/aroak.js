@@ -26,7 +26,7 @@ LATINA.htl.aroak = [
 LATINA.aro = [
  {y:244, c:"var(--rose)", n:SPLIT("Monarkia|Monarquía|Monarchie|الملكية"), d:SPLIT("K.a. 753-509|753-509 a. C.|753-509 av. J.-C.|753-509 ق.م.")},
  {y:482, c:"var(--mint)", n:SPLIT("Errepublika|República|République|الجمهورية"), d:SPLIT("K.a. 509-27|509-27 a. C.|509-27 av. J.-C.|509-27 ق.م.")},
- {y:502, c:"var(--lav)", n:SPLIT("Inperioa|Imperio|Empire|الإمبراطورية"), d:SPLIT("K.a. 27 - K.o. 476|27 a. C. - 476 d. C.|27 av. - 476 apr. J.-C.|27 ق.م. - 476 م")}
+ {y:502, c:"var(--lav)", n:SPLIT("Inperioa|Imperio|Empire|الإمبراطورية"), d:SPLIT("K.a. 27 – K.o. 476|27 a. C. – 476 d. C.|27 av. – 476 apr. J.-C.|27 ق.م. – 476 م")}
 ];
 
 LATINA.arp = [

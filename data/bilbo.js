@@ -29,7 +29,7 @@ lab:{
  tool:{eu:"Ebaluazio-tresna", es:"Instrumento de evaluación", fr:"Outil d’évaluation", ar:"أداة التقييم"},
  res:{eu:"Baliabideak", es:"Recursos", fr:"Ressources", ar:"الموارد"}},
 facts:[
- [{eu:"Ikasmaila",es:"Curso",fr:"Niveau",ar:"المستوى"},{eu:"DBH 4 · Latina I",es:"4º ESO · Latín I",fr:"Fin de collège · Latin I",ar:"الرابع الثانوي · اللاتينية 1"}],
+ [{eu:"Ikasmaila",es:"Curso",fr:"Niveau",ar:"المستوى"},{eu:"DBH 4 · Latina I",es:"4.º ESO · Latín I",fr:"Fin de collège · Latin I",ar:"الرابع الثانوي · اللاتينية 1"}],
  [{eu:"Jakintzagaiak",es:"Materias",fr:"Disciplines",ar:"المواد"},{eu:"Latina, Historia eta Arte Historiarekin lotuta",es:"Latín, en relación con Historia e Historia del Arte",fr:"Latin, en lien avec l’histoire et l’histoire de l’art",ar:"اللاتينية، بالارتباط مع التاريخ وتاريخ الفن"}],
  [{eu:"Denboralizazioa",es:"Temporalización",fr:"Durée",ar:"التوقيت"},{eu:"5 saio (+ aukerako irteera)",es:"5 sesiones (+ salida opcional)",fr:"5 séances (+ sortie facultative)",ar:"5 حصص (+ خرجة اختيارية)"}],
  [{eu:"Metodologia",es:"Metodología",fr:"Méthodologie",ar:"المنهجية"},{eu:"Ikerketa gidatua · adituen puzzlea · irakurketa eta idazketa ikasteko",es:"Investigación guiada · puzle de expertos · lectura y escritura para aprender",fr:"Enquête guidée · puzzle d’experts · lire et écrire pour apprendre",ar:"بحث موجَّه · أحجية الخبراء · القراءة والكتابة للتعلّم"}],
