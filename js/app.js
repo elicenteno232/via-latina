@@ -581,120 +581,22 @@ CX.crp = () => ciFig(1) + planLeg(L.crp);
 CX.ikp = () => pasList(L.ikp);
 CX.hq_th = () => hmMute("th") + exSet("ik1");
 CX.hq_ci = () => hmMute("ci") + exSet("ik2");
-/* artea: egiturak, ordenak, tenpluak eta Panteoia / arte: estructuras, órdenes, templos y Panteón */
-const akR = (x,y,w,h,c = "") => `<rect class="rm ${c}" x="${x}" y="${y}" width="${w}" height="${h}"/>`;
-const akP = (d,c = "") => `<path class="rm ${c}" d="${d}"/>`;
-function akEg(cap){
-  const pt = (cx,cy,r,a) => `${(cx+r*Math.cos(a*Math.PI/180)).toFixed(1)} ${(cy-r*Math.sin(a*Math.PI/180)).toFixed(1)}`;
-  const vs = Array.from({length:7}, (_,i) => { const a = i*180/7, b = (i+1)*180/7; return akP(`M${pt(170,76,42,a)}L${pt(170,76,25,a)}A25 25 0 0 0 ${pt(170,76,25,b)}L${pt(170,76,42,b)}A42 42 0 0 1 ${pt(170,76,42,a)}Z`, i === 3 ? "wa2" : "gd"); }).join("");
-  return planFig(L.ak.eg, "4 0 436 160", `${akR(16,46,88,16,"gd")}${akR(22,62,14,58)}${akR(84,62,14,58)}<path class="ar" d="M60 14V38M54 31L60 39L66 31"/>
-    ${vs}${akR(128,76,17,44)}${akR(195,76,17,44)}<path class="cl" style="stroke-dasharray:none;stroke-width:2.5" d="M148 28Q122 40 118 74M192 28Q218 40 222 74M113 66L118 75L124 67M216 67L222 75L227 66"/>
-    ${akP("M236 120V74A32 32 0 0 1 268 42L300 30A32 32 0 0 1 332 62V106L300 120Z","gd")}${akP("M236 120V74A32 32 0 0 1 300 74V120H288V74A20 20 0 0 0 248 74V120Z")}<path class="sr" d="M300 74L332 62"/>
-    ${akR(352,82,80,38)}${akP("M352 82A40 40 0 0 1 382 43.5H402A40 40 0 0 1 432 82Z","gd")}<path class="sr" d="M372 82Q374 56 386 44M412 82Q410 56 398 44M392 82V44M355 66H429"/><ellipse class="rm wa2" cx="392" cy="44" rx="10" ry="4"/>`, cap);
-}
-function akOr(cap){
-  const leaf = (x,y,s) => `<path class="g2" style="stroke:var(--ok);stroke-width:1.5" d="M${x} ${y}q${-6*s} -8 ${-4*s} -19q${6*s} 3 ${8*s} 19Z"/>`;
-  const vol = (x,y,r) => `<circle class="rm" style="stroke-width:2" cx="${x}" cy="${y}" r="${r}"/><circle class="sr" style="stroke-width:1.5" cx="${x}" cy="${y}" r="${r*.5}"/><circle class="co" cx="${x}" cy="${y}" r="1.5"/>`;
-  const col = (x,k) => {
-    const flu = k !== "t", base = k !== "d", top = k === "c" || k === "m" ? 78 : 62;
-    return akR(x-32,16,64,18,"gd") + akP(`M${x-14} ${top}H${x+14}L${x+17} ${base ? 206 : 222}H${x-17}Z`) + (flu ? `<path class="sr" d="${[-9,-3,3,9].map(i => `M${x+i} ${top+3}L${x+i*1.2} ${base ? 204 : 220}`).join("")}"/>` : "")
-      + (base ? akR(x-21,206,42,8) + akR(x-25,214,50,8) : "")
-      + (k === "t" || k === "d" ? akP(`M${x-14} 62L${x-24} 46H${x+24}L${x+14} 62Z`) + akR(x-26,36,52,10) + (k === "t" ? `<path class="sr" d="M${x-14} 69H${x+14}"/>` : "") : "")
-      + (k === "i" ? akR(x-20,42,40,12) + vol(x-20,51,10) + vol(x+20,51,10) + akR(x-26,35,52,7) : "")
-      + (k === "c" || k === "m" ? akP(`M${x-14} 78L${x-20} 42H${x+20}L${x+14} 78Z`) + [-12,-1,10].map((d,i) => leaf(x+d,77,i === 2 ? -1 : 1)).join("") + leaf(x-7,63,1) + leaf(x+6,63,-1) + (k === "m" ? vol(x-20,47,9) + vol(x+20,47,9) : "") + akR(x-25,35,50,7) : "");
-  };
-  return planFig(L.ak.or, "2 6 436 260", `${akR(8,222,424,12,"gd")}${[["t",48],["d",134],["i",220],["c",306],["m",392]].map(([k,x]) => col(x,k)).join("")}`, cap);
-}
-function akTp(cap){
-  const c = (x,y,r = 5) => `<circle class="co" cx="${x}" cy="${y}" r="${r}"/>`, D = L.ak.tp;
-  const gx = [46,71,96,121,146,171], gy = [44,72,100,128,156,184,212,240], rx = [262,281.2,300.4,319.6,338.8,358];
-  return planFig(D, "4 0 432 306", `${akR(20,18,178,248,"gd")}${akR(28,26,162,232,"gd")}${akR(36,34,146,216)}${gx.map(x => c(x,44)+c(x,240)).join("")}${gy.slice(1,-1).map(y => c(46,y)+c(171,y)).join("")}${akR(72,72,74,140,"at")}<path class="dr" d="M96 212h26"/>
-    ${akR(246,34,128,214,"gd")}${akR(262,60,96,122,"at")}<path class="dr" d="M297 182h26"/>${rx.map(x => c(x,238)).join("")}${c(262,212)}${c(358,212)}${[60,80,100,120,140,160,180].map(y => c(262,y,4.5)+c(358,y,4.5)).join("")}${rx.slice(1,-1).map(x => c(x,60,4.5)).join("")}${akR(258,248,104,34)}<path class="sr" d="M258 255H362M258 262H362M258 269H362M258 276H362"/>
-    <text class="sl" x="109" y="292" text-anchor="middle">${tx(D.k)}</text><text class="sl" x="310" y="300" text-anchor="middle">${tx(D.k2)}</text>`, cap);
-}
-function akPn(cap){
-  const cx = 270, cy = 120, r = 90;
-  return planFig(L.ak.pn, "30 10 356 218", `${akR(36,210,344,10,"gd")}<circle class="cl" style="stroke-width:2" cx="${cx}" cy="${cy}" r="${r}"/>
-    ${akP("M160 210V96H172Q180 60 206 42Q228 27 251 24L252 32A90 90 0 0 0 180 120V210Z","gd")}${akP("M380 210V96H368Q360 60 334 42Q312 27 289 24L288 32A90 90 0 0 1 360 120V210Z","gd")}
-    <path class="sr" d="M252 32A90 90 0 0 1 288 32" style="stroke-dasharray:3 3"/><path class="sr" style="stroke:var(--gold);stroke-width:3" d="M258 34L300 196M282 34L330 180"/>
-    ${akP("M44 118L100 88L160 104V118Z","gd")}${akR(44,118,116,12,"gd")}${[52,82,112,142].map(x => akR(x,138,9,66) + akR(x-3,130,15,8,"at") + akR(x-3,204,15,6)).join("")}`, cap);
-}
-CX.ak_eg = () => akEg(1) + planLeg(L.ak.eg);
-CX.ak_or = () => akOr(1) + planLeg(L.ak.or);
-CX.ak_tp = () => akTp(1) + planLeg(L.ak.tp);
-CX.ak_pn = () => akPn(1) + planLeg(L.ak.pn);
+/* Arteko irudiak: js/artea.js; zenbakiak eta legendak, data/*.js */
+const AF = {ak_eg:"eg",ak_ci:"ci",ak_mu:"mu",ak_or:"or",ak_co:"co",ak_tp:"tp",ak_pn:"pn",ak_pf:"pf",ak_ga:"ga",ak_aq:"aq",ek_tp:"et",ek_pp:"pp",ek_bt:"bt",ek_ap:"ap",ek_pr:"pr",ek_cv:"cv",pm_st:"st",pm_fr:"fr",pm_fy:"fy",pm_mo:"mo",pm_pl:"pl",pm_cc:"cc"};
+const artD = k => { const [a,b] = k.split("_"); return L[a][b]; };
+const artFig = (k,cap) => { const D = artD(k), f = L.fig[AF[k]](); return `<figure class="hfig"><svg class="hmap dom art" viewBox="${f.vb}" role="img" aria-label="${esc(tx(D.alt))}">${f.body}${D.k ? `<text class="sl" x="106" y="4" text-anchor="middle">${tx(D.k)}</text><text class="sl" x="322" y="4" text-anchor="middle">${tx(D.k2)}</text>` : ""}${D.t ? `<text class="sl" x="220" y="2" text-anchor="middle">${tx(D.t)}</text><text class="sl" x="220" y="305" text-anchor="middle">${tx(D.t2)}</text>` : ""}${planPins(D)}</svg>${cap ? `<figcaption>${md(D.cap)}</figcaption>` : ""}</figure>`; };
+for(const k in AF) CX[k] = () => artFig(k,1) + (artD(k).r.length ? planLeg(artD(k)) : "") + (k === "ak_pn" ? artFig("ak_pf",1) : "");
+for(const [k,e] of [["ak_aq","ak9"],["ek_bt","ek9"],["ek_cv","ek10"],["pm_fr","pm9"]]) CX["hq_"+k] = () => hmMute(k) + exSet(e);
 CX.ak_txt = () => pasList(L.ak.txt);
 CX.hq_ak_or = () => hmMute("ak_or") + exSet("ak1");
 CX.hq_ak_eg = () => hmMute("ak_eg") + exSet("ak2");
-/* artea: estatua motak eta Ara Pacis / arte: tipos de estatua y Ara Pacis */
-function ekTp(cap){
-  const base = (x,w) => akR(x-w/2,180,w,14,"gd") + akR(x-w/2-5,194,w+10,8,"gd");
-  const head = (x,y,r) => `<circle class="rm" cx="${x}" cy="${y}" r="${r}"/>`;
-  const l = d => `<path class="sr" d="${d}"/>`;
-  return planFig(L.ek.tp, "2 14 436 218", `${base(52,64)}${base(146,64)}${base(262,124)}${base(386,56)}
-    ${akP("M40 172H50V180H36ZM56 172H66L70 180H56Z")}${akP("M36 66Q52 58 68 66L77 118L73 174H33L29 118Z","at")}${akP("M68 68L80 98L92 92L95 99L77 110L66 92Z")}${l("M66 68Q44 92 31 116M70 82Q50 112 32 134M74 102Q56 134 33 154M76 122Q62 150 44 173M75 146Q68 162 60 173")}${akR(47,54,10,9)}${head(52,44,13)}${l("M40 40Q46 32 52 34Q60 30 64 40")}
-    ${akP("M134 128H145V180H129ZM149 128H160L165 180H149Z")}${akP("M126 70L118 100L128 118L134 114L128 100L134 82Z")}${akP("M164 68L184 50L188 30L195 32L193 55L170 84Z")}${akP("M128 68Q146 60 166 68L163 106Q146 116 131 106Z","wa2")}${akP("M130 106Q146 116 164 106L168 138H126Z","at")}${l("M134 82Q140 92 146 84Q152 92 160 82M146 70V108M137 98H155M136 112L134 137M143 114V137M151 114L152 137M158 111L161 137")}${akR(141,56,10,8)}${head(146,46,13)}${l("M134 42Q140 34 146 36Q154 32 158 42")}
-    ${akP("M206 118Q194 128 197 154Q203 146 207 132Z","gd")}${akP("M210 112Q234 104 262 110Q284 112 292 96L300 68L304 58L310 66Q324 70 334 84L328 92L314 88Q312 112 300 130L302 154L306 180H295L290 154L286 136Q262 144 240 138L236 156L240 180H229L225 156L222 134Q206 130 210 112Z","gd")}${akP("M300 126L322 132L320 156H311L311 142L296 138Z","gd")}${l("M298 72Q290 82 288 96M318 80h1M310 88Q300 92 292 98")}${akP("M250 106L268 104L276 134L282 146L272 148L262 128Z")}${akP("M246 72Q258 62 270 70L272 108H246Z","at")}${akP("M266 72L292 62L306 54L309 60L294 71L270 86Z")}${akR(253,58,10,9)}${head(258,50,12)}${l("M248 80Q258 92 271 92")}
-    ${akP("M352 154Q352 128 374 122V108H398V122Q420 128 420 154Q404 166 400 168H372Q366 166 352 154Z")}${akR(376,168,20,12,"at")}${akP("M362 74Q362 46 386 46Q410 46 410 74Q410 108 386 118Q362 108 362 74Z")}${l("M372 62Q386 57 400 62M374 68Q386 64 398 68M370 80Q376 76 381 80M391 80Q396 76 402 80M386 80L382 95H389M376 104Q386 100 396 104M373 90Q371 97 374 102M399 90Q401 97 398 102")}`, cap);
-}
-function ekAp(cap){
-  const D = L.ek.ap, l = d => `<path class="sr" d="${d}"/>`;
-  const scr = (x,y,s) => `<path class="sr" style="stroke:var(--ok);stroke-width:1.8" d="M${x} ${y+22}Q${x} ${y+6} ${x+10*s} ${y+4}Q${x+20*s} ${y+4} ${x+18*s} ${y+13}Q${x+13*s} ${y+19} ${x+10*s} ${y+12}"/>`;
-  const man = (x,y) => `<circle class="co" cx="${x}" cy="${y}" r="2.6"/><path class="co" d="M${x-3.5} ${y+12}L${x-2} ${y+3.5}H${x+2}L${x+3.5} ${y+12}Z"/>`;
-  return planFig(D, "2 0 416 318", `<text class="sl" x="210" y="14" text-anchor="middle">${tx(D.t)}</text>
-    ${akR(38,24,344,10,"gd")}${akR(46,34,328,106)}${akR(46,34,12,106,"gd")}${akR(362,34,12,106,"gd")}${akR(162,34,12,106,"gd")}${akR(246,34,12,106,"gd")}${akR(174,44,72,96,"wa")}${akR(58,86,104,7,"at")}${akR(258,86,104,7,"at")}
-    ${[64,100,136,264,300,336].map(x => scr(x,104,1)).join("")}
-    ${l("M70 82Q74 66 84 64M134 82Q136 66 128 60M74 62Q80 54 88 60")}${man(284,58).replace(/r="2.6"/,'r="4"')}${man(340,64)}${akR(296,70,14,12,"at")}${l("M288 66L300 69M322 78Q328 70 334 78")}
-    ${akR(150,140,120,7,"gd")}${akR(142,147,136,7,"gd")}
-    <text class="sl" x="210" y="176" text-anchor="middle">${tx(D.t2)}</text>
-    ${akP("M110 184H310V220H300V194H120V220H110Z","gd")}${akP("M110 292H310V256H300V282H120V256H110Z","gd")}${akR(166,206,92,64,"at")}${l("M174 206V270M182 206V270M190 206V270")}${akR(230,212,20,52,"gd")}
-    ${l("M66 222H108M66 230H108M66 238H108M66 246H108M66 254H108")}<path class="ar" d="M36 238H60M53 232L60 238L53 244"/>
-    ${Array.from({length:12},(_,i) => i > 4 && i < 7 ? "" : man(122+i*16,298)).join("")}
-    <path class="ar" d="M386 214V190M380 197L386 190L392 197"/><text class="sl" x="386" y="228" text-anchor="middle">N</text>`, cap);
-}
-CX.ek_tp = () => ekTp(1) + planLeg(L.ek.tp);
-CX.ek_ap = () => ekAp(1) + planLeg(L.ek.ap);
 CX.ek_txt = () => pasList(L.ek.txt);
 CX.hq_ek_tp = () => hmMute("ek_tp") + exSet("ek1");
 CX.hq_ek_ap = () => hmMute("ek_ap") + exSet("ek2");
-/* artea: Ponpeiako estiloak eta mosaiko-teknikak / arte: estilos pompeyanos y técnicas del mosaico */
-function pmSt(cap){
-  const l = (d,w = 1.4,c = "ink") => `<path fill="none" style="stroke:var(--${c});stroke-width:${w}" d="${d}"/>`;
-  const b = (x,y,w,h,f) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" style="fill:${f};stroke:var(--ink);stroke-width:1.4"/>`;
-  const R = "#c9574a", O = "#e3b45c", G = "#8fae86", B = "#bcd9ea", W = "#fbf6ea", D = "#4a4048";
-  const col = (x,y,h,w = 9) => b(x-w/2,y,w,h,W) + b(x-w/2-3,y-5,w+6,5,W) + b(x-w/2-3,y+h,w+6,5,W);
-  const fr = x => `<rect class="rm" fill="none" style="fill:none" x="${x}" y="20" width="96" height="154"/>`;
-  return planFig(L.pm.st, "2 12 436 196", `
-    ${b(8,20,96,14,W)}${[[8,34,40,R],[48,34,56,O],[8,60,58,G],[66,60,38,R],[8,86,34,O],[42,86,62,W],[8,112,54,R],[62,112,42,G]].map(([x,y,w,f]) => b(x,y,w,26,f)).join("")}${b(8,138,96,36,O)}${fr(8)}
-    ${b(116,20,96,154,R)}${b(140,48,48,92,B)}<path d="M140 108Q152 92 164 104Q176 90 188 104V140H140Z" style="fill:${G};stroke:var(--ink);stroke-width:1.2"/>${b(156,92,16,14,W)}${l("M154 92L164 84L174 92")}${l("M160 140L163 106M172 140L167 106",1)}${col(132,52,90)}${col(196,52,90)}<path d="M122 47L164 26L206 47Z" style="fill:${O};stroke:var(--ink);stroke-width:1.4"/>${b(116,150,96,24,O)}${fr(116)}
-    ${b(224,20,96,154,D)}${b(230,42,24,100,R)}${b(258,42,28,100,R)}${b(290,42,24,100,R)}${b(264,74,16,20,B)}<circle cx="272" cy="81" r="3" style="fill:${W}"/><path d="M267 94Q272 82 277 94Z" style="fill:${W}"/>${[256,288].map(x => l(`M${x} 146V40`,1.6,"gold")+[60,84,108].map(y => l(`M${x-3} ${y}Q${x} ${y+5} ${x+3} ${y}`,1.2,"gold")).join("")).join("")}${l("M228 31H316",1.6,"gold")}${b(224,150,96,24,D)}${fr(224)}
-    ${b(332,20,96,154,O)}${b(358,58,44,56,B)}<circle cx="372" cy="74" r="5" style="fill:${W};stroke:var(--ink)"/><path d="M364 112Q366 82 372 80Q379 82 381 112Z" style="fill:${R};stroke:var(--ink)"/><circle cx="390" cy="80" r="5" style="fill:${W};stroke:var(--ink)"/><path d="M383 112Q384 88 390 86Q397 88 398 112Z" style="fill:${W};stroke:var(--ink)"/>${[336,406].map(x => b(x,42,18,98,W)+l(`M${x+4} 138V70L${x+9} 58L${x+14} 70V138M${x+4} 96H${x+14}M${x+7} 58V48H${x+11}V58`,1.2)).join("")}${l("M356 46Q368 58 380 46Q392 58 404 46",2,"ok")}${b(332,20,96,16,R)}${b(332,146,96,28,R)}${l("M342 160H418",1.4)}${fr(332)}`, cap);
-}
-function pmMo(cap){
-  const D = "#4a4048", W = "#fbf6ea", R = "#c9574a", O = "#e3b45c", G = "#8fae86", B = "#9cc3d8";
-  const t = (x,y,w,h,f,r = 0) => `<rect x="${(x-w/2).toFixed(1)}" y="${(y-h/2).toFixed(1)}" width="${w}" height="${h}" style="fill:${f}"${r ? ` transform="rotate(${r.toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"` : ""}/>`;
-  const bg = (x,f) => `<rect x="${x}" y="18" width="96" height="96" style="fill:${f}"/>`, fr = x => `<rect class="rm" style="fill:none" x="${x}" y="18" width="96" height="96"/>`;
-  let a = bg(8,"#dfae9c"), i, j;
-  for(i = 0; i < 46; i++) a += t(12+(i*37)%88, 23+(i*53)%87, 3+i%3, 2.5, i%2 ? "#b9705c" : "#cf8b74", (i*29)%90);
-  for(i = 0; i < 4; i++) for(j = 0; j < 4; j++) a += t(20+i*24, 30+j*24, 5, 5, W, 45);
-  let c = bg(116,"#cfc3ad");
-  for(i = 0; i < 12; i++) for(j = 0; j < 12; j++){ const m = Math.abs(i-5.5)+Math.abs(j-5.5); c += t(120+i*8, 22+j*8, 6.6, 6.6, m > 5.5 && m < 8 ? D : m < 2 ? R : m < 4 ? O : W); }
-  /* vermiculatum: arraina / pez */
-  let v = bg(224,"#cfc3ad"); const cx = 270, cy = 66;
-  for(let y = 22.5; y < 111; y += 4.2) for(let x = 226; x < 320; x += 4.2){
-    const dx = (x-cx)/30, dy = (y-cy)/17, e = dx*dx+dy*dy, tail = x > 295 && x < 314 && Math.abs(y-cy) < (x-291)*.85;
-    const yy = y+2.2*Math.sin(x/9);
-    v += t(x, yy, 3.3, 3.3, e < 1 ? (Math.hypot(x-250,y-61) < 3 ? D : e > .72 ? D : dy < -.1 ? B : dy < .35 ? O : W) : tail ? (Math.abs(y-cy) > (x-291)*.85-4.5 ? D : R) : e < 1.5 ? W : "#7fa9a3", 14*Math.cos(x/9)); }
-  const p = (d,f) => `<path d="${d}" style="fill:${f};stroke:var(--ink);stroke-width:1.3"/>`;
-  const s = bg(332,W)+p("M332 18H380L332 66Z",G)+p("M428 18H380L428 66Z",R)+p("M332 114H380L332 66Z",R)+p("M428 114H380L428 66Z",G)+p("M380 18L428 66L380 114L332 66Z",W)+p("M356 42H404V90H356Z",O)+`<circle cx="380" cy="66" r="19" style="fill:#8d4f66;stroke:var(--ink);stroke-width:1.3"/>`;
-  return planFig(L.pm.mo, "2 10 436 138", a+fr(8)+c+fr(116)+v+fr(224)+s+fr(332), cap);
-}
-CX.pm_st = () => pmSt(1) + planLeg(L.pm.st);
-CX.pm_mo = () => pmMo(1) + planLeg(L.pm.mo);
 CX.pm_txt = () => pasList(L.pm.txt);
 CX.hq_pm_st = () => hmMute("pm_st") + exSet("pm1");
 CX.hq_pm_mo = () => hmMute("pm_mo") + exSet("pm2");
-const hmMute = k => k === "pm_st" ? pmSt() : k === "pm_mo" ? pmMo() : k === "ek_tp" ? ekTp() : k === "ek_ap" ? ekAp() : k === "ak_or" ? akOr() : k === "ak_eg" ? akEg() : k === "rg" ? rgFig() : k === "lg" ? lgFig() : k === "fo" ? foFig() : k === "th" ? thFig() : k === "ci" ? ciFig() : k === "dm" ? `<figure class="hfig">${domSvg(1)}</figure>` : `<figure class="hfig">${hmapSvg(k, 1)}${L.hmap[k].eh ? `<figcaption><span class="ehk"></span>${tx(HMT.e)}</figcaption>` : ""}</figure>`;
+const hmMute = k => AF[k] ? artFig(k) : k === "rg" ? rgFig() : k === "lg" ? lgFig() : k === "fo" ? foFig() : k === "th" ? thFig() : k === "ci" ? ciFig() : k === "dm" ? `<figure class="hfig">${domSvg(1)}</figure>` : `<figure class="hfig">${hmapSvg(k, 1)}${L.hmap[k].eh ? `<figcaption><span class="ehk"></span>${tx(HMT.e)}</figcaption>` : ""}</figure>`;
 CX.hq_hs = () => hmMute("hs") + exSet("hs2");
 CX.hq_dm = () => hmMute("dm") + exSet("vi1");
 CX.hq_eb = () => hmMute("eb") + exSet("eb1");

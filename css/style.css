@@ -506,3 +506,5 @@ body.prn>*:not(#prn){display:none!important}
 .dom .wa2{fill:var(--sky)} .dom .sr{stroke:var(--soft);stroke-width:1.5;fill:none} .dom .cw{fill:var(--bg)} .dom .cl{stroke:var(--accent);stroke-width:4;stroke-dasharray:5 3;fill:none} .dom .ar{stroke:var(--ink);stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .ick{display:block;min-width:60px} .ick .a{fill:var(--stone);stroke:var(--ink);stroke-width:2} .ick .b{fill:var(--butter);stroke:var(--ink);stroke-width:2} .ick .d{fill:var(--ink)}
 .dom .hill{fill:var(--stone)} .dom .sl{font-size:10px;letter-spacing:2px}
+.hmap.dom.art{max-width:680px;background:#fbf6ea}
+.sw{display:inline-block;width:18px;height:18px;border-radius:5px;border:1px solid var(--ink);vertical-align:-3px;margin-inline-end:8px;print-color-adjust:exact;-webkit-print-color-adjust:exact}
