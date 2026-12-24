@@ -70,7 +70,8 @@ function home(){
 /* webgune honi buruz / sobre esta web */
 function buruz(){
   const A = L.web.about;
-  return phead("c-lav", tx(A.t), md(A.lead), "", []) + `<section class="band"><div class="wrap doc">${A.s.map(([h,x],i) => (i ? `<h2>${tx(h)}</h2>` : h2first(tx(h))) + md(x)).join("")}</div></section>`;
+  return phead("c-lav", tx(A.t), md(A.lead), "", []) + `<section class="band"><div class="wrap doc">${A.s.map(([h,x],i) => (i ? `<h2>${tx(h)}</h2>` : h2first(tx(h))) + md(x)).join("")}
+    <h2>${tx(L.argT.t)}</h2><p>${tx(L.argT.p)}</p><ul class="kred">${Object.keys(L.argazki).map(k => { const f = L.argazki[k]; return `<li>${L.argOin(k)}. ${f.a ? `${tx(L.argT.f)}: <bdi>${esc(f.a)}</bdi>. ` : ""}<small>${f.l === "CC0" ? "CC0" : tx(L.argT.pd)}</small></li>`; }).join("")}</ul></div></section>`;
 }
 
 const tags = (lv = ["lvl_dbh","lvl_b1"]) => `<div class="tags">${lv.map(k => `<span class="tag">${t(k)}</span>`).join("")}</div>`;
@@ -577,7 +578,7 @@ function unit(id){
   const parts = U.parts.map((p,j) => `${j ? `<h2>${md(p.h)}</h2>` : h2first(md(p.h))}${p.p ? md(p.p) : ""}${p.table ? [].concat(p.table).map(utable).join("") : ""}${p.x ? CX[p.x](id) : ""}${p.p2 ? md(p.p2) : ""}`).join("");
   const exs = U.ex.map((e,j) => `<h3${j ? ' style="margin-top:28px"' : ""}>${md(e.T)}</h3><p>${md(e.D)}</p>${e.x ? CX[e.x](e.lv) : exSet(e.k)}`).join("");
   const keys = U.ex.map(e => e.k).concat(T.k, U.rk || []).join(",");
-  return phead(U.c, md(U.title), md(U.lead), gnav(id) + prtBar(["t","e","k"]), U.lv, L.azala[id]()) + `
+  return phead(U.c, md(U.title), md(U.lead), gnav(id) + prtBar(["t","e","k"]), U.lv, L.azala[id](true)) + `
   <section class="band"><div class="wrap doc">${parts}
     <div class="box bridge">${md(U.bridge)}</div>
     <h2>${t("u_self")}</h2>${checklist("u"+id, U.self)}
@@ -592,11 +593,17 @@ function unit(id){
   </div></section>`;
 }
 
+/* ---------- argazkiak ---------- */
+/* oina: obra (esteka fitxara) · museoa */
+L.argOin = k => { const f = L.argazki[k]; return `<a href="${esc(f.u)}" target="_blank" rel="noopener" title="${esc(tx(L.argT.n))}">${esc(tx(f.o))}</a>${f.m ? ` · ${esc(tx(f.m))}` : ""}`; };
+L.argIrudi = (k, c, w, h, eager) => `<figure class="arg"><img class="${c}" src="${L.argazki[k].src}" alt="${esc(tx(L.argazki[k].o))}" width="${w}" height="${h}"${eager ? "" : ` loading="lazy"`} decoding="async"><figcaption>${L.argOin(k)}</figcaption></figure>`;
+Object.values(L.argazki).forEach(f => f.img = () => `<img class="emb" src="${f.src}" alt="" width="280" height="280" loading="lazy" decoding="async">`);
+
 /* ---------- mitologia ---------- */
-const mitoImg = n => { const f = L.mitoFig[n]; return f ? `<svg class="mi" viewBox="${f.svg.vb}" role="img" aria-label="${esc(tx(f.alt))}">${f.svg.body}</svg>` : ""; };
+const mitoImg = n => L.mitoArg[n] ? L.argIrudi(L.mitoArg[n], "mi", 900, 506) : "";
 function myth(){
   const M = L.mito;
-  const gods = M.gods.map(g => `<li class="god">${L.jainkoa[g[1]]()}<div><h3><i lang="la">${g[1]}</i></h3><p class="gr"><span lang="grc" dir="ltr">${L.web.grc[g[1]]}</span> · <bdi>${g[0]}</bdi></p><p class="am">${md(g[2])}</p><p><b>${tx(M.cols[3])}:</b> ${md(g[3])}</p><p><b>${tx(M.cols[4])}:</b> ${md(g[4])}</p></div></li>`).join("");
+  const gods = M.gods.map(g => `<li class="god">${L.argazki["g-"+g[1].toLowerCase()].img()}<div><h3><i lang="la">${g[1]}</i></h3><p class="gr"><span lang="grc" dir="ltr">${L.web.grc[g[1]]}</span> · <bdi>${g[0]}</bdi></p><p class="am">${md(g[2])}</p><p><b>${tx(M.cols[3])}:</b> ${md(g[3])}</p><p><b>${tx(M.cols[4])}:</b> ${md(g[4])}</p><p class="ob">${L.argOin("g-"+g[1].toLowerCase())}</p></div></li>`).join("");
   const cards = M.myths.map(m => `<article class="myth ${m.c}">${mitoImg(m.n)}<div class="mh"><h3>${md(m.t)}</h3><small lang="la">${m.n}</small></div>
     <div class="mb"><p>${md(m.s)}</p>${L.mitoLong?.[m.n] ? `<details class="more"><summary>${t("mFull")}</summary>${md(L.mitoLong[m.n])}</details>` : ""}
     <div class="leg"><b>${tx(M.legL)}:</b> ${md(m.l)}</div>

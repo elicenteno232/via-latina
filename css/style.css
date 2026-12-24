@@ -628,13 +628,13 @@ a.card.ready:hover{box-shadow:0 12px 24px -14px rgba(70,45,80,.5)}
 .phead .box{clear:both}
 @media(min-width:1000px){.wrap.doc{max-width:1240px}main:not(.sided) .wrap.doc>*{max-width:860px}}
 @media(max-width:1199px){.side:has(.few){display:none}}
-.mi{display:block;width:100%;height:auto;border-bottom:1px solid var(--line)}
+.mi{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 .myths{grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:20px}
 .cards.c3{grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
 
 /* ===== unitateen azalak eta jainkoen galeria / portadas de unidades y galería de dioses ===== */
 .cards.cvs{grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));gap:20px}
-.cov{display:block;width:100%;height:auto;aspect-ratio:320/150}
+.cov{display:block;width:100%;height:auto;aspect-ratio:320/150;object-fit:cover}
 .cvd .ins{padding:11px 16px;font-size:14px;text-align:start;color:color-mix(in srgb,var(--ink) 85%,transparent);border-top:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
 .cvd .tx{padding-top:12px}
 .insc{box-sizing:border-box;padding:5.5% 10%;background:color-mix(in srgb,var(--c,var(--stone)) 78%,#b79a72);container-type:inline-size;font-family:var(--sans)}
@@ -650,7 +650,14 @@ a.card.ready:hover{box-shadow:0 12px 24px -14px rgba(70,45,80,.5)}
 @media(max-width:899px){.phi:has(.cov){display:none}}
 .godl{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:16px}
 .god{display:flex;gap:16px;align-items:flex-start;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--bg)}
-.emb{width:92px;height:92px;flex:none}
+.emb{width:104px;height:104px;flex:none;border-radius:50%;object-fit:cover;border:1px solid var(--line)}
+.god .ob,.arg figcaption{font-size:14px;line-height:1.35;color:var(--soft)}
+.god .ob{margin-top:8px}
+.arg{margin:0}
+.myth .arg figcaption{padding:8px 16px 10px}
+.phi .arg{width:clamp(280px,30vw,400px)}.phi .arg .cov{width:100%}.phi .arg figcaption{margin-top:8px}
+.arg a,.ob a{color:inherit}
+.kred{columns:2 340px;column-gap:32px;font-size:16px}.kred li{break-inside:avoid}
 .god h3{font:700 21px/1.2 var(--sans);margin:0}
 .god p{margin:4px 0 0;font-size:16px;line-height:1.4}
 .god .gr{margin:0;color:var(--soft)}

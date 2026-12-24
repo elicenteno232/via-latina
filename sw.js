@@ -10,6 +10,9 @@ async function fill(){
   for(const m of html.matchAll(/(?:src|href)="((?:js|data|css|img|fonts)\/[^"]+|manifest\.webmanifest)"/g)) urls.add(new URL(m[1], ROOT).href);
   const css = [...urls].find(u => u.includes("/css/"));
   if(css){ const t = await (await fetch(css)).text(); for(const m of t.matchAll(/url\(\.\.\/(fonts\/[^)]+)\)/g)) urls.add(new URL(m[1], ROOT).href); }
+  /* argazkiak / fotografías: data/argazkiak.js fitxategiko gakoak */
+  const arg = [...urls].find(u => u.includes("/data/argazkiak.js"));
+  if(arg){ const t = await (await fetch(arg)).text(); for(const m of t.matchAll(/^ "([a-z-]+)":\[/gm)) urls.add(new URL(`img/argazkiak/${m[1]}.jpg`, ROOT).href); }
   await c.addAll([...urls]);
   await c.put(ROOT, res);
 }
