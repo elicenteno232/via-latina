@@ -18,7 +18,7 @@ LATINA.web = {
  d:{
   gramatika:S("Kasuetatik mendeko perpausetara, urratsez urrats.|De los casos a las subordinadas, paso a paso.|Des cas aux subordonnées, pas à pas.|من الحالات إلى الجمل التابعة، خطوة خطوة."),
   ariketak:S("Kasuak ezagutu eta esaldi osoak analizatu, pistekin.|Reconoce los casos y analiza oraciones completas, con pistas.|Reconnais les cas et analyse des phrases complètes, avec des indices.|تعرّف على الحالات وحلّل جملًا كاملة مع تلميحات."),
-  itzulpena:S("Zesar eta Eutropio, esaldiz esaldi eta laguntzarekin.|César y Eutropio, frase a frase y con ayuda.|César et Eutrope, phrase par phrase et avec de l’aide.|قيصر وأوتروبيوس جملةً جملة مع المساعدة."),
+  itzulpena:S("Mito errazak, Zesar eta Eutropio, esaldiz esaldi.|Mitos sencillos, César y Eutropio, frase a frase.|Mythes faciles, César et Eutrope, phrase par phrase.|أساطير سهلة وقيصر وأوتروبيوس، جملةً جملة."),
   fonetika:S("Ahoskera, eta latinetik gaztelaniarako eta euskararako bidea.|La pronunciación y el camino del latín al castellano y al euskera.|La prononciation et le chemin du latin au castillan et au basque.|النطق، والطريق من اللاتينية إلى القشتالية والباسكية."),
   mitologia:S("Jainkoak, heroiak eta mitoak, artean eta gaur.|Dioses, héroes y mitos, en el arte y hoy.|Dieux, héros et mythes, dans l’art et aujourd’hui.|آلهة وأبطال وأساطير في الفنّ واليوم."),
   literatura:S("Plautotik Egeriara: antzerkia, poesia, prosa eta emakume idazleak.|De Plauto a Egeria: teatro, poesía, prosa y mujeres escritoras.|De Plaute à Égérie : théâtre, poésie, prose et femmes écrivains.|من بلاوتوس إلى إيجيريا: مسرح وشعر ونثر وكاتبات."),

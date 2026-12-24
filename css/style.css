@@ -375,6 +375,7 @@ textarea.tshort{min-height:84px}
 .gset .cards.cvs{grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr))}.gset>h3{display:flex;align-items:center;gap:16px;margin:32px 0 16px;scroll-margin-top:90px;font-size:22px}.gset>h3::after{content:"";flex:1;height:1px;background:color-mix(in srgb,var(--ink) 16%,transparent)}
 /* kargatzen */
 .load{min-height:62vh;display:grid;place-content:center;justify-items:center;gap:16px;text-align:center;padding:24px}.load b{font-family:var(--serif,Cinzel),serif;font-size:30px;letter-spacing:.08em}.load p{font-size:15px;margin:0;opacity:.8}.load i{display:block;width:190px;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,#a8763e,transparent) 0 0/50% 100% no-repeat color-mix(in srgb,var(--ink) 12%,transparent);animation:load 1.3s ease-in-out infinite alternate}@keyframes load{to{background-position:100% 0}}@media(prefers-reduced-motion:reduce){.load i{animation:none}}
+.mla{margin:14px 0 0}@media print{.mla{display:none}}.stone .arg .mi{border-radius:12px}.stone .doc>.arg{margin:14px 0 18px}
 /* idatzi formak */
 .wrps{display:grid;gap:10px;margin:14px 0 20px}.wrp{display:grid;gap:4px;justify-items:start}.wrp .pick{margin:0}
 .wrp select{min-height:46px;font:inherit;padding:8px 12px;border-radius:10px;border:2px solid color-mix(in srgb,var(--ink) 20%,transparent);background:var(--bg);color:var(--ink);max-width:100%}
