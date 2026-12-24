@@ -44,6 +44,7 @@ const md = s => {
 const norm = s => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f\u0640\u064b-\u065f]/g,"");
 const CASES = ["nom","voc","acc","gen","dat","abl"];
 const caseName = k => tx(L.cases[k]);
+const dName = n => tx({eu:`${n}. deklinabidea`, es:`${n}.ª declinación`, fr:`${n}${n === 1 ? "re" : "e"} déclinaison`, ar:`التصريف ${n}`});
 const DCOL = ["","c-rose","c-sky","c-mint","c-lav","c-butter"];
 
 /* ---------- ikuspegiak / vistas ---------- */
@@ -230,6 +231,7 @@ function practice(){
     ${h2first(t("p_e1T"))}<p>${t("p_e1D")}</p>${exSet("e1")}
     <h2>${t("p_e2T")}</h2><p>${t("p_e2D")}</p>${exSet("e2")}
     <h2>${t("an_T")}</h2><p>${t("an_D")}</p>${anSet()}
+    <h2>${tx(L.wr.title)}</h2><p>${tx(L.wr.cta)}</p><div class="btns"><a class="btn" href="#idatzi">${tx(L.wr.title)}</a></div>
     <h2>${tx(L.mx.ui.pT)}</h2><p>${tx(L.mx.ui.pD)}</p><div class="btns"><a class="btn" href="#errepasoa">${tx(L.mx.ui.go)}</a></div>
     <h2>${t("p_e3T")}</h2><p>${t("p_e3D")}</p>
     ${writing("e3", E3.prompt, E3.model, E3.crit)}
@@ -250,7 +252,7 @@ function decl(){
   const ids = D.ids.map(d => `<div class="${d.c}"><span class="num"><bdi>${d.n}.</bdi></span><span class="gen" lang="la">${d.gen}</span><i lang="la">${d.ex}</i><small>${md(d.g)}</small></div>`).join("");
   const pick = D.models.map((m,j) => `<button type="button" class="${DCOL[m.d]}" data-model="${j}" aria-pressed="${S.model === j}"><i lang="la">${m.la.split(",")[0]}</i></button>`).join("");
   const notes = D.notes.map(n => `<div class="dcard ${n.c}"><h3><bdi>${n.n}.</bdi></h3><ul>${n.li.map(l => `<li>${md(l)}</li>`).join("")}</ul></div>`).join("");
-  const all = [1,2,3,4,5].map(n => `<h3 class="dhead ${DCOL[n]}">${tx({eu:`${n}. deklinabidea`, es:`${n}.ª declinación`, fr:`${n}${n === 1 ? "re" : "e"} déclinaison`, ar:`التصريف ${n}`})} · <span lang="la">${D.ids[n-1].gen}</span></h3><div class="tgrid tdec">${D.models.filter(m => m.d === n).map(m => paradigm(m, false)).join("")}</div>`).join("");
+  const all = [1,2,3,4,5].map(n => `<h3 class="dhead ${DCOL[n]}">${dName(n)} · <span lang="la">${D.ids[n-1].gen}</span></h3><div class="tgrid tdec">${D.models.filter(m => m.d === n).map(m => paradigm(m, false)).join("")}</div>`).join("");
   return phead("c-peach", tx(D.title), md(D.lead), gnav("deklinabideak") + prtBar(["t","e","k"]), undefined, L.azala.deklinabideak()) + `
   <section class="band"><div class="wrap">
     ${h2first(tx(D.hAll))}${md(D.pAll)}${all}
@@ -267,7 +269,7 @@ function decl(){
     <h2>${tx(D.self.h)}</h2>${checklist("dk", D.self.items)}
   </div></section>
   <section class="band"><div class="wrap doc">
-    ${h2first(tx(D.pT))}
+    ${h2first(tx(D.pT))}${wrCta("n")}
     <h3>${tx(D.d1T)}</h3><p>${md(D.d1D)}</p>${exSet("d1")}
     <h3 style="margin-top:28px">${tx(D.d2T)}</h3><p>${md(D.d2D)}</p>${exSet("d2")}
     <h3 style="margin-top:28px">${tx(D.d3T)}</h3><p>${md(D.d3D)}</p>${exSet("d3")}
@@ -551,6 +553,175 @@ function conjOut(u){
   if(W.m === "nf") return hd + utable({head:["", ""], rows:C.nonFinite(v, W.voice).map(([k,f]) => [C.nf[k], "*"+f+"*"])});
   return hd + `<div class="tgrid">${C.TENSES[W.m].map(k => `<div class="paradigm c-sky"><div class="ph"><b>${tx(C.tn[k])}</b></div><table class="para"><tbody>${C.forms(v,k,W.voice).map((f,i) => `<tr><td class="k">${P[i]}</td><td>${cell("*"+f+"*")}</td></tr>`).join("")}</tbody></table></div>`).join("")}</div>`;
 }
+/* ---------- idatzi formak / escribir las formas (#idatzi) ---------- */
+const WR = {k:"n", md:"t", n:0, v:0, vo:"act", tn:"pres", a:0, an:"sg", p:0, pn:"sg", dec:0, d:{}, run:null};
+const WRU = {a:"izenondoak", p:"izenordainak"}, wrN = s => norm(s).trim().replace(/\s+/g, " ").replace(/j/g, "i").replace(/v/g, "u");
+const wrTxt = s => s.replace(/<[^>]+>/g, "").replace(/\*/g, "");
+/* beste aldaera zuzenak / otras variantes correctas */
+const WRX = {eis:["iis","is"], eisdem:["iisdem","isdem"], iidem:["idem"], eorundem:["eorumdem"], earundem:["earumdem"], eundem:["eumdem"], eandem:["eamdem"], cornui:["cornu"], vult:["volt"], vultis:["voltis"], mavult:["mavolt"], mavultis:["mavoltis"],
+  essem:["forem"], esses:["fores"], esset:["foret"], essent:["forent"], duos:["duo"]};
+/* taulako katea → [erroa, amaiera] bikoteak: "para|ris / ‑re", "i(v)|i", "ii (ei)", "parat|us sum" */
+function wrForms(raw){
+  const o = raw.match(/^(\S+) \((\S+)\)$/); if(o) return [[o[1]],[o[2]]].concat((WRX[o[1]] || []).map(x => [x]));
+  const [a,b] = raw.split(" / "), [s,e] = a.split("|"); let R = [[s,e]];
+  if(b) R.push([s, b.replace(/^[\u2011-]/, "")]);
+  if(s.includes("(v)")) R = R.flatMap(([,x]) => [[s.replace("(v)","v"),x], [s.replace("(v)",""),x]].concat(x.startsWith("is") ? [["",x]] : []));
+  const g = e?.match(/^(us|i) (.+)$/); if(g) R.push(...(g[1] === "us" ? ["a","um"] : ["ae","a"]).map(x => [s, x + " " + g[2]]));
+  return R.concat((WRX[a.replace("|","")] || []).map(x => [x]));
+}
+const wrShow = raw => raw.replace("i(v)|", "iv|").replace(/\|(.*)$/, '<span class="end">$1</span>');
+const wrPlain = raw => raw.replace("i(v)|", "iv|").replace("|", "").split(" / ")[0].replace(/ \(.*/, "");
+/* taula bat: n:3 · v:0:act:pres · a:1:sg · p:2:pl */
+function wrT(key){
+  const [k,i,x,y] = key.split(":"), D = L.decl, C = L.conj;
+  let T;
+  if(k === "n"){
+    const m = D.models[i];
+    T = {la:m.la, m:tx(m.m), sub:`${tx(D.gen[m.g])} · ${dName(m.d)}`, c:DCOL[m.d], lv:["lvl_dbh","lvl_b1"], cols:[tx(D.sg), tx(D.pl)], rows:CASES.map(caseName), g:[m.sg, m.pl]};
+    if(/\|ium$/.test(m.pl[3])) T.x = {"1:2":m.sg[3].replace("|", "")};
+  }else if(k === "v"){
+    const v = C.verbs[i], mo = C.TENSES.ind.includes(y) ? "ind" : "subj";
+    T = {la:v.la, m:tx(v.m), sub:[tx(C.tn[y]), tx(C.mood[mo]), tx(L.wr.von[v.dep ? "dep" : x])].join(" · "), c:"c-butter", lv:L.units[x === "pas" ? "pasiboa" : "aditza"].lv, cols:[""], rows:pron(), g:[C.forms(v, y, x)]};
+  }else{
+    const m = L.gt[WRU[k]][i], cs = m[x][0].length === 6 ? CASES : CASES.filter(c => c !== "voc"), ac = cs.indexOf("acc");
+    T = {la:m.la, m:tx(m.m), sub:tx(L.gt[x]), c:"c-mint", lv:L.units[WRU[k]].lv, cols:tx(L.gt.gen).split(","), rows:cs.map(caseName), g:m[x]};
+    if(k === "a" && x === "pl" && /\|ium$/.test(m.pl[0][3])) T.x = {["0:"+ac]:m.pl[0][3].replace("|ium","is"), ["1:"+ac]:m.pl[0][3].replace("|ium","is")};
+    if(k === "p" && m.la.startsWith("alius") && x === "sg") T.x = {"0:2":"alius", "1:2":"alius", "2:2":"alius"};
+  }
+  T.k = k; T.key = key; T.cells = [];
+  T.rows.forEach((r,ri) => T.cols.forEach((c,ci) => { const raw = T.g[ci][ri], f = wrForms(raw); if(T.x?.[ci+":"+ri]) f.push([T.x[ci+":"+ri]]);
+    T.cells.push({raw, f, ok:new Set(f.map(p => wrN(p[0] + (p[1] || "")))), lab:[wrTxt(r), c && (k === "n" ? c : `${tx(D.gen["mfn"[ci]])}, ${tx(L.gt[x])}`).toLowerCase()].filter(Boolean).join(S.lang === "ar" ? "، " : ", ")}); }));
+  return T;
+}
+const wrKeys = k => { const C = L.conj; return k === "n" ? L.decl.models.map((_,i) => "n:"+i)
+  : k === "v" ? ["act","pas"].flatMap(x => cVerbs(x === "act" ? "aditza" : "pasiboa").flatMap(([,i]) => C.TENSES.ind.concat(C.TENSES.subj).map(y => `v:${i}:${x}:${y}`)))
+  : L.gt[WRU[k]].flatMap((m,i) => ["sg","pl"].filter(n => m[n]).map(n => `${k}:${i}:${n}`)); };
+const wrAll = () => ["n","v","a","p"].flatMap(wrKeys), wrDone = key => !!S.r["wr-"+key];
+function wrKey(){
+  if(WR.k === "n") return "n:"+WR.n;
+  if(WR.k === "v"){ const vs = cVerbs(WR.vo === "act" ? "aditza" : "pasiboa").map(x => x[1]); if(!vs.includes(WR.v)) WR.v = vs[0]; return `v:${WR.v}:${WR.vo}:${WR.tn || "pres"}`; }
+  const k = WR.k, m = L.gt[WRU[k]][WR[k]]; if(!m[WR[k+"n"]]) WR[k+"n"] = m.sg ? "sg" : "pl";
+  return `${k}:${WR[k]}:${WR[k+"n"]}`;
+}
+/* akatsa non dagoen / dónde está el error */
+function wrWhy(T, j, val){
+  const c = T.cells[j], w = wrN(val), D = L.wr.d, ot = T.cells.find((x,i) => i !== j && x.ok.has(w));
+  if(ot) return md(D.other).replace("{w}", esc(val.trim())).replace("{c}", ot.lab);
+  const [s,e] = c.f[0], n = x => wrN(x), pairs = c.f.filter(p => p[1]);
+  if(e && / /.test(e) && !w.includes(" ")) return md(D.two);
+  if(pairs.some(p => p[0] && w.startsWith(n(p[0])))) return md(D.end);
+  if(pairs.some(p => w.endsWith(n(p[1])))) return md(D.stem);
+  if(!e) return md(T.k === "v" || T.k === "p" ? D.irr : D.dict);
+  return md(D.gen);
+}
+const wrIn = (id, lab, val = "") => `<input id="${id}" type="text" lang="la" dir="ltr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="${esc(lab)}" value="${esc(val)}">`;
+const wrPick = (lab, a, items) => `<div class="wrp"><span class="note">${tx(lab)}</span><div class="pick" role="group" aria-label="${esc(tx(lab))}">${items.map(([v,h,on,c,d]) => `<button type="button" class="${c || "c-sky"}" data-wr="${a}:${v}" aria-pressed="${on}">${h}${d ? ' <span class="wrd">✓</span>' : ""}</button>`).join("")}</div></div>`;
+const wrLa = s => `<i lang="la">${s.split(",")[0]}</i>`;
+function wrSel(all){
+  const C = L.conj;
+  return `<div class="wrp"><label class="note" for="wrTn">${tx(L.wr.tense)}</label><select id="wrTn">${all ? `<option value="">${tx(L.wr.allT)}</option>` : ""}${["ind","subj"].map(m => `<optgroup label="${esc(tx(C.mood[m]))}">${C.TENSES[m].map(k => `<option value="${k}"${WR.tn === k ? " selected" : ""}>${tx(C.tn[k])}${m === "subj" ? ` · ${tx(C.mood.subj)}` : ""}</option>`).join("")}</optgroup>`).join("")}</select></div>`;
+}
+function wrOut(){
+  const W = L.wr, k = WR.k, C = L.conj, tab = WR.md === "t"; if(tab && !WR.tn) WR.tn = "pres";
+  const key = wrKey(), dn = x => tab && wrDone(x);
+  let P = wrPick(W.kind, "k", ["n","v","a","p"].map(x => [x, tx(W.k[x]), k === x, "c-butter"])) + wrPick(W.mode, "md", ["t","r"].map(x => [x, tx(W.md[x]), WR.md === x, "c-mint"]));
+  if(k === "n") P += tab ? wrPick(W.model, "n", L.decl.models.map((m,i) => [i, wrLa(m.la), WR.n === i, DCOL[m.d], dn("n:"+i)]))
+    : wrPick(W.dec, "dec", [0,1,2,3,4,5].map(n => [n, n ? `<bdi>${n}.</bdi>` : tx(W.all), WR.dec === n, DCOL[n]]));
+  if(k === "v"){
+    P += wrPick(W.voice, "vo", ["act","pas"].map(x => [x, tx(W.vo[x]), WR.vo === x])) + wrSel(!tab);
+    if(tab) P += wrPick(W.model, "v", cVerbs(WR.vo === "act" ? "aditza" : "pasiboa").map(([v,i]) => [i, wrLa(v.la), WR.v === i, "c-butter", dn(`v:${i}:${WR.vo}:${WR.tn}`)]));
+  }
+  if(tab && WRU[k]){ const M = L.gt[WRU[k]], m = M[WR[k]];
+    P += wrPick(W.model, k, M.map((x,i) => [i, wrLa(x.la), WR[k] === i, "c-mint", ["sg","pl"].filter(n => x[n]).every(n => dn(`${k}:${i}:${n}`))]));
+    P += wrPick(W.num, k+"n", ["sg","pl"].filter(n => m[n]).map(n => [n, tx(L.gt[n]), WR[k+"n"] === n, "c-sky", dn(`${k}:${WR[k]}:${n}`)]));
+  }
+  return `<div class="wrps">${P}</div><div id="wrT">${tab ? wrTable(key) : wrRun()}</div>`;
+}
+function wrTable(key){
+  const T = wrT(key), W = L.wr, d = WR.d[key] ||= {val:[], st:[]}, n = T.cols.length;
+  const head = T.cols[0] ? `<thead><tr><th></th>${T.cols.map(c => `<th>${c}</th>`).join("")}</tr></thead>` : "";
+  return `${tags(T.lv)}<form class="paradigm ${T.c} wrf" data-wrf="${key}"><div class="ph"><b><i lang="la">${T.la}</i></b><span>«${T.m}» · ${T.sub}</span></div>
+    <table class="para wrt n${n}">${head}<tbody>${T.rows.map((r,ri) => `<tr><td class="k">${r}</td>${T.cols.map((c,ci) => { const j = ri*n + ci; return `<td data-l="${esc(c)}">${wrIn("wr"+j, T.cells[j].lab, d.val[j])}</td>`; }).join("")}</tr>`).join("")}</tbody></table>
+    <div class="wrm" id="wrM" role="status"></div>
+    <div class="btns"><button class="btn" type="submit">${tx(W.check)}</button><button class="btn alt" type="button" data-wra="show">${tx(W.show)}</button><button class="reset" type="button" data-wra="again">${tx(W.again)}</button></div></form>`;
+}
+/* laukien egoera margotu / pintar el estado de cada casilla: ok · no · seen */
+function wrPaint(){
+  const f = main.querySelector("form[data-wrf]"); if(!f) return;
+  const T = wrT(f.dataset.wrf), d = WR.d[T.key], W = L.wr, bad = [];
+  T.cells.forEach((c,j) => { const el = document.getElementById("wr"+j), st = d.st[j] || "";
+    el.parentElement.className = st; el.readOnly = st === "seen"; if(st === "no") el.setAttribute("aria-invalid","true"); else el.removeAttribute("aria-invalid");
+    if(st === "no") bad.push(`<li><b>${c.lab}:</b> ${wrWhy(T, j, d.val[j])}</li>`); });
+  const ok = T.cells.filter((_,j) => d.st[j] === "ok").length, left = T.cells.filter((_,j) => !(d.val[j] || "").trim()).length, all = ok === T.cells.length;
+  f.querySelector('[data-wra="show"]').hidden = !d.chk || all || d.st.includes("seen");
+  const num = (s, n, m) => tx(s).replace("{n}", `<bdi>${n}</bdi>`).replace("{m}", `<bdi>${m}</bdi>`);
+  document.getElementById("wrM").innerHTML = !d.chk ? "" : all ? `<p class="fb ok"><b>${tx(W.done)}</b></p>` : d.st.includes("seen") ? `<p>${num(W.some, ok, T.cells.length)} ${tx(W.shown)}</p>`
+    : left === T.cells.length ? `<p>${tx(W.none)}</p>` : `<p><b>${num(W.some, ok, T.cells.length)}</b>${left ? " " + num(W.left, left) : ""}</p>${bad.length ? `<ul>${bad.join("")}</ul>` : ""}`;
+}
+function wrCheck(key){
+  const T = wrT(key), d = WR.d[key];
+  T.cells.forEach((c,j) => { if(d.st[j] === "seen") return; const v = d.val[j] = document.getElementById("wr"+j).value; d.st[j] = !v.trim() ? "" : c.ok.has(wrN(v)) ? "ok" : "no"; });
+  d.chk = 1;
+  if(T.cells.every((_,j) => d.st[j] === "ok") && !wrDone(key)){ S.r["wr-"+key] = 1; save();
+    const b = main.querySelector(`.wrps [data-wr="${WR.k === "v" ? "v:"+WR.v : WR.k === "n" ? "n:"+WR.n : `${WR.k}n:${WR[WR.k+"n"]}`}"]`); if(b && !b.querySelector(".wrd")) b.insertAdjacentHTML("beforeend", ' <span class="wrd">✓</span>'); }
+  wrPaint();
+}
+/* hamar forma, zoriz / diez formas al azar */
+function wrDeal(){
+  let K = wrKeys(WR.k);
+  if(WR.k === "n" && WR.dec) K = K.filter((_,i) => L.decl.models[i].d === WR.dec);
+  if(WR.k === "v") K = K.filter(x => { const p = x.split(":"); return p[2] === WR.vo && (!WR.tn || p[3] === WR.tn); });
+  const seen = new Set(), q = [];
+  for(let g = 0; q.length < 10 && g < 600; g++){
+    const key = K[Math.floor(Math.random()*K.length)], T = wrT(key), j = Math.floor(Math.random()*T.cells.length), c = T.cells[j];
+    if(seen.has(key+j) || (T.k === "n" && j < 2 && g < 300)) continue;   /* izenen nominatibo singularra enuntziatuan dago / el nominativo ya está en el enunciado */
+    seen.add(key+j); q.push({key, j});
+  }
+  WR.run = {q, i:0, tr:0, miss:[], st:"", msg:"", val:""};
+}
+function wrRun(){
+  const W = L.wr, R = WR.run || (wrDeal(), WR.run), num = (s, n) => tx(s).replace("{n}", `<bdi>${n}</bdi>`).replace(/ 10/, " <bdi>10</bdi>");
+  if(R.i >= R.q.length) return `<div class="box wrr" role="status" tabindex="-1" id="wrE"><p class="wrq"><b>${num(W.end, R.q.length - R.miss.length)}</b></p>${R.miss.length ? `<h3>${tx(W.rev)}</h3><ul>${R.miss.map(x => { const T = wrT(x.key), c = T.cells[x.j]; return `<li><i lang="la">${T.la.split(",")[0]}</i> · ${c.lab}${T.k === "v" ? ` · ${T.sub}` : ""}: <b><i lang="la"><bdi>${wrShow(c.raw)}</bdi></i></b></li>`; }).join("")}</ul>` : `<p class="fb ok">${tx(W.perf)}</p>`}<div class="btns"><button type="button" class="btn" data-wra="more">${tx(W.more)}</button></div></div>`;
+  const x = R.q[R.i], T = wrT(x.key), c = T.cells[x.j], end = R.st === "ok" || R.st === "seen";
+  return `<form class="box wrr" data-wrr="1"><p class="note"><bdi>${R.i+1} / ${R.q.length}</bdi></p><p class="wrq"><b><i lang="la">${T.la}</i></b> <span>«${T.m}»</span></p><p class="wra">${c.lab}${T.k === "v" ? `<br><span class="note">${T.sub}</span>` : ""}</p>
+    <label class="note" for="wrI">${tx(W.your)}</label><div class="tlr"><input id="wrI" type="text" lang="la" dir="ltr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="wrM" value="${esc(R.val)}"${end ? " readonly" : ""}><button class="btn" type="submit">${tx(end ? W.next : W.check)}</button></div>
+    <div id="wrM" role="status" class="fb ${R.st === "ok" ? "ok" : R.st === "no" ? "no" : ""}">${R.msg}</div>${R.tr && !end ? `<button type="button" class="reset" data-wra="seen">${tx(W.seen)}</button>` : ""}</form>`;
+}
+function wrStep(){
+  const R = WR.run, W = L.wr;
+  if(R.st === "ok" || R.st === "seen"){ Object.assign(R, {i:R.i+1, tr:0, st:"", msg:"", val:""}); wrDraw(); (document.getElementById("wrI") || document.getElementById("wrE")).focus(); return; }
+  const x = R.q[R.i], T = wrT(x.key), c = T.cells[x.j]; R.val = document.getElementById("wrI").value;
+  if(!R.val.trim()) return;
+  if(c.ok.has(wrN(R.val))) Object.assign(R, {st:"ok", msg:`<b>${tx(W.ok)}:</b> <i lang="la"><bdi>${wrShow(c.raw)}</bdi></i>`});
+  else{ if(!R.tr) R.miss.push(x); R.tr++; Object.assign(R, {st:"no", msg:wrWhy(T, x.j, R.val)}); }
+  wrDraw(); const el = document.getElementById("wrI"); if(R.st === "ok") el.form.querySelector("button[type=submit]").focus(); else{ el.focus(); el.select(); }
+}
+const wrDraw = () => { document.getElementById("wrT").innerHTML = WR.md === "t" ? wrTable(wrKey()) : wrRun(); wrPaint(); };
+function wrAct(a){
+  if(a === "more"){ wrDeal(); wrDraw(); document.getElementById("wrI").focus(); return; }
+  if(a === "seen"){ const R = WR.run, x = R.q[R.i], c = wrT(x.key).cells[x.j]; Object.assign(R, {st:"seen", msg:`<i lang="la"><bdi>${wrShow(c.raw)}</bdi></i>`}); wrDraw(); main.querySelector("form[data-wrr] button[type=submit]").focus(); return; }
+  const key = wrKey(), T = wrT(key), d = WR.d[key];
+  if(a === "again"){ WR.d[key] = {val:[], st:[]}; wrDraw(); document.getElementById("wr0").focus(); return; }
+  T.cells.forEach((c,j) => { if(d.st[j] !== "ok"){ d.st[j] = "seen"; d.val[j] = document.getElementById("wr"+j).value = wrPlain(c.raw); } });
+  wrPaint(); main.querySelector('[data-wra="again"]').focus();
+}
+const wrLink = s => { const [k,vo] = s.split(":"), n = {n:"deklinabideak", a:"izenondoak", p:"izenordainak"}[k] || (vo === "pas" ? "pasiboa" : "aditza"); return n; };
+const wrCta = s => `<div class="box wrc"><p><b>${tx(L.wr.title)}</b></p><p>${tx(L.wr.cta)}</p><div class="btns"><a class="btn" href="#idatzi" data-wrgo="${s}">${tx(L.wr.title)}</a></div></div>`;
+const WRC = {deklinabideak:"n", aditza:"v:act", pasiboa:"v:pas", izenondoak:"a", izenordainak:"p"};
+function idatzi(){
+  const W = L.wr, cr = `<nav class="crumb" aria-label="${esc(tx(L.web.here))}"><a href="#hasiera">${tx(L.web.home)}</a><span aria-hidden="true">›</span><a href="#ariketak">${secName("ariketak")}</a><span aria-hidden="true">›</span><span aria-current="page">${tx(W.title)}</span></nav>`;
+  return phead("c-mint", tx(W.title), tx(W.lead), cr + prtBar(["e","k"]), undefined, L.azala.idatzi()) + `
+  <section class="band"><div class="wrap doc">${h2first(tx(W.h1))}<p>${md(W.how)}</p><div id="wrB">${wrOut()}</div>
+    <div class="btns" style="margin-top:24px"><a class="btn alt" id="wrS" href="#${wrLink(WR.k+":"+WR.vo)}">${tx(W.see)}</a></div></div></section>`;
+}
+/* inprimatzeko: eredu beraren taulak / para imprimir: las tablas del mismo modelo */
+function wrPrint(key){
+  const k = WR.k, md0 = L.conj.TENSES.ind.includes(WR.tn || "pres") ? "ind" : "subj"; wrKey();
+  const K = k === "n" ? L.decl.models.map((m,i) => m.d === L.decl.models[WR.n].d ? "n:"+i : "").filter(Boolean) : k === "v" ? L.conj.TENSES[md0].map(y => `v:${WR.v}:${WR.vo}:${y}`) : ["sg","pl"].filter(n => L.gt[WRU[k]][WR[k]][n]).map(n => `${k}:${WR[k]}:${n}`);
+  const v = k === "v" && L.conj.verbs[WR.v];   /* enuntziatua behar da erroak ateratzeko / el enunciado hace falta para sacar las raíces */
+  return `${v ? `<p><b><i lang="la"><bdi>${v.la}</bdi></i></b> «${tx(v.m)}»</p>` : ""}<div class="wrpr${k === "n" || k === "v" ? " two" : ""}">${K.map(x => { const T = wrT(x), n = T.cols.length;
+    return `<div class="paradigm ${T.c}"><div class="ph"><b><i lang="la">${k === "v" ? T.la.split(",")[0] : T.la}</i></b><span>${k === "v" ? T.sub : `«${T.m}» · ${T.sub}`}</span></div><table class="para">${T.cols[0] ? `<thead><tr><th></th>${T.cols.map(c => `<th>${c}</th>`).join("")}</tr></thead>` : ""}<tbody>${T.rows.map((r,ri) => `<tr><td class="k">${r}</td>${T.cols.map((_,ci) => `<td>${key ? `<i lang="la"><bdi>${wrShow(T.cells[ri*n+ci].raw)}</bdi></i>` : ""}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`; }).join("")}</div>`;
+}
 /* errepaso mistoak (Historia: hx, Literatura: lx, Fonetika: fx, Morfologia: my): huts egindako unitateak / repasos mixtos: unidades falladas */
 const MIXU = {hx:"historiamix", lx:"literaturamix", fx:"fonetikamix", my:"morfologiamix"};
 const hxLinks = it => it.u ? ` <span class="hxl">${tx(L.hx.rev)}: ${it.u.map(u => `<a href="#${u}">${gShort(u)}</a>`).join(" · ")}</span>` : "";
@@ -587,7 +758,7 @@ function unit(id){
     ${begBox(id)}<h2>${t("u_self")}</h2>${checklist("u"+id, U.self)}
   </div></section>
   <section class="band stone"><div class="wrap doc">
-    ${h2first(t("u_prac"))}${exs}
+    ${h2first(t("u_prac"))}${WRC[id] ? wrCta(WRC[id]) : ""}${exs}
     <h3 style="margin-top:28px">${md(T.T)}</h3>
     ${T.text ? `<p class="big" lang="la" style="direction:ltr;text-align:start;unicode-bidi:isolate"><i>${T.text}</i></p>` : ""}
     ${writing(T.k, T.prompt, T.model, T.crit)}
@@ -892,7 +1063,7 @@ function prCat(){
   const txt = g => itzOf(g).map(([T,i]) => ({id:T.id, href:g, i, keys:[T.id], name:() => tx(T.title)}));
   return PRC = [
     gp("gramatika", () => t("s_gram"), GRAM.filter(g => g !== "kasuak").map(un)),
-    gp("ariketak", () => t("s_praktika"), [{id:"e", href:"ariketak", keys:["e1","e2"], name:() => tx(L.pr.forms)}, {id:"an", href:"ariketak", keys:["an"], name:() => t("an_T")}]),
+    gp("ariketak", () => t("s_praktika"), [{id:"e", href:"ariketak", keys:["e1","e2"], name:() => tx(L.pr.forms)}, {id:"an", href:"ariketak", keys:["an"], name:() => t("an_T")}, {id:"wr", href:"idatzi", voc:1, wr:1, keys:[], name:() => tx(L.wr.pr)}]),
     gp("caesar", () => `${t("s_itz")}: ${tx(L.itz.groups.caesar.name)}`, txt("caesar")),
     gp("eutropius", () => `${t("s_itz")}: ${tx(L.itz.groups.eutropius.name)}`, txt("eutropius")),
     gp("hiztegia", () => tx(L.hz.short), [{id:"hzc", href:"hiztegia", voc:1, keys:[], name:() => tx(L.pr.cards)}, {id:"hz", href:"hiztegia", keys:["hz1","hz2"], name:() => tx(L.pr.vex)}]),
@@ -905,6 +1076,7 @@ function prCat(){
 }
 const prUnits = () => prCat().flatMap(g => g.us);
 function prCount(u){
+  if(u.wr){ const A = wrAll(), k = A.filter(wrDone).length; return {k, n:A.length, w:0, any:k > 0}; }
   if(u.voc) return {k:L.hz.W.filter(x => S.v[x.id] === 3).length, n:L.hz.W.length, w:L.hz.W.filter(x => S.v[x.id] === 1).length, any:L.hz.W.some(x => S.v[x.id])};
   let k = 0, n = 0, w = 0;
   u.keys.forEach(x => { const N = exSize(x); n += N; for(let i = 0; i < N; i++){ if(S.r[x+"-"+i]) k++; if(S.w[x+"-"+i]) w++; } });
@@ -914,7 +1086,7 @@ const prState = c => c.k === c.n ? "done" : c.any ? "half" : "none";
 const prBar = (k, n) => `<div class="meter"><i style="width:${n ? Math.round(k/n*100) : 0}%"></i></div>`;
 function prTotals(){
   const us = prUnits().filter(u => !u.voc), c = us.map(prCount), s = f => c.reduce((a,x) => a + f(x), 0), v = prCount({voc:1});
-  return {k:s(x => x.k), n:s(x => x.n), done:c.filter(x => prState(x) === "done").length, half:c.filter(x => prState(x) === "half").length, none:c.filter(x => prState(x) === "none").length, v, any:v.any || c.some(x => x.any)};
+  return {k:s(x => x.k), n:s(x => x.n), done:c.filter(x => prState(x) === "done").length, half:c.filter(x => prState(x) === "half").length, none:c.filter(x => prState(x) === "none").length, v, any:v.any || prCount({wr:1}).any || c.some(x => x.any)};
 }
 /* gomendioak: jarraitu · huts egindakoak · hitzak · hurrengo unitatea (gehienez 3) */
 function prRecs(){
@@ -1001,6 +1173,7 @@ function prtItem(ex, i, key){
 }
 const prtSet = (ex, key, is) => `<ol class="pol">${(is || [...L.ariketak[ex].keys()]).map(i => `<li>${prtItem(ex, i, key)}</li>`).join("")}</ol>`;
 function prtUnit(id, key){
+  if(id === "idatzi") return wrPrint(key);
   const h = (T, D) => `<h2>${md(T)}</h2>${key || !D ? "" : `<p>${md(D)}</p>`}`;
   if(id === "deklinabideak"){ const D = L.decl; return ["d1","d2","d3"].map(k => h(D[k+"T"], D[k+"D"]) + prtSet(k, key)).join("") + h(D.d4T, D.d4D) + prtTask(key, D.text, D.prompt, D.model); }
   if(id === "ariketak"){ const E = L.ariketak.e3; return ["e1","e2"].map(k => h(t(`p_${k}T`), t(`p_${k}D`)) + prtSet(k, key)).join("") + h(t("p_e3T"), t("p_e3D")) + prtTask(key, "", E.prompt, E.model); }
@@ -1151,16 +1324,17 @@ function spy(){ SPYT = 0;
 }
 addEventListener("scroll", () => { if(!SPYT) SPYT = requestAnimationFrame(spy); }, {passive:true});
 
-const VIEWS = {hasiera:home, bilaketa, gramatika:() => gram("gramatika"), fonetika:() => gram("fonetika"), literatura:() => gram("literatura"), historia:() => gram("historia"), artea:() => gram("artea"), kasuak:theory, deklinabideak:decl, ariketak:practice, mitologia:myth, bilbo:sa, latinismoak:latin, ebau, itzulpena:itzuli, caesar:() => itzGroup("caesar"), eutropius:() => itzGroup("eutropius"), hiztegia, aurrerapena, buruz};
+const VIEWS = {hasiera:home, bilaketa, idatzi, gramatika:() => gram("gramatika"), fonetika:() => gram("fonetika"), literatura:() => gram("literatura"), historia:() => gram("historia"), artea:() => gram("artea"), kasuak:theory, deklinabideak:decl, ariketak:practice, mitologia:myth, bilbo:sa, latinismoak:latin, ebau, itzulpena:itzuli, caesar:() => itzGroup("caesar"), eutropius:() => itzGroup("eutropius"), hiztegia, aurrerapena, buruz};
 Object.keys(L.units).forEach(k => VIEWS[k] = () => unit(k));
 function route(scroll){
   const id = VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : "hasiera";
   main.innerHTML = VIEWS[id]();
-  const navId = GRAM.includes(id) ? "gramatika" : FON.includes(id) ? "fonetika" : LIT.includes(id) ? "literatura" : HIST.includes(id) ? "historia" : ART.includes(id) ? "artea" : L.itz.groups[id] || id === "hiztegia" ? "itzulpena" : id;
+  const navId = GRAM.includes(id) ? "gramatika" : FON.includes(id) ? "fonetika" : LIT.includes(id) ? "literatura" : HIST.includes(id) ? "historia" : ART.includes(id) ? "artea" : L.itz.groups[id] || id === "hiztegia" ? "itzulpena" : id === "idatzi" ? "ariketak" : id;
   document.querySelectorAll(".nav a,.util a").forEach(a => {
     if(a.getAttribute("href") === "#"+navId) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");
   });
   if(id === "latinismoak") drawLatin();
+  if(id === "idatzi") wrPaint();
   document.title = id === "hasiera" ? "Via Latina" : `${main.querySelector("h1").textContent.trim()} · Via Latina`;
   tocDraw();
   main.querySelectorAll("table.stack").forEach(tb => {
@@ -1202,6 +1376,14 @@ window.addEventListener("hashchange", () => { PRDEL = 0; menuSet(false); route(t
 
 main.addEventListener("click", e => {
   const bg = e.target.closest("[data-big]"); if(bg) return bigOpen(bg.dataset.big);
+  const wg = e.target.closest("a[data-wrgo]"); if(wg){ const [k,vo] = wg.dataset.wrgo.split(":"); WR.k = k; WR.md = "t"; if(vo) WR.vo = vo; if(k === "n") WR.n = S.model; return; }
+  const wa = e.target.closest("button[data-wra]"); if(wa){ wrAct(wa.dataset.wra); return; }
+  const wb = e.target.closest("button[data-wr]");
+  if(wb){
+    const [a,x] = wb.dataset.wr.split(":"); WR[a] = /^\d+$/.test(x) ? +x : x; if(a !== "n" && a !== "v" && a !== "a" && a !== "p") WR.run = null;
+    document.getElementById("wrB").innerHTML = wrOut(); wrPaint(); document.getElementById("wrS").href = "#" + wrLink(WR.k+":"+WR.vo);
+    main.querySelector(`[data-wr="${wb.dataset.wr}"]`)?.focus({preventScroll:true}); return;
+  }
   const pr = e.target.closest("button[data-prt]"); if(pr){ prtOpen(...pr.dataset.prt.split(":"), pr); return; }
   const pz = e.target.closest("button[data-pz]");
   if(pz){ if(document.getElementById("pz-"+pz.dataset.pz)) pzOpen(pz.dataset.pz); else{ PZGO = pz.dataset.pz; location.hash = "prozesuak"; } return; }
@@ -1250,7 +1432,7 @@ main.addEventListener("click", e => {
   const pd = e.target.closest("button[data-prdel]");
   if(pd){
     PRDEL = pd.dataset.prdel === "1" ? 1 : 0;
-    if(pd.dataset.prdel === "2"){ Object.assign(S, {r:{}, w:{}, v:{}, notes:{}, checks:{}, last:""}); TL = {}; HZ.run = null; save(); }
+    if(pd.dataset.prdel === "2"){ Object.assign(S, {r:{}, w:{}, v:{}, notes:{}, checks:{}, last:""}); TL = {}; WR.d = {}; WR.run = null; HZ.run = null; save(); }
     route(pd.dataset.prdel === "2"); document.querySelector("#prSure button")?.focus(); return;
   }
   const hz = e.target.closest("button[data-hz]"); if(hz){ hzAct(hz.dataset.hz); return; }
@@ -1331,9 +1513,13 @@ main.addEventListener("click", e => {
 });
 main.addEventListener("submit", e => { const bf = e.target.closest("form[data-blf]");
   if(bf){ e.preventDefault(); BL.q = bf.querySelector("input").value.trim(); if(document.getElementById("blOut")){ document.getElementById("blOut").innerHTML = blOut(); bf.querySelector("input").blur(); } else location.hash = "bilaketa"; return; }
+  const wf = e.target.closest("form[data-wrf]"); if(wf){ e.preventDefault(); wrCheck(wf.dataset.wrf); return; }
+  if(e.target.closest("form[data-wrr]")){ e.preventDefault(); wrStep(); return; }
   const f = e.target.closest("form[data-tl]"); if(f){ e.preventDefault(); tlTry(f.dataset.tl, f.querySelector("input").value); } });
 main.addEventListener("input", e => {
   const el = e.target;
+  const wf = el.closest("form[data-wrf]");
+  if(wf){ const d = WR.d[wf.dataset.wrf], j = +el.id.slice(2); d.val[j] = el.value; if(d.st[j]){ d.st[j] = ""; el.parentElement.className = ""; el.removeAttribute("aria-invalid"); } }
   if(el.dataset.note){ S.notes[el.dataset.note] = el.value; save(); }
   if(el.dataset.join) document.getElementById("all-"+el.dataset.join).innerHTML = itzAll(L.testuak.find(x => x.id === el.dataset.join));
   if(el.id === "blFind"){ BL.q = el.value; document.getElementById("blOut").innerHTML = blOut(); }
@@ -1343,9 +1529,16 @@ main.addEventListener("input", e => {
 });
 main.addEventListener("change", e => {
   const el = e.target;
+  if(el.id === "wrTn"){ WR.tn = el.value; WR.run = null; document.getElementById("wrB").innerHTML = wrOut(); wrPaint(); document.getElementById("wrTn").focus({preventScroll:true}); return; }
   if(el.id === "ehLaw"){ EHF.law = el.value; EHF.q = document.getElementById("ehFind").value = ""; document.getElementById("ehList").innerHTML = ehOut(); }
   if(el.dataset.ck){ S.checks[el.dataset.ck] = el.checked; save(); }
   if(el.dataset.an){ if(el.value) S.r[el.dataset.an] = el.value; else delete S.r[el.dataset.an]; el.classList.remove("ok","no"); save(); }
+});
+/* geziak: lauki batetik bestera / flechas: de una casilla a otra */
+main.addEventListener("keydown", e => {
+  if((e.key !== "ArrowDown" && e.key !== "ArrowUp") || !/^wr\d+$/.test(e.target.id)) return;
+  const n = e.target.closest("tr").cells.length - 1, o = document.getElementById("wr" + (+e.target.id.slice(2) + (e.key === "ArrowDown" ? n : -n)));
+  if(o){ e.preventDefault(); o.focus(); o.select(); }
 });
 addEventListener("claude:export", e => {
   if(document.getElementById("list")) e.detail.setRows("#list", latinRows().map(x => ({Latin:x.la, [t("l_title")]:tx(x.lit), Use:tx(x.use).replace(/\*/g,""), [t("l_src")]:x.src || "", Cat:t("cat_"+x.c)})));
