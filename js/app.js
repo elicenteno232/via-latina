@@ -284,7 +284,7 @@ function decl(){
 const GRAM = ["kasuak","deklinabideak","izenondoak","izenordainak","aditza","pasiboa","agintera","infinitiboak","erlatiboak","cum","ut","quod","baldintzak","denborazkoak","kausazkoak","konparaziozkoak","partizipioak","absolutua","gerundioa","eraketa","grekoa","morfologiamix","errepasoa"];
 const FON = ["ahoskera","prozesuak","bilakaera","tailerra","hitzak","euskara","fonetikamix"];
 const LIT = ["antzerkia","miles","poesia","prosa","idazleak","literaturamix"];
-const HIST = ["aroak","exempla","gizartea","foroa","armada","erlijioa","bizimodua","ikuskizunak","hispania","euskalerroma","historiamix"];
+const HIST = ["aroak","exempla","gizartea","foroa","armada","erlijioa","bizimodua","egutegia","ikuskizunak","hispania","euskalerroma","historiamix"];
 const ART = ["arkitektura","eskultura","pintura"];
 const groupOf = id => ART.includes(id) ? "artea" : FON.includes(id) ? "fonetika" : LIT.includes(id) ? "literatura" : HIST.includes(id) ? "historia" : "gramatika";
 const LIST = g => ({fonetika:FON, literatura:LIT, historia:HIST, artea:ART})[g] || GRAM;
@@ -298,7 +298,7 @@ const brief = o => { const P = md(o).replace(/<(?!\/?i\b)[^>]+>/g, "").replace(/
 /* multzoak: aurkibideko fitxak gaika / bloques: las fichas del índice, por temas */
 const GSETS = {
   gramatika:[[4,"Izena|El nombre|Le nom|الاسم"],[4,"Aditza|El verbo|Le verbe|الفعل"],[8,"Menpeko perpausak|Las oraciones subordinadas|Les propositions subordonnées|الجمل التابعة"],[3,"Partizipioak eta gerundioa|Participios y gerundio|Participes et gérondif|اسم الفاعل والمفعول و Gerundium"],[2,"Hitzen eraketa|La formación de las palabras|La formation des mots|تكوين الكلمات"],[2,"Errepasoa|Repaso|Révision|مراجعة"]],
-  historia:[[4,"Historia eta politika|Historia y política|Histoire et politique|التاريخ والسياسة"],[4,"Bizitza Erroman|La vida en Roma|La vie à Rome|الحياة في روما"],[2,"Hispania eta euskal lurraldeak|Hispania y las tierras vascas|L’Hispanie et les terres basques|هسبانيا وأراضي الباسك"],[1,"Errepasoa|Repaso|Révision|مراجعة"]]
+  historia:[[4,"Historia eta politika|Historia y política|Histoire et politique|التاريخ والسياسة"],[5,"Bizitza Erroman|La vida en Roma|La vie à Rome|الحياة في روما"],[2,"Hispania eta euskal lurraldeak|Hispania y las tierras vascas|L’Hispanie et les terres basques|هسبانيا وأراضي الباسك"],[1,"Errepasoa|Repaso|Révision|مراجعة"]]
 };
 function gsets(grp, cards){
   if(!GSETS[grp]) return `<div class="cards cvs">${cards.join("")}</div>`;
@@ -473,6 +473,35 @@ CX.mil = () => pasList(L.mil);
 CX.poe = () => pasList(L.poe);
 CX.pro = () => pasList(L.pro);
 CX.ema = () => pasList(L.ema);
+/* zenbakiak eta egutegia: bihurgailuak / conversores de números y de fechas (data/egutegia.js) */
+CX.egp = () => pasList(L.eg.pas);
+const EG = {n:"", d:0, m:0, y:0};
+const egP = (x, y) => `${String(x).padStart(2,"0")}/${String(y).padStart(2,"0")}`;
+function egNum(){
+  const E = L.eg, q = EG.n.trim().toUpperCase().replace(/U/g,"V").replace(/[\s·.]/g,""); if(!q) return "";
+  const n = /^\d+$/.test(q) ? +q : E.arab(q);
+  if(n > 3999) return `<p>${tx(E.nR)}</p>`;
+  if(!n) return `<p>${tx(E.nE)}</p>`;
+  const r = E.rom(n), p = E.parts(n);
+  return `<p class="egr"><bdi dir="ltr">${n} = <b lang="la">${r}</b></bdi></p>${/^\d/.test(q) || q === r ? "" : `<p>${tx(E.nS)}: <b lang="la"><bdi>${r}</bdi></b></p>`}
+    <p class="egs" dir="ltr">${p.map(([s,v]) => `<span><b lang="la">${s}</b><small>${v}</small></span>`).join("<i>+</i>")}</p>`;
+}
+CX.egn = () => `<div class="egb"><label for="egN"><b>${tx(L.eg.nL)}</b></label><input id="egN" type="text" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="18" value="${esc(EG.n)}"><div id="egNo" aria-live="polite">${egNum()}</div></div>`;
+function egDat(){
+  const E = L.eg, {d,m,y} = EG;
+  if(!(y >= 1600 && y <= 2999)) return `<p>${tx(E.yr)}</p>`;
+  if(!(d >= 1 && d <= E.len(m,y))) return `<p>${tx(E.no)}</p>`;
+  const R = E.dat(d,m,y), mi = L.eg.MN[S.lang], ref = `<i lang="la"><bdi>${R.ref[2]}</bdi></i> (<bdi>${tx(E.fd(R.ref[0], R.ref[1]))}</bdi>)`;
+  const why = R.k === "fix" ? [tx(E.fix)] : [`${tx(E.next)}: ${ref}.`, ...(R.k === "bis" ? [md(E.bis)] : R.k === "pri" ? [md(E.pri)] : [`${tx(E.cnt)}: <b><bdi>${R.n}</bdi></b>.`])];
+  return `<p class="egr" lang="la" dir="ltr"><b>${E.WD[new Date(Date.UTC(y, m-1, d)).getUTCDay()]}, ${R.la}<br>anno ${E.rom(y)}</b></p>
+    <p>${tx(E.ab)}: <b lang="la"><bdi>${R.ab}</bdi></b></p><ul>${why.map(x => `<li>${x}</li>`).join("")}<li>${tx(E.auc)}: <bdi>${y} + 753 = ${y+753}</bdi> (<bdi lang="la">${E.rom(y+753)}</bdi>).</li></ul>`;
+}
+CX.egd = () => { const E = L.eg; if(!EG.d){ const n = new Date(); EG.d = n.getDate(); EG.m = n.getMonth()+1; EG.y = n.getFullYear(); }
+  return `<div class="egb"><p>${tx(E.dP)}</p><div class="egf"><label>${tx(E.d)}<input id="egD" type="number" inputmode="numeric" min="1" max="31" value="${EG.d}"></label><label>${tx(E.m)}<select id="egM">${E.MN[S.lang].map((x,i) => `<option value="${i+1}"${EG.m === i+1 ? " selected" : ""}>${x}</option>`).join("")}</select></label><label>${tx(E.y)}<input id="egY" type="number" inputmode="numeric" min="1600" max="2999" value="${EG.y}"></label></div><div id="egDo" aria-live="polite">${egDat()}</div></div>`; };
+function egInput(el){
+  if(el.id === "egN"){ EG.n = el.value; document.getElementById("egNo").innerHTML = egNum(); }
+  else{ EG[{egD:"d", egM:"m", egY:"y"}[el.id]] = +el.value || 0; document.getElementById("egDo").innerHTML = egDat(); }
+}
 /* hitzen eraketa: zatiak eta familiak / piezas y familias */
 CX.hkp = () => `<div class="hkp">${L.hkp.map(k => `<div><p class="hkw" lang="la" dir="ltr">${k.w.map(([x,c]) => `<span class="${c}"><b>${x}</b><small>${tx(L.hkL[c])}</small></span>`).join("")}</p><p>${md(k.m)}</p></div>`).join("")}</div>`;
 CX.hkf = () => L.hkf.map((g,i) => `<details class="vall"${i ? "" : " open"}><summary><i lang="la"><bdi>${g.la}</bdi></i> «${tx(g.m)}»</summary>${utable({head:[L.hkL.w, L.hkL.p, L.hkL.m, L.hkL.t], rows:g.it.map(([w,p,m,d]) => ["**<bdi lang=\"la\">"+w+"</bdi>**", "*"+p+"*", SPLIT(m), `<bdi>${d.replace(/(es|fr|eu) /g, '<small class="hkl">$1</small> ')}</bdi>`])})}</details>`).join("");
@@ -1293,7 +1322,8 @@ function prtAn(key){
 function prtTheory(id){
   const d = document.createElement("div");
   [...main.querySelectorAll("section.band")].slice(0, id === "deklinabideak" ? 2 : 1).forEach(s => d.append(...[...s.querySelector(".wrap").cloneNode(true).childNodes]));
-  d.querySelectorAll(".pick,.btns,.tools,.gt2,.ut2,.prb,#paradigm,#conj,#gt,button.reset").forEach(x => x.remove());
+  d.querySelectorAll(".egb").forEach(x => x.previousElementSibling?.matches("h2") && x.previousElementSibling.remove());
+  d.querySelectorAll(".pick,.btns,.tools,.egb,.gt2,.ut2,.prb,#paradigm,#conj,#gt,button.reset").forEach(x => x.remove());
   d.querySelectorAll("details").forEach(x => x.open = true);
   d.querySelectorAll("[id]").forEach(x => x.removeAttribute("id"));
   d.querySelectorAll("input[type=checkbox]").forEach(x => { x.removeAttribute("checked"); x.removeAttribute("data-ck"); x.disabled = true; });
@@ -1331,7 +1361,7 @@ function blIndex(){
     const T = document.createElement("template"); T.innerHTML = VIEWS[id]();
     const D = T.content, title = D.querySelector("h1").textContent.trim(), sec = [{h:title, i:-1, x:""}];
     D.querySelectorAll(BLH).forEach((h,i) => h.dataset.hi = i);
-    D.querySelectorAll(".cov,.krc li a,.gnav,.crumb,.unav,.pnav,.prb,.pbar,.btns,.ex,.tags,.pick,.meter,.chips,.tools,.check,.saved+details,textarea,button,select,label,svg,h1,#itzB,#hzCard,#hzStat,#hzList,#ehList").forEach(e => e.remove());
+    D.querySelectorAll(".cov,.krc li a,.gnav,.crumb,.unav,.pnav,.prb,.pbar,.btns,.ex,.tags,.pick,.meter,.chips,.tools,.egb,.check,.saved+details,textarea,button,select,label,svg,h1,#itzB,#hzCard,#hzStat,#hzList,#ehList").forEach(e => e.remove());
     D.querySelectorAll("p,li,td,th,div,h2,h3,h4,summary,tr,figcaption,br,.hleg b,.hleg i").forEach(e => e.tagName === "BR" ? e.after(" ") : e.append(" "));
     const w = document.createTreeWalker(D, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT); let head = null;
     while(w.nextNode()){
@@ -1621,6 +1651,7 @@ main.addEventListener("input", e => {
   if(el.dataset.join) document.getElementById("all-"+el.dataset.join).innerHTML = itzAll(L.testuak.find(x => x.id === el.dataset.join));
   if(el.id === "blFind"){ BL.q = el.value; document.getElementById("blOut").innerHTML = blOut(); }
   if(el.id === "bilatu") drawLatin();
+  if(/^eg[NDMY]$/.test(el.id)) return egInput(el);
   if(el.id === "hzFind"){ HZ.q = el.value; document.getElementById("hzList").innerHTML = hzList(); }
   if(el.id === "ehFind"){ EHF.q = el.value; document.getElementById("ehList").innerHTML = ehOut(); }
 });

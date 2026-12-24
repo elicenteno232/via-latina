@@ -123,10 +123,10 @@ parts:[
    ["***Flamen***|***Flamen***|***Flamen***|***Flamen***","Jainko bakar baten apaiza: Jupiterrena, Marterena, Kirinorena…|Sacerdote de un solo dios: Júpiter, Marte, Quirino…|Prêtre d’un seul dieu : Jupiter, Mars, Quirinus…|كاهن إله واحد: يوبيتر أو مارس أو كيرينوس…"]
   ].map(r => r.map(SPLIT))}},
  {h:O("Jaien urtea","El año de las fiestas","L’année des fêtes","سنة الأعياد"),
-  p:O("<p>Hilabete bakoitzak hiru egun finko zituen: ***Kalendae*** (1a), ***Nonae*** (5a edo 7a) eta ***Idus*** (13a edo 15a). *Kalendae* hitzetik dator gaztelaniazko **calendario**, «egutegia».</p>",
-   "<p>Cada mes tenía tres días fijos: ***Kalendae*** (el 1), ***Nonae*** (el 5 o el 7) e ***Idus*** (el 13 o el 15). De *Kalendae* viene **calendario**.</p>",
-   "<p>Chaque mois avait trois jours fixes : ***Kalendae*** (le 1ᵉʳ), ***Nonae*** (le 5 ou le 7) et ***Idus*** (le 13 ou le 15). De *Kalendae* vient **calendrier**.</p>",
-   "<p>كان لكلّ شهر ثلاثة أيّام ثابتة: ***Kalendae*** (الأوّل) و***Nonae*** (الخامس أو السابع) و***Idus*** (الثالث عشر أو الخامس عشر). ومن *Kalendae* جاءت كلمة calendario الإسبانية وcalendrier الفرنسية.</p>"),
+  p:O("<p>Hilabete bakoitzak hiru egun finko zituen: ***Kalendae*** (1a), ***Nonae*** (5a edo 7a) eta ***Idus*** (13a edo 15a). *Kalendae* hitzetik dator gaztelaniazko **calendario**, «egutegia». Datak kalkulatzeko: <a href=\"#egutegia\">Zenbakiak eta egutegia</a>.</p>",
+   "<p>Cada mes tenía tres días fijos: ***Kalendae*** (el 1), ***Nonae*** (el 5 o el 7) e ***Idus*** (el 13 o el 15). De *Kalendae* viene **calendario**. Para calcular fechas: <a href=\"#egutegia\">Números y calendario</a>.</p>",
+   "<p>Chaque mois avait trois jours fixes : ***Kalendae*** (le 1ᵉʳ), ***Nonae*** (le 5 ou le 7) et ***Idus*** (le 13 ou le 15). De *Kalendae* vient **calendrier**. Pour calculer des dates : <a href=\"#egutegia\">Nombres et calendrier</a>.</p>",
+   "<p>كان لكلّ شهر ثلاثة أيّام ثابتة: ***Kalendae*** (الأوّل) و***Nonae*** (الخامس أو السابع) و***Idus*** (الثالث عشر أو الخامس عشر). ومن *Kalendae* جاءت كلمة calendario الإسبانية وcalendrier الفرنسية. ولحساب التواريخ: <a href=\"#egutegia\">الأعداد والتقويم</a>.</p>"),
   table:{head:[SPLIT("Noiz?|¿Cuándo?|Quand ?|متى؟"), SPLIT("Jaia|Fiesta|Fête|العيد"), SPLIT("Zer egiten zuten?|¿Qué hacían?|Que faisait-on ?|ماذا كانوا يفعلون؟")], rows:[
    ["Urtarrilaren 1a|1 de enero|1ᵉʳ janvier|1 يناير","**Jano**|**Jano**|**Janus**|**يانوس**","Opari gozoak: datilak, pikuak, eztia.|Regalos dulces: dátiles, higos, miel.|Cadeaux sucrés : dattes, figues, miel.|هدايا حلوة: تمر وتين وعسل."],
    ["Otsailaren 13-21|13-21 de febrero|13-21 février|13-21 فبراير","***Parentalia***|***Parentalia***|***Parentalia***|***Parentalia***","Familiak hildakoen hilobietara joaten ziren eskaintzekin.|Las familias llevaban ofrendas a las tumbas.|Les familles portaient des offrandes aux tombes.|تحمل العائلات القرابين إلى القبور."],

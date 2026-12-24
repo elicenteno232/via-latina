@@ -428,6 +428,13 @@ textarea.tshort{min-height:84px}
 .hzok{color:var(--ok);font-weight:700}
 #prn .phz{columns:2;column-gap:9mm;list-style:none;padding:0;margin:0}#prn .phz li{break-inside:avoid;margin:0;line-height:1.35}#prn .k-w h2{margin:10px 0 3px}#prn h2+p{break-after:avoid}#prn .phz p{display:inline;margin:0}
 .linkb{background:none;border:0;padding:8px 0;min-height:44px;font:inherit;color:var(--accent);text-decoration:underline;cursor:pointer;text-align:start}
+/* zenbakiak eta egutegia: bihurgailuak */
+.egb{border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:14px 0;background:var(--stone);max-width:640px}
+.egb input,.egb select{display:block;width:100%;min-height:46px;margin-top:6px;font:inherit;font-size:17px;padding:8px 12px;border-radius:10px;border:2px solid color-mix(in srgb,var(--ink) 20%,transparent);background:var(--bg);color:var(--ink)}
+.egb input#egN{max-width:320px;text-transform:uppercase}
+.egf{display:grid;grid-template-columns:1fr 1.6fr 1.2fr;gap:10px}.egf label{font-weight:600;min-width:0}
+.egb p{margin:.6em 0}.egr{font-size:22px;line-height:1.4;overflow-wrap:anywhere}.egr[dir=ltr]{text-align:start}
+.egs{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.egs span{display:grid;justify-items:center;background:var(--butter);border-radius:8px;padding:6px 11px}.egs small{color:var(--soft)}.egs i{font-style:normal;color:var(--soft)}
 /* aurrerapena */
 .prs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 28px;margin:10px 0}
 .prs .meter{max-width:none;margin-top:6px}
@@ -439,7 +446,7 @@ textarea.tshort{min-height:84px}
 .prw{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(60px,1fr) 74px 104px;gap:4px 14px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
 .prw .meter{min-width:0;max-width:none}
 .prn .linkb{padding:4px 0}
-.prn a{display:inline-block;padding:10px 0}
+.prn:not(body) a{display:inline-block;padding:10px 0}
 .prk{font-variant-numeric:tabular-nums;font-size:15px}
 .pst{font-size:14px;font-weight:700;color:var(--soft)}
 .pst.done{color:var(--ok)}
@@ -493,7 +500,7 @@ body.prn>*:not(#prn){display:none!important}
  body{background:#fff}
  header,.skip,#goTop,.toc,.side,.gnav,.crumb,.unav,.pnav,.prb,.pbar,.btns,.reset,footer{display:none!important}
  #prn{max-width:none;padding:0;font-size:11pt;line-height:1.4}
- #prn table{font-size:9.5pt}#prn .pan{font-size:8.5pt}#prn td,#prn th{padding:3px 5px}
+ #prn table{font-size:9.5pt}#prn .pan{font-size:8.5pt}#prn td,#prn th{padding:3px 5px}#prn .k-t td{padding-block:2px}
  #prn .scroll{overflow:visible}
  #prn .box,#prn .vall,#prn .paradigm{break-inside:auto;padding:8px 12px;margin:8px 0}#prn .paradigm{padding:0}
  .pit p[lang],.pit>p:first-child,.vhd,.vt,.vall>.note{break-after:avoid}
@@ -502,6 +509,9 @@ body.prn>*:not(#prn){display:none!important}
  .pol>li,.pan,.lt,#prn .paradigm,#prn tr{break-inside:avoid}
  #prn h1,#prn h2,#prn h3,#prn h4,#prn summary{break-after:avoid}
  #prn summary{list-style:none}
+ #prn .box>:last-child,#prn .box>:last-child>:last-child{margin-bottom:0}
+ #prn .pas .lt{padding:9px 13px;margin:0 0 8px}#prn .pas .lt h3{font-size:12.5pt;margin:0}#prn .pas .lv{font-size:12pt;line-height:1.45;margin:4px 0}#prn .pas .lt p{margin-top:0;margin-bottom:4px}
+ #prn .pas details{border:0;padding:0;margin:0}#prn .pas details>p{border-inline-start:2px solid var(--gold);padding-inline-start:9px}#prn .pas summary{display:none}
  .na{print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
 
