@@ -125,7 +125,7 @@ function okText(ex, it){
   else if(!gap && ex !== "d1") lab = optLabel(ex, it, it.a);
   const quote = ex === "e1" || gap;
   const tr = it.tr && it.tr !== it.o?.[it.a] ? `<span class="tr">${quote ? "«"+md(it.tr)+"»" : md(it.tr)}</span>` : "";
-  return `${t("ok")} ${lab ? "<b>"+lab+"</b>" : ""}${tr}`;
+  return `${t("ok")} ${lab ? "<b>"+lab+"</b>" : ""}${tr}${it.x ? `<span class="tr">${md(it.h)}</span>` : ""}`;
 }
 function exBlock(ex, i){
   const it = item(ex,i), done = S.r[ex+"-"+i];
