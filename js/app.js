@@ -130,7 +130,7 @@ function okText(ex, it){
 function exBlock(ex, i){
   const it = item(ex,i), done = S.r[ex+"-"+i];
   let s;
-  if(it.nl) s = `<div class="s nl">${md(it.s)}</div>`;
+  if(it.nl) s = `<div class="s nl">${md(it.s).replace("___", () => `<mark class="gap" lang="la">${done ? esc(it.o[it.a]) : "_____"}</mark>`)}</div>`;
   else{
     let h = esc(it.s);
     if(h.includes("___")) h = h.replace("___", `<mark class="gap">${done ? esc(it.o[it.a]) : "_____"}</mark>`);
@@ -553,6 +553,28 @@ function conjOut(u){
   if(W.m === "nf") return hd + utable({head:["", ""], rows:C.nonFinite(v, W.voice).map(([k,f]) => [C.nf[k], "*"+f+"*"])});
   return hd + `<div class="tgrid">${C.TENSES[W.m].map(k => `<div class="paradigm c-sky"><div class="ph"><b>${tx(C.tn[k])}</b></div><table class="para"><tbody>${C.forms(v,k,W.voice).map((f,i) => `<tr><td class="k">${P[i]}</td><td>${cell("*"+f+"*")}</td></tr>`).join("")}</tbody></table></div>`).join("")}</div>`;
 }
+/* ---------- latinismoak lantzen / práctica de latinismos (#latinpraktika) ---------- */
+const LNK = ["ln1","ln2","ln3"], LN = {q:[], s:0};
+function lnDeal(){ const A = L.ln.ids.filter(i => !LN.q.includes(i)), q = []; while(q.length < 4) q.push(...A.splice(Math.floor(Math.random()*A.length), 1)); LN.q = q; LN.s = q[0]; }
+const lnWords = s => (s.trim().match(/\S+/g) || []).length;
+const lnCount = id => { const n = lnWords(S.notes[id] || ""); return `<span class="${n >= 20 && n <= 50 ? "hzok" : ""}">${tx(L.ln.n).replace("{n}", `<bdi>${n}</bdi>`)}</span>`; };
+function lnBox(){
+  const N = L.ln, w = L.latin[LN.s], e = N.ex[LN.s], id = "lnw" + LN.s;
+  return `<p>${tx(N.pick)}</p><div class="pick" role="group" aria-label="${esc(tx(N.pick))}">${LN.q.map(i => `<button type="button" class="c-butter" data-ln="${i}" aria-pressed="${LN.s === i}"><i lang="la">${esc(L.latin[i].la)}</i></button>`).join("")}</div>
+    <div class="box q">${md(tx(N.ask).replace("{x}", w.la))}</div>
+    <label for="${id}txt"><b>${t("yours")}</b></label><textarea id="${id}txt" data-note="${id}" aria-describedby="lnN">${esc(S.notes[id] || "")}</textarea>
+    <p class="note" id="lnN">${lnCount(id)} · ${t("saved")}</p>
+    <details><summary>${tx(N.help)}</summary><ul><li><b>${tx(N.lit)}:</b> «${esc(tx(w.lit))}»</li><li><b>${tx(N.use)}:</b> ${md(w.use)}</li><li><b>${tx(N.eg)}:</b> ${esc(tx(e.s)).replace("___", `<i lang="la"><bdi>${esc(e.ok)}</bdi></i>`)}</li></ul><p>${tx(N.own)}</p></details>
+    <p>${md(N.crit)}</p><div class="btns"><button type="button" class="btn alt" data-ln="*">${tx(N.four)}</button></div>`;
+}
+function latinpraktika(){
+  const N = L.ln; if(!LN.q.length) lnDeal();
+  const cr = `<nav class="crumb" aria-label="${esc(tx(L.web.here))}"><a href="#hasiera">${tx(L.web.home)}</a><span aria-hidden="true">›</span><a href="#latinismoak">${secName("latinismoak")}</a><span aria-hidden="true">›</span><span aria-current="page">${tx(N.title)}</span></nav>`;
+  return phead("c-butter", tx(N.title), md(N.lead), cr + prtBar(["e","k"]), ["lvl_dbh","lvl_b1","lvl_b2"], L.azala.latinpraktika()) + `
+  <section class="band"><div class="wrap doc">${LNK.map((k,j) => `${j ? `<h2>${tx(N.h[j])}</h2>` : h2first(tx(N.h[j]))}<p>${tx(N.d)}</p>${exSet(k)}`).join("")}
+    <h2>${tx(N.hW)}</h2><div class="box tip">${md(t("l_b2"))}<p style="margin-top:12px"><b>${t("l_b2m")}:</b> ${md(t("l_b2x"))}</p></div><div id="lnB">${lnBox()}</div>
+    <div class="btns" style="margin-top:24px"><a class="btn alt" href="#latinismoak">${tx(N.dict)}</a>${resetBtn(LNK.join(","))}</div></div></section>`;
+}
 /* ---------- idatzi formak / escribir las formas (#idatzi) ---------- */
 const WR = {k:"n", md:"t", n:0, v:0, vo:"act", tn:"pres", a:0, an:"sg", p:0, pn:"sg", dec:0, d:{}, run:null};
 const WRU = {a:"izenondoak", p:"izenordainak"}, wrN = s => norm(s).trim().replace(/\s+/g, " ").replace(/j/g, "i").replace(/v/g, "u");
@@ -871,7 +893,7 @@ function latin(){
   const chips = cats.map(c => `<button type="button" data-cat="${c}" aria-pressed="${S.cat === c}">${c === "*" ? t("l_all") : t("cat_"+c)}</button>`).join("");
   return `<section class="phead c-butter"><div class="wrap"><div class="phi">${L.argIrudi("prosa", "cov", 800, 375, 1)}</div><h1>${t("l_title")}</h1><p class="lead">${t("l_lead")}</p>
     <div class="tools"><input id="bilatu" type="search" placeholder="${esc(t("l_search"))}" aria-label="${esc(t("l_search"))}" autocomplete="off"></div>
-    <div class="chips" role="group">${chips}</div></div></section>
+    <div class="chips" role="group">${chips}</div><div class="btns" style="margin-top:14px"><a class="btn" href="#latinpraktika">${tx(L.ln.title)}</a></div></div></section>
   <section class="band"><div class="wrap"><div class="box tip" id="lpau" hidden>${md(t("l_b2"))}<p style="margin-top:12px"><b>${t("l_b2m")}:</b> ${md(t("l_b2x"))}</p></div><p class="count" id="lcount" aria-live="polite"></p><h2 class="vh">${t("l_title")}</h2><div class="lat" id="list"></div><div class="box tip" style="margin-top:24px">${md(t("l_fon"))}</div></div></section>`;
 }
 function latinRows(){
@@ -1067,6 +1089,7 @@ function prCat(){
     gp("caesar", () => `${t("s_itz")}: ${tx(L.itz.groups.caesar.name)}`, txt("caesar")),
     gp("eutropius", () => `${t("s_itz")}: ${tx(L.itz.groups.eutropius.name)}`, txt("eutropius")),
     gp("hiztegia", () => tx(L.hz.short), [{id:"hzc", href:"hiztegia", voc:1, keys:[], name:() => tx(L.pr.cards)}, {id:"hz", href:"hiztegia", keys:["hz1","hz2"], name:() => tx(L.pr.vex)}]),
+    gp("latinismoak", () => t("s_latin"), [{id:"ln", href:"latinpraktika", keys:LNK, name:() => tx(L.ln.title)}]),
     gp("fonetika", () => t("s_fon"), FON.map(un)),
     gp("literatura", () => t("s_lit"), LIT.map(un)),
     gp("historia", () => t("s_hist"), HIST.map(un)),
@@ -1164,7 +1187,7 @@ const prtTask = (k, text, prompt, model) => (text && !k ? `<p class="big" lang="
 function prtItem(ex, i, key){
   const it = item(ex,i), lab = optLabel(ex, it, it.a);
   if(key) return `<b>${lab}</b>${it.tr && it.tr !== it.o?.[it.a] ? ` — ${md(it.tr)}` : ""}${it.u ? ` <span class="note">(${it.u.map(gShort).join(" · ")})</span>` : ""}`;
-  const h = it.nl ? md(it.s) : (() => { let s = esc(it.s);
+  const h = it.nl ? md(it.s).replace("___", "______________") : (() => { let s = esc(it.s);
     if(s.includes("___")) s = s.replace("___", "__________");
     else if(it.w) s = s.replace(new RegExp("(^|[^\\p{L}])(" + esc(it.w).replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")(?!\\p{L})", "iu"), "$1<u>$2</u>");
     return `<bdi lang="la">${ex === "e1" || ex === "e2" ? s : `<i>${s}</i>`}</bdi>`; })();
@@ -1173,8 +1196,9 @@ function prtItem(ex, i, key){
 }
 const prtSet = (ex, key, is) => `<ol class="pol">${(is || [...L.ariketak[ex].keys()]).map(i => `<li>${prtItem(ex, i, key)}</li>`).join("")}</ol>`;
 function prtUnit(id, key){
-  if(id === "idatzi") return wrPrint(key);
   const h = (T, D) => `<h2>${md(T)}</h2>${key || !D ? "" : `<p>${md(D)}</p>`}`;
+  if(id === "idatzi") return wrPrint(key);
+  if(id === "latinpraktika") return LNK.map((k,j) => h(L.ln.h[j], tx(L.ln.d).split(/(?<=[?؟]) /)[0]) + prtSet(k, key)).join("") + (key ? "" : h(L.ln.hW) + `<p>${tx(L.ln.pick)} ${LN.q.map(i => `<i lang="la"><bdi>${esc(L.latin[i].la)}</bdi></i>`).join(" · ")}</p>` + prtLines(5));
   if(id === "deklinabideak"){ const D = L.decl; return ["d1","d2","d3"].map(k => h(D[k+"T"], D[k+"D"]) + prtSet(k, key)).join("") + h(D.d4T, D.d4D) + prtTask(key, D.text, D.prompt, D.model); }
   if(id === "ariketak"){ const E = L.ariketak.e3; return ["e1","e2"].map(k => h(t(`p_${k}T`), t(`p_${k}D`)) + prtSet(k, key)).join("") + h(t("p_e3T"), t("p_e3D")) + prtTask(key, "", E.prompt, E.model); }
   const U = L.units[id], T = U.task;
@@ -1324,12 +1348,12 @@ function spy(){ SPYT = 0;
 }
 addEventListener("scroll", () => { if(!SPYT) SPYT = requestAnimationFrame(spy); }, {passive:true});
 
-const VIEWS = {hasiera:home, bilaketa, idatzi, gramatika:() => gram("gramatika"), fonetika:() => gram("fonetika"), literatura:() => gram("literatura"), historia:() => gram("historia"), artea:() => gram("artea"), kasuak:theory, deklinabideak:decl, ariketak:practice, mitologia:myth, bilbo:sa, latinismoak:latin, ebau, itzulpena:itzuli, caesar:() => itzGroup("caesar"), eutropius:() => itzGroup("eutropius"), hiztegia, aurrerapena, buruz};
+const VIEWS = {hasiera:home, bilaketa, idatzi, latinpraktika, gramatika:() => gram("gramatika"), fonetika:() => gram("fonetika"), literatura:() => gram("literatura"), historia:() => gram("historia"), artea:() => gram("artea"), kasuak:theory, deklinabideak:decl, ariketak:practice, mitologia:myth, bilbo:sa, latinismoak:latin, ebau, itzulpena:itzuli, caesar:() => itzGroup("caesar"), eutropius:() => itzGroup("eutropius"), hiztegia, aurrerapena, buruz};
 Object.keys(L.units).forEach(k => VIEWS[k] = () => unit(k));
 function route(scroll){
   const id = VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : "hasiera";
   main.innerHTML = VIEWS[id]();
-  const navId = GRAM.includes(id) ? "gramatika" : FON.includes(id) ? "fonetika" : LIT.includes(id) ? "literatura" : HIST.includes(id) ? "historia" : ART.includes(id) ? "artea" : L.itz.groups[id] || id === "hiztegia" ? "itzulpena" : id === "idatzi" ? "ariketak" : id;
+  const navId = GRAM.includes(id) ? "gramatika" : FON.includes(id) ? "fonetika" : LIT.includes(id) ? "literatura" : HIST.includes(id) ? "historia" : ART.includes(id) ? "artea" : L.itz.groups[id] || id === "hiztegia" ? "itzulpena" : id === "idatzi" ? "ariketak" : id === "latinpraktika" ? "latinismoak" : id;
   document.querySelectorAll(".nav a,.util a").forEach(a => {
     if(a.getAttribute("href") === "#"+navId) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");
   });
@@ -1377,6 +1401,8 @@ window.addEventListener("hashchange", () => { PRDEL = 0; menuSet(false); route(t
 main.addEventListener("click", e => {
   const bg = e.target.closest("[data-big]"); if(bg) return bigOpen(bg.dataset.big);
   const wg = e.target.closest("a[data-wrgo]"); if(wg){ const [k,vo] = wg.dataset.wrgo.split(":"); WR.k = k; WR.md = "t"; if(vo) WR.vo = vo; if(k === "n") WR.n = S.model; return; }
+  const ln = e.target.closest("button[data-ln]");
+  if(ln){ const x = ln.dataset.ln; x === "*" ? lnDeal() : LN.s = +x; document.getElementById("lnB").innerHTML = lnBox(); main.querySelector(`[data-ln="${LN.s}"]`).focus({preventScroll:x !== "*"}); return; }
   const wa = e.target.closest("button[data-wra]"); if(wa){ wrAct(wa.dataset.wra); return; }
   const wb = e.target.closest("button[data-wr]");
   if(wb){
@@ -1520,7 +1546,7 @@ main.addEventListener("input", e => {
   const el = e.target;
   const wf = el.closest("form[data-wrf]");
   if(wf){ const d = WR.d[wf.dataset.wrf], j = +el.id.slice(2); d.val[j] = el.value; if(d.st[j]){ d.st[j] = ""; el.parentElement.className = ""; el.removeAttribute("aria-invalid"); } }
-  if(el.dataset.note){ S.notes[el.dataset.note] = el.value; save(); }
+  if(el.dataset.note){ S.notes[el.dataset.note] = el.value; save(); if(el.dataset.note.startsWith("lnw")) document.getElementById("lnN").firstElementChild.outerHTML = lnCount(el.dataset.note); }
   if(el.dataset.join) document.getElementById("all-"+el.dataset.join).innerHTML = itzAll(L.testuak.find(x => x.id === el.dataset.join));
   if(el.id === "blFind"){ BL.q = el.value; document.getElementById("blOut").innerHTML = blOut(); }
   if(el.id === "bilatu") drawLatin();
