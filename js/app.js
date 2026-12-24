@@ -315,7 +315,7 @@ function gram(grp = "gramatika"){
     const lv = U ? U.lv : ["lvl_dbh","lvl_b1"];
     return `<a class="card ready cvd ${m ? m.c : U.c}" href="#${g}">${L.azala[g]()}<div class="ins">${m ? m.ins : U.ins}</div><div class="tx"><b><bdi>${n+1}.</bdi> ${gShort(g)}</b><span>${m ? t(m.d) : brief(U.lead)}</span><em>${lv.map(t).join(" · ")}${prOf(g)}</em></div></a>`;
   });
-  return phead(SEC[grp][2], tx(G.title), md(G.lead), "") + `
+  return phead(SEC[grp][2], tx(G.title), md(G.lead), ["historia","literatura","artea"].includes(grp) ? krLink() : "") + `
   <section class="band"><div class="wrap">${h2first(tx(G.unitsH))}${gsets(grp, cards)}</div></section>
   <section class="band stone"><div class="wrap doc">${h2first(tx(G.howH))}<div class="box tip">${md(G.how)}</div></div></section>`;
 }
@@ -489,7 +489,7 @@ CX.aro = () => `<div class="aro">${L.aro.map(a => `<div style="flex-grow:${a.y};
 const htDate = (y, ad) => { const c = /^[IVX-]+$/.test(y), two = y.includes("-"), l = S.lang;
   if(!c) return l === "eu" ? `K.${ad ? "o" : "a"}. ${y}` : l === "es" ? `${y} ${ad ? "d" : "a"}. C.` : l === "fr" ? `${y} ${ad ? "apr" : "av"}. J.-C.` : `<bdi>${y}</bdi> ${ad ? "م" : "ق.م."}`;
   return l === "eu" ? `${y}. mende${two ? "ak" : "a"}` : l === "es" ? `siglo${two ? "s" : ""} ${y}` : l === "fr" ? `${y.split("-").map(x => x + (x === "I" ? "ᵉʳ" : "ᵉ")).join("-")} s.` : `${two ? "القرنان" : "القرن"} <bdi>${y}</bdi> م`; };
-CX.htl = id => `<ol class="htl">${L.htl[id].map(([y,ad,x]) => `<li${ad ? ' class="ad"' : ""}><b>${htDate(y,ad)}</b><span>${md(SPLIT(x))}</span></li>`).join("")}</ol>`;
+CX.htl = id => `<ol class="htl">${L.htl[id].map(([y,ad,x]) => `<li${ad ? ' class="ad"' : ""}><b>${htDate(y,ad)}</b><span>${md(SPLIT(x))}</span></li>`).join("")}</ol>${krLink()}`;
 const HMK = {hispania:"hs", euskalerroma:"eb"};
 function hmapSvg(k, mute){
   const M = L.hmap[k], [x0,y0,x1,y1] = M.box, W = 420, q = Math.cos((y0+y1)/2*Math.PI/180), z = W/((x1-x0)*q), H = Math.round((y1-y0)*z);
@@ -588,6 +588,40 @@ function latinpraktika(){
     <h2>${tx(N.hW)}</h2><div class="box tip">${md(t("l_b2"))}<p style="margin-top:12px"><b>${t("l_b2m")}:</b> ${md(t("l_b2x"))}</p></div><div id="lnB">${lnBox()}</div>
     <div class="btns" style="margin-top:24px"><a class="btn alt" href="#latinismoak">${tx(N.dict)}</a>${resetBtn(LNK.join(","))}</div></div></section>`;
 }
+/* ---------- kronologia (#kronologia) ---------- */
+const KR = {f:"", q:[], n:0, msg:"", no:""}, krDate = (y, ad) => typeof y === "string" ? htDate(y, ad) : tx(y);
+const krSpan = p => { const [a,b,c,d] = p.y; return b ? (c === d && S.lang !== "eu" && S.lang !== "ar" ? htDate(`${a}-${b}`, d) : `${htDate(a, c)} – ${htDate(b, d)}`) : `${htDate(a, c)} →`; };
+const krName = id => L.units[id] || GMETA[id] ? gShort(id) : tx(L.itz.groups[id].name);
+function krDeal(){ const A = [...L.kr.K], q = []; while(q.length < 5) q.push(...A.splice(Math.floor(Math.random()*A.length), 1)); Object.assign(KR, {q, n:0, msg:"", no:""}); }
+function krBox(){
+  const N = L.kr, so = [...KR.q].sort((a,b) => a.y - b.y), done = so.slice(0, KR.n), end = KR.n === 5;
+  return `${done.length ? `<ol class="kro">${done.map(k => `<li><b>${N.dt[S.lang](k.y)}</b> ${md(tx(k.n))}</li>`).join("")}</ol>` : ""}
+    ${end ? "" : `<div class="opts krb">${KR.q.filter(k => !done.includes(k)).map(k => `<button type="button" data-kro="${k.id}"${KR.no === k.id ? ' class="no"' : ""}>${md(tx(k.n))}</button>`).join("")}</div>`}
+    <p class="krm" role="status">${end ? `<b>${tx(N.oFin)}</b>` : KR.msg ? tx(N[KR.msg]) : ""}</p><button type="button" class="${end ? "btn" : "reset"}" data-kro="*">${tx(N.oNew)}</button>`;
+}
+function kronologia(){
+  const N = L.kr, cs = Object.keys(N.c); if(!KR.q.length) krDeal();
+  const cr = `<nav class="crumb" aria-label="${esc(tx(L.web.here))}"><a href="#hasiera">${tx(L.web.home)}</a><span aria-hidden="true">›</span><a href="#historia">${secName("historia")}</a><span aria-hidden="true">›</span><span aria-current="page">${tx(N.short)}</span></nav>`;
+  const per = p => `<section class="krp"><h2>${tx(p.h)}</h2><p class="krd">${krSpan(p)}</p><p>${md(tx(p.p))}</p>${L.argIrudi(p.arg, "cov", 800, 375)}
+    <div class="krg">${cs.map(c => { const E = p.e.filter(e => e.c === c); return E.length ? `<div class="krc k-${c}"><p class="krh ${N.col[c]}">${tx(N.c[c])}</p><ul>${E.map(e => `<li><b>${krDate(e.y, e.ad)}</b><span>${md(tx(e.t))}${e.u ? ` <a href="#${e.u}">${krName(e.u)}</a>` : ""}</span></li>`).join("")}</ul></div>` : ""; }).join("")}</div></section>`;
+  return phead("c-mint", tx(N.title), md(N.lead), cr + prtBar(["t","e","k"]), ["lvl_dbh","lvl_b1","lvl_b2"]) + `
+  <section class="band"><div class="wrap doc">
+    <div class="chips krf" role="group" aria-label="${esc(tx(N.f))}">${["", ...cs].map(c => `<button type="button" data-krf="${c}" aria-pressed="${KR.f === c}">${tx(c ? N.c[c] : N.all)}</button>`).join("")}</div>
+    <p class="note">${tx(N.note)}</p>
+    <div id="krL" class="kr" data-f="${KR.f}">${N.P.map(per).join("")}</div></div></section>
+  <section class="band stone"><div class="wrap doc">
+    ${h2first(tx(N.oT))}<p>${tx(N.oD)}</p><div class="ex" id="krB">${krBox()}</div>
+    ${N.ari.map(([k,h,d]) => `<h2>${tx(h)}</h2><p>${tx(d)}</p>${exSet(k)}`).join("")}
+    <div class="btns" style="margin-top:24px"><a class="btn alt" href="#historia">${secName("historia")}</a>${resetBtn("kr1,kr2,kr3")}</div></div></section>`;
+}
+function krClick(b){
+  const x = b.dataset.kro, box = document.getElementById("krB");
+  if(x === "*") krDeal();
+  else { const so = [...KR.q].sort((a,b) => a.y - b.y), ok = so[KR.n].id === x; KR.no = ok ? "" : x; KR.msg = ok ? "oOk" : "oNo"; if(ok) KR.n++; }
+  box.innerHTML = krBox();
+  (box.querySelector(KR.no ? `[data-kro="${KR.no}"]` : "[data-kro]")).focus({preventScroll:true});
+}
+const krLink = () => `<p class="btns"><a class="btn alt" href="#kronologia">${tx(L.kr.go)}</a></p>`;
 /* ---------- idatzi formak / escribir las formas (#idatzi) ---------- */
 const WR = {k:"n", md:"t", n:0, v:0, vo:"act", tn:"pres", a:0, an:"sg", p:0, pn:"sg", dec:0, d:{}, run:null};
 const WRU = {a:"izenondoak", p:"izenordainak"}, wrN = s => norm(s).trim().replace(/\s+/g, " ").replace(/j/g, "i").replace(/v/g, "u");
@@ -1107,7 +1141,7 @@ function prCat(){
     gp("latinismoak", () => t("s_latin"), [{id:"ln", href:"latinpraktika", keys:LNK, name:() => tx(L.ln.title)}]),
     gp("fonetika", () => t("s_fon"), FON.map(un)),
     gp("literatura", () => t("s_lit"), LIT.map(un)),
-    gp("historia", () => t("s_hist"), HIST.map(un)),
+    gp("historia", () => t("s_hist"), [...HIST.map(un), {id:"kr", href:"kronologia", keys:["kr1","kr2","kr3"], name:() => tx(L.kr.short)}]),
     gp("artea", () => t("s_arte"), ART.map(un)),
     gp("mitologia", () => t("s_mito"), [{id:"m", href:"mitologia", keys:["mi1","mi2","mi3","mi4","m1"], name:() => t("s_mito")}])
   ];
@@ -1214,6 +1248,7 @@ function prtUnit(id, key){
   const h = (T, D) => `<h2>${md(T)}</h2>${key || !D ? "" : `<p>${md(D)}</p>`}`;
   if(id === "idatzi") return wrPrint(key);
   if(id === "mitologia"){ const M = L.mito; return M.ari.map(([k,T,D]) => h(T, D) + prtSet(k, key)).join("") + h(M.m1T, "") + prtSet("m1", key) + h(M.m2T) + prtTask(key, "", M.m2P, M.m2M); }
+  if(id === "kronologia") return L.kr.ari.map(([k,T,D]) => h(T, D) + prtSet(k, key)).join("");
   if(id === "latinpraktika") return LNK.map((k,j) => h(L.ln.h[j], tx(L.ln.d).match(/^[^?؟]*[?؟]/)[0]) + prtSet(k, key)).join("") + (key ? "" : h(L.ln.hW) + `<p>${tx(L.ln.pick)} ${LN.q.map(i => `<i lang="la"><bdi>${esc(L.latin[i].la)}</bdi></i>`).join(" · ")}</p>` + prtLines(5));
   if(id === "deklinabideak"){ const D = L.decl; return ["d1","d2","d3"].map(k => h(D[k+"T"], D[k+"D"]) + prtSet(k, key)).join("") + h(D.d4T, D.d4D) + prtTask(key, D.text, D.prompt, D.model); }
   if(id === "ariketak"){ const E = L.ariketak.e3; return ["e1","e2"].map(k => h(t(`p_${k}T`), t(`p_${k}D`)) + prtSet(k, key)).join("") + h(t("p_e3T"), t("p_e3D")) + prtTask(key, "", E.prompt, E.model); }
@@ -1282,7 +1317,7 @@ function blIndex(){
     const T = document.createElement("template"); T.innerHTML = VIEWS[id]();
     const D = T.content, title = D.querySelector("h1").textContent.trim(), sec = [{h:title, i:-1, x:""}];
     D.querySelectorAll(BLH).forEach((h,i) => h.dataset.hi = i);
-    D.querySelectorAll(".cov,.gnav,.crumb,.unav,.pnav,.prb,.pbar,.btns,.ex,.tags,.pick,.meter,.chips,.tools,.check,.saved+details,textarea,button,select,label,svg,h1,#itzB,#hzCard,#hzStat,#hzList,#ehList").forEach(e => e.remove());
+    D.querySelectorAll(".cov,.krc li a,.gnav,.crumb,.unav,.pnav,.prb,.pbar,.btns,.ex,.tags,.pick,.meter,.chips,.tools,.check,.saved+details,textarea,button,select,label,svg,h1,#itzB,#hzCard,#hzStat,#hzList,#ehList").forEach(e => e.remove());
     D.querySelectorAll("p,li,td,th,div,h2,h3,h4,summary,tr,figcaption,br,.hleg b,.hleg i").forEach(e => e.tagName === "BR" ? e.after(" ") : e.append(" "));
     const w = document.createTreeWalker(D, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT); let head = null;
     while(w.nextNode()){
@@ -1365,12 +1400,12 @@ function spy(){ SPYT = 0;
 }
 addEventListener("scroll", () => { if(!SPYT) SPYT = requestAnimationFrame(spy); }, {passive:true});
 
-const VIEWS = {hasiera:home, bilaketa, idatzi, latinpraktika, gramatika:() => gram("gramatika"), fonetika:() => gram("fonetika"), literatura:() => gram("literatura"), historia:() => gram("historia"), artea:() => gram("artea"), kasuak:theory, deklinabideak:decl, ariketak:practice, mitologia:myth, bilbo:sa, latinismoak:latin, ebau, itzulpena:itzuli, caesar:() => itzGroup("caesar"), eutropius:() => itzGroup("eutropius"), fabulae:() => itzGroup("fabulae"), hiztegia, aurrerapena, buruz};
+const VIEWS = {hasiera:home, bilaketa, idatzi, latinpraktika, kronologia, gramatika:() => gram("gramatika"), fonetika:() => gram("fonetika"), literatura:() => gram("literatura"), historia:() => gram("historia"), artea:() => gram("artea"), kasuak:theory, deklinabideak:decl, ariketak:practice, mitologia:myth, bilbo:sa, latinismoak:latin, ebau, itzulpena:itzuli, caesar:() => itzGroup("caesar"), eutropius:() => itzGroup("eutropius"), fabulae:() => itzGroup("fabulae"), hiztegia, aurrerapena, buruz};
 Object.keys(L.units).forEach(k => VIEWS[k] = () => unit(k));
 function route(scroll){
   const id = VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : "hasiera";
   main.innerHTML = VIEWS[id]();
-  const navId = GRAM.includes(id) ? "gramatika" : FON.includes(id) ? "fonetika" : LIT.includes(id) ? "literatura" : HIST.includes(id) ? "historia" : ART.includes(id) ? "artea" : L.itz.groups[id] || id === "hiztegia" ? "itzulpena" : id === "idatzi" ? "ariketak" : id === "latinpraktika" ? "latinismoak" : id;
+  const navId = GRAM.includes(id) ? "gramatika" : FON.includes(id) ? "fonetika" : LIT.includes(id) ? "literatura" : HIST.includes(id) ? "historia" : ART.includes(id) ? "artea" : L.itz.groups[id] || id === "hiztegia" ? "itzulpena" : id === "idatzi" ? "ariketak" : id === "latinpraktika" ? "latinismoak" : id === "kronologia" ? "historia" : id;
   document.querySelectorAll(".nav a,.util a").forEach(a => {
     if(a.getAttribute("href") === "#"+navId) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");
   });
@@ -1389,7 +1424,7 @@ function footDraw(){
   const W = L.web, F = W.foot, li = (h,x) => `<li><a href="#${h}">${x}</a></li>`;
   document.getElementById("oina").innerHTML = `<div class="fb1"><a class="logo" href="#hasiera">${L.icon.mark}VIA LATINA</a><p>${tx(F.t)}</p></div>
     ${W.g.map(([h,ks]) => `<div><h2>${tx(h)}</h2><ul>${ks.map(k => li(k, secName(k))).join("")}</ul></div>`).join("")}
-    <div><h2>${tx(F.m)}</h2><ul>${li("aurrerapena", tx(L.pr.title))}${li("bilaketa", tx(L.bl.title))}${li("buruz", tx(W.about.t))}</ul></div>
+    <div><h2>${tx(F.m)}</h2><ul>${li("aurrerapena", tx(L.pr.title))}${li("kronologia", tx(L.kr.short))}${li("bilaketa", tx(L.bl.title))}${li("buruz", tx(W.about.t))}</ul></div>
     <p class="lic">${tx(F.lic)}</p>`;
   document.querySelectorAll("[data-w]").forEach(e => e.textContent = e.dataset.w === "pr" ? tx(L.pr.title) : tx(W[e.dataset.w]));
 }
@@ -1427,6 +1462,8 @@ main.addEventListener("click", e => {
     document.getElementById("wrB").innerHTML = wrOut(); wrPaint(); document.getElementById("wrS").href = "#" + wrLink(WR.k+":"+WR.vo);
     main.querySelector(`[data-wr="${wb.dataset.wr}"]`)?.focus({preventScroll:true}); return;
   }
+  const kf = e.target.closest("button[data-krf]"); if(kf){ KR.f = document.getElementById("krL").dataset.f = kf.dataset.krf; main.querySelectorAll("[data-krf]").forEach(b => b.setAttribute("aria-pressed", b === kf)); return; }
+  const ko = e.target.closest("button[data-kro]"); if(ko){ krClick(ko); return; }
   const pr = e.target.closest("button[data-prt]"); if(pr){ prtOpen(...pr.dataset.prt.split(":"), pr); return; }
   const pz = e.target.closest("button[data-pz]");
   if(pz){ if(document.getElementById("pz-"+pz.dataset.pz)) pzOpen(pz.dataset.pz); else{ PZGO = pz.dataset.pz; location.hash = "prozesuak"; } return; }
@@ -1589,7 +1626,7 @@ addEventListener("claude:export", e => {
 });
 
 /* izenburuak ez geratzeko goiburuaren azpian / para que los títulos no queden bajo la cabecera */
-function padTop(){ const n = document.querySelector(".nav"), h = document.querySelector(".top"); document.documentElement.style.scrollPaddingTop = (innerWidth >= 1000 ? n.offsetHeight : h.offsetHeight) + 18 + "px"; }
+function padTop(){ const n = document.querySelector(".nav"), h = document.querySelector(".top"); const y = innerWidth >= 1000 ? n.offsetHeight : h.offsetHeight, r = document.documentElement.style; r.scrollPaddingTop = y + 18 + "px"; r.setProperty("--navh", y + "px"); }
 addEventListener("resize", padTop);
 
 /* gora itzultzeko botoia / botón para subir */
