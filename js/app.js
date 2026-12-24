@@ -321,7 +321,7 @@ const GRAM = ["kasuak","deklinabideak","izenondoak","izenordainak","aditza","pas
 const FON = ["ahoskera","prozesuak","bilakaera","tailerra","hitzak","euskara","fonetikamix"];
 const LIT = ["antzerkia","miles","poesia","prosa","idazleak","literaturamix"];
 const HIST = ["aroak","exempla","gizartea","foroa","armada","erlijioa","bizimodua","ikuskizunak","hispania","euskalerroma","historiamix"];
-const ART = ["arkitektura"];
+const ART = ["arkitektura","eskultura"];
 const groupOf = id => ART.includes(id) ? "artea" : FON.includes(id) ? "fonetika" : LIT.includes(id) ? "literatura" : HIST.includes(id) ? "historia" : "gramatika";
 const LIST = g => ({fonetika:FON, literatura:LIT, historia:HIST, artea:ART})[g] || GRAM;
 const GMETA = {kasuak:{ins:"CASVS", c:"c-sky", d:"d_teoria"}, deklinabideak:{ins:"DECLINATIO", c:"c-peach", d:"d_decl"}};
@@ -626,7 +626,38 @@ CX.ak_pn = () => akPn(1) + planLeg(L.ak.pn);
 CX.ak_txt = () => pasList(L.ak.txt);
 CX.hq_ak_or = () => hmMute("ak_or") + exSet("ak1");
 CX.hq_ak_eg = () => hmMute("ak_eg") + exSet("ak2");
-const hmMute = k => k === "ak_or" ? akOr() : k === "ak_eg" ? akEg() : k === "rg" ? rgFig() : k === "lg" ? lgFig() : k === "fo" ? foFig() : k === "th" ? thFig() : k === "ci" ? ciFig() : k === "dm" ? `<figure class="hfig">${domSvg(1)}</figure>` : `<figure class="hfig">${hmapSvg(k, 1)}${L.hmap[k].eh ? `<figcaption><span class="ehk"></span>${tx(HMT.e)}</figcaption>` : ""}</figure>`;
+/* artea: estatua motak eta Ara Pacis / arte: tipos de estatua y Ara Pacis */
+function ekTp(cap){
+  const base = (x,w) => akR(x-w/2,180,w,14,"gd") + akR(x-w/2-5,194,w+10,8,"gd");
+  const head = (x,y,r) => `<circle class="rm" cx="${x}" cy="${y}" r="${r}"/>`;
+  const l = d => `<path class="sr" d="${d}"/>`;
+  return planFig(L.ek.tp, "2 14 436 218", `${base(52,64)}${base(146,64)}${base(262,124)}${base(386,56)}
+    ${akP("M40 172H50V180H36ZM56 172H66L70 180H56Z")}${akP("M36 66Q52 58 68 66L77 118L73 174H33L29 118Z","at")}${akP("M68 68L80 98L92 92L95 99L77 110L66 92Z")}${l("M66 68Q44 92 31 116M70 82Q50 112 32 134M74 102Q56 134 33 154M76 122Q62 150 44 173M75 146Q68 162 60 173")}${akR(47,54,10,9)}${head(52,44,13)}${l("M40 40Q46 32 52 34Q60 30 64 40")}
+    ${akP("M134 128H145V180H129ZM149 128H160L165 180H149Z")}${akP("M126 70L118 100L128 118L134 114L128 100L134 82Z")}${akP("M164 68L184 50L188 30L195 32L193 55L170 84Z")}${akP("M128 68Q146 60 166 68L163 106Q146 116 131 106Z","wa2")}${akP("M130 106Q146 116 164 106L168 138H126Z","at")}${l("M134 82Q140 92 146 84Q152 92 160 82M146 70V108M137 98H155M136 112L134 137M143 114V137M151 114L152 137M158 111L161 137")}${akR(141,56,10,8)}${head(146,46,13)}${l("M134 42Q140 34 146 36Q154 32 158 42")}
+    ${akP("M206 118Q194 128 197 154Q203 146 207 132Z","gd")}${akP("M210 112Q234 104 262 110Q284 112 292 96L300 68L304 58L310 66Q324 70 334 84L328 92L314 88Q312 112 300 130L302 154L306 180H295L290 154L286 136Q262 144 240 138L236 156L240 180H229L225 156L222 134Q206 130 210 112Z","gd")}${akP("M300 126L322 132L320 156H311L311 142L296 138Z","gd")}${l("M298 72Q290 82 288 96M318 80h1M310 88Q300 92 292 98")}${akP("M250 106L268 104L276 134L282 146L272 148L262 128Z")}${akP("M246 72Q258 62 270 70L272 108H246Z","at")}${akP("M266 72L292 62L306 54L309 60L294 71L270 86Z")}${akR(253,58,10,9)}${head(258,50,12)}${l("M248 80Q258 92 271 92")}
+    ${akP("M352 154Q352 128 374 122V108H398V122Q420 128 420 154Q404 166 400 168H372Q366 166 352 154Z")}${akR(376,168,20,12,"at")}${akP("M362 74Q362 46 386 46Q410 46 410 74Q410 108 386 118Q362 108 362 74Z")}${l("M372 62Q386 57 400 62M374 68Q386 64 398 68M370 80Q376 76 381 80M391 80Q396 76 402 80M386 80L382 95H389M376 104Q386 100 396 104M373 90Q371 97 374 102M399 90Q401 97 398 102")}`, cap);
+}
+function ekAp(cap){
+  const D = L.ek.ap, l = d => `<path class="sr" d="${d}"/>`;
+  const scr = (x,y,s) => `<path class="sr" style="stroke:var(--ok);stroke-width:1.8" d="M${x} ${y+22}Q${x} ${y+6} ${x+10*s} ${y+4}Q${x+20*s} ${y+4} ${x+18*s} ${y+13}Q${x+13*s} ${y+19} ${x+10*s} ${y+12}"/>`;
+  const man = (x,y) => `<circle class="co" cx="${x}" cy="${y}" r="2.6"/><path class="co" d="M${x-3.5} ${y+12}L${x-2} ${y+3.5}H${x+2}L${x+3.5} ${y+12}Z"/>`;
+  return planFig(D, "2 0 416 318", `<text class="sl" x="210" y="14" text-anchor="middle">${tx(D.t)}</text>
+    ${akR(38,24,344,10,"gd")}${akR(46,34,328,106)}${akR(46,34,12,106,"gd")}${akR(362,34,12,106,"gd")}${akR(162,34,12,106,"gd")}${akR(246,34,12,106,"gd")}${akR(174,44,72,96,"wa")}${akR(58,86,104,7,"at")}${akR(258,86,104,7,"at")}
+    ${[64,100,136,264,300,336].map(x => scr(x,104,1)).join("")}
+    ${l("M70 82Q74 66 84 64M134 82Q136 66 128 60M74 62Q80 54 88 60")}${man(284,58).replace(/r="2.6"/,'r="4"')}${man(340,64)}${akR(296,70,14,12,"at")}${l("M288 66L300 69M322 78Q328 70 334 78")}
+    ${akR(150,140,120,7,"gd")}${akR(142,147,136,7,"gd")}
+    <text class="sl" x="210" y="176" text-anchor="middle">${tx(D.t2)}</text>
+    ${akP("M110 184H310V220H300V194H120V220H110Z","gd")}${akP("M110 292H310V256H300V282H120V256H110Z","gd")}${akR(166,206,92,64,"at")}${l("M174 206V270M182 206V270M190 206V270")}${akR(230,212,20,52,"gd")}
+    ${l("M66 222H108M66 230H108M66 238H108M66 246H108M66 254H108")}<path class="ar" d="M36 238H60M53 232L60 238L53 244"/>
+    ${Array.from({length:12},(_,i) => i > 4 && i < 7 ? "" : man(122+i*16,298)).join("")}
+    <path class="ar" d="M386 214V190M380 197L386 190L392 197"/><text class="sl" x="386" y="228" text-anchor="middle">N</text>`, cap);
+}
+CX.ek_tp = () => ekTp(1) + planLeg(L.ek.tp);
+CX.ek_ap = () => ekAp(1) + planLeg(L.ek.ap);
+CX.ek_txt = () => pasList(L.ek.txt);
+CX.hq_ek_tp = () => hmMute("ek_tp") + exSet("ek1");
+CX.hq_ek_ap = () => hmMute("ek_ap") + exSet("ek2");
+const hmMute = k => k === "ek_tp" ? ekTp() : k === "ek_ap" ? ekAp() : k === "ak_or" ? akOr() : k === "ak_eg" ? akEg() : k === "rg" ? rgFig() : k === "lg" ? lgFig() : k === "fo" ? foFig() : k === "th" ? thFig() : k === "ci" ? ciFig() : k === "dm" ? `<figure class="hfig">${domSvg(1)}</figure>` : `<figure class="hfig">${hmapSvg(k, 1)}${L.hmap[k].eh ? `<figcaption><span class="ehk"></span>${tx(HMT.e)}</figcaption>` : ""}</figure>`;
 CX.hq_hs = () => hmMute("hs") + exSet("hs2");
 CX.hq_dm = () => hmMute("dm") + exSet("vi1");
 CX.hq_eb = () => hmMute("eb") + exSet("eb1");
