@@ -294,7 +294,7 @@ const gnav = id => { const G = groupOf(id), A = LIST(G), i = A.indexOf(id), W = 
   return `<nav class="crumb" aria-label="${esc(tx(W.here))}"><a href="#hasiera">${tx(W.home)}</a><span aria-hidden="true">›</span><a href="#${G}">${secName(G)}</a><span aria-hidden="true">›</span><span aria-current="page">${gShort(id)}</span></nav><details class="unav"><summary>${un} <span class="mut">· ${tx(W.allU)}</span></summary><ol>${A.map(g => `<li><a href="#${g}"${g === id ? ' aria-current="page"' : ""}>${gShort(g)}${prOf(g)}</a></li>`).join("")}</ol></details>`; };
 const prOf = id => { const u = prUnits().find(x => x.id === id), c = u && prCount(u); return c && c.any ? ` · <bdi>${c.k === c.n ? "✓ " : ""}${c.k}/${c.n}</bdi>` : ""; };
 /* unitatearen sarreratik, lehen esaldiak / primeras frases de la entradilla */
-const brief = o => { const P = md(o).replace(/<(?!\/?i\b)[^>]+>/g, "").split(/(?<=[.?!؟…»])\s+(?=[^\s])/); let x = P[0]; for(let i = 1; i < P.length && (x + P[i]).replace(/<[^>]+>/g, "").length < 100; i++) x += " " + P[i]; return x; };
+const brief = o => { const P = md(o).replace(/<(?!\/?i\b)[^>]+>/g, "").replace(/([.?!؟…»])\s+(?=\S)/g, "$1\n").split("\n"); let x = P[0]; for(let i = 1; i < P.length && (x + P[i]).replace(/<[^>]+>/g, "").length < 100; i++) x += " " + P[i]; return x; };
 function gram(grp = "gramatika"){
   const G = {fonetika:L.fon, literatura:L.lit, historia:L.his, artea:L.art}[grp] || L.gram;
   const cards = LIST(grp).map((g,n) => {
