@@ -46,75 +46,36 @@ const CASES = ["nom","voc","acc","gen","dat","abl"];
 const caseName = k => tx(L.cases[k]);
 const DCOL = ["","c-rose","c-sky","c-mint","c-lav","c-butter"];
 
-/* ---------- irudia / ilustración (fresko pastela) ---------- */
-const WALL = `<svg class="art" viewBox="0 0 600 430" role="img" aria-label="Horma pompeiarra eta harrizko inskripzioa: VIA LATINA. NON SCHOLAE, SED VITAE DISCIMVS">
-<defs>
- <linearGradient id="wl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f9dcd6"/><stop offset="1" stop-color="#f2c6c3"/></linearGradient>
- <linearGradient id="st" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaf2"/><stop offset="1" stop-color="#f1e6d6"/></linearGradient>
- <linearGradient id="col" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f1ebf7"/><stop offset="1" stop-color="#d9cfe8"/></linearGradient>
-</defs>
-<rect width="600" height="430" rx="18" fill="#e2d8f3"/>
-<rect x="18" y="18" width="564" height="300" rx="6" fill="url(#wl)"/>
-<rect x="34" y="34" width="532" height="268" fill="none" stroke="#e5be6a" stroke-width="3"/>
-<rect x="44" y="44" width="512" height="248" fill="none" stroke="#e5be6a" stroke-width="1" opacity=".7"/>
-<rect x="18" y="318" width="564" height="94" rx="4" fill="#cfe5f5"/>
-<rect x="18" y="318" width="564" height="5" fill="#e5be6a"/>
-<path d="M60 352h480M60 372h480M60 392h480" stroke="#b6d3ea" stroke-width="2"/>
-<g fill="#d6efe2"><circle cx="150" cy="362" r="7"/><circle cx="300" cy="362" r="7"/><circle cx="450" cy="362" r="7"/></g>
-<g>
- <rect x="62" y="74" width="54" height="244" fill="url(#col)"/>
- <path d="M75 82v230M89 82v230M103 82v230" stroke="#ddd3ea" stroke-width="2"/>
- <rect x="52" y="58" width="74" height="18" rx="3" fill="#fdf6e6"/><rect x="52" y="70" width="74" height="6" fill="#efe0bd"/>
- <rect x="56" y="310" width="66" height="10" fill="#efe6f6"/>
-</g>
-<g>
- <rect x="484" y="74" width="54" height="244" fill="url(#col)"/>
- <path d="M497 82v230M511 82v230M525 82v230" stroke="#ddd3ea" stroke-width="2"/>
- <rect x="474" y="58" width="74" height="18" rx="3" fill="#fdf6e6"/><rect x="474" y="70" width="74" height="6" fill="#efe0bd"/>
- <rect x="478" y="310" width="66" height="10" fill="#efe6f6"/>
-</g>
-<path d="M186 120h228l36 52-36 52H186l-36-52z" fill="#a54a63" opacity=".12" transform="translate(8 10)"/>
-<path d="M186 120h228l36 52-36 52H186l-36-52z" fill="url(#st)"/>
-<rect x="196" y="132" width="208" height="80" fill="none" stroke="#ead9bf" stroke-width="2"/>
-<text x="300" y="164" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-weight="700" font-size="32" fill="#a54a63" letter-spacing="3">VIA·LATINA</text>
-<text x="300" y="186" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-weight="500" font-size="13" fill="#6a54a3" letter-spacing="2">NON·SCHOLAE·SED</text>
-<text x="300" y="203" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-weight="500" font-size="13" fill="#6a54a3" letter-spacing="2">VITAE·DISCIMVS</text>
-<circle cx="300" cy="262" r="20" fill="#fcf0c8" stroke="#e5be6a" stroke-width="3"/>
-<path d="M280 262h-60M320 262h60" stroke="#e5be6a" stroke-width="3"/>
-<path d="M220 262l-14-8v16zM380 262l14-8v16z" fill="#e5be6a"/>
-<g fill="#d6efe2" stroke="#b5dcc6" stroke-width="2"><ellipse cx="160" cy="252" rx="14" ry="7" transform="rotate(-25 160 252)"/><ellipse cx="440" cy="252" rx="14" ry="7" transform="rotate(25 440 252)"/></g>
-</svg>`;
-
 /* ---------- ikuspegiak / vistas ---------- */
-const SECTIONS = [
-  {id:"gramatika", ins:"GRAMMATICA", n:"s_gram", d:"d_gram", c:"c-sky", ok:1},
-  {id:"ariketak", ins:"EXERCITATIO", n:"s_praktika", d:"d_praktika", c:"c-mint", ok:1},
-  {id:"itzulpena", ins:"TEXTVS", n:"s_itz", d:"d_itz", c:"c-peach", ok:1},
-  {id:"mitologia", ins:"FABVLAE", n:"s_mito", d:"d_mito", c:"c-rose", ok:1},
-  {id:"bilbo", ins:"OPVS", n:"s_egoera", d:"d_egoera", c:"c-lav", ok:1},
-  {id:"latinismoak", ins:"VERBA", n:"s_latin", d:"d_latin", c:"c-butter", ok:1},
-  {id:"fonetika", ins:"VOX", n:"s_fon", d:"d_fon", c:"c-peach", ok:1},
-  {id:"ebau", ins:"PROBATIO", n:"s_ebau", d:"d_ebau", c:"c-sky", ok:1},
-  {id:"literatura", ins:"LITTERAE", n:"s_lit", d:"d_lit", c:"c-rose", ok:1},
-  {id:"historia", ins:"HISTORIA", n:"s_hist", d:"d_hist", c:"c-mint", ok:1},
-  {id:"artea", ins:"ARS", n:"s_arte", d:"d_arte", c:"c-lav", ok:1},
-];
+const SEC = {gramatika:["GRAMMATICA","s_gram","c-sky"], ariketak:["EXERCITATIO","s_praktika","c-mint"], itzulpena:["TEXTVS","s_itz","c-peach"], fonetika:["VOX","s_fon","c-butter"],
+  mitologia:["FABVLAE","s_mito","c-rose"], literatura:["LITTERAE","s_lit","c-lav"], historia:["HISTORIA","s_hist","c-mint"], artea:["ARS","s_arte","c-peach"],
+  hiztegia:["VOCABVLA","","c-butter"], latinismoak:["VERBA","s_latin","c-rose"], ebau:["PROBATIO","s_ebau","c-sky"], bilbo:["OPVS","s_egoera","c-lav"]};
+const secName = k => SEC[k][1] ? t(SEC[k][1]) : tx(L.hz.short);
+/* zenbat eduki dagoen atal bakoitzean / cuánto hay en cada sección */
+const secN = k => { const N = L.web.n, f = (n,u) => `<bdi>${n}</bdi> ${tx(N[u])}`;
+  return ({ariketak:() => f(prUnits().find(u => u.href === "ariketak") ? prCat().flatMap(g => g.us).filter(u => u.href === "ariketak").reduce((a,u) => a + prCount(u).n, 0) : 0, "a"), itzulpena:() => f(L.testuak.length,"t"), mitologia:() => f(L.mito.myths.length,"m"), hiztegia:() => f(L.hz.W.length,"h"), latinismoak:() => f(L.latin.length,"l"), ebau:() => f(L.ebau.years.length,"e"), bilbo:() => f(L.bilbo.stops.length,"s")}[k] || (() => f(LIST(k).length,"u")))(); };
 
 function home(){
-  const cards = SECTIONS.map(s => {
-    const inner = `<div class="ins">${s.ins}</div><div class="tx"><b>${t(s.n)}</b><span>${t(s.d)}</span><em>${s.ok ? t("ready") : t("soon")}</em></div>`;
-    return s.ok ? `<a class="card ready ${s.c}" href="#${s.id}">${inner}</a>` : `<div class="card soon" aria-disabled="true">${inner}</div>`;
-  }).join("");
+  const W = L.web, T = prTotals(), fig = L.fig.via(), U = GRAM.length + FON.length + LIT.length + HIST.length + ART.length;
+  const card = k => `<a class="card ready sec ${SEC[k][2]}" href="#${k}"><div class="ins">${L.icon[k]}<span lang="la">${SEC[k][0]}</span></div><div class="tx"><b>${secName(k)}</b><span>${md(W.d[k])}</span><em>${secN(k)}</em></div></a>`;
+  const val = {ex:T.n.toLocaleString(S.lang === "ar" ? "en" : S.lang === "eu" ? "es" : S.lang, {useGrouping:"always"}), un:U, la:4, ze:"0 €"};
   return `<section class="hero"><div class="wrap">
     <div><h1><span lang="la" dir="ltr">${t("heroT")}</span></h1><p>${t("heroL")}</p>
     <div class="btns"><a class="btn" href="#kasuak">${t("heroB1")}</a><a class="btn alt" href="#latinismoak">${t("heroB2")}</a></div>${blForm("blHome")}</div>
-    <div>${WALL}</div></div></section>
-  ${prHome()}
-  <section class="band stone"><div class="wrap"><h2 style="margin-top:0">${t("secT")}</h2><div class="cards">${cards}</div></div></section>`;
+    <svg class="view" viewBox="${fig.vb}" role="img" aria-label="${esc(tx(W.heroA))}">${fig.body}</svg></div></section>
+  <section class="factb"><div class="wrap"><ul class="fct">${W.facts.map(([x,k]) => `<li><b><bdi>${val[k]}</bdi></b> <span>${tx(x)}</span></li>`).join("")}</ul></div></section>
+  ${T.any ? prHome() : ""}
+  <section class="band"><div class="wrap secs">${W.g.map(([h,ks]) => `<h2>${tx(h)}</h2><div class="cards">${ks.map(card).join("")}</div>`).join("")}</div></section>`;
+}
+/* webgune honi buruz / sobre esta web */
+function buruz(){
+  const A = L.web.about;
+  return phead("c-lav", tx(A.t), md(A.lead), "", []) + `<section class="band"><div class="wrap doc">${A.s.map(([h,x],i) => (i ? `<h2>${tx(h)}</h2>` : h2first(tx(h))) + md(x)).join("")}</div></section>`;
 }
 
 const tags = (lv = ["lvl_dbh","lvl_b1"]) => `<div class="tags">${lv.map(k => `<span class="tag">${t(k)}</span>`).join("")}</div>`;
-const phead = (c, title, lead, extra="", lv) => `<section class="phead ${c}"><div class="wrap">${tags(lv)}<h1>${title}</h1><p class="lead">${lead}</p>${extra}</div></section>`;
+const phead = (c, title, lead, extra="", lv, ico="") => { const m = extra.match(/^<nav class="crumb".*?<\/nav>/s), cr = m ? m[0] : "", x = extra.slice(cr.length);
+  return `<section class="phead ${c}"><div class="wrap">${ico ? `<div class="phi">${ico}</div>` : ""}${cr}${lv && !lv.length ? "" : tags(lv)}<h1>${title}</h1><p class="lead">${lead}</p>${cr ? `<div class="tl">${x}</div>` : x}</div></section>`; };
 const h2first = s => `<h2 style="margin-top:0;border:0;padding:0">${s}</h2>`;
 function ck(id, label){
   return `<li><label class="ck"><input type="checkbox" id="${id}" data-ck="${id}"${S.checks[id] ? " checked" : ""}><span>${label}</span></label></li>`;
@@ -326,16 +287,19 @@ const groupOf = id => ART.includes(id) ? "artea" : FON.includes(id) ? "fonetika"
 const LIST = g => ({fonetika:FON, literatura:LIT, historia:HIST, artea:ART})[g] || GRAM;
 const GMETA = {kasuak:{ins:"CASVS", c:"c-sky", d:"d_teoria"}, deklinabideak:{ins:"DECLINATIO", c:"c-peach", d:"d_decl"}};
 const gShort = id => id === "kasuak" ? t("nav_theory") : id === "deklinabideak" ? t("nav_decl") : md(L.units[id].short);
-const gnav = id => { const G = groupOf(id); return `<nav class="gnav" aria-label="${esc(t({fonetika:"nav_fon", literatura:"nav_lit", historia:"nav_hist", artea:"nav_arte"}[G] || "nav_gram"))}"><a href="#${G}">${t("toGram")}</a>${LIST(G).map(g => `<a href="#${g}"${g === id ? ' aria-current="page"' : ""}>${gShort(g)}</a>`).join("")}</nav>`; };
+const gnav = id => { const G = groupOf(id), A = LIST(G), i = A.indexOf(id), W = L.web, un = tx(W.unitN).replace("#", `<bdi>${i+1}</bdi>`).replace("@", `<bdi>${A.length}</bdi>`);
+  return `<nav class="crumb" aria-label="${esc(tx(W.here))}"><a href="#hasiera">${tx(W.home)}</a><span aria-hidden="true">›</span><a href="#${G}">${secName(G)}</a><span aria-hidden="true">›</span><span aria-current="page">${gShort(id)}</span></nav><details class="unav"><summary>${un} <span class="mut">· ${tx(W.allU)}</span></summary><ol>${A.map(g => `<li><a href="#${g}"${g === id ? ' aria-current="page"' : ""}>${gShort(g)}${prOf(g)}</a></li>`).join("")}</ol></details>`; };
 const prOf = id => { const u = prUnits().find(x => x.id === id), c = u && prCount(u); return c && c.any ? ` · <bdi>${c.k === c.n ? "✓ " : ""}${c.k}/${c.n}</bdi>` : ""; };
+/* unitatearen sarreratik, lehen esaldiak / primeras frases de la entradilla */
+const brief = o => { const P = md(o).replace(/<(?!\/?i\b)[^>]+>/g, "").split(/(?<=[.?!؟…»])\s+(?=[^\s])/); let x = P[0]; for(let i = 1; i < P.length && (x + P[i]).replace(/<[^>]+>/g, "").length < 100; i++) x += " " + P[i]; return x; };
 function gram(grp = "gramatika"){
   const G = {fonetika:L.fon, literatura:L.lit, historia:L.his, artea:L.art}[grp] || L.gram;
   const cards = LIST(grp).map((g,n) => {
     const U = L.units[g], m = GMETA[g];
     const lv = U ? U.lv : ["lvl_dbh","lvl_b1"];
-    return `<a class="card ready ${m ? m.c : U.c}" href="#${g}"><div class="ins">${m ? m.ins : U.ins}</div><div class="tx"><b><bdi>${n+1}.</bdi> ${gShort(g)}</b><span>${m ? t(m.d) : md(U.title)}</span><em>${lv.map(t).join(" · ")}${prOf(g)}</em></div></a>`;
+    return `<a class="card ready ${m ? m.c : U.c}" href="#${g}"><div class="ins">${m ? m.ins : U.ins}</div><div class="tx"><b><bdi>${n+1}.</bdi> ${gShort(g)}</b><span>${m ? t(m.d) : brief(U.lead)}</span><em>${lv.map(t).join(" · ")}${prOf(g)}</em></div></a>`;
   }).join("");
-  return phead("c-sky", tx(G.title), md(G.lead)) + `
+  return phead(SEC[grp][2], tx(G.title), md(G.lead), "", undefined, L.icon[grp]) + `
   <section class="band"><div class="wrap">${h2first(tx(G.unitsH))}<div class="cards">${cards}</div></div></section>
   <section class="band stone"><div class="wrap doc">${h2first(tx(G.howH))}<div class="box tip">${md(G.how)}</div></div></section>`;
 }
@@ -529,46 +493,22 @@ CX.hmap = id => { const k = HMK[id], M = L.hmap[k];
   return `<figure class="hfig">${hmapSvg(k)}<figcaption>${M.eh ? `<span class="ehk"></span>${tx(HMT.e)} ` : ""}${tx(HMT.n)}${M.road ? " " + md(HMT.r) : ""}</figcaption></figure><ol class="hleg">${M.pin.map(([la,now],i) => `<li><b>${i+1}</b><span><i lang="la">${la}</i><small><bdi>${now}</bdi></small></span></li>`).join("")}</ol>`; };
 /* domus: oinplanoa / plano */
 function domSvg(mute){
-  const D = L.dom, R = (x,y,w,h,c = "") => `<rect class="rm ${c}" x="${x}" y="${y}" width="${w}" height="${h}"/>`;
-  return `<svg class="hmap dom" viewBox="0 0 420 500" role="img" aria-label="${esc(tx(D.alt))}"><rect class="st" y="462" width="420" height="38"/>
-    ${R(40,18,340,150,"gd")}${R(75,48,270,90,"g2")}${[75,120,165,210,255,300,345].map(x => `<circle class="co" cx="${x}" cy="48" r="5"/><circle class="co" cx="${x}" cy="138" r="5"/>`).join("")}<circle class="co" cx="75" cy="93" r="5"/><circle class="co" cx="345" cy="93" r="5"/>
-    ${R(40,168,120,62)}${R(160,168,100,62)}${R(260,168,120,62)}${R(120,230,180,160,"at")}${[0,1,2].map(i => R(40,230+i*53.3,80,53.4) + R(300,230+i*53.3,80,53.4)).join("")}
-    ${R(175,288,70,46,"wa")}${R(40,390,130,72)}${R(170,390,80,72,"at")}${R(250,390,130,72)}<path class="dr" d="M170 230h80M190 390h40M190 462h40M185 168h50"/>
+  const D = L.dom, f = L.fig.dm();
+  return `<svg class="hmap dom art" viewBox="${f.vb}" role="img" aria-label="${esc(tx(D.alt))}">${f.body}
     ${D.r.map(([n,x,y],i) => `<circle class="pin" cx="${x}" cy="${mute ? y : y-9}" r="10"/><text class="num" x="${x}" y="${(mute ? y : y-9)+4.3}" text-anchor="middle">${i+1}</text>${mute ? "" : `<text class="rl" x="${x}" y="${y+14}" text-anchor="middle">${n}</text>`}`).join("")}
-    <text class="sl" x="210" y="487" text-anchor="middle">${tx(D.k)}</text></svg>`;
+    <text class="sl on" x="210" y="491" text-anchor="middle">${tx(D.k)}</text></svg>`;
 }
 CX.dom = () => `<figure class="hfig">${domSvg()}<figcaption>${tx(L.dom.cap)}</figcaption></figure><ol class="hleg">${L.dom.r.map(([n,,,m],i) => `<li><b>${i+1}</b><span><i lang="la">${n}</i><small>${tx(SPLIT(m))}</small></span></li>`).join("")}</ol>`;
 CX.vip = () => pasList(L.vip);
 /* theatrum eta circus: oinplanoak / planos */
 const planPins = D => D.r.map(([,x,y],i) => `<circle class="pin" cx="${x}" cy="${y}" r="10"/><text class="num" x="${x}" y="${y+4.3}" text-anchor="middle">${i+1}</text>`).join("");
 const planLeg = D => `<ol class="hleg">${D.r.map(([n,,,m],i) => `<li><b>${i+1}</b><span><i lang="la">${n}</i><small>${md(SPLIT(m))}</small></span></li>`).join("")}</ol>`;
-const planFig = (D,vb,body,cap) => `<figure class="hfig"><svg class="hmap dom" viewBox="${vb}" role="img" aria-label="${esc(tx(D.alt))}">${body}${planPins(D)}</svg>${cap ? `<figcaption>${md(D.cap)}</figcaption>` : ""}</figure>`;
-function thFig(cap){
-  const hc = (r,c) => `<path class="rm ${c}" d="M${230-r} 250A${r} ${r} 0 0 1 ${230+r} 250Z"/>`;
-  const st = [18,45,72,108,135,162].map(a => { const c = Math.cos(a*Math.PI/180), s = Math.sin(a*Math.PI/180); return `M${(230+58*c).toFixed(1)} ${(250-58*s).toFixed(1)}L${(230+200*c).toFixed(1)} ${(250-200*s).toFixed(1)}`; }).join("");
-  return planFig(L.thp, "15 35 430 325", `${hc(200,"gd")}${hc(150,"gd")}${hc(105,"gd")}<path class="sr" d="${st}"/>${hc(58,"at")}<rect class="rm" x="60" y="250" width="50" height="95"/><rect class="rm" x="350" y="250" width="50" height="95"/><rect class="rm wa2" x="110" y="250" width="240" height="35"/><rect class="rm" x="110" y="303" width="240" height="42"/><rect class="co" x="110" y="285" width="240" height="18"/>${[125,150,175,200,260,285,310,335].map(x => `<circle class="cw" cx="${x}" cy="289" r="4"/>`).join("")}`, cap);
-}
-function ciFig(cap){
-  return planFig(L.crp, "15 0 405 180", `<path class="rm gd" d="M45 10H330A80 80 0 0 1 330 170H45Z"/><path class="rm at" d="M45 34H330A56 56 0 0 1 330 146H45Z"/><rect class="rm" x="27" y="34" width="18" height="112"/><path class="sr" d="M27 48H45M27 62H45M27 76H45M27 104H45M27 118H45M27 132H45"/><rect class="rm wa2" x="120" y="83" width="180" height="14" rx="6"/><circle class="co" cx="111" cy="90" r="5"/><circle class="co" cx="309" cy="90" r="5"/><rect class="rm" x="386" y="76" width="24" height="28"/><path class="cl" d="M250 98V145"/><path class="ar" d="M95 122H150M143 116L151 122L143 128M300 58H245M252 52L244 58L252 64"/>`, cap);
-}
-function foFig(cap){
-  const r = (x,y,w,h,c = "") => `<rect class="rm ${c}" x="${x}" y="${y}" width="${w}" height="${h}"/>`;
-  return planFig(L.fop, "0 8 440 222", `<path class="hill" d="M0 8H30Q52 60 40 120T34 230H0Z"/><text class="sl" transform="translate(20 119) rotate(-90)" text-anchor="middle">CAPITOLIUM</text><text class="sl" x="350" y="226" text-anchor="middle">PALATIUM</text>
-    ${r(108,98,178,64,"at")}<path class="cl" d="M406 134L352 152L286 155H108L62 148L42 138"/>${r(108,22,36,36)}<circle class="rm at" cx="126" cy="77" r="15"/>${r(84,110,18,38,"wa2")}${r(74,81,28,22,"gd")}${r(48,164,36,32)}${r(158,46,114,40)}${r(106,170,118,44)}${r(238,170,38,44)}${r(290,104,26,36)}<circle class="rm wa2" cx="306" cy="180" r="16"/>${r(330,166,62,30,"gd")}${r(402,118,24,32,"gd")}`, cap);
-}
-function lgFig(cap){
-  const r = (x,y,w,h,c = "") => `<rect class="rm ${c}" x="${x}" y="${y}" width="${w}" height="${h}"/>`;
-  const b = [46,64,82,100,238,256,274].map(y => [76,246].map(x => `<rect class="rm gd" style="stroke-width:1.5" x="${x}" y="${y}" width="118" height="11"/>`).join("")).join("");
-  return planFig(L.lgp, "28 4 384 322", `<rect class="rm gd" x="36" y="12" width="368" height="306" rx="30"/><rect class="rm" x="60" y="36" width="320" height="258" rx="16"/><rect class="at" x="62" y="129" width="316" height="22"/><rect class="at" x="209" y="38" width="22" height="92"/><rect class="at" x="209" y="222" width="22" height="70"/>${b}${r(180,160,80,60,"wa2")}${r(272,160,56,60)}${r(112,160,56,60)}${r(203,10,34,28,"at")}${r(203,292,34,28,"at")}${r(34,123,28,34,"at")}${r(378,123,28,34,"at")}`, cap);
-}
+const planFig = (D,k,cap,x = "") => { const f = L.fig[k](); return `<figure class="hfig"><svg class="hmap dom art" viewBox="${f.vb}" role="img" aria-label="${esc(tx(D.alt))}">${f.body}${x}${planPins(D)}</svg>${cap ? `<figcaption>${md(D.cap)}</figcaption>` : ""}</figure>`; };
+const thFig = cap => planFig(L.thp, "th", cap), ciFig = cap => planFig(L.crp, "cr", cap), lgFig = cap => planFig(L.lgp, "lg", cap), rgFig = cap => planFig(L.rgp, "rg", cap);
+const foFig = cap => planFig(L.fop, "fo", cap, '<text class="sl" transform="translate(16 119) rotate(-90)" text-anchor="middle">CAPITOLIUM</text><text class="sl" x="362" y="226" text-anchor="middle">PALATIUM</text>');
 CX.lgp = () => lgFig(1) + planLeg(L.lgp);
 CX.lgt = () => pasList(L.lgt);
 CX.hq_lg = () => hmMute("lg") + exSet("lg1");
-function rgFig(cap){
-  const r = (x,y,w,h,c = "") => `<rect class="rm ${c}" x="${x}" y="${y}" width="${w}" height="${h}"/>`;
-  const lar = (x,s) => `<path class="sr" style="stroke:var(--ink);stroke-width:4" d="M${x-7} 178V200M${x+7} 178V200M${x+s*10} 130L${x+s*24} 112"/><path class="rm gd" d="M${x-12} 126H${x+12}L${x+22} 180H${x-22}Z"/><circle class="rm" cx="${x}" cy="113" r="12"/><path class="rm at" style="stroke-width:2" d="M${x+s*20} 116L${x+s*24} 94L${x+s*32} 98Z"/>`;
-  return planFig(L.rgp, "28 4 344 288", `<path class="rm gd" d="M40 72L200 14L360 72Z"/>${r(70,72,260,188)}${r(52,72,18,188,"gd")}${r(330,72,18,188,"gd")}${r(40,260,320,22,"gd")}${lar(122,-1)}${lar(278,1)}<path class="rm wa2" d="M184 122H216L232 206H168Z"/><circle class="rm" cx="200" cy="106" r="14"/><path class="sr" style="stroke:var(--accent);stroke-width:7;stroke-linecap:round" d="M92 240q14-18 28 0t28 0t28 0t28 0t28 0q10-14 24-12"/><circle class="co" cx="258" cy="228" r="6"/>${r(282,216,30,40,"at")}${r(276,208,42,9,"at")}`, cap);
-}
 CX.rgp = () => rgFig(1) + planLeg(L.rgp);
 CX.rgt = () => pasList(L.rgt);
 CX.hq_rg = () => hmMute("rg") + exSet("rg1");
@@ -631,11 +571,11 @@ CX.mx = lv => { const X = L.mx, K = ["mx1","mx2","mx3"], n = X.it.length;
   const top = lv ? "" : `<div class="mxm">${K.map((k,j) => `<div><b>${tx(X.ui.m[j])}</b>${meter(k,n)}</div>`).join("")}</div>`;
   return top + X.it.map((c,i) => c.lv === lv ? `<div class="ex mx"><div class="s" lang="la"><bdi>${i+1}.</bdi> <i>${esc(c.s)}</i></div>${K.map(k => step(k,i)).join("")}</div>` : "").join("");
 };
+const pnav = id => { const A = LIST(groupOf(id)), i = A.indexOf(id), k = (g,c,x) => g ? `<a class="${c}" href="#${g}"><small>${t(x)}</small><b>${gShort(g)}</b></a>` : "<span></span>"; return `<nav class="pnav" aria-label="${esc(t("u_next"))}">${k(A[i-1],"pv","u_prev")}${k(A[i+1],"nx","u_next")}</nav>`; };
 function unit(id){
-  const U = L.units[id], GL = LIST(groupOf(id)), i = GL.indexOf(id), T = U.task;
+  const U = L.units[id], T = U.task;
   const parts = U.parts.map((p,j) => `${j ? `<h2>${md(p.h)}</h2>` : h2first(md(p.h))}${p.p ? md(p.p) : ""}${p.table ? [].concat(p.table).map(utable).join("") : ""}${p.x ? CX[p.x](id) : ""}${p.p2 ? md(p.p2) : ""}`).join("");
   const exs = U.ex.map((e,j) => `<h3${j ? ' style="margin-top:28px"' : ""}>${md(e.T)}</h3><p>${md(e.D)}</p>${e.x ? CX[e.x](e.lv) : exSet(e.k)}`).join("");
-  const prev = GL[i-1], next = GL[i+1];
   const keys = U.ex.map(e => e.k).concat(T.k, U.rk || []).join(",");
   return phead(U.c, md(U.title), md(U.lead), gnav(id) + prtBar(["t","e","k"]), U.lv) + `
   <section class="band"><div class="wrap doc">${parts}
@@ -647,7 +587,8 @@ function unit(id){
     <h3 style="margin-top:28px">${md(T.T)}</h3>
     ${T.text ? `<p class="big" lang="la" style="direction:ltr;text-align:start;unicode-bidi:isolate"><i>${T.text}</i></p>` : ""}
     ${writing(T.k, T.prompt, T.model, T.crit)}
-    <div class="btns" style="margin-top:20px">${prev ? `<a class="btn alt" href="#${prev}">${t("u_prev")}: ${gShort(prev)}</a>` : ""}${next ? `<a class="btn" href="#${next}">${t("u_next")}: ${gShort(next)}</a>` : ""}${resetBtn(keys)}</div>
+    <div class="btns" style="margin-top:20px">${resetBtn(keys)}</div>
+    ${pnav(id)}
   </div></section>`;
 }
 
@@ -1094,7 +1035,7 @@ function blIndex(){
     const T = document.createElement("template"); T.innerHTML = VIEWS[id]();
     const D = T.content, title = D.querySelector("h1").textContent.trim(), sec = [{h:title, i:-1, x:""}];
     D.querySelectorAll(BLH).forEach((h,i) => h.dataset.hi = i);
-    D.querySelectorAll(".gnav,.prb,.pbar,.btns,.ex,.tags,.pick,.meter,.chips,.tools,.check,.saved+details,textarea,button,select,label,svg,h1,#itzB,#hzCard,#hzStat,#hzList,#ehList").forEach(e => e.remove());
+    D.querySelectorAll(".gnav,.crumb,.unav,.pnav,.prb,.pbar,.btns,.ex,.tags,.pick,.meter,.chips,.tools,.check,.saved+details,textarea,button,select,label,svg,h1,#itzB,#hzCard,#hzStat,#hzList,#ehList").forEach(e => e.remove());
     D.querySelectorAll("p,li,td,th,div,h2,h3,h4,summary,tr,figcaption,br,.hleg b,.hleg i").forEach(e => e.tagName === "BR" ? e.after(" ") : e.append(" "));
     const w = document.createTreeWalker(D, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT); let head = null;
     while(w.nextNode()){
@@ -1153,20 +1094,34 @@ function blGo(){
   else if(o.i != null){ const e = [...main.querySelectorAll(BLH)][o.i]; if(e) blFlash(e); }
 }
 /* orrialdeko aurkibidea: lau atal edo gehiago dituzten orrietan */
+const WIDE = matchMedia("(min-width:1200px)");
 function tocDraw(){
+  main.classList.remove("sided");
   const H = [...main.querySelectorAll(".band h2")]; if(H.length < 4 || main.querySelector("#blOut,.hero")) return;
-  const d = document.createElement("details"); d.className = "toc"; d.open = innerWidth > 900;
+  const d = document.createElement("details"), bands = [...main.querySelectorAll(":scope>.band")], side = bands.every(b => b.querySelector(":scope>.wrap.doc"));
+  d.className = "toc"; d.open = side ? WIDE.matches : innerWidth > 900;
   d.innerHTML = `<summary>${tx(L.bl.toc)}</summary><ol>${H.map((h,i) => `<li><button type="button" data-toc="${i}">${h.innerHTML}</button></li>`).join("")}</ol>`;
-  main.querySelector(".band .wrap").prepend(d);
+  if(!side){ main.querySelector(".band .wrap").prepend(d); return; }
+  /* pantaila zabaletan, alboko zutabe finkoa / en pantallas anchas, columna lateral fija */
+  const pg = document.createElement("div"), as = document.createElement("aside"); pg.className = "page"; as.className = "side"; as.append(d);
+  bands[0].before(pg); pg.append(as, ...bands); main.classList.add("sided"); spy();
 }
+WIDE.addEventListener("change", () => { const d = main.querySelector(".side>.toc"); if(d) d.open = WIDE.matches; });
+let SPYT = 0;
+function spy(){ SPYT = 0;
+  const B = main.querySelectorAll(".side [data-toc]"); if(!B.length || !WIDE.matches) return;
+  const H = main.querySelectorAll(".band h2"); let k = 0; H.forEach((h,i) => { if(h.getBoundingClientRect().top < 170) k = i; });
+  B.forEach((b,i) => { if(i === k){ if(!b.hasAttribute("aria-current")){ b.setAttribute("aria-current","true"); const o = b.closest(".toc"), y = b.offsetTop; if(y < o.scrollTop + 30 || y > o.scrollTop + o.clientHeight - 60) o.scrollTop = y - o.clientHeight/2; } } else b.removeAttribute("aria-current"); });
+}
+addEventListener("scroll", () => { if(!SPYT) SPYT = requestAnimationFrame(spy); }, {passive:true});
 
-const VIEWS = {hasiera:home, bilaketa, gramatika:() => gram("gramatika"), fonetika:() => gram("fonetika"), literatura:() => gram("literatura"), historia:() => gram("historia"), artea:() => gram("artea"), kasuak:theory, deklinabideak:decl, ariketak:practice, mitologia:myth, bilbo:sa, latinismoak:latin, ebau, itzulpena:itzuli, caesar:() => itzGroup("caesar"), eutropius:() => itzGroup("eutropius"), hiztegia, aurrerapena};
+const VIEWS = {hasiera:home, bilaketa, gramatika:() => gram("gramatika"), fonetika:() => gram("fonetika"), literatura:() => gram("literatura"), historia:() => gram("historia"), artea:() => gram("artea"), kasuak:theory, deklinabideak:decl, ariketak:practice, mitologia:myth, bilbo:sa, latinismoak:latin, ebau, itzulpena:itzuli, caesar:() => itzGroup("caesar"), eutropius:() => itzGroup("eutropius"), hiztegia, aurrerapena, buruz};
 Object.keys(L.units).forEach(k => VIEWS[k] = () => unit(k));
 function route(scroll){
   const id = VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : "hasiera";
   main.innerHTML = VIEWS[id]();
   const navId = GRAM.includes(id) ? "gramatika" : FON.includes(id) ? "fonetika" : LIT.includes(id) ? "literatura" : HIST.includes(id) ? "historia" : ART.includes(id) ? "artea" : L.itz.groups[id] || id === "hiztegia" ? "itzulpena" : id;
-  document.querySelectorAll(".nav a").forEach(a => {
+  document.querySelectorAll(".nav a,.util a").forEach(a => {
     if(a.getAttribute("href") === "#"+navId) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");
   });
   if(id === "latinismoak") drawLatin();
@@ -1179,6 +1134,20 @@ function route(scroll){
   if(scroll) window.scrollTo(0,0);
 }
 
+function footDraw(){
+  const W = L.web, F = W.foot, li = (h,x) => `<li><a href="#${h}">${x}</a></li>`;
+  document.getElementById("oina").innerHTML = `<div class="fb1"><a class="logo" href="#hasiera">${L.icon.mark}VIA LATINA</a><p>${tx(F.t)}</p></div>
+    ${W.g.map(([h,ks]) => `<div><h2>${tx(h)}</h2><ul>${ks.map(k => li(k, secName(k))).join("")}</ul></div>`).join("")}
+    <div><h2>${tx(F.m)}</h2><ul>${li("aurrerapena", tx(L.pr.title))}${li("bilaketa", tx(L.bl.title))}${li("buruz", tx(W.about.t))}</ul></div>
+    <p class="lic">${tx(F.lic)}</p>`;
+  document.querySelectorAll("[data-w]").forEach(e => e.textContent = e.dataset.w === "pr" ? tx(L.pr.title) : tx(W[e.dataset.w]));
+}
+const MENU = document.getElementById("menuB"), menuSet = on => { MENU.setAttribute("aria-expanded", on); document.querySelector(".top").classList.toggle("open", on); };
+MENU.addEventListener("click", () => menuSet(MENU.getAttribute("aria-expanded") !== "true"));
+addEventListener("keydown", e => { if(e.key === "Escape" && MENU.getAttribute("aria-expanded") === "true"){ menuSet(false); MENU.focus(); } });
+document.querySelector(".skip").addEventListener("click", e => { e.preventDefault(); main.focus(); });
+document.querySelector(".top .logo").insertAdjacentHTML("afterbegin", L.icon.mark);
+
 function setLang(l){
   S.lang = l; save(); Object.values(TL).forEach(s => { s.msg = ""; s.cls = ""; s.h = 0; });
   const h = document.documentElement;
@@ -1186,14 +1155,14 @@ function setLang(l){
   document.querySelectorAll("[data-i]").forEach(e => e.textContent = t(e.dataset.i));
   document.getElementById("goTop").setAttribute("aria-label", tx(L.bl.top));
   document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === l));
-  padTop(); route(false);
+  footDraw(); padTop(); route(false);
 }
 
 /* ---------- ekintzak / eventos ---------- */
 document.querySelector(".langs").addEventListener("click", e => {
   const b = e.target.closest("button[data-l]"); if(b) setLang(b.dataset.l);
 });
-window.addEventListener("hashchange", () => { PRDEL = 0; route(true); if(PRGO){ document.getElementById(PRGO)?.scrollIntoView({block:"center"}); PRGO = ""; } if(HZ.go){ HZ.go = 0; document.getElementById("itzT")?.scrollIntoView(); } if(PZGO){ pzOpen(PZGO); PZGO = ""; } if(EHF.go){ EHF.go = 0; document.getElementById("ehLaw")?.scrollIntoView({block:"center"}); } blGo(); });
+window.addEventListener("hashchange", () => { PRDEL = 0; menuSet(false); route(true); if(PRGO){ document.getElementById(PRGO)?.scrollIntoView({block:"center"}); PRGO = ""; } if(HZ.go){ HZ.go = 0; document.getElementById("itzT")?.scrollIntoView(); } if(PZGO){ pzOpen(PZGO); PZGO = ""; } if(EHF.go){ EHF.go = 0; document.getElementById("ehLaw")?.scrollIntoView({block:"center"}); } blGo(); });
 
 main.addEventListener("click", e => {
   const pr = e.target.closest("button[data-prt]"); if(pr){ prtOpen(...pr.dataset.prt.split(":"), pr); return; }
@@ -1346,7 +1315,7 @@ addEventListener("claude:export", e => {
 });
 
 /* izenburuak ez geratzeko goiburuaren azpian / para que los títulos no queden bajo la cabecera */
-function padTop(){ const h = document.querySelector(".top"); document.documentElement.style.scrollPaddingTop = (getComputedStyle(h).position === "sticky" ? h.offsetHeight + 14 : 14) + "px"; }
+function padTop(){ const n = document.querySelector(".nav"), h = document.querySelector(".top"); document.documentElement.style.scrollPaddingTop = (innerWidth >= 1000 ? n.offsetHeight : h.offsetHeight) + 18 + "px"; }
 addEventListener("resize", padTop);
 
 /* gora itzultzeko botoia / botón para subir */

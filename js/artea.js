@@ -516,4 +516,6 @@ F.cc = () => fig("0 0 440 342", G => {
     const k = () => (G.rnd()-.5)*.9, x = 4+i*q, y = 6+j*q; s += `<path d="M${n1(x+.4+k()/2)} ${n1(y+.4+k()/2)}L${n1(x+5.5+k()/2)} ${n1(y+.4+k()/2)}L${n1(x+5.5+k()/2)} ${n1(y+5.5+k()/2)}L${n1(x+.4+k()/2)} ${n1(y+5.5+k()/2)}Z" fill="${f}"/>`; }
   return s;
 });
+/* js/marrazkiak.js-rako tresnak / utilidades compartidas */
+LATINA.figK = {fig, GR, pol, seq, spi, folds, arrow, ash, man, colS, temple, togatus, head, limb, INK, ACC, n1, MB};
 })();
