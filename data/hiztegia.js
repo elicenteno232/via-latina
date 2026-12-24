@@ -1,4 +1,4 @@
-/* OINARRIZKO HIZTEGIA · Zesarren eta Eutropioren testuetako hitzak
+/* OINARRIZKO HIZTEGIA · Zesarren eta Eutropioren testuetako hitzak (z) eta mitoetakoak (F)
    Lerroa: "enuntziatua | mota | eu¦es¦fr¦ar | hitz-familia eu¦es¦fr ('-' = bat ere ez)"
    mota: n <generoa> <deklinabidea> [pl] · v <jokoa: 1 2 3 4 m -> [dep] · a · num · pr · p <kasua> · c · ad
    Maiztasunak eta adibideak testuak.js-tik kalkulatzen dira (js/app.js, hzInfo). */
@@ -208,25 +208,129 @@ fortiter|ad|kementsu, adorez¦con valentía¦courageusement¦بشجاعة`]
 ];
 
 const W = [];
-const groups = G.map(([id, c, n, rows]) => {
-  rows.trim().split("\n").forEach(r => {
+const add = (r, id) => {
     const [la, k, m, d] = r.split("|");
-    const f = d ? d.split("¦") : ["-","-","-"];
+    const f = d ? d.split("¦").map(x => x.trim()) : ["-","-","-"];
     if(!m || f.length !== 3) throw new Error("hiztegia: " + r);
     const w = la.split(/[ ,;(]/)[0].toLowerCase();
     W.push({id:W.some(x => x.w === w) ? w+"2" : w, w, la, k:k.split(" "), m:S(m), d:{eu:f[0], es:f[1], fr:f[2]}, g:id});
-  });
-  return {id, c, n:S(n)};
-});
+};
+const groups = G.map(([id, c, n, rows]) => { rows.trim().split("\n").forEach(r => add(r, id)); return {id, c, n:S(n)}; });
+/* mitoetako hitzak (DBH 4): talde berberetan sartzen dira / palabras de los mitos, en los mismos grupos */
+const F = {
+gerra:`
+scutum, -i|n n 2|ezkutua¦escudo¦bouclier¦ترس|ezkutu¦escudo¦écu
+sagitta, -ae|n f 1|gezia¦flecha¦flèche¦سهم|-¦saeta, sagitario¦sagittaire`,
+jendea:`
+pater, patris|n m 3|aita¦padre¦père¦أب|-¦padre, paterno¦père, paternel
+filia, -ae|n f 1|alaba¦hija¦fille¦ابنة|-¦hija, filial¦fille, filial
+puer, pueri|n m 2|mutikoa, umea¦niño, muchacho¦garçon, enfant¦صبيّ|-¦pueril¦puéril
+puella, -ae|n f 1|neska¦muchacha¦jeune fille¦فتاة
+femina, -ae|n f 1|emakumea¦mujer¦femme¦امرأة|feminismo¦hembra, femenino¦femme, féminin
+poeta, -ae|n m 1|olerkaria, poeta¦poeta¦poète¦شاعر|poeta¦poeta¦poète
+nympha, -ae|n f 1|ninfa¦ninfa¦nymphe¦حورية|ninfa¦ninfa¦nymphe
+inferi, -orum|n m 2 pl|infernua, hildakoen mundua¦los infiernos, el mundo de los muertos¦les Enfers, le monde des morts¦العالم السفلي، عالم الأموات|infernu¦infierno, inferior¦enfer, inférieur`,
+mundua:`
+patria, -ae|n f 1|aberria, sorterria¦patria¦patrie¦وطن|-¦patria¦patrie
+insula, -ae|n f 1|uhartea¦isla¦île¦جزيرة|penintsula¦isla, península¦île, péninsule
+terra, -ae|n f 1|lurra¦tierra¦terre¦أرض|-¦tierra, terrestre¦terre, terrestre
+caelum, -i|n n 2|zerua¦cielo¦ciel¦سماء|zeru¦cielo, celeste¦ciel, céleste
+sol, solis|n m 3|eguzkia¦sol¦soleil¦شمس|solstizio¦sol, solsticio¦soleil, solstice
+lux, lucis|n f 3|argia¦luz¦lumière¦ضوء|-¦luz, lúcido¦lucide
+aqua, -ae|n f 1|ura¦agua¦eau¦ماء|akuario¦agua, acuario¦eau, aquarium
+silva, -ae|n f 1|basoa¦bosque¦forêt¦غابة|-¦selva, silvestre¦sylvestre
+via, -ae|n f 1|bidea¦camino¦chemin, route¦طريق|-¦vía¦voie
+flos, floris|n m 3|lorea¦flor¦fleur¦زهرة|lore¦flor, floral¦fleur, floral
+laurus, -i|n f 2|ereinotza¦laurel¦laurier¦شجر الغار|-¦laurel¦laurier
+malum, -i|n n 2|sagarra¦manzana¦pomme¦تفّاحة
+cera, -ae|n f 1|argizaria¦cera¦cire¦شمع|-¦cera¦cire
+penna, -ae|n f 1|luma¦pluma¦plume¦ريشة
+ala, -ae|n f 1|hegoa, hegala¦ala¦aile¦جناح|-¦ala¦aile
+serpens, serpentis|n f 3|sugea¦serpiente¦serpent¦أفعى|-¦serpiente¦serpent
+oculus, -i|n m 2|begia¦ojo¦œil¦عين|okulista¦ojo, ocular¦œil, oculaire
+capillus, -i|n m 2|ilea¦cabello, pelo¦cheveu¦شعر|kapilar¦cabello, capilar¦cheveu, capillaire
+sanguis, sanguinis|n m 3|odola¦sangre¦sang¦دم|-¦sangre, sanguíneo¦sang, sanguin
+saxum, -i|n n 2|harria, haitza¦piedra, roca¦pierre, rocher¦صخرة
+speculum, -i|n n 2|ispilua¦espejo¦miroir¦مرآة|ispilu¦espejo¦spéculaire
+imago, imaginis|n f 3|irudia¦imagen, reflejo¦image, reflet¦صورة، انعكاس|imajina¦imagen¦image
+lyra, -ae|n f 1|lira¦lira¦lyre¦قيثارة|lira¦lira¦lyre
+verbum, -i|n n 2|hitza¦palabra¦mot, parole¦كلمة|berba¦verbo¦verbe
+mensis, mensis|n m 3|hilabetea¦mes¦mois¦شهر|-¦mes, mensual¦mois, mensuel
+auxilium, -ii|n n 2|laguntza¦ayuda, auxilio¦aide, secours¦مساعدة|-¦auxilio¦auxiliaire`,
+izenondoak:`
+tuus, -a, -um|a|zurea, zure¦tuyo, tu¦ton, le tien¦لكَ، ملكك|-¦tuyo¦ton
+liber, libera, liberum|a|askea¦libre¦libre¦حرّ|libre¦libre¦libre
+laetus, -a, -um|a|pozik, alaia¦contento, alegre¦joyeux, content¦مسرور
+clarus, -a, -um|a|ospetsua; argia¦famoso; claro¦célèbre ; clair¦مشهور؛ واضح|-¦claro¦clair
+aureus, -a, -um|a|urrezkoa¦de oro, dorado¦d’or, doré¦ذهبيّ|-¦áureo¦auréole
+medius, -a, -um|a|erdikoa¦medio, de en medio¦du milieu¦أوسط|-¦medio¦médian
+alatus, -a, -um|a|hegoduna, hegalduna¦alado, con alas¦ailé¦مجنّح|-¦alado¦ailé
+sex|num|sei¦seis¦six¦ستّة|-¦seis¦six`,
+aditzak:`
+amo, -are, amavi, amatum|v 1|maitatu, maite izan¦amar¦aimer¦أحبّ|-¦amar, amante¦aimer, amant
+video, -ere, vidi, visum|v 2|ikusi¦ver¦voir¦رأى|bideo¦ver, visión¦voir, vision
+vivo, -ere, vixi, victum|v 3|bizi izan¦vivir¦vivre¦عاش|-¦vivir¦vivre
+audio, -ire, audivi, auditum|v 4|entzun¦oír, escuchar¦entendre, écouter¦سمع|auditorio¦oír, audición¦audition
+specto, -are, spectavi, spectatum|v 1|begiratu¦mirar¦regarder¦نظر إلى|-¦espectador¦spectateur
+canto, -are, cantavi, cantatum|v 1|abestu, kantatu¦cantar¦chanter¦غنّى|kantatu¦cantar¦chanter
+quaero, -ere, quaesivi, quaesitum|v 3|bilatu; galdetu¦buscar; preguntar¦chercher ; demander¦بحث عن؛ سأل|-¦querer, cuestión¦quérir, question
+amitto, -ere, amisi, amissum|v 3|galdu¦perder¦perdre¦فقد
+reddo, -ere, reddidi, redditum|v 3|itzuli, bihurtu¦devolver¦rendre¦أعاد|errenta¦rendir, renta¦rendre, rente
+rapio, -ere, rapui, raptum|v m|bahitu, eraman¦raptar, llevarse¦enlever, ravir¦خطف|-¦raptar, rapto¦rapt, ravir
+muto, -are, mutavi, mutatum|v 1|aldatu, bihurtu¦cambiar, transformar¦changer, transformer¦غيّر، حوّل|mutazio¦mudar, mutación¦muer, mutation
+verto, -ere, verti, versum|v 3|biratu, itzuli¦volver, girar¦tourner¦أدار|bertsio¦verter, versión¦verser, version
+moveo, -ere, movi, motum|v 2|mugitu; hunkitu¦mover; conmover¦bouger ; émouvoir¦حرّك؛ أثّر في|motore¦mover, motor¦mouvoir, moteur
+moneo, -ere, monui, monitum|v 2|ohartarazi, gomendatu¦advertir, aconsejar¦avertir, conseiller¦حذّر، نصح|monitore¦monitor, amonestar¦moniteur
+mordeo, -ere, momordi, morsum|v 2|kosk egin¦morder¦mordre¦عضّ|-¦morder¦mordre
+curro, -ere, cucurri, cursum|v 3|korrika egin¦correr¦courir¦ركض|kurtso¦correr, curso¦courir, cours
+cado, -ere, cecidi, casum|v 3|erori¦caer¦tomber¦سقط|-¦caer, caduco¦caduc
+descendo, -ere, descendi, descensum|v 3|jaitsi¦bajar, descender¦descendre¦نزل|-¦descender¦descendre
+evolo, -are, evolavi, evolatum|v 1|hegan irten¦salir volando¦s’envoler¦طار خارجًا
+debeo, -ere, debui, debitum|v 2|behar izan; zor izan¦deber¦devoir¦وجب عليه؛ دان بـ|-¦deber, débito¦devoir, débit
+desidero, -are, desideravi, desideratum|v 1|faltan bota, desiratu¦echar de menos, desear¦regretter, désirer¦اشتاق إلى، رغب في|-¦desiderativo¦désirer
+custodio, -ire, custodivi, custoditum|v 4|zaindu¦vigilar, guardar¦garder, surveiller¦حرس|kustodia¦custodiar¦-
+solvo, -ere, solvi, solutum|v 3|urtu; askatu¦derretir; soltar¦faire fondre ; délier¦أذاب؛ حلّ|disolbatu¦solución, disolver¦solution, dissoudre
+carpo, -ere, carpsi, carptum|v 3|bildu, hartu¦coger, recoger¦cueillir¦قطف
+gusto, -are, gustavi, gustatum|v 1|dastatu¦probar¦goûter¦ذاق|gustatu¦gustar¦goûter
+fulgeo, -ere, fulsi|v 2|distira egin¦brillar¦briller¦لمع|-¦fulgor¦fulgurant
+abscido, -ere, abscidi, abscisum|v 3|moztu¦cortar¦couper¦قطع`,
+txikiak:`
+autem|c|berriz, ordea¦en cambio, pero¦quant à, mais¦أمّا، لكن
+igitur|c|beraz, hortaz¦por tanto, así pues¦donc¦إذن
+sicut|c|bezala¦como, igual que¦comme, ainsi que¦كما، مثل
+quoque|ad|ere¦también¦aussi¦أيضًا
+statim|ad|berehala¦enseguida¦aussitôt¦فورًا
+celeriter|ad|azkar, bizkor¦rápidamente¦rapidement¦بسرعة|-¦celeridad, acelerar¦célérité, accélérer
+tandem|ad|azkenean¦por fin¦enfin¦أخيرًا
+iterum|ad|berriro¦de nuevo, otra vez¦de nouveau¦من جديد|-¦reiterar¦réitérer
+prope|p acc|ondoan, hurbil¦cerca de¦près de¦قرب
+tu, tui|pr|zu, hi¦tú¦tu, toi¦أنتَ، أنتِ|-¦tú¦tu`
+};
+const zN = W.length;
+Object.entries(F).forEach(([g, rows]) => rows.trim().split("\n").forEach(r => add(r, g)));
+W.forEach((x, i) => { x.z = i < zN; });
 
 LATINA.hz = {
  groups, W,
- title:S("Oinarrizko hiztegia: Zesar eta Eutropio¦Vocabulario básico: César y Eutropio¦Vocabulaire de base : César et Eutrope¦المفردات الأساسية: قيصر وأوتروبيوس"),
+ title:S("Oinarrizko hiztegia¦Vocabulario básico¦Vocabulaire de base¦المفردات الأساسية"),
  short:S("Hiztegia¦Vocabulario¦Vocabulaire¦المفردات"),
  lead:S("Webguneko testuetan gehien agertzen diren hitzak eta azterketarako oinarrizkoak. Bakoitzak bere enuntziatua, esanahia eta hitz-familia ditu.¦Las palabras que más salen en los textos de esta web, con otras básicas para el examen. Cada una lleva su enunciado, su significado y su familia de palabras.¦Les mots les plus fréquents des textes de ce site, et d’autres mots de base pour l’examen. Chacun avec sa forme de dictionnaire, son sens et sa famille de mots.¦أكثر الكلمات ورودًا في نصوص هذا الموقع مع كلمات أساسية أخرى للامتحان. لكلّ كلمة صيغتها المعجمية ومعناها وعائلتها."),
- card:S("Zesarren eta Eutropioren testuetako hitzak, errepaso-kartekin.¦Las palabras de los textos de César y Eutropio, con tarjetas de repaso.¦Les mots des textes de César et d’Eutrope, avec des cartes de révision.¦كلمات نصوص قيصر وأوتروبيوس مع بطاقات للمراجعة."),
+ card:S("Mitoetako, Zesarren eta Eutropioren hitzak, errepaso-kartekin.¦Las palabras de los mitos, de César y de Eutropio, con tarjetas de repaso.¦Les mots des mythes, de César et d’Eutrope, avec des cartes de révision.¦كلمات الأساطير وقيصر وأوتروبيوس مع بطاقات للمراجعة."),
  words:S("hitz¦palabras¦mots¦كلمة"),
  cov:S("{n} hitz hauekin webguneko testuetako 10 hitzetatik {p} inguru ezagutuko dituzu.¦Con estas {n} palabras reconocerás unas {p} de cada 10 palabras de los textos de la web.¦Avec ces {n} mots, tu reconnaîtras environ {p} mots sur 10 dans les textes du site.¦بهذه الكلمات ({n}) ستتعرّف على نحو {p} من كلّ 10 كلمات في نصوص الموقع."),
+ dH:S("Zein testutarako?¦¿Para qué textos?¦Pour quels textes ?¦لأيّ نصوص؟"),
+ dk:{f:S("Mitoak latin errazean¦Mitos en latín sencillo¦Mythes en latin facile¦أساطير بلاتينية سهلة"), z:S("Zesar eta Eutropio¦César y Eutropio¦César et Eutrope¦قيصر وأوتروبيوس")},
+ covF:S("{n} hitz hauekin bost mitoak irakur ditzakezu; izen bereziak bakarrik falta dira.¦Con estas {n} palabras puedes leer los cinco mitos: solo faltan los nombres propios.¦Avec ces {n} mots, tu peux lire les cinq mythes : il ne manque que les noms propres.¦بهذه الكلمات ({n}) تستطيع قراءة الأساطير الخمس: لا ينقص سوى أسماء الأعلام."),
+ hF:S("mitoetako hitzak¦palabras de los mitos¦mots des mythes¦كلمات الأساطير"),
+ lF:S("Mitoetakoak¦De los mitos¦Des mythes¦كلمات الأساطير"),
+ toF:S("Mitoetako hitzak ikasi¦Aprender las palabras de los mitos¦Apprendre les mots des mythes¦تعلّم كلمات الأساطير"),
+ hD:S("Latinezko hitz bat, zure hizkuntzako bi¦Una palabra latina, dos palabras tuyas¦Un mot latin, deux mots à toi¦كلمة لاتينية واحدة وكلمتان في لغة اليوم"),
+ pD:S("Latinezko hitz bera bi bidetatik irits daiteke hizkuntza erromanikoetara. **Herri-hitza** ahoz ahokoa da: mendez mende aldatu da. **Hitz landua** liburuetatik hartu da beranduago, eta latinezkoaren antz handiagoa du. Euskarak ere latinezko mailegu zaharrak ditu.¦Una misma palabra latina puede llegar a las lenguas románicas por dos caminos. La **palabra patrimonial** pasó de boca en boca y fue cambiando durante siglos. El **cultismo** se tomó más tarde de los libros y se parece más al latín. El euskera también tiene préstamos antiguos del latín.¦Un même mot latin peut arriver dans les langues romanes par deux chemins. Le **mot populaire** est passé de bouche en bouche et a changé au fil des siècles. Le **mot savant** a été pris plus tard dans les livres et ressemble davantage au latin. Le basque a aussi d’anciens emprunts au latin.¦قد تصل الكلمة اللاتينية نفسها إلى اللغات الرومانسية بطريقين. **الكلمة الشعبية** انتقلت من فم إلى فم وتغيّرت عبر القرون. أمّا **الكلمة العالِمة** فأُخذت لاحقًا من الكتب وهي أقرب إلى اللاتينية. وفي الباسكية أيضًا كلمات قديمة مأخوذة من اللاتينية."),
+ tD:[S("Latina¦Latín¦Latin¦اللاتينية"), S("Gaztelania: herri-hitza / landua¦Castellano: patrimonial / cultismo¦Espagnol : populaire / savant¦الإسبانية: شعبية / عالِمة"), S("Frantsesa: herri-hitza / landua¦Francés: patrimonial / cultismo¦Français : populaire / savant¦الفرنسية: شعبية / عالِمة"), S("Euskara: mailegu zaharra¦Euskera: préstamo antiguo¦Basque : emprunt ancien¦الباسكية: كلمة مأخوذة قديمًا")],
+ D:[["caelum","cielo / celeste","ciel / céleste","zeru"],["flos, floris","flor / floral","fleur / floral","lore"],["speculum","espejo / especular","— / spéculaire","ispilu"],["scutum","escudo / —","écu / —","ezkutu"],["verbum","— / verbo","— / verbe","berba"],["oculus","ojo / ocular","œil / oculaire","—"],["aqua","agua / acuático","eau / aquatique","—"],["capillus","cabello / capilar","cheveu / capillaire","—"],["mensis","mes / mensual","mois / mensuel","—"],["filius, filia","hijo, hija / filial","fils, fille / filial","—"],["pater, patris","padre / paterno","père / paternel","—"]],
+ toL:S("Aldaketa horiek, pausoz pauso: Fonetika¦Esos cambios, paso a paso: Fonética¦Ces changements, pas à pas : Phonétique¦هذه التغيّرات خطوة خطوة: الصوتيات"),
+ hN:S("Ez nahastu¦No las confundas¦Ne les confonds pas¦لا تخلط بينها"),
+ pN:S("<ul><li>*liber, libri*: «liburua» · *liber, libera, liberum*: «askea».</li><li>*malum, -i*: «sagarra» · *malus, -a, -um*: «txarra».</li><li>*moneo*: «ohartarazi» · *moveo*: «mugitu, hunkitu».</li><li>*amo*: «maitatu» · *amitto*: «galdu».</li></ul>¦<ul><li>*liber, libri*: «libro» · *liber, libera, liberum*: «libre».</li><li>*malum, -i*: «manzana» · *malus, -a, -um*: «malo».</li><li>*moneo*: «advertir» · *moveo*: «mover, conmover».</li><li>*amo*: «amar» · *amitto*: «perder».</li></ul>¦<ul><li>*liber, libri* : « livre » · *liber, libera, liberum* : « libre ».</li><li>*malum, -i* : « pomme » · *malus, -a, -um* : « mauvais ».</li><li>*moneo* : « avertir » · *moveo* : « bouger, émouvoir ».</li><li>*amo* : « aimer » · *amitto* : « perdre ».</li></ul>¦<ul><li>*liber, libri*: «كتاب» · *liber, libera, liberum*: «حرّ».</li><li>*malum, -i*: «تفّاحة» · *malus, -a, -um*: «سيّئ».</li><li>*moneo*: «حذّر» · *moveo*: «حرّك، أثّر في».</li><li>*amo*: «أحبّ» · *amitto*: «فقد».</li></ul>"),
  hC:S("Errepaso-kartak¦Tarjetas de repaso¦Cartes de révision¦بطاقات المراجعة"),
  pC:S("Hamarreko txandak. Irakurri hitza, esan esanahia **kartari buelta eman baino lehen**, eta izan zintzoa: huts egindakoak lehenago itzuliko dira. Hitz bat ikasita dago bi txandatan asmatzen duzunean.¦Tandas de diez. Lee la palabra, di el significado **antes de girar la tarjeta** y sé sincero contigo: las falladas vuelven antes. Una palabra está aprendida cuando la aciertas en dos tandas.¦Séries de dix. Lis le mot, dis son sens **avant de retourner la carte** et sois honnête : les mots ratés reviennent plus vite. Un mot est appris quand tu le réussis dans deux séries.¦مجموعات من عشر بطاقات. اقرأ الكلمة وقل معناها **قبل قلب البطاقة** وكن صادقًا مع نفسك: ما أخطأت فيه يعود أسرع. الكلمة محفوظة حين تصيب فيها في مجموعتين."),
  all:S("Guztiak¦Todas¦Tous¦الكلّ"),
@@ -277,5 +381,25 @@ const E = [
  ["peditum","pedes","peto pugna",1,"Genitibo plurala da. Zaldirik gabe borrokatzen direnak dira.¦Es un genitivo plural: los que luchan sin caballo.¦C’est un génitif pluriel : ceux qui combattent sans cheval.¦هو Genitivus جمع: من يقاتلون بلا خيل."],
  ["vicerunt","vinco","vicinus vir",2,"*-erunt*: perfektuko 3. pertsona plurala. *Veni, vidi, vici*.¦*-erunt*: 3.ª persona del plural del perfecto. *Veni, vidi, vici*.¦*-erunt* : 3e personne du pluriel du parfait. *Veni, vidi, vici*.¦*-erunt*: الغائبون في Perfectum. *Veni, vidi, vici*."]
 ];
-A.hz2 = E.map(([f, k, o, a, h]) => { const x = by(k), O = o.split(" ").map(y => by(y).la); O.splice(a, 0, x.la); return {s:f, w:f, o:O, a, h:S(h), tr:x.m}; });
+const hzE = E => E.map(([f, k, o, a, h]) => { const x = by(k), O = o.split(" ").map(y => by(y).la); O.splice(a, 0, x.la); return {s:f, w:f, o:O, a, h:S(h), tr:x.m}; });
+A.hz2 = hzE(E);
+/* mitoetako hitzak: hz3 [zuzena, okerrak, lekua, eu¦es¦fr], hz4 */
+A.hz3 = [["flos","fulgeo filia",0,"lore¦florero¦fleuriste"],["speculum","specto scutum",2,"ispilu¦espejo¦spéculaire"],["caelum","cera capillus",1,"zeru¦celeste¦céleste"],["aqua","aquila ala",0,"akuario¦acuario¦aquarium"],["scutum","sagitta saxum",2,"ezkutu¦escudo¦écu"],["insula","inferi iterum",1,"penintsula¦península¦péninsule"],["oculus","audio auxilium",1,"okulista¦oculista¦oculaire"],["verbum","verto via",0,"berba¦verbo¦verbe"],["canto","carpo cado",2,"kantari¦cantante¦chanteur"],["capillus","caput carpo",0,"kapilar¦capilar¦capillaire"],["moveo","moneo mordeo",1,"motore¦motor¦moteur"],["sol","solvo silva",2,"solstizio¦solsticio¦solstice"]].map(([k, o, a, d]) => {
+  const x = by(k), O = o.split(" ").map(y => by(y).la), D = d.split("¦"); O.splice(a, 0, x.la);
+  return {nl:1, s:per(l => Q[l](D[{eu:0, es:1, fr:2, ar:1}[l]])), o:O, a, h:per(l => H[l](x.m[l])), tr:per(l => `«${x.m[l]}»`)};
+});
+A.hz4 = hzE([
+ ["patrem","pater","patria puer",1,"*-em*: 3. deklinabideko akusatibo singularra.¦*-em*: acusativo singular de la 3.ª declinación.¦*-em* : accusatif singulier de la 3e déclinaison.¦*-em*: Accusativus مفرد من التصريف الثالث."],
+ ["vidit","video","vivo verto",0,"Perfektua da: *vid-* erroa eta *-it*. *Veni, vidi, vici*.¦Es un perfecto: raíz *vid-* y *-it*. *Veni, vidi, vici*.¦C’est un parfait : radical *vid-* et *-it*. *Veni, vidi, vici*.¦هو Perfectum: الجذر *vid-* مع *-it*. *Veni, vidi, vici*."],
+ ["lucem","lux","lex lyra",2,"Nominatiboko *-x* hizkiaren atzean *-c-* dago: *luc-*.¦Detrás de la *-x* del nominativo está la *-c-*: *luc-*.¦Derrière le *-x* du nominatif se cache le *-c-* : *luc-*.¦خلف *-x* في Nominativus يوجد *-c-*: *luc-*."],
+ ["amisit","amitto","amo amicus",0,"Konposatua da: *a-* + *mitto*, *misi*.¦Es un compuesto: *a-* + *mitto*, *misi*.¦C’est un composé : *a-* + *mitto*, *misi*.¦فعل مركّب: *a-* + *mitto*، *misi*."],
+ ["menses","mensis","medius mater",1,"*Sex menses*: zenbat denbora egoten da Proserpina infernuan?¦*Sex menses*: ¿cuánto tiempo pasa Proserpina en los infiernos?¦*Sex menses* : combien de temps Proserpine reste-t-elle aux Enfers ?¦*Sex menses*: كم تبقى بروسربينا في العالم السفلي؟"],
+ ["rapuit","rapio","reddo rex",2,"*-uit* perfektuaren amaiera da: aditz bat bilatu behar duzu.¦*-uit* es terminación de perfecto: busca un verbo.¦*-uit* est une terminaison de parfait : cherche un verbe.¦*-uit* نهاية Perfectum: ابحث عن فعل."],
+ ["reddidit","reddo","rapio descendo",1,"*re-* («atzera») + *do* («eman»): *dedi* → *reddidi*.¦*re-* («hacia atrás») + *do* («dar»): *dedi* → *reddidi*.¦*re-* (« en arrière ») + *do* (« donner ») : *dedi* → *reddidi*.¦*re-* («إلى الوراء») + *do* («أعطى»): *dedi* → *reddidi*."],
+ ["sanguine","sanguis","signum saxum",0,"Genitiboari begiratu: *sanguin-is*.¦Fíjate en el genitivo: *sanguin-is*.¦Regarde le génitif : *sanguin-is*.¦انظر إلى Genitivus: *sanguin-is*."],
+ ["movit","moveo","moneo mordeo",2,"*moneo* aditzak *monui* egiten du; *mordeo* aditzak, *momordi*.¦*moneo* hace *monui*, y *mordeo* hace *momordi*.¦*moneo* fait *monui*, et *mordeo* fait *momordi*.¦*moneo* يصير *monui*، و*mordeo* يصير *momordi*."],
+ ["quaesivit","quaero","quoque curro",0,"Cereresek alaba bilatu zuen: *quaesivit*. Pentsatu «kuestio» hitzean.¦Ceres buscó a su hija: *quaesivit*. Piensa en «cuestión».¦Cérès chercha sa fille : *quaesivit*. Pense à « question ».¦بحثت كيريس عن ابنتها: *quaesivit*. فكّر في الكلمة الإسبانية «cuestión»."],
+ ["oculis","oculus","audio ala",1,"*-is*: 2. deklinabideko datibo edo ablatibo plurala.¦*-is*: dativo o ablativo plural de la 2.ª declinación.¦*-is* : datif ou ablatif pluriel de la 2e déclinaison.¦*-is*: Dativus أو Ablativus جمع من التصريف الثاني."],
+ ["momordit","mordeo","moveo moneo",2,"Perfektu bikoiztua: hasierako silaba errepikatzen da (*mo-mord-*).¦Perfecto con reduplicación: se repite la sílaba inicial (*mo-mord-*).¦Parfait à redoublement : la syllabe initiale est répétée (*mo-mord-*).¦Perfectum بتكرار المقطع الأوّل (*mo-mord-*)."]
+]);
 })();
