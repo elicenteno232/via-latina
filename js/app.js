@@ -97,7 +97,7 @@ const SECTIONS = [
   {id:"ebau", ins:"PROBATIO", n:"s_ebau", d:"d_ebau", c:"c-sky", ok:1},
   {id:"literatura", ins:"LITTERAE", n:"s_lit", d:"d_lit", c:"c-rose", ok:1},
   {id:"historia", ins:"HISTORIA", n:"s_hist", d:"d_hist", c:"c-mint", ok:1},
-  {ins:"ARS", n:"s_arte", d:"d_arte"},
+  {id:"artea", ins:"ARS", n:"s_arte", d:"d_arte", c:"c-lav", ok:1},
 ];
 
 function home(){
@@ -321,14 +321,15 @@ const GRAM = ["kasuak","deklinabideak","izenondoak","izenordainak","aditza","pas
 const FON = ["ahoskera","prozesuak","bilakaera","tailerra","hitzak","euskara","fonetikamix"];
 const LIT = ["antzerkia","miles","poesia","prosa","idazleak","literaturamix"];
 const HIST = ["aroak","exempla","gizartea","foroa","armada","erlijioa","bizimodua","ikuskizunak","hispania","euskalerroma","historiamix"];
-const groupOf = id => FON.includes(id) ? "fonetika" : LIT.includes(id) ? "literatura" : HIST.includes(id) ? "historia" : "gramatika";
-const LIST = g => ({fonetika:FON, literatura:LIT, historia:HIST})[g] || GRAM;
+const ART = ["arkitektura"];
+const groupOf = id => ART.includes(id) ? "artea" : FON.includes(id) ? "fonetika" : LIT.includes(id) ? "literatura" : HIST.includes(id) ? "historia" : "gramatika";
+const LIST = g => ({fonetika:FON, literatura:LIT, historia:HIST, artea:ART})[g] || GRAM;
 const GMETA = {kasuak:{ins:"CASVS", c:"c-sky", d:"d_teoria"}, deklinabideak:{ins:"DECLINATIO", c:"c-peach", d:"d_decl"}};
 const gShort = id => id === "kasuak" ? t("nav_theory") : id === "deklinabideak" ? t("nav_decl") : md(L.units[id].short);
-const gnav = id => { const G = groupOf(id); return `<nav class="gnav" aria-label="${esc(t({fonetika:"nav_fon", literatura:"nav_lit", historia:"nav_hist"}[G] || "nav_gram"))}"><a href="#${G}">${t("toGram")}</a>${LIST(G).map(g => `<a href="#${g}"${g === id ? ' aria-current="page"' : ""}>${gShort(g)}</a>`).join("")}</nav>`; };
+const gnav = id => { const G = groupOf(id); return `<nav class="gnav" aria-label="${esc(t({fonetika:"nav_fon", literatura:"nav_lit", historia:"nav_hist", artea:"nav_arte"}[G] || "nav_gram"))}"><a href="#${G}">${t("toGram")}</a>${LIST(G).map(g => `<a href="#${g}"${g === id ? ' aria-current="page"' : ""}>${gShort(g)}</a>`).join("")}</nav>`; };
 const prOf = id => { const u = prUnits().find(x => x.id === id), c = u && prCount(u); return c && c.any ? ` · <bdi>${c.k === c.n ? "✓ " : ""}${c.k}/${c.n}</bdi>` : ""; };
 function gram(grp = "gramatika"){
-  const G = {fonetika:L.fon, literatura:L.lit, historia:L.his}[grp] || L.gram;
+  const G = {fonetika:L.fon, literatura:L.lit, historia:L.his, artea:L.art}[grp] || L.gram;
   const cards = LIST(grp).map((g,n) => {
     const U = L.units[g], m = GMETA[g];
     const lv = U ? U.lv : ["lvl_dbh","lvl_b1"];
@@ -540,7 +541,7 @@ CX.dom = () => `<figure class="hfig">${domSvg()}<figcaption>${tx(L.dom.cap)}</fi
 CX.vip = () => pasList(L.vip);
 /* theatrum eta circus: oinplanoak / planos */
 const planPins = D => D.r.map(([,x,y],i) => `<circle class="pin" cx="${x}" cy="${y}" r="10"/><text class="num" x="${x}" y="${y+4.3}" text-anchor="middle">${i+1}</text>`).join("");
-const planLeg = D => `<ol class="hleg">${D.r.map(([n,,,m],i) => `<li><b>${i+1}</b><span><i lang="la">${n}</i><small>${tx(SPLIT(m))}</small></span></li>`).join("")}</ol>`;
+const planLeg = D => `<ol class="hleg">${D.r.map(([n,,,m],i) => `<li><b>${i+1}</b><span><i lang="la">${n}</i><small>${md(SPLIT(m))}</small></span></li>`).join("")}</ol>`;
 const planFig = (D,vb,body,cap) => `<figure class="hfig"><svg class="hmap dom" viewBox="${vb}" role="img" aria-label="${esc(tx(D.alt))}">${body}${planPins(D)}</svg>${cap ? `<figcaption>${md(D.cap)}</figcaption>` : ""}</figure>`;
 function thFig(cap){
   const hc = (r,c) => `<path class="rm ${c}" d="M${230-r} 250A${r} ${r} 0 0 1 ${230+r} 250Z"/>`;
@@ -580,7 +581,52 @@ CX.crp = () => ciFig(1) + planLeg(L.crp);
 CX.ikp = () => pasList(L.ikp);
 CX.hq_th = () => hmMute("th") + exSet("ik1");
 CX.hq_ci = () => hmMute("ci") + exSet("ik2");
-const hmMute = k => k === "rg" ? rgFig() : k === "lg" ? lgFig() : k === "fo" ? foFig() : k === "th" ? thFig() : k === "ci" ? ciFig() : k === "dm" ? `<figure class="hfig">${domSvg(1)}</figure>` : `<figure class="hfig">${hmapSvg(k, 1)}${L.hmap[k].eh ? `<figcaption><span class="ehk"></span>${tx(HMT.e)}</figcaption>` : ""}</figure>`;
+/* artea: egiturak, ordenak, tenpluak eta Panteoia / arte: estructuras, órdenes, templos y Panteón */
+const akR = (x,y,w,h,c = "") => `<rect class="rm ${c}" x="${x}" y="${y}" width="${w}" height="${h}"/>`;
+const akP = (d,c = "") => `<path class="rm ${c}" d="${d}"/>`;
+function akEg(cap){
+  const pt = (cx,cy,r,a) => `${(cx+r*Math.cos(a*Math.PI/180)).toFixed(1)} ${(cy-r*Math.sin(a*Math.PI/180)).toFixed(1)}`;
+  const vs = Array.from({length:7}, (_,i) => { const a = i*180/7, b = (i+1)*180/7; return akP(`M${pt(170,76,42,a)}L${pt(170,76,25,a)}A25 25 0 0 0 ${pt(170,76,25,b)}L${pt(170,76,42,b)}A42 42 0 0 1 ${pt(170,76,42,a)}Z`, i === 3 ? "wa2" : "gd"); }).join("");
+  return planFig(L.ak.eg, "4 0 436 160", `${akR(16,46,88,16,"gd")}${akR(22,62,14,58)}${akR(84,62,14,58)}<path class="ar" d="M60 14V38M54 31L60 39L66 31"/>
+    ${vs}${akR(128,76,17,44)}${akR(195,76,17,44)}<path class="cl" style="stroke-dasharray:none;stroke-width:2.5" d="M148 28Q122 40 118 74M192 28Q218 40 222 74M113 66L118 75L124 67M216 67L222 75L227 66"/>
+    ${akP("M236 120V74A32 32 0 0 1 268 42L300 30A32 32 0 0 1 332 62V106L300 120Z","gd")}${akP("M236 120V74A32 32 0 0 1 300 74V120H288V74A20 20 0 0 0 248 74V120Z")}<path class="sr" d="M300 74L332 62"/>
+    ${akR(352,82,80,38)}${akP("M352 82A40 40 0 0 1 382 43.5H402A40 40 0 0 1 432 82Z","gd")}<path class="sr" d="M372 82Q374 56 386 44M412 82Q410 56 398 44M392 82V44M355 66H429"/><ellipse class="rm wa2" cx="392" cy="44" rx="10" ry="4"/>`, cap);
+}
+function akOr(cap){
+  const leaf = (x,y,s) => `<path class="g2" style="stroke:var(--ok);stroke-width:1.5" d="M${x} ${y}q${-6*s} -8 ${-4*s} -19q${6*s} 3 ${8*s} 19Z"/>`;
+  const vol = (x,y,r) => `<circle class="rm" style="stroke-width:2" cx="${x}" cy="${y}" r="${r}"/><circle class="sr" style="stroke-width:1.5" cx="${x}" cy="${y}" r="${r*.5}"/><circle class="co" cx="${x}" cy="${y}" r="1.5"/>`;
+  const col = (x,k) => {
+    const flu = k !== "t", base = k !== "d", top = k === "c" || k === "m" ? 78 : 62;
+    return akR(x-32,16,64,18,"gd") + akP(`M${x-14} ${top}H${x+14}L${x+17} ${base ? 206 : 222}H${x-17}Z`) + (flu ? `<path class="sr" d="${[-9,-3,3,9].map(i => `M${x+i} ${top+3}L${x+i*1.2} ${base ? 204 : 220}`).join("")}"/>` : "")
+      + (base ? akR(x-21,206,42,8) + akR(x-25,214,50,8) : "")
+      + (k === "t" || k === "d" ? akP(`M${x-14} 62L${x-24} 46H${x+24}L${x+14} 62Z`) + akR(x-26,36,52,10) + (k === "t" ? `<path class="sr" d="M${x-14} 69H${x+14}"/>` : "") : "")
+      + (k === "i" ? akR(x-20,42,40,12) + vol(x-20,51,10) + vol(x+20,51,10) + akR(x-26,35,52,7) : "")
+      + (k === "c" || k === "m" ? akP(`M${x-14} 78L${x-20} 42H${x+20}L${x+14} 78Z`) + [-12,-1,10].map((d,i) => leaf(x+d,77,i === 2 ? -1 : 1)).join("") + leaf(x-7,63,1) + leaf(x+6,63,-1) + (k === "m" ? vol(x-20,47,9) + vol(x+20,47,9) : "") + akR(x-25,35,50,7) : "");
+  };
+  return planFig(L.ak.or, "2 6 436 260", `${akR(8,222,424,12,"gd")}${[["t",48],["d",134],["i",220],["c",306],["m",392]].map(([k,x]) => col(x,k)).join("")}`, cap);
+}
+function akTp(cap){
+  const c = (x,y,r = 5) => `<circle class="co" cx="${x}" cy="${y}" r="${r}"/>`, D = L.ak.tp;
+  const gx = [46,71,96,121,146,171], gy = [44,72,100,128,156,184,212,240], rx = [262,281.2,300.4,319.6,338.8,358];
+  return planFig(D, "4 0 432 306", `${akR(20,18,178,248,"gd")}${akR(28,26,162,232,"gd")}${akR(36,34,146,216)}${gx.map(x => c(x,44)+c(x,240)).join("")}${gy.slice(1,-1).map(y => c(46,y)+c(171,y)).join("")}${akR(72,72,74,140,"at")}<path class="dr" d="M96 212h26"/>
+    ${akR(246,34,128,214,"gd")}${akR(262,60,96,122,"at")}<path class="dr" d="M297 182h26"/>${rx.map(x => c(x,238)).join("")}${c(262,212)}${c(358,212)}${[60,80,100,120,140,160,180].map(y => c(262,y,4.5)+c(358,y,4.5)).join("")}${rx.slice(1,-1).map(x => c(x,60,4.5)).join("")}${akR(258,248,104,34)}<path class="sr" d="M258 255H362M258 262H362M258 269H362M258 276H362"/>
+    <text class="sl" x="109" y="292" text-anchor="middle">${tx(D.k)}</text><text class="sl" x="310" y="300" text-anchor="middle">${tx(D.k2)}</text>`, cap);
+}
+function akPn(cap){
+  const cx = 270, cy = 120, r = 90;
+  return planFig(L.ak.pn, "30 10 356 218", `${akR(36,210,344,10,"gd")}<circle class="cl" style="stroke-width:2" cx="${cx}" cy="${cy}" r="${r}"/>
+    ${akP("M160 210V96H172Q180 60 206 42Q228 27 251 24L252 32A90 90 0 0 0 180 120V210Z","gd")}${akP("M380 210V96H368Q360 60 334 42Q312 27 289 24L288 32A90 90 0 0 1 360 120V210Z","gd")}
+    <path class="sr" d="M252 32A90 90 0 0 1 288 32" style="stroke-dasharray:3 3"/><path class="sr" style="stroke:var(--gold);stroke-width:3" d="M258 34L300 196M282 34L330 180"/>
+    ${akP("M44 118L100 88L160 104V118Z","gd")}${akR(44,118,116,12,"gd")}${[52,82,112,142].map(x => akR(x,138,9,66) + akR(x-3,130,15,8,"at") + akR(x-3,204,15,6)).join("")}`, cap);
+}
+CX.ak_eg = () => akEg(1) + planLeg(L.ak.eg);
+CX.ak_or = () => akOr(1) + planLeg(L.ak.or);
+CX.ak_tp = () => akTp(1) + planLeg(L.ak.tp);
+CX.ak_pn = () => akPn(1) + planLeg(L.ak.pn);
+CX.ak_txt = () => pasList(L.ak.txt);
+CX.hq_ak_or = () => hmMute("ak_or") + exSet("ak1");
+CX.hq_ak_eg = () => hmMute("ak_eg") + exSet("ak2");
+const hmMute = k => k === "ak_or" ? akOr() : k === "ak_eg" ? akEg() : k === "rg" ? rgFig() : k === "lg" ? lgFig() : k === "fo" ? foFig() : k === "th" ? thFig() : k === "ci" ? ciFig() : k === "dm" ? `<figure class="hfig">${domSvg(1)}</figure>` : `<figure class="hfig">${hmapSvg(k, 1)}${L.hmap[k].eh ? `<figcaption><span class="ehk"></span>${tx(HMT.e)}</figcaption>` : ""}</figure>`;
 CX.hq_hs = () => hmMute("hs") + exSet("hs2");
 CX.hq_dm = () => hmMute("dm") + exSet("vi1");
 CX.hq_eb = () => hmMute("eb") + exSet("eb1");
@@ -909,6 +955,7 @@ function prCat(){
     gp("fonetika", () => t("s_fon"), FON.map(un)),
     gp("literatura", () => t("s_lit"), LIT.map(un)),
     gp("historia", () => t("s_hist"), HIST.map(un)),
+    gp("artea", () => t("s_arte"), ART.map(un)),
     gp("mitologia", () => t("s_mito"), [{id:"m", href:"mitologia", keys:["m1"], name:() => t("s_mito")}])
   ];
 }
@@ -1073,7 +1120,7 @@ function blIndex(){
   if(BL.ix && BL.lang === S.lang) return BL.ix;
   const pages = [], words = [];
   Object.keys(VIEWS).forEach(id => {
-    if(["hasiera","aurrerapena","bilaketa","gramatika","fonetika","literatura","historia"].includes(id)) return;
+    if(["hasiera","aurrerapena","bilaketa","gramatika","fonetika","literatura","historia","artea"].includes(id)) return;
     const T = document.createElement("template"); T.innerHTML = VIEWS[id]();
     const D = T.content, title = D.querySelector("h1").textContent.trim(), sec = [{h:title, i:-1, x:""}];
     D.querySelectorAll(BLH).forEach((h,i) => h.dataset.hi = i);
@@ -1143,12 +1190,12 @@ function tocDraw(){
   main.querySelector(".band .wrap").prepend(d);
 }
 
-const VIEWS = {hasiera:home, bilaketa, gramatika:() => gram("gramatika"), fonetika:() => gram("fonetika"), literatura:() => gram("literatura"), historia:() => gram("historia"), kasuak:theory, deklinabideak:decl, ariketak:practice, mitologia:myth, bilbo:sa, latinismoak:latin, ebau, itzulpena:itzuli, caesar:() => itzGroup("caesar"), eutropius:() => itzGroup("eutropius"), hiztegia, aurrerapena};
+const VIEWS = {hasiera:home, bilaketa, gramatika:() => gram("gramatika"), fonetika:() => gram("fonetika"), literatura:() => gram("literatura"), historia:() => gram("historia"), artea:() => gram("artea"), kasuak:theory, deklinabideak:decl, ariketak:practice, mitologia:myth, bilbo:sa, latinismoak:latin, ebau, itzulpena:itzuli, caesar:() => itzGroup("caesar"), eutropius:() => itzGroup("eutropius"), hiztegia, aurrerapena};
 Object.keys(L.units).forEach(k => VIEWS[k] = () => unit(k));
 function route(scroll){
   const id = VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : "hasiera";
   main.innerHTML = VIEWS[id]();
-  const navId = GRAM.includes(id) ? "gramatika" : FON.includes(id) ? "fonetika" : LIT.includes(id) ? "literatura" : HIST.includes(id) ? "historia" : L.itz.groups[id] || id === "hiztegia" ? "itzulpena" : id;
+  const navId = GRAM.includes(id) ? "gramatika" : FON.includes(id) ? "fonetika" : LIT.includes(id) ? "literatura" : HIST.includes(id) ? "historia" : ART.includes(id) ? "artea" : L.itz.groups[id] || id === "hiztegia" ? "itzulpena" : id;
   document.querySelectorAll(".nav a").forEach(a => {
     if(a.getAttribute("href") === "#"+navId) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");
   });
@@ -1169,7 +1216,7 @@ function setLang(l){
   document.querySelectorAll("[data-i]").forEach(e => e.textContent = t(e.dataset.i));
   document.getElementById("goTop").setAttribute("aria-label", tx(L.bl.top));
   document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === l));
-  route(false);
+  padTop(); route(false);
 }
 
 /* ---------- ekintzak / eventos ---------- */
@@ -1327,6 +1374,10 @@ main.addEventListener("change", e => {
 addEventListener("claude:export", e => {
   if(document.getElementById("list")) e.detail.setRows("#list", latinRows().map(x => ({Latin:x.la, [t("l_title")]:tx(x.lit), Use:tx(x.use).replace(/\*/g,""), [t("l_src")]:x.src || "", Cat:t("cat_"+x.c)})));
 });
+
+/* izenburuak ez geratzeko goiburuaren azpian / para que los títulos no queden bajo la cabecera */
+function padTop(){ const h = document.querySelector(".top"); document.documentElement.style.scrollPaddingTop = (getComputedStyle(h).position === "sticky" ? h.offsetHeight + 14 : 14) + "px"; }
+addEventListener("resize", padTop);
 
 /* gora itzultzeko botoia / botón para subir */
 const TOP = document.getElementById("goTop");
