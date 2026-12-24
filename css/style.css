@@ -369,6 +369,7 @@ textarea.tshort{min-height:84px}
 .tlr input{flex:1 1 180px;min-width:0;min-height:46px;font:inherit;font-size:19px;font-style:italic;padding:8px 12px;border-radius:10px;border:2px solid color-mix(in srgb,var(--ink) 20%,transparent);background:var(--bg);color:var(--ink)}
 .tl .rule{color:var(--soft)}
 .tl .fb:empty{display:none}
+.ex .mi{border-radius:10px;max-width:640px}#prn .mi{width:62mm;border-radius:4px}#prn .pol:has(.mi){display:grid;grid-template-columns:1fr 1fr;gap:3mm 9mm}#prn .pol:has(.mi) li{break-inside:avoid}#prn p:has(+.pol .mi){break-after:avoid}
 /* idatzi formak */
 .wrps{display:grid;gap:10px;margin:14px 0 20px}.wrp{display:grid;gap:4px;justify-items:start}.wrp .pick{margin:0}
 .wrp select{min-height:46px;font:inherit;padding:8px 12px;border-radius:10px;border:2px solid color-mix(in srgb,var(--ink) 20%,transparent);background:var(--bg);color:var(--ink);max-width:100%}

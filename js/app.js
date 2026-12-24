@@ -828,7 +828,7 @@ function myth(){
     <div class="note"><b>${tx(M.srcL)}:</b> <i lang="la">${m.src}</i></div>
     <div class="mq">${md(m.q)}</div></div></article>`).join("");
   const gq = `<div class="box q" style="margin-bottom:0"><div class="note" style="font-weight:700">${tx(M.gqL)}</div><p class="big" style="margin:0">${md(M.gq)}</p></div>`;
-  return phead("c-rose", tx(M.title), md(M.lead), gq) + `
+  return phead("c-rose", tx(M.title), md(M.lead), prtBar(["e","k"]) + gq) + `
   <section class="band"><div class="wrap">
     ${h2first(tx(M.h1))}${md(M.p1)}
     <ul class="godl">${gods}</ul>
@@ -837,10 +837,11 @@ function myth(){
     <div class="box lav doc">${md(M.cplx)}</div>
   </div></section>
   <section class="band stone"><div class="wrap doc">
-    ${h2first(tx(M.m1T))}<p>${md(M.m1D)}</p>${exSet("m1")}
+    ${M.ari.map(([k,T,D],j) => `${j ? `<h2>${md(T)}</h2>` : h2first(md(T))}<p>${md(D)}</p>${exSet(k)}`).join("")}
+    <h2>${tx(M.m1T)}</h2><p>${md(M.m1D)}</p>${exSet("m1")}
     <h2>${tx(M.m2T)}</h2>
     ${writing("m2", M.m2P, M.m2M, M.m2C)}
-    <div class="btns" style="margin-top:20px"><a class="btn alt" href="#bilbo">${t("nav_sa")}</a>${resetBtn("m1,m2")}</div>
+    <div class="btns" style="margin-top:20px"><a class="btn alt" href="#bilbo">${t("nav_sa")}</a>${resetBtn("mi1,mi2,mi3,mi4,m1,m2")}</div>
   </div></section>`;
 }
 
@@ -1094,7 +1095,7 @@ function prCat(){
     gp("literatura", () => t("s_lit"), LIT.map(un)),
     gp("historia", () => t("s_hist"), HIST.map(un)),
     gp("artea", () => t("s_arte"), ART.map(un)),
-    gp("mitologia", () => t("s_mito"), [{id:"m", href:"mitologia", keys:["m1"], name:() => t("s_mito")}])
+    gp("mitologia", () => t("s_mito"), [{id:"m", href:"mitologia", keys:["mi1","mi2","mi3","mi4","m1"], name:() => t("s_mito")}])
   ];
 }
 const prUnits = () => prCat().flatMap(g => g.us);
@@ -1187,7 +1188,7 @@ const prtTask = (k, text, prompt, model) => (text && !k ? `<p class="big" lang="
 function prtItem(ex, i, key){
   const it = item(ex,i), lab = optLabel(ex, it, it.a);
   if(key) return `<b>${lab}</b>${it.tr && it.tr !== it.o?.[it.a] ? ` — ${md(it.tr)}` : ""}${it.u ? ` <span class="note">(${it.u.map(gShort).join(" · ")})</span>` : ""}`;
-  const h = it.nl ? md(it.s).replace("___", "______________") : (() => { let s = esc(it.s);
+  const h = it.nl ? md(it.s).replace("___", "______________").replace(' loading="lazy"', "") : (() => { let s = esc(it.s);
     if(s.includes("___")) s = s.replace("___", "__________");
     else if(it.w) s = s.replace(new RegExp("(^|[^\\p{L}])(" + esc(it.w).replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")(?!\\p{L})", "iu"), "$1<u>$2</u>");
     return `<bdi lang="la">${ex === "e1" || ex === "e2" ? s : `<i>${s}</i>`}</bdi>`; })();
@@ -1198,6 +1199,7 @@ const prtSet = (ex, key, is) => `<ol class="pol">${(is || [...L.ariketak[ex].key
 function prtUnit(id, key){
   const h = (T, D) => `<h2>${md(T)}</h2>${key || !D ? "" : `<p>${md(D)}</p>`}`;
   if(id === "idatzi") return wrPrint(key);
+  if(id === "mitologia"){ const M = L.mito; return M.ari.map(([k,T,D]) => h(T, D) + prtSet(k, key)).join("") + h(M.m1T, "") + prtSet("m1", key) + h(M.m2T) + prtTask(key, "", M.m2P, M.m2M); }
   if(id === "latinpraktika") return LNK.map((k,j) => h(L.ln.h[j], tx(L.ln.d).match(/^[^?؟]*[?؟]/)[0]) + prtSet(k, key)).join("") + (key ? "" : h(L.ln.hW) + `<p>${tx(L.ln.pick)} ${LN.q.map(i => `<i lang="la"><bdi>${esc(L.latin[i].la)}</bdi></i>`).join(" · ")}</p>` + prtLines(5));
   if(id === "deklinabideak"){ const D = L.decl; return ["d1","d2","d3"].map(k => h(D[k+"T"], D[k+"D"]) + prtSet(k, key)).join("") + h(D.d4T, D.d4D) + prtTask(key, D.text, D.prompt, D.model); }
   if(id === "ariketak"){ const E = L.ariketak.e3; return ["e1","e2"].map(k => h(t(`p_${k}T`), t(`p_${k}D`)) + prtSet(k, key)).join("") + h(t("p_e3T"), t("p_e3D")) + prtTask(key, "", E.prompt, E.model); }
