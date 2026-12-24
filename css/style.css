@@ -682,4 +682,8 @@ a.card.ready:hover{box-shadow:0 12px 24px -14px rgba(70,45,80,.5)}
 .god .gr{margin:0;color:var(--soft)}
 .god .am{font-weight:600}
 @media print{.phi:has(.cov),.big>svg,.beg{display:none!important}.godl{grid-template-columns:1fr 1fr;gap:8px}.god{padding:9px;gap:9px}.god p,.god .ob{font-size:9.5pt}.god .ob{font-size:8pt}.myths{display:block}.myth{margin-bottom:12px;font-size:10.5pt}.myth p,.leg{font-size:10.5pt}.myth{break-inside:avoid}.myth .more:not([open]){display:none}.mi{max-height:35mm;object-fit:contain;object-position:left}.emb{width:60px;height:60px}.god{break-inside:avoid}}
-
+/* argazki-laminak / láminas con fotografías */
+.hmap image[data-big]{cursor:zoom-in}
+.hmap .ld0{stroke:#2d2433;stroke-width:3.4;stroke-opacity:.6;fill:none} .hmap .ld1{stroke:#fff;stroke-width:1.5;fill:none} .hmap .ld2{fill:#fff;stroke:#2d2433;stroke-width:1.2}
+.lamk{display:flex;flex-wrap:wrap;gap:0 16px;margin-top:4px} .lamk .lnk{font-weight:600;text-align:start}
+@media print{.lamk .lnk{text-decoration:none;color:inherit}}

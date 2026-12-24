@@ -1,12 +1,12 @@
 /* HISTORIA · Sacra: erlijioa Erroman (DBH 4 eta Latina I).
    Azalpenak, irudia, itzulpenak eta ariketak geureak. Latinezko testuak jabari publikokoak dira (The Latin Library; Vicifons, De divinatione). */
-LATINA.rgp = {alt:O("Lararium baten irudi eskematikoa","Dibujo esquemático de un larario","Dessin schématique d’un laraire","رسم تقريبي لمذبح منزلي"),
- cap:O("Irudi eskematikoa, Ponpeiako *lararium*etan oinarrituta.","Dibujo esquemático, basado en los *lararia* de Pompeya.","Dessin schématique, d’après les *lararia* de Pompéi.","رسم تقريبي مستوحى من *lararia* في بومبي."),
- r:[["Genius",200,160,"aitaren indarra; toga darama|la fuerza vital del padre; lleva toga|la force vitale du père ; il porte la toge|القوّة الحيوية للأب؛ يرتدي التوغا"],
-  ["Lares",122,150,"etxea babesten duten bi gazteak|los dos jóvenes que protegen la casa|les deux jeunes qui protègent la maison|الشابّان اللذان يحميان البيت"],
-  ["Serpens",146,236,"sugea: zorte ona|la serpiente: buena suerte|le serpent : bonne chance|الأفعى: الحظّ السعيد"],
-  ["Ara",297,234,"aldarea, eskaintzak jartzeko|el altar para las ofrendas|l’autel pour les offrandes|المذبح للقرابين"],
-  ["Aedicula",200,48,"tenplu txikiaren teilatua eta zutabeak|el templete, con tejado y columnas|le petit temple, avec toit et colonnes|المعبد الصغير بسقفه وأعمدته"]]};
+LATINA.rgp = {alt:O("Lararium bat, margotuta: jainkoak goian eta sugeak behean","Un larario pintado: los dioses arriba y las serpientes abajo","Un laraire peint : les dieux en haut et les serpents en bas","مذبح منزلي مرسوم: الآلهة في الأعلى والأفاعي في الأسفل"),
+ cap:O("Ponpeiako taberna bateko *lararium*a.","El *lararium* de una taberna de Pompeya.","Le *lararium* d’une taverne de Pompéi.","*lararium* في حانة في بومبي."),
+ r:[["Genius",225,122,"aitaren indarra; toga darama|la fuerza vital del padre; lleva toga|la force vitale du père ; il porte la toge|القوّة الحيوية للأب؛ يرتدي التوغا"],
+  ["Lares",150,122,"etxea babesten duten bi gazteak|los dos jóvenes que protegen la casa|les deux jeunes qui protègent la maison|الشابّان اللذان يحميان البيت"],
+  ["Serpens",342,324,"sugea: zorte ona|la serpiente: buena suerte|le serpent : bonne chance|الأفعى: الحظّ السعيد"],
+  ["Ara",222,334,"aldarea, eskaintzak jartzeko|el altar para las ofrendas|l’autel pour les offrandes|المذبح للقرابين"],
+  ["Aedicula",224,69,"tenplu txikiaren teilatua eta zutabeak|el templete, con tejado y columnas|le petit temple, avec toit et colonnes|المعبد الصغير بسقفه وأعمدته"]]};
 
 LATINA.rgt = [
  {h:SPLIT("1. Etxeko jainkoak hitz egiten du|1. Habla el dios de la casa|1. Le dieu de la maison parle|1. إله البيت يتكلّم"), v:SPLIT("Plauto, *Aulularia* 2-3|Plauto, *Aulularia* 2-3|Plaute, *Aulularia* 2-3|بلاوتوس، *Aulularia* 2-3"),

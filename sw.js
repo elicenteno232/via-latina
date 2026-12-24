@@ -13,7 +13,7 @@ async function fill(){
   /* argazkiak / fotografías: data/argazkiak.js fitxategiko gakoak */
   const arg = [...urls].find(u => u.includes("/data/argazkiak.js"));
   if(arg){ const t = await (await fetch(arg)).text(); for(const m of t.matchAll(/^ "([a-z-]+)":\[/gm)) urls.add(new URL(`img/argazkiak/${m[1]}.jpg`, ROOT).href);
-    for(const n of ["h-hasiera","h-gramatika","h-bilbo"]) urls.add(new URL(`img/argazkiak/${n}.jpg`, ROOT).href); }
+    for(const n of ["h-hasiera","h-gramatika","h-bilbo","l-toga","l-lar"]) urls.add(new URL(`img/argazkiak/${n}.jpg`, ROOT).href); }
   await c.addAll([...urls]);
   await c.put(ROOT, res);
 }

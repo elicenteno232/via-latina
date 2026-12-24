@@ -15,12 +15,12 @@ LATINA.htl.eskultura = [
 
 LATINA.ek = {
  tp:{alt:S("Lau erromatar irudi: togaduna, korazaduna, zaldizkoa eta bustoa|Cuatro imágenes romanas: con toga, con coraza, a caballo y busto|Quatre images romaines : en toge, en cuirasse, à cheval et buste|أربع صور رومانية: بالتوغا، وبالدرع، وعلى جواد، وتمثال نصفي"),
-  cap:S("Lau estatua mota. Jantziak esaten du nor den pertsonaia. Irudi eskematikoak.|Cuatro tipos de estatua. La ropa dice quién es el personaje. Dibujos esquemáticos.|Quatre types de statue. Le vêtement dit qui est le personnage. Dessins schématiques.|أربعة أنواع من التماثيل. الثياب تخبرنا من هي الشخصية. رسوم تقريبية."),
-  r:[["togatus",52,216,"togaduna: herritarra, bakean|con toga: el ciudadano, en la paz|en toge : le citoyen, en temps de paix|بالتوغا: المواطن في السلم"],
-   ["thoracatus",146,216,"korazaduna: jeneral garailea|con coraza: el general victorioso|en cuirasse : le général vainqueur|بالدرع: القائد المنتصر"],
-   ["equestris",262,216,"zaldizkoa: agintea|a caballo: el poder|à cheval : le pouvoir|على جواد: السلطة"],
-   ["imago",386,216,"bustoa: aurpegia, arbasoen oroimena|busto: el rostro, la memoria de los antepasados|buste : le visage, la mémoire des ancêtres|تمثال نصفي: الوجه وذكرى الأجداد"],
-   ["basis",92,186,"oinarria; hor idazten da izena|la base; ahí se escribe el nombre|la base ; on y écrit le nom|القاعدة، وعليها يُكتب الاسم"]]},
+  cap:S("Lau estatua mota. Jantziak esaten du nor den pertsonaia. Lehen biak Augusto dira!|Cuatro tipos de estatua. La ropa dice quién es el personaje. ¡Las dos primeras son Augusto!|Quatre types de statue. Le vêtement dit qui est le personnage. Les deux premières représentent Auguste !|أربعة أنواع من التماثيل. الثياب تخبرنا من هي الشخصية. والأوّلان كلاهما أغسطس!"),
+  r:[["togatus",32,177,"togaduna: herritarra, bakean|con toga: el ciudadano, en la paz|en toge : le citoyen, en temps de paix|بالتوغا: المواطن في السلم"],
+   ["thoracatus",104,177,"korazaduna: jeneral garailea|con coraza: el general victorioso|en cuirasse : le général vainqueur|بالدرع: القائد المنتصر"],
+   ["equestris",242,177,"zaldizkoa: agintea|a caballo: el poder|à cheval : le pouvoir|على جواد: السلطة"],
+   ["imago",379,177,"bustoa: aurpegia, arbasoen oroimena|busto: el rostro, la memoria de los antepasados|buste : le visage, la mémoire des ancêtres|تمثال نصفي: الوجه وذكرى الأجداد"],
+   ["basis",146,177,"oinarria; hor idazten da izena|la base; ahí se escribe el nombre|la base ; on y écrit le nom|القاعدة، وعليها يُكتب الاسم"]]},
  ap:{alt:S("Ara Pacis: aurrealdea goian eta oinplanoa behean|Ara Pacis: la fachada arriba y la planta abajo|Ara Pacis : la façade en haut et le plan en bas|Ara Pacis: الواجهة في الأعلى والمخطّط في الأسفل"),
   cap:S("*Ara Pacis Augustae*: mendebaldeko aurrealdea (goian) eta oinplanoa (behean; iparra, gora). Irudi eskematikoa.|*Ara Pacis Augustae*: fachada oeste (arriba) y planta (abajo; el norte, hacia arriba). Dibujo esquemático.|*Ara Pacis Augustae* : façade ouest (en haut) et plan (en bas ; le nord en haut). Dessin schématique.|*Ara Pacis Augustae*: الواجهة الغربية (في الأعلى) والمخطّط (في الأسفل، والشمال إلى الأعلى). رسم تقريبي."),
   t:S("AURREALDEA|FACHADA|FAÇADE|الواجهة"), t2:S("OINPLANOA|PLANTA|PLAN|المخطّط"),

@@ -503,8 +503,11 @@ CX.dom = () => `<figure class="hfig">${domSvg()}<figcaption>${tx(L.dom.cap)}</fi
 CX.vip = () => pasList(L.vip);
 /* theatrum eta circus: oinplanoak / planos */
 const planPins = D => D.r.map(([,x,y],i) => `<circle class="pin" cx="${x}" cy="${y}" r="10"/><text class="num" x="${x}" y="${y+4.3}" text-anchor="middle">${i+1}</text>`).join("");
+/* argazkiz egindako laminak: bisorea eta obren izenak, azalpenean bakarrik / láminas con fotos: visor y nombres solo en la explicación */
+const figB = (f,cap) => cap ? f.body : f.body.replace(/ data-big="[^"]*"/g, "");
+const figArg = k => { const a = L.fig[k].arg; return a ? ` <span class="lamk">${a.map(x => `<button type="button" class="lnk" data-big="${x}">${esc(tx(L.argazki[x].o))}</button>`).join("")}</span>` : ""; };
 const planLeg = D => `<ol class="hleg">${D.r.map(([n,,,m],i) => `<li><b>${i+1}</b><span><i lang="la">${n}</i><small>${md(SPLIT(m))}</small></span></li>`).join("")}</ol>`;
-const planFig = (D,k,cap,x = "") => { const f = L.fig[k](); return `<figure class="hfig"><svg class="hmap dom art" viewBox="${f.vb}" role="img" aria-label="${esc(tx(D.alt))}">${f.body}${x}${planPins(D)}</svg>${cap ? `<figcaption>${md(D.cap)}</figcaption>` : ""}</figure>`; };
+const planFig = (D,k,cap,x = "") => { const f = L.fig[k](); return `<figure class="hfig"><svg class="hmap dom art" viewBox="${f.vb}" role="img" aria-label="${esc(tx(D.alt))}">${figB(f,cap)}${x}${planPins(D)}</svg>${cap ? `<figcaption>${md(D.cap)}${figArg(k)}</figcaption>` : ""}</figure>`; };
 const thFig = cap => planFig(L.thp, "th", cap), ciFig = cap => planFig(L.crp, "cr", cap), lgFig = cap => planFig(L.lgp, "lg", cap), rgFig = cap => planFig(L.rgp, "rg", cap);
 const foFig = cap => planFig(L.fop, "fo", cap, '<text class="sl" transform="translate(16 119) rotate(-90)" text-anchor="middle">CAPITOLIUM</text><text class="sl" x="362" y="226" text-anchor="middle">PALATIUM</text>');
 CX.lgp = () => lgFig(1) + planLeg(L.lgp);
@@ -525,7 +528,7 @@ CX.hq_ci = () => hmMute("ci") + exSet("ik2");
 /* Arteko irudiak: js/artea.js; zenbakiak eta legendak, data/*.js */
 const AF = {ak_eg:"eg",ak_ci:"ci",ak_mu:"mu",ak_or:"or",ak_co:"co",ak_tp:"tp",ak_pn:"pn",ak_pf:"pf",ak_ga:"ga",ak_aq:"aq",ek_tp:"et",ek_pp:"pp",ek_bt:"bt",ek_ap:"ap",ek_pr:"pr",ek_cv:"cv",pm_st:"st",pm_fr:"fr",pm_fy:"fy",pm_mo:"mo",pm_pl:"pl",pm_cc:"cc"};
 const artD = k => { const [a,b] = k.split("_"); return L[a][b]; };
-const artFig = (k,cap) => { const D = artD(k), f = L.fig[AF[k]](); return `<figure class="hfig"><svg class="hmap dom art" viewBox="${f.vb}" role="img" aria-label="${esc(tx(D.alt))}">${f.body}${D.k ? `<text class="sl" x="106" y="4" text-anchor="middle">${tx(D.k)}</text><text class="sl" x="322" y="4" text-anchor="middle">${tx(D.k2)}</text>` : ""}${D.t ? `<text class="sl" x="220" y="2" text-anchor="middle">${tx(D.t)}</text><text class="sl" x="220" y="305" text-anchor="middle">${tx(D.t2)}</text>` : ""}${planPins(D)}</svg>${cap ? `<figcaption>${md(D.cap)}</figcaption>` : ""}</figure>`; };
+const artFig = (k,cap) => { const D = artD(k), f = L.fig[AF[k]](); return `<figure class="hfig"><svg class="hmap dom art" viewBox="${f.vb}" role="img" aria-label="${esc(tx(D.alt))}">${figB(f,cap)}${D.k ? `<text class="sl" x="106" y="4" text-anchor="middle">${tx(D.k)}</text><text class="sl" x="322" y="4" text-anchor="middle">${tx(D.k2)}</text>` : ""}${D.t ? `<text class="sl" x="220" y="2" text-anchor="middle">${tx(D.t)}</text><text class="sl" x="220" y="305" text-anchor="middle">${tx(D.t2)}</text>` : ""}${planPins(D)}</svg>${cap ? `<figcaption>${md(D.cap)}${figArg(AF[k])}</figcaption>` : ""}</figure>`; };
 for(const k in AF) CX[k] = () => artFig(k,1) + (artD(k).r.length ? planLeg(artD(k)) : "") + (k === "ak_pn" ? artFig("ak_pf",1) : "");
 for(const [k,e] of [["ak_aq","ak9"],["ek_bt","ek9"],["ek_cv","ek10"],["pm_fr","pm9"]]) CX["hq_"+k] = () => hmMute(k) + exSet(e);
 CX.ak_txt = () => pasList(L.ak.txt);
