@@ -994,7 +994,7 @@ function itzGroup(g){
   const I = L.itz, X = I.groups[g], G = itzOf(g);
   ITX[g] ??= G[0][1];
   const bt = X.works.map(([o,n]) => `<h3>${typeof n === "string" ? `<i lang="la">${n}</i>` : tx(n)}</h3><div class="pick" role="group" aria-label="${esc(typeof n === "string" ? n : tx(n))}">${G.map(([T,i],k) => T.o === o ? `<button type="button" class="c-butter" data-itx="${i}" aria-pressed="${ITX[g] === i}"><bdi>${k+1}.</bdi> ${tx(T.title)}</button>` : "").join("")}</div>`).join("");
-  return phead(X.c, md(X.title), md(X.d), itzNav(g), [...new Set(G.flatMap(([T]) => T.lv))].sort()) + `
+  return phead(X.c, md(X.title), md(X.d), itzNav(g), ["lvl_dbh","lvl_b1","lvl_b2"].filter(l => G.some(([T]) => T.lv.includes(l)))) + `
   <section class="band"><div class="wrap doc">${h2first(tx(g === "fabulae" ? I.whoF : I.who))}${md(X.who)}
     <details><summary>${tx(I.hM)}</summary><div class="box tip">${md(I.method)}</div></details>
     <h2>${tx(I.pick)}</h2>${bt}</div></section><div id="itzB">${itzText(L.testuak[ITX[g]])}</div>`;
