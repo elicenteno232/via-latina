@@ -321,7 +321,7 @@ const GRAM = ["kasuak","deklinabideak","izenondoak","izenordainak","aditza","pas
 const FON = ["ahoskera","prozesuak","bilakaera","tailerra","hitzak","euskara","fonetikamix"];
 const LIT = ["antzerkia","miles","poesia","prosa","idazleak","literaturamix"];
 const HIST = ["aroak","exempla","gizartea","foroa","armada","erlijioa","bizimodua","ikuskizunak","hispania","euskalerroma","historiamix"];
-const ART = ["arkitektura","eskultura"];
+const ART = ["arkitektura","eskultura","pintura"];
 const groupOf = id => ART.includes(id) ? "artea" : FON.includes(id) ? "fonetika" : LIT.includes(id) ? "literatura" : HIST.includes(id) ? "historia" : "gramatika";
 const LIST = g => ({fonetika:FON, literatura:LIT, historia:HIST, artea:ART})[g] || GRAM;
 const GMETA = {kasuak:{ins:"CASVS", c:"c-sky", d:"d_teoria"}, deklinabideak:{ins:"DECLINATIO", c:"c-peach", d:"d_decl"}};
@@ -657,7 +657,44 @@ CX.ek_ap = () => ekAp(1) + planLeg(L.ek.ap);
 CX.ek_txt = () => pasList(L.ek.txt);
 CX.hq_ek_tp = () => hmMute("ek_tp") + exSet("ek1");
 CX.hq_ek_ap = () => hmMute("ek_ap") + exSet("ek2");
-const hmMute = k => k === "ek_tp" ? ekTp() : k === "ek_ap" ? ekAp() : k === "ak_or" ? akOr() : k === "ak_eg" ? akEg() : k === "rg" ? rgFig() : k === "lg" ? lgFig() : k === "fo" ? foFig() : k === "th" ? thFig() : k === "ci" ? ciFig() : k === "dm" ? `<figure class="hfig">${domSvg(1)}</figure>` : `<figure class="hfig">${hmapSvg(k, 1)}${L.hmap[k].eh ? `<figcaption><span class="ehk"></span>${tx(HMT.e)}</figcaption>` : ""}</figure>`;
+/* artea: Ponpeiako estiloak eta mosaiko-teknikak / arte: estilos pompeyanos y técnicas del mosaico */
+function pmSt(cap){
+  const l = (d,w = 1.4,c = "ink") => `<path fill="none" style="stroke:var(--${c});stroke-width:${w}" d="${d}"/>`;
+  const b = (x,y,w,h,f) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" style="fill:${f};stroke:var(--ink);stroke-width:1.4"/>`;
+  const R = "#c9574a", O = "#e3b45c", G = "#8fae86", B = "#bcd9ea", W = "#fbf6ea", D = "#4a4048";
+  const col = (x,y,h,w = 9) => b(x-w/2,y,w,h,W) + b(x-w/2-3,y-5,w+6,5,W) + b(x-w/2-3,y+h,w+6,5,W);
+  const fr = x => `<rect class="rm" fill="none" style="fill:none" x="${x}" y="20" width="96" height="154"/>`;
+  return planFig(L.pm.st, "2 12 436 196", `
+    ${b(8,20,96,14,W)}${[[8,34,40,R],[48,34,56,O],[8,60,58,G],[66,60,38,R],[8,86,34,O],[42,86,62,W],[8,112,54,R],[62,112,42,G]].map(([x,y,w,f]) => b(x,y,w,26,f)).join("")}${b(8,138,96,36,O)}${fr(8)}
+    ${b(116,20,96,154,R)}${b(140,48,48,92,B)}<path d="M140 108Q152 92 164 104Q176 90 188 104V140H140Z" style="fill:${G};stroke:var(--ink);stroke-width:1.2"/>${b(156,92,16,14,W)}${l("M154 92L164 84L174 92")}${l("M160 140L163 106M172 140L167 106",1)}${col(132,52,90)}${col(196,52,90)}<path d="M122 47L164 26L206 47Z" style="fill:${O};stroke:var(--ink);stroke-width:1.4"/>${b(116,150,96,24,O)}${fr(116)}
+    ${b(224,20,96,154,D)}${b(230,42,24,100,R)}${b(258,42,28,100,R)}${b(290,42,24,100,R)}${b(264,74,16,20,B)}<circle cx="272" cy="81" r="3" style="fill:${W}"/><path d="M267 94Q272 82 277 94Z" style="fill:${W}"/>${[256,288].map(x => l(`M${x} 146V40`,1.6,"gold")+[60,84,108].map(y => l(`M${x-3} ${y}Q${x} ${y+5} ${x+3} ${y}`,1.2,"gold")).join("")).join("")}${l("M228 31H316",1.6,"gold")}${b(224,150,96,24,D)}${fr(224)}
+    ${b(332,20,96,154,O)}${b(358,58,44,56,B)}<circle cx="372" cy="74" r="5" style="fill:${W};stroke:var(--ink)"/><path d="M364 112Q366 82 372 80Q379 82 381 112Z" style="fill:${R};stroke:var(--ink)"/><circle cx="390" cy="80" r="5" style="fill:${W};stroke:var(--ink)"/><path d="M383 112Q384 88 390 86Q397 88 398 112Z" style="fill:${W};stroke:var(--ink)"/>${[336,406].map(x => b(x,42,18,98,W)+l(`M${x+4} 138V70L${x+9} 58L${x+14} 70V138M${x+4} 96H${x+14}M${x+7} 58V48H${x+11}V58`,1.2)).join("")}${l("M356 46Q368 58 380 46Q392 58 404 46",2,"ok")}${b(332,20,96,16,R)}${b(332,146,96,28,R)}${l("M342 160H418",1.4)}${fr(332)}`, cap);
+}
+function pmMo(cap){
+  const D = "#4a4048", W = "#fbf6ea", R = "#c9574a", O = "#e3b45c", G = "#8fae86", B = "#9cc3d8";
+  const t = (x,y,w,h,f,r = 0) => `<rect x="${(x-w/2).toFixed(1)}" y="${(y-h/2).toFixed(1)}" width="${w}" height="${h}" style="fill:${f}"${r ? ` transform="rotate(${r.toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"` : ""}/>`;
+  const bg = (x,f) => `<rect x="${x}" y="18" width="96" height="96" style="fill:${f}"/>`, fr = x => `<rect class="rm" style="fill:none" x="${x}" y="18" width="96" height="96"/>`;
+  let a = bg(8,"#dfae9c"), i, j;
+  for(i = 0; i < 46; i++) a += t(12+(i*37)%88, 23+(i*53)%87, 3+i%3, 2.5, i%2 ? "#b9705c" : "#cf8b74", (i*29)%90);
+  for(i = 0; i < 4; i++) for(j = 0; j < 4; j++) a += t(20+i*24, 30+j*24, 5, 5, W, 45);
+  let c = bg(116,"#cfc3ad");
+  for(i = 0; i < 12; i++) for(j = 0; j < 12; j++){ const m = Math.abs(i-5.5)+Math.abs(j-5.5); c += t(120+i*8, 22+j*8, 6.6, 6.6, m > 5.5 && m < 8 ? D : m < 2 ? R : m < 4 ? O : W); }
+  /* vermiculatum: arraina / pez */
+  let v = bg(224,"#cfc3ad"); const cx = 270, cy = 66;
+  for(let y = 22.5; y < 111; y += 4.2) for(let x = 226; x < 320; x += 4.2){
+    const dx = (x-cx)/30, dy = (y-cy)/17, e = dx*dx+dy*dy, tail = x > 295 && x < 314 && Math.abs(y-cy) < (x-291)*.85;
+    const yy = y+2.2*Math.sin(x/9);
+    v += t(x, yy, 3.3, 3.3, e < 1 ? (Math.hypot(x-250,y-61) < 3 ? D : e > .72 ? D : dy < -.1 ? B : dy < .35 ? O : W) : tail ? (Math.abs(y-cy) > (x-291)*.85-4.5 ? D : R) : e < 1.5 ? W : "#7fa9a3", 14*Math.cos(x/9)); }
+  const p = (d,f) => `<path d="${d}" style="fill:${f};stroke:var(--ink);stroke-width:1.3"/>`;
+  const s = bg(332,W)+p("M332 18H380L332 66Z",G)+p("M428 18H380L428 66Z",R)+p("M332 114H380L332 66Z",R)+p("M428 114H380L428 66Z",G)+p("M380 18L428 66L380 114L332 66Z",W)+p("M356 42H404V90H356Z",O)+`<circle cx="380" cy="66" r="19" style="fill:#8d4f66;stroke:var(--ink);stroke-width:1.3"/>`;
+  return planFig(L.pm.mo, "2 10 436 138", a+fr(8)+c+fr(116)+v+fr(224)+s+fr(332), cap);
+}
+CX.pm_st = () => pmSt(1) + planLeg(L.pm.st);
+CX.pm_mo = () => pmMo(1) + planLeg(L.pm.mo);
+CX.pm_txt = () => pasList(L.pm.txt);
+CX.hq_pm_st = () => hmMute("pm_st") + exSet("pm1");
+CX.hq_pm_mo = () => hmMute("pm_mo") + exSet("pm2");
+const hmMute = k => k === "pm_st" ? pmSt() : k === "pm_mo" ? pmMo() : k === "ek_tp" ? ekTp() : k === "ek_ap" ? ekAp() : k === "ak_or" ? akOr() : k === "ak_eg" ? akEg() : k === "rg" ? rgFig() : k === "lg" ? lgFig() : k === "fo" ? foFig() : k === "th" ? thFig() : k === "ci" ? ciFig() : k === "dm" ? `<figure class="hfig">${domSvg(1)}</figure>` : `<figure class="hfig">${hmapSvg(k, 1)}${L.hmap[k].eh ? `<figcaption><span class="ehk"></span>${tx(HMT.e)}</figcaption>` : ""}</figure>`;
 CX.hq_hs = () => hmMute("hs") + exSet("hs2");
 CX.hq_dm = () => hmMute("dm") + exSet("vi1");
 CX.hq_eb = () => hmMute("eb") + exSet("eb1");
