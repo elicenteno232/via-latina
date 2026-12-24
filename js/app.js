@@ -56,13 +56,13 @@ const secN = k => { const N = L.web.n, f = (n,u) => `<bdi>${n}</bdi> ${tx(N[u])}
   return ({ariketak:() => f(prUnits().find(u => u.href === "ariketak") ? prCat().flatMap(g => g.us).filter(u => u.href === "ariketak").reduce((a,u) => a + prCount(u).n, 0) : 0, "a"), itzulpena:() => f(L.testuak.length,"t"), mitologia:() => f(L.mito.myths.length,"m"), hiztegia:() => f(L.hz.W.length,"h"), latinismoak:() => f(L.latin.length,"l"), ebau:() => f(L.ebau.years.length,"e"), bilbo:() => f(L.bilbo.stops.length,"s")}[k] || (() => f(LIST(k).length,"u")))(); };
 
 function home(){
-  const W = L.web, T = prTotals(), fig = L.fig.via(), U = GRAM.length + FON.length + LIT.length + HIST.length + ART.length;
-  const card = k => `<a class="card ready sec ${SEC[k][2]}" href="#${k}"><div class="ins">${L.icon[k]}<span lang="la">${SEC[k][0]}</span></div><div class="tx"><b>${secName(k)}</b><span>${md(W.d[k])}</span><em>${secN(k)}</em></div></a>`;
+  const W = L.web, T = prTotals(), U = GRAM.length + FON.length + LIT.length + HIST.length + ART.length;
+  const card = k => `<a class="card ready cvd ${SEC[k][2]}" href="#${k}"><img class="cov" src="img/argazkiak/${L.azalArg[k]}.jpg" alt="" width="800" height="375" loading="lazy" decoding="async"><div class="ins" lang="la">${SEC[k][0]}</div><div class="tx"><b>${secName(k)}</b><span>${md(W.d[k])}</span><em>${secN(k)}</em></div></a>`;
   const val = {ex:T.n.toLocaleString(S.lang === "ar" ? "en" : S.lang === "eu" ? "es" : S.lang, {useGrouping:"always"}), un:U, la:4, ze:"0 €"};
   return `<section class="hero"><div class="wrap">
     <div><h1><span lang="la" dir="ltr">${t("heroT")}</span></h1><p>${t("heroL")}</p>
     <div class="btns"><a class="btn" href="#kasuak">${t("heroB1")}</a><a class="btn alt" href="#latinismoak">${t("heroB2")}</a></div>${blForm("blHome")}</div>
-    <svg class="view" viewBox="${fig.vb}" role="img" aria-label="${esc(tx(W.heroA))}">${fig.body}</svg></div></section>
+    <figure class="arg her"><img class="view" src="img/argazkiak/h-hasiera.jpg" alt="${esc(tx(L.argazki.ikuskizunak.o))}" width="1060" height="795"><figcaption>${L.argOin("ikuskizunak")}</figcaption></figure></div></section>
   <section class="factb"><div class="wrap"><ul class="fct">${W.facts.map(([x,k]) => `<li><b><bdi>${val[k]}</bdi></b> <span>${tx(x)}</span></li>`).join("")}</ul></div></section>
   ${T.any ? prHome() : ""}
   <section class="band"><div class="wrap secs">${W.g.map(([h,ks]) => `<h2>${tx(h)}</h2><div class="cards">${ks.map(card).join("")}</div>`).join("")}</div></section>`;
@@ -225,7 +225,7 @@ function anSet(){
 }
 function practice(){
   const A = L.ariketak, E3 = A.e3;
-  return phead("c-mint", t("p_title"), t("p_lead"), prtBar(["e","k","a","ak"]), undefined, L.icon.ariketak) + `
+  return phead("c-mint", t("p_title"), t("p_lead"), prtBar(["e","k","a","ak"]), undefined, L.argIrudi("idazleak", "cov", 800, 375, 1)) + `
   <section class="band"><div class="wrap doc">
     ${h2first(t("p_e1T"))}<p>${t("p_e1D")}</p>${exSet("e1")}
     <h2>${t("p_e2T")}</h2><p>${t("p_e2D")}</p>${exSet("e2")}
@@ -300,7 +300,7 @@ function gram(grp = "gramatika"){
     const lv = U ? U.lv : ["lvl_dbh","lvl_b1"];
     return `<a class="card ready cvd ${m ? m.c : U.c}" href="#${g}">${L.azala[g]()}<div class="ins">${m ? m.ins : U.ins}</div><div class="tx"><b><bdi>${n+1}.</bdi> ${gShort(g)}</b><span>${m ? t(m.d) : brief(U.lead)}</span><em>${lv.map(t).join(" · ")}${prOf(g)}</em></div></a>`;
   }).join("");
-  return phead(SEC[grp][2], tx(G.title), md(G.lead), "", undefined, L.icon[grp]) + `
+  return phead(SEC[grp][2], tx(G.title), md(G.lead), "") + `
   <section class="band"><div class="wrap">${h2first(tx(G.unitsH))}<div class="cards cvs">${cards}</div></div></section>
   <section class="band stone"><div class="wrap doc">${h2first(tx(G.howH))}<div class="box tip">${md(G.how)}</div></div></section>`;
 }
@@ -596,8 +596,25 @@ function unit(id){
 /* ---------- argazkiak ---------- */
 /* oina: obra (esteka fitxara) · museoa */
 L.argOin = k => { const f = L.argazki[k]; return `<a href="${esc(f.u)}" target="_blank" rel="noopener" title="${esc(tx(L.argT.n))}">${esc(tx(f.o))}</a>${f.m ? ` · ${esc(tx(f.m))}` : ""}`; };
-L.argIrudi = (k, c, w, h, eager) => `<figure class="arg"><img class="${c}" src="${L.argazki[k].src}" alt="${esc(tx(L.argazki[k].o))}" width="${w}" height="${h}"${eager ? "" : ` loading="lazy"`} decoding="async"><figcaption>${L.argOin(k)}</figcaption></figure>`;
-Object.values(L.argazki).forEach(f => f.img = () => `<img class="emb" src="${f.src}" alt="" width="280" height="280" loading="lazy" decoding="async">`);
+L.argIrudi = (k, c, w, h, eager) => `<figure class="arg">${L.argBtn(k, `<img class="${c}" src="${L.argazki[k].src}" alt="" width="${w}" height="${h}"${eager ? "" : ` loading="lazy"`} decoding="async">`)}<figcaption>${L.argOin(k)}</figcaption></figure>`;
+/* irudia botoi bat da: sakatuta, obra osorik ikusten da / la imagen es un botón que abre la obra completa */
+L.argBtn = (k, img) => `<button type="button" class="big" data-big="${k}" aria-label="${esc(tx(L.argT.big))}: ${esc(tx(L.argazki[k].o))}">${img}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>`;
+Object.entries(L.argazki).forEach(([k,f]) => f.img = () => L.argBtn(k, `<img class="emb" src="${f.src}" alt="" width="280" height="280" loading="lazy" decoding="async">`));
+const BIG = document.createElement("dialog"); BIG.className = "bigd"; document.body.append(BIG);
+let bigL = [], bigI = 0;
+function bigDraw(){
+  const k = bigL[bigI], f = L.argazki[k], q = L.begira[k], T = L.argT;
+  BIG.setAttribute("aria-label", tx(f.o));
+  BIG.innerHTML = `<div class="bigb"><span><bdi>${bigL.length > 1 ? `${bigI+1} / ${bigL.length}` : ""}</bdi></span>${bigL.length > 1 ? `<button type="button" class="btn alt" data-bg="-1">${t("u_prev")}</button><button type="button" class="btn alt" data-bg="1">${t("u_next")}</button>` : ""}<button type="button" class="btn" data-bg="0">${tx(T.close)}</button></div>
+    <img src="img/argazkiak/osorik/${k}.jpg" alt="${esc(tx(f.o))}"><div class="bigt"><p>${L.argOin(k)}</p>${q ? `<p><b>${tx(T.look)}.</b> ${md(q[0])}</p><details><summary>${tx(T.ans)}</summary><p>${md(q[1])}</p></details>` : ""}</div>`;
+  /* konexiorik gabe eta kopiarik ez badago, irudi txikia / sin conexión, la imagen recortada */
+  BIG.querySelector("img").addEventListener("error", e => { e.target.src = f.src; }, {once:true});
+}
+function bigOpen(k){ bigL = [...new Set([...main.querySelectorAll("[data-big]")].map(b => b.dataset.big))]; bigI = Math.max(0, bigL.indexOf(k)); bigDraw(); BIG.showModal(); BIG.querySelector('[data-bg="0"]').focus(); }
+function bigGo(n){ bigI = (bigI + n + bigL.length) % bigL.length; bigDraw(); BIG.querySelector(`[data-bg="${n}"]`).focus(); }
+BIG.addEventListener("click", e => { const b = e.target.closest("[data-bg]"); if(b) +b.dataset.bg ? bigGo(+b.dataset.bg) : BIG.close(); else if(e.target === BIG) BIG.close(); });
+BIG.addEventListener("keydown", e => { const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if(d && bigL.length > 1){ e.preventDefault(); bigGo(document.dir === "rtl" ? -d : d); } });
+addEventListener("hashchange", () => BIG.open && BIG.close());
 
 /* ---------- mitologia ---------- */
 const mitoImg = n => L.mitoArg[n] ? L.argIrudi(L.mitoArg[n], "mi", 900, 506) : "";
@@ -606,11 +623,12 @@ function myth(){
   const gods = M.gods.map(g => `<li class="god">${L.argazki["g-"+g[1].toLowerCase()].img()}<div><h3><i lang="la">${g[1]}</i></h3><p class="gr"><span lang="grc" dir="ltr">${L.web.grc[g[1]]}</span> · <bdi>${g[0]}</bdi></p><p class="am">${md(g[2])}</p><p><b>${tx(M.cols[3])}:</b> ${md(g[3])}</p><p><b>${tx(M.cols[4])}:</b> ${md(g[4])}</p><p class="ob">${L.argOin("g-"+g[1].toLowerCase())}</p></div></li>`).join("");
   const cards = M.myths.map(m => `<article class="myth ${m.c}">${mitoImg(m.n)}<div class="mh"><h3>${md(m.t)}</h3><small lang="la">${m.n}</small></div>
     <div class="mb"><p>${md(m.s)}</p>${L.mitoLong?.[m.n] ? `<details class="more"><summary>${t("mFull")}</summary>${md(L.mitoLong[m.n])}</details>` : ""}
+    <div class="beg"><b>${tx(L.argT.look)}.</b> ${md(L.begira[L.mitoArg[m.n]][0])} <button type="button" class="lnk" data-big="${L.mitoArg[m.n]}">${tx(L.argT.big)}</button></div>
     <div class="leg"><b>${tx(M.legL)}:</b> ${md(m.l)}</div>
     <div class="note"><b>${tx(M.srcL)}:</b> <i lang="la">${m.src}</i></div>
     <div class="mq">${md(m.q)}</div></div></article>`).join("");
   const gq = `<div class="box q" style="margin-bottom:0"><div class="note" style="font-weight:700">${tx(M.gqL)}</div><p class="big" style="margin:0">${md(M.gq)}</p></div>`;
-  return phead("c-rose", tx(M.title), md(M.lead), gq, undefined, L.icon.mitologia) + `
+  return phead("c-rose", tx(M.title), md(M.lead), gq) + `
   <section class="band"><div class="wrap">
     ${h2first(tx(M.h1))}${md(M.p1)}
     <ul class="godl">${gods}</ul>
@@ -673,7 +691,7 @@ const CATC = {d:"c-mint", z:"c-sky", e:"c-lav", k:"c-rose"};
 function latin(){
   const cats = ["*","p","d","z","e","k"];
   const chips = cats.map(c => `<button type="button" data-cat="${c}" aria-pressed="${S.cat === c}">${c === "*" ? t("l_all") : t("cat_"+c)}</button>`).join("");
-  return `<section class="phead c-butter"><div class="wrap"><div class="phi">${L.icon.latinismoak}</div><h1>${t("l_title")}</h1><p class="lead">${t("l_lead")}</p>
+  return `<section class="phead c-butter"><div class="wrap"><div class="phi">${L.argIrudi("prosa", "cov", 800, 375, 1)}</div><h1>${t("l_title")}</h1><p class="lead">${t("l_lead")}</p>
     <div class="tools"><input id="bilatu" type="search" placeholder="${esc(t("l_search"))}" aria-label="${esc(t("l_search"))}" autocomplete="off"></div>
     <div class="chips" role="group">${chips}</div></div></section>
   <section class="band"><div class="wrap"><div class="box tip" id="lpau" hidden>${md(t("l_b2"))}<p style="margin-top:12px"><b>${t("l_b2m")}:</b> ${md(t("l_b2x"))}</p></div><p class="count" id="lcount" aria-live="polite"></p><h2 class="vh">${t("l_title")}</h2><div class="lat" id="list"></div><div class="box tip" style="margin-top:24px">${md(t("l_fon"))}</div></div></section>`;
@@ -701,7 +719,7 @@ function ebau(){
   const lk = (p, lab) => `<a href="${EHU}${p}" target="_blank" rel="noopener">${tx(lab)}</a>`;
   const cell = c => `${lk(c[0], E.exam)}${c[1] ? " · " + lk(c[1], E.sol) : ""}`;
   const rows = E.years.map(([y,o,x]) => `<tr><td class="k"><bdi>${y}</bdi></td><td>${cell(o)}</td><td>${cell(x)}</td></tr>`).join("");
-  return phead("c-sky", tx(E.title), md(E.lead), "", ["lvl_b2"], L.icon.ebau) + `
+  return phead("c-sky", tx(E.title), md(E.lead), "", ["lvl_b2"], L.argIrudi("gizartea", "cov", 800, 375, 1)) + `
   <section class="band"><div class="wrap doc">
     ${h2first(tx(E.hS))}${md(E.struct)}
     <h2>${tx(E.hP)}</h2><div class="box tip">${md(E.prep)}</div>
@@ -754,7 +772,7 @@ const itzNav = id => `<nav class="gnav" aria-label="${esc(t("nav_itz"))}"><a hre
 function itzuli(){
   const I = L.itz;
   const cards = Object.entries(I.groups).map(([g,X]) => `<a class="card ready ${X.c}" href="#${g}"><div class="ins">${X.ins}</div><div class="tx"><b>${tx(X.name)}</b><span>${md(X.d)}</span><em><bdi>${itzOf(g).length}</bdi> ${tx(I.texts)}</em></div></a>`).join("") + `<a class="card ready c-mint" href="#hiztegia"><div class="ins">VOCABVLA</div><div class="tx"><b>${tx(L.hz.short)}</b><span>${tx(L.hz.card)}</span><em><bdi>${L.hz.W.length}</bdi> ${tx(L.hz.words)}</em></div></a>`;
-  return phead("c-peach", tx(I.title), tx(I.lead), "", ["lvl_b1","lvl_b2"], L.icon.itzulpena) + `
+  return phead("c-peach", tx(I.title), tx(I.lead), "", ["lvl_b1","lvl_b2"], L.argIrudi("armada", "cov", 800, 375, 1)) + `
   <section class="band stone"><div class="wrap"><h2 style="margin-top:0">${tx(I.secs)}</h2><div class="cards c3">${cards}</div></div></section>
   <section class="band"><div class="wrap doc">${h2first(tx(I.hM))}<div class="box tip">${md(I.method)}</div></div></section>`;
 }
@@ -843,7 +861,7 @@ function hzList(){
 function hiztegia(){
   const Z = L.hz, I = hzInfo(); if(!HZ.run) hzDeal();
   const pick = (at, cur) => `<div class="pick" role="group" aria-label="${esc(tx(Z.short))}">${[{id:"*", n:Z.all, c:"c-stone"}, ...Z.groups].map(g => `<button type="button" class="${g.c}" ${at}="${g.id}" aria-pressed="${cur === g.id}">${tx(g.n)}</button>`).join("")}</div>`;
-  return phead("c-mint", tx(Z.title), tx(Z.lead), itzNav("hiztegia"), ["lvl_b1","lvl_b2"], L.icon.hiztegia) + `
+  return phead("c-mint", tx(Z.title), tx(Z.lead), itzNav("hiztegia"), ["lvl_b1","lvl_b2"], L.argIrudi("literaturamix", "cov", 800, 375, 1)) + `
   <section class="band"><div class="wrap doc">${h2first(tx(Z.hC))}<p>${md(Z.pC)}</p>
     <p class="note">${tx(Z.cov).replace("{n}", Z.W.length).replace("{p}", Math.round(I.p*10))}</p>
     ${pick("data-hzg", HZ.g)}<div id="hzStat">${hzStat()}</div><div id="hzCard" aria-live="polite">${hzCard()}</div><div class="btns">${resetBtn("hzv")}</div></div></section>
@@ -1176,6 +1194,7 @@ document.querySelector(".langs").addEventListener("click", e => {
 window.addEventListener("hashchange", () => { PRDEL = 0; menuSet(false); route(true); if(PRGO){ document.getElementById(PRGO)?.scrollIntoView({block:"center"}); PRGO = ""; } if(HZ.go){ HZ.go = 0; document.getElementById("itzT")?.scrollIntoView(); } if(PZGO){ pzOpen(PZGO); PZGO = ""; } if(EHF.go){ EHF.go = 0; document.getElementById("ehLaw")?.scrollIntoView({block:"center"}); } blGo(); });
 
 main.addEventListener("click", e => {
+  const bg = e.target.closest("[data-big]"); if(bg) return bigOpen(bg.dataset.big);
   const pr = e.target.closest("button[data-prt]"); if(pr){ prtOpen(...pr.dataset.prt.split(":"), pr); return; }
   const pz = e.target.closest("button[data-pz]");
   if(pz){ if(document.getElementById("pz-"+pz.dataset.pz)) pzOpen(pz.dataset.pz); else{ PZGO = pz.dataset.pz; location.hash = "prozesuak"; } return; }

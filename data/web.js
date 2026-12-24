@@ -11,7 +11,6 @@ LATINA.web = {
  allU:S("Ikusi unitate guztiak|Ver todas las unidades|Voir toutes les unités|عرض كلّ الوحدات"),
  here:S("Non zaude|Dónde estás|Où tu es|أين أنت"),
  home:S("Hasiera|Inicio|Accueil|الرئيسية"),
- heroA:S("Via Latina bide erromatarra: harlauzak, miliarioa, akueduktua eta pinuak|La Vía Latina: calzada de losas, miliario, acueducto y pinos|La Via Latina : dalles, borne milliaire, aqueduc et pins|الطريق اللاتينية: بلاط وحجر أميال وقناة ماء وأشجار صنوبر"),
  g:[
   [S("Hizkuntza|La lengua|La langue|اللغة"), ["gramatika","ariketak","itzulpena","fonetika"]],
   [S("Kultura|La cultura|La culture|الثقافة"), ["mitologia","literatura","historia","artea"]],

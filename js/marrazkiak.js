@@ -11,56 +11,6 @@ const SH = (G,d) => `<path d="${d}" fill="#4a3f46" opacity=".16" transform="tran
 const rp = (x,y,w,h) => `M${n1(x)} ${n1(y)}h${n1(w)}v${n1(h)}h${n1(-w)}Z`;
 const pick = (G,a) => a[Math.floor(G.rnd()*a.length)];
 
-/* ===== azala: Via Latina ===== */
-F.via = () => fig("0 0 640 460", G => {
-  const {R,P,L,C,E,op} = G; let s = R(0,0,640,460,"h1",0);
-  s += op(.55,C(408,176,64,"#fff6da",0))+C(408,176,34,"#fffaf0",0);
-  s += op(.75,[[70,62,1],[210,40,.7],[540,70,.9]].map(([x,y,k]) => G.T(x,y,k,E(0,0,46,9,"#fffaf5",0)+E(-18,-7,24,9,"#fffaf5",0)+E(14,-9,28,11,"#fffaf5",0))).join(""));
-  s += P("M0 232Q60 190 118 206Q168 160 236 196Q290 214 330 204Q402 168 470 200Q540 176 640 214V300H0Z","h2",0);
-  s += P("M0 252Q90 226 170 240Q260 222 340 246Q440 224 520 238Q590 226 640 242V320H0Z","h3",0);
-  /* akueduktua */
-  let ax = -6, w = 47, d = "", top = [], bot = []; const base = x => 292-(x+6)*.075, hg = x => 112-(x+6)*.262;
-  for(let i = 0; i < 11 && ax < 290; i++){ const x1 = ax+w, p = w*.2, xa = ax+p/2, xb = x1-p/2, yb = base((ax+x1)/2)+2, yt = base((ax+x1)/2)-hg((ax+x1)/2)*.74, r = (xb-xa)/2; d += `M${n1(xa)} ${n1(yb+6)}V${n1(yt+r)}A${n1(r)} ${n1(r)} 0 0 1 ${n1(xb)} ${n1(yt+r)}V${n1(yb+6)}Z`; ax = x1; w *= .925; }
-  const X = ax, tp = x => base(x)-hg(x);
-  s += `<path fill-rule="evenodd" d="M-6 ${n1(tp(-6))}L${n1(X)} ${n1(tp(X))}V${n1(base(X)+6)}L-6 ${n1(base(-6)+6)}Z${d}" fill="${G.F("aq")}" stroke="#b2906d" stroke-width="1"/>`;
-  s += L(`M-6 ${n1(tp(-6)+9)}L${n1(X)} ${n1(tp(X)+4)}M-6 ${n1(tp(-6)+15)}L${n1(X)} ${n1(tp(X)+6)}`,1,"#b2906d",.8)+P(`M-6 ${n1(tp(-6))}L${n1(X)} ${n1(tp(X))}V${n1(tp(X)+4)}L-6 ${n1(tp(-6)+9)}Z`,"#fbeed8",0);
-  /* hiria zeruertzean */
-  s += G.T(338,262,.92,R(-46,-26,92,26,"aq",.7)+seq(12, i => R(-46+i*8,-30,5,4,"#f3dfc2",.5))+[-20,20].map(x => R(x-9,-44,18,44,"aq",.8)+seq(3, i => R(x-9+i*7,-48,4,4,"#f3dfc2",.5))+R(x-2,-34,4,7,"#7d6a72",0)).join("")+P("M-8 0V-15A8 8 0 0 1 8 -15V0Z","#6d5b72",.7));
-  s += G.T(470,246,.5,R(-46,-8,92,8,"mb",1)+[-36,-18,0,18,36].map(x => colS(G,x,-58,-8,10,"i")).join("")+R(-46,-66,92,8,"mb",1)+P("M-50 -66L0 -90L50 -66Z","ts",1));
-  /* landak */
-  s += P("M0 288Q120 268 250 266Q330 258 420 262Q530 252 640 268V460H0Z","gn",0);
-  s += P("M0 330Q110 296 262 280L180 460H0Z","g3",0)+P("M640 300Q540 288 430 274L560 460H640Z","g3",0);
-  s += op(.5,L("M20 360Q110 318 230 296M0 400Q90 350 210 312M640 340Q560 310 462 288M640 384Q560 338 480 302",2,"#86a672"));
-  /* galtzada */
-  const cx = y => { const k = (460-y)/198; return 322+44*Math.sin(k*Math.PI*.95)*(1-k*.35)+16*k; }, hw = y => 5+(y-262)/198*158;
-  let l = [], r = []; for(let y = 460; y >= 262; y -= 6){ l.push([cx(y)-hw(y),y]); r.unshift([cx(y)+hw(y),y]); }
-  const out = 1.13; let l2 = [], r2 = []; for(let y = 460; y >= 262; y -= 6){ l2.push([cx(y)-hw(y)*out,y]); r2.unshift([cx(y)+hw(y)*out,y]); }
-  s += P(pol(l2.concat(r2))+"Z","#efe2cc",.8,"#a9957a")+P(pol(l.concat(r))+"Z","#857b8b",0);
-  let y = 460, row = 0, st = "";
-  while(y > 264){ const h = Math.max(2.2,(y-250)*.1), y1 = y-h, n = 6+(row%2), g = Math.min(2.2,h*.09)+.25;
-    for(let i = 0; i < n; i++){ const o = row%2 ? -.5 : 0, a = Math.max(0,(i+o+(G.rnd()-.5)*.22)/(6)), b = Math.min(1,(i+1+o+(G.rnd()-.5)*.22)/(6)); if(b-a < .05) continue;
-      const q = (t,v) => cx(v)-hw(v)+2*hw(v)*t, j = () => (G.rnd()-.5)*h*.16, c = h*.18;
-      const x0 = q(a,y)+g, x3 = q(b,y)-g, x4 = q(b,y1)-g, x7 = q(a,y1)+g, f = pick(G,["#cdc3cf","#bcb1c0","#dad1d9","#b2a6b7","#c5bac9","#d3c9d0"]);
-      st += `<path d="M${n1(x0+c)} ${n1(y-g+j()*.4)}L${n1(x3-c)} ${n1(y-g)}L${n1(x3)} ${n1(y-h*.35+j())}L${n1(x4)} ${n1(y1+h*.3+j())}L${n1(x4-c)} ${n1(y1+g)}L${n1(x7+c)} ${n1(y1+g+j()*.4)}L${n1(x7)} ${n1(y1+h*.35+j())}L${n1(x0)} ${n1(y-h*.3+j())}Z" fill="${f}"/>`+(h > 9 ? `<path d="M${n1(x7+c*1.4)} ${n1(y1+g+h*.12)}L${n1(x4-c*1.6)} ${n1(y1+g+h*.1)}" stroke="#f1eaf0" stroke-width="${n1(h*.07)}" stroke-linecap="round" fill="none" opacity=".8"/>` : ""); }
-    y = y1; row++; }
-  s += st;
-  /* nekazariak, bidaiariak */
-  s += [[352,304,20,"#8a5a6e"],[362,306,21,"#5f5570"],[338,284,12,"#6d5b63"],[398,352,38,"#a54a63"],[417,356,39,"#5f5570"]].map(([a,b,h,c]) => op(.25,E(a+h*.25,b,h*.35,h*.06,"#3b3040",0))+man(G,a,b,h,c)).join("");
-  /* pinuak eta altzifreak */
-  const pine = (x,yb,h) => { const k = h/200; return G.T(x,yb,k,op(.18,E(26,2,60,7,"#3f4a38",0))+P("M-8 0Q-4 -60 -7 -118Q-22 -138 -46 -150L-42 -154Q-18 -146 -5 -130Q-4 -142 -1 -152H4Q4 -140 7 -128Q22 -144 44 -152L47 -147Q22 -134 10 -112Q6 -58 11 0Z","tk",.9)
-    +[[-52,-158,40,19],[50,-157,42,19],[0,-164,54,24],[-26,-176,42,20],[28,-177,44,20],[0,-188,40,15]].map(([a,b,c,e]) => E(a,b,c,e,"pn",0)).join("")+[[-30,-184,26,8],[24,-187,30,8],[-60,-165,18,6],[62,-165,18,6],[4,-172,28,7]].map(([a,b,c,e]) => E(a,b,c,e,"#a9c79c",0,.75)).join("")+[[-50,-147,28,5],[46,-146,30,5],[0,-146,30,5]].map(([a,b,c,e]) => E(a,b,c,e,"#4c7559",0,.55)).join("")); };
-  const cyp = (x,yb,h) => G.T(x,yb,h/100,R(-2.5,-10,5,10,"tk",0)+P("M0 -100Q13 -62 11 -28Q9 -8 0 -7Q-9 -8 -11 -28Q-13 -62 0 -100Z","pn",0)+P("M-2 -92Q-10 -60 -8 -28Q-6 -14 -2 -12Q-5 -50 -2 -92Z","#a9c79c",0));
-  s += cyp(232,280,40)+cyp(220,284,46)+cyp(206,288,52)+pine(512,300,84)+pine(438,276,44)+pine(572,398,262);
-  /* miliarioa */
-  s += op(.2,E(118,428,62,9,"#3f4a38",0))+P("M58 404H150L158 426H50Z","st",1)+R(50,426,108,9,"s2",1)+R(74,300,60,105,"ml",1.1)+E(104,300,30,7.5,"#fffaf0",1.1)+L("M74 392Q104 400 134 392",.8);
-  s += [["VIA",322,15],["LATINA",338,12.5],["M·P",358,14],["I",377,17]].map(([t,v,z]) => `<text x="104" y="${v}" text-anchor="middle" style="font:700 ${z}px Cinzel,Georgia,serif;fill:#8d3f55;stroke:none">${t}</text>`).join("");
-  /* belarra eta mitxoletak */
-  const tuft = (x,v,k) => G.T(x,v,k,L("M0 0Q-3 -8 -8 -12M0 0Q-1 -10 -2 -16M0 0Q2 -9 7 -13M0 0Q4 -5 10 -7",1.6,"#5f8d6b"));
-  s += [[24,444,1.2],[48,452,1],[176,440,1.1],[196,400,.8],[168,384,.7],[34,398,.9],[498,424,1.1],[528,446,1.3],[612,442,1.2],[486,384,.7],[628,408,.9],[230,352,.5],[430,330,.5]].map(a => tuft(...a)).join("");
-  s += [[36,428],[64,446],[20,414],[186,424],[514,436],[600,428],[622,430],[540,418]].map(([a,b]) => L(`M${a} ${b}V${b+12}`,1.1,"#5f8d6b")+C(a,b,3.6,"#d4574e",0)+C(a+1.2,b-1,1.3,"#f39a86",0)).join("");
-  return G.clip("M20 0H620A20 20 0 0 1 640 20V440A20 20 0 0 1 620 460H20A20 20 0 0 1 0 440V20A20 20 0 0 1 20 0Z",s);
-});
-
 /* ===== planoetarako piezak ===== */
 /* teilatua goitik: dir h = gailurra horizontala */
 const roof = (G,x,y,w,h,dir = "h",sh = 1) => { const {R,L} = G, H = dir === "h", n = Math.round((H ? w : h)/3.4), a = H ? R(x,y,w,h/2,"#d08465",0)+R(x,y+h/2,w,h/2,"#b3634a",0) : R(x,y,w/2,h,"#d08465",0)+R(x+w/2,y,w/2,h,"#b3634a",0);
