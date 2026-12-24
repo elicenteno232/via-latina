@@ -224,7 +224,7 @@ function anSet(){
 }
 function practice(){
   const A = L.ariketak, E3 = A.e3;
-  return phead("c-mint", t("p_title"), t("p_lead"), prtBar(["e","k","a","ak"])) + `
+  return phead("c-mint", t("p_title"), t("p_lead"), prtBar(["e","k","a","ak"]), undefined, L.icon.ariketak) + `
   <section class="band"><div class="wrap doc">
     ${h2first(t("p_e1T"))}<p>${t("p_e1D")}</p>${exSet("e1")}
     <h2>${t("p_e2T")}</h2><p>${t("p_e2D")}</p>${exSet("e2")}
@@ -593,16 +593,17 @@ function unit(id){
 }
 
 /* ---------- mitologia ---------- */
+const mitoImg = n => { const f = L.mitoFig[n]; return f ? `<svg class="mi" viewBox="${f.svg.vb}" role="img" aria-label="${esc(tx(f.alt))}">${f.svg.body}</svg>` : ""; };
 function myth(){
   const M = L.mito;
   const gods = M.gods.map(g => `<tr><td>${g[0]}</td><td><i lang="la">${g[1]}</i></td><td>${md(g[2])}</td><td>${md(g[3])}</td><td>${md(g[4])}</td></tr>`).join("");
-  const cards = M.myths.map(m => `<article class="myth ${m.c}"><div class="mh"><h3>${md(m.t)}</h3><small lang="la">${m.n}</small></div>
+  const cards = M.myths.map(m => `<article class="myth ${m.c}">${mitoImg(m.n)}<div class="mh"><h3>${md(m.t)}</h3><small lang="la">${m.n}</small></div>
     <div class="mb"><p>${md(m.s)}</p>${L.mitoLong?.[m.n] ? `<details class="more"><summary>${t("mFull")}</summary>${md(L.mitoLong[m.n])}</details>` : ""}
     <div class="leg"><b>${tx(M.legL)}:</b> ${md(m.l)}</div>
     <div class="note"><b>${tx(M.srcL)}:</b> <i lang="la">${m.src}</i></div>
     <div class="mq">${md(m.q)}</div></div></article>`).join("");
   const gq = `<div class="box q" style="margin-bottom:0"><div class="note" style="font-weight:700">${tx(M.gqL)}</div><p class="big" style="margin:0">${md(M.gq)}</p></div>`;
-  return phead("c-rose", tx(M.title), md(M.lead), gq) + `
+  return phead("c-rose", tx(M.title), md(M.lead), gq, undefined, L.icon.mitologia) + `
   <section class="band"><div class="wrap">
     ${h2first(tx(M.h1))}${md(M.p1)}
     <div class="scroll"><table class="stack gods"><thead><tr>${M.cols.map(c => `<th>${tx(c)}</th>`).join("")}</tr></thead><tbody>${gods}</tbody></table></div>
@@ -665,7 +666,7 @@ const CATC = {d:"c-mint", z:"c-sky", e:"c-lav", k:"c-rose"};
 function latin(){
   const cats = ["*","p","d","z","e","k"];
   const chips = cats.map(c => `<button type="button" data-cat="${c}" aria-pressed="${S.cat === c}">${c === "*" ? t("l_all") : t("cat_"+c)}</button>`).join("");
-  return `<section class="phead c-butter"><div class="wrap"><h1>${t("l_title")}</h1><p class="lead">${t("l_lead")}</p>
+  return `<section class="phead c-butter"><div class="wrap"><div class="phi">${L.icon.latinismoak}</div><h1>${t("l_title")}</h1><p class="lead">${t("l_lead")}</p>
     <div class="tools"><input id="bilatu" type="search" placeholder="${esc(t("l_search"))}" aria-label="${esc(t("l_search"))}" autocomplete="off"></div>
     <div class="chips" role="group">${chips}</div></div></section>
   <section class="band"><div class="wrap"><div class="box tip" id="lpau" hidden>${md(t("l_b2"))}<p style="margin-top:12px"><b>${t("l_b2m")}:</b> ${md(t("l_b2x"))}</p></div><p class="count" id="lcount" aria-live="polite"></p><h2 class="vh">${t("l_title")}</h2><div class="lat" id="list"></div><div class="box tip" style="margin-top:24px">${md(t("l_fon"))}</div></div></section>`;
@@ -693,7 +694,7 @@ function ebau(){
   const lk = (p, lab) => `<a href="${EHU}${p}" target="_blank" rel="noopener">${tx(lab)}</a>`;
   const cell = c => `${lk(c[0], E.exam)}${c[1] ? " · " + lk(c[1], E.sol) : ""}`;
   const rows = E.years.map(([y,o,x]) => `<tr><td class="k"><bdi>${y}</bdi></td><td>${cell(o)}</td><td>${cell(x)}</td></tr>`).join("");
-  return phead("c-sky", tx(E.title), md(E.lead), "", ["lvl_b2"]) + `
+  return phead("c-sky", tx(E.title), md(E.lead), "", ["lvl_b2"], L.icon.ebau) + `
   <section class="band"><div class="wrap doc">
     ${h2first(tx(E.hS))}${md(E.struct)}
     <h2>${tx(E.hP)}</h2><div class="box tip">${md(E.prep)}</div>
@@ -746,8 +747,8 @@ const itzNav = id => `<nav class="gnav" aria-label="${esc(t("nav_itz"))}"><a hre
 function itzuli(){
   const I = L.itz;
   const cards = Object.entries(I.groups).map(([g,X]) => `<a class="card ready ${X.c}" href="#${g}"><div class="ins">${X.ins}</div><div class="tx"><b>${tx(X.name)}</b><span>${md(X.d)}</span><em><bdi>${itzOf(g).length}</bdi> ${tx(I.texts)}</em></div></a>`).join("") + `<a class="card ready c-mint" href="#hiztegia"><div class="ins">VOCABVLA</div><div class="tx"><b>${tx(L.hz.short)}</b><span>${tx(L.hz.card)}</span><em><bdi>${L.hz.W.length}</bdi> ${tx(L.hz.words)}</em></div></a>`;
-  return phead("c-peach", tx(I.title), tx(I.lead), "", ["lvl_b1","lvl_b2"]) + `
-  <section class="band stone"><div class="wrap"><h2 style="margin-top:0">${tx(I.secs)}</h2><div class="cards">${cards}</div></div></section>
+  return phead("c-peach", tx(I.title), tx(I.lead), "", ["lvl_b1","lvl_b2"], L.icon.itzulpena) + `
+  <section class="band stone"><div class="wrap"><h2 style="margin-top:0">${tx(I.secs)}</h2><div class="cards c3">${cards}</div></div></section>
   <section class="band"><div class="wrap doc">${h2first(tx(I.hM))}<div class="box tip">${md(I.method)}</div></div></section>`;
 }
 function itzGroup(g){
@@ -835,7 +836,7 @@ function hzList(){
 function hiztegia(){
   const Z = L.hz, I = hzInfo(); if(!HZ.run) hzDeal();
   const pick = (at, cur) => `<div class="pick" role="group" aria-label="${esc(tx(Z.short))}">${[{id:"*", n:Z.all, c:"c-stone"}, ...Z.groups].map(g => `<button type="button" class="${g.c}" ${at}="${g.id}" aria-pressed="${cur === g.id}">${tx(g.n)}</button>`).join("")}</div>`;
-  return phead("c-mint", tx(Z.title), tx(Z.lead), itzNav("hiztegia"), ["lvl_b1","lvl_b2"]) + `
+  return phead("c-mint", tx(Z.title), tx(Z.lead), itzNav("hiztegia"), ["lvl_b1","lvl_b2"], L.icon.hiztegia) + `
   <section class="band"><div class="wrap doc">${h2first(tx(Z.hC))}<p>${md(Z.pC)}</p>
     <p class="note">${tx(Z.cov).replace("{n}", Z.W.length).replace("{p}", Math.round(I.p*10))}</p>
     ${pick("data-hzg", HZ.g)}<div id="hzStat">${hzStat()}</div><div id="hzCard" aria-live="polite">${hzCard()}</div><div class="btns">${resetBtn("hzv")}</div></div></section>
@@ -1094,17 +1095,20 @@ function blGo(){
   else if(o.i != null){ const e = [...main.querySelectorAll(BLH)][o.i]; if(e) blFlash(e); }
 }
 /* orrialdeko aurkibidea: lau atal edo gehiago dituzten orrietan */
+const tocLi = H => H.map((h,i) => `<li><button type="button" data-toc="${i}">${h.innerHTML.replace(/^\s*\d+\.\s+/, "")}</button></li>`).join("");
 const WIDE = matchMedia("(min-width:1200px)");
 function tocDraw(){
   main.classList.remove("sided");
-  const H = [...main.querySelectorAll(".band h2")]; if(H.length < 4 || main.querySelector("#blOut,.hero")) return;
-  const d = document.createElement("details"), bands = [...main.querySelectorAll(":scope>.band")], side = bands.every(b => b.querySelector(":scope>.wrap.doc"));
-  d.className = "toc"; d.open = side ? WIDE.matches : innerWidth > 900;
-  d.innerHTML = `<summary>${tx(L.bl.toc)}</summary><ol>${H.map((h,i) => `<li><button type="button" data-toc="${i}">${h.innerHTML}</button></li>`).join("")}</ol>`;
+  const H = [...main.querySelectorAll(".band h2")]; if(H.length < 2 || main.querySelector("#blOut,.hero")) return;
+  const d = document.createElement("details"), bands = [...main.querySelectorAll(".band")], side = bands.every(b => b.querySelector(":scope>.wrap.doc"));
+  if(H.length < 4 && !side) return;
+  d.className = H.length < 4 ? "toc few" : "toc"; d.open = side ? WIDE.matches : innerWidth > 900;
+  d.innerHTML = `<summary>${tx(L.bl.toc)}</summary><ol>${tocLi(H)}</ol>`;
   if(!side){ main.querySelector(".band .wrap").prepend(d); return; }
   /* pantaila zabaletan, alboko zutabe finkoa / en pantallas anchas, columna lateral fija */
   const pg = document.createElement("div"), as = document.createElement("aside"); pg.className = "page"; as.className = "side"; as.append(d);
-  bands[0].before(pg); pg.append(as, ...bands); main.classList.add("sided"); spy();
+  const rest = []; for(let e = bands[0]; e; e = e.nextElementSibling) rest.push(e);
+  bands[0].before(pg); pg.append(as, ...rest); main.classList.add("sided"); spy();
 }
 WIDE.addEventListener("change", () => { const d = main.querySelector(".side>.toc"); if(d) d.open = WIDE.matches; });
 let SPYT = 0;
@@ -1206,7 +1210,7 @@ main.addEventListener("click", e => {
     const i = +ix.dataset.itx;
     ITX[L.testuak[i].g] = i;
     document.querySelectorAll("button[data-itx]").forEach(x => x.setAttribute("aria-pressed", x === ix));
-    document.getElementById("itzB").innerHTML = itzText(L.testuak[i]);
+    document.getElementById("itzB").innerHTML = itzText(L.testuak[i]); { const o = main.querySelector(".toc ol"); if(o) o.innerHTML = tocLi([...main.querySelectorAll(".band h2")]); }
     return;
   }
   const pt = e.target.closest("button[data-prtry]"); if(pt){ prTry(pt.dataset.prtry); return; }
@@ -1326,4 +1330,10 @@ TOP.addEventListener("click", () => { scrollTo(0,0); main.focus({preventScroll:t
 /* ---------- abiarazi / arranque ---------- */
 const start = d => { load(d); setLang(S.lang); };
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+
+/* ---------- konexiorik gabe / sin conexión ---------- */
+if("serviceWorker" in navigator && (location.hostname.endsWith(".github.io") || /[?&]sw=1/.test(location.search))){
+  const v = new URL(document.querySelector('script[src*="js/app.js"]').src).searchParams.get("v");
+  addEventListener("load", () => setTimeout(() => navigator.serviceWorker.register("sw.js?v=" + v, {updateViaCache:"none"}).catch(() => {}), 1500));
+}
 }

@@ -1,0 +1,16 @@
+{
+  "name": "Via Latina",
+  "short_name": "Via Latina",
+  "description": "Latina ikasteko webgunea · Web para aprender latín",
+  "lang": "eu",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf4e8",
+  "theme_color": "#f8d9d4",
+  "icons": [
+    {"src": "img/ikonoa-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "img/ikonoa-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "img/ikonoa-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
