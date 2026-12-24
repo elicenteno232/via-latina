@@ -1095,7 +1095,7 @@ function blIndex(){
     const D = T.content, title = D.querySelector("h1").textContent.trim(), sec = [{h:title, i:-1, x:""}];
     D.querySelectorAll(BLH).forEach((h,i) => h.dataset.hi = i);
     D.querySelectorAll(".gnav,.prb,.pbar,.btns,.ex,.tags,.pick,.meter,.chips,.tools,.check,.saved+details,textarea,button,select,label,svg,h1,#itzB,#hzCard,#hzStat,#hzList,#ehList").forEach(e => e.remove());
-    D.querySelectorAll("p,li,td,th,div,h2,h3,h4,summary,tr,figcaption,br").forEach(e => e.tagName === "BR" ? e.after(" ") : e.append(" "));
+    D.querySelectorAll("p,li,td,th,div,h2,h3,h4,summary,tr,figcaption,br,.hleg b,.hleg i").forEach(e => e.tagName === "BR" ? e.after(" ") : e.append(" "));
     const w = document.createTreeWalker(D, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT); let head = null;
     while(w.nextNode()){
       const n = w.currentNode;
