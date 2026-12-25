@@ -31,3 +31,21 @@ LATINA.pr = {
  yes:S("Bai, ezabatu dena¦Sí, borrar todo¦Oui, tout effacer¦نعم، امحُ كلّ شيء"), no:S("Ez, utzi¦No, dejarlo¦Non, annuler¦لا، ألغِ")
 };
 })();
+/* NIRE HUTSAK · #hutsak: huts egindako galderak, hamarnaka / preguntas falladas, de diez en diez */
+(() => {
+const S = s => { const p = s.split("¦").map(x => x.trim()); if(p.length !== 4) throw new Error("hutsak: " + s.slice(0,60)); return {eu:p[0], es:p[1], fr:p[2], ar:p[3]}; };
+LATINA.hu = {
+ title:S("Nire hutsegiteak¦Mis fallos¦Mes erreurs¦أخطائي"),
+ lead:S("Huts egin dituzun galderak, unitate guztietakoak, toki bakarrean.¦Las preguntas que has fallado, de todas las unidades, en un solo sitio.¦Les questions que tu as ratées, de toutes les unités, au même endroit.¦الأسئلة التي أخطأت فيها من كلّ الوحدات في مكان واحد."),
+ how:S("Galderak zuri daude berriz. **Lehenengoan** asmatuz gero, zerrendatik aterako dira; bestela, hurrengorako geratuko dira.¦Las preguntas vuelven a estar en blanco. Si aciertas **a la primera**, salen de la lista; si no, se quedan para la próxima vez.¦Les questions sont de nouveau vides. Si tu réussis **du premier coup**, elles sortent de la liste ; sinon, elles restent pour la prochaine fois.¦الأسئلة فارغة من جديد. إذا أجبت **من المرّة الأولى** خرج السؤال من القائمة، وإلّا بقي للمرّة القادمة."),
+ round:S("Txanda honetan¦En esta tanda¦Dans cette série¦في هذه الجولة"),
+ left:S("Zerrendan geratzen dira¦Quedan en la lista¦Il en reste dans la liste¦الباقي في القائمة"),
+ out:S("Zerrendatik kanpo.¦Fuera de la lista.¦Sorti de la liste.¦خرج من القائمة."),
+ stay:S("Zerrendan geratzen da, beste egun batean errepasatzeko.¦Se queda en la lista para repasarla otro día.¦Reste dans la liste pour une autre fois.¦يبقى في القائمة لمراجعته في يوم آخر."),
+ unit:S("Joan unitatera¦Ir a la unidad¦Aller à l’unité¦اذهب إلى الوحدة"),
+ next:S("Beste txanda bat¦Otra tanda¦Une autre série¦جولة أخرى"),
+ none:S("Ez duzu hutsegiterik errepasatzeko. *Optime!*¦No tienes fallos pendientes. *Optime!*¦Tu n’as pas d’erreurs à revoir. *Optime!*¦ليس لديك أخطاء للمراجعة. *Optime!*"),
+ noneD:S("Ariketa batean huts egiten duzunean, hemen agertuko da.¦Cuando falles una pregunta en cualquier ejercicio, aparecerá aquí.¦Quand tu rateras une question dans un exercice, elle apparaîtra ici.¦عندما تخطئ في سؤال من أيّ تمرين سيظهر هنا."),
+ go:S("Errepasatu nire hutsegiteak¦Repasar mis fallos¦Réviser mes erreurs¦راجع أخطائي")
+};
+})();

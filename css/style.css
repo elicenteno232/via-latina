@@ -737,3 +737,10 @@ a.card.ready:hover{box-shadow:0 12px 24px -14px rgba(70,45,80,.5)}
 .hmap .ld0{stroke:#2d2433;stroke-width:3.4;stroke-opacity:.6;fill:none} .hmap .ld1{stroke:#fff;stroke-width:1.5;fill:none} .hmap .ld2{fill:#fff;stroke:#2d2433;stroke-width:1.2}
 .lamk{display:flex;flex-wrap:wrap;gap:0 16px;margin-top:4px} .lamk .lnk{font-weight:600;text-align:start}
 @media print{.lamk .lnk{text-decoration:none;color:inherit}}
+/* hutsak / mis fallos */
+.huc{margin:20px 0 8px;font-size:18px;line-height:1.5}
+.hut{margin:22px 0 10px}
+.pol .hut{margin:10px 0 4px}
+.pol .huc{margin:0 0 2px;font-size:inherit}
+#huS{margin:14px 0 6px}
+#huS+h2,#huS~h2{overflow-wrap:anywhere}
