@@ -17,7 +17,7 @@ LATINA.anL = {
   cd:O("Osagarri zuzena","Complemento directo","COD","المفعول به"),
   ci:O("Zehar-osagarria","Complemento indirecto","COI","المفعول غير المباشر"),
   cn:O("Izenaren osagarria","Complemento del nombre","Complément du nom","المضاف إليه"),
-  cc:O("Zirkunstantzia-osagarria","Complemento circunstancial","Complément circonstanciel","المتمّم الظرفي"),
+  cc:O("Osagarri zirkunstantziala","Complemento circunstancial","Complément circonstanciel","المتمّم الظرفي"),
   atr:O("Atributua","Atributo","Attribut","الخبر"),
   ady:O("Izenlaguna (izen batekin komunztatua)","Adyacente (concierta con un nombre)","Épithète (s’accorde avec un nom)","النعت (يطابق اسمًا)"),
   voc:O("Bokatiboa (deia)","Vocativo (llamada)","Apostrophe","المنادى"),

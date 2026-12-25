@@ -160,8 +160,8 @@ function writing(id, prompt, model, crit){
 
 /* ---------- praktika: kasuak ---------- */
 /* ---------- esaldien analisia / análisis de oraciones ---------- */
-const AFN = ["suj","v","cd","ci","cn","cc","atr","ady","voc","ag","nx"];
-const ALIST = {form:CASES, inv:["prep","conj","adv"], pers:["1","2","3"], num:["sg","pl"], gen:["m","f","n"], tense:["pres","impf","fut","perf","pqp"], mood:["ind","subj","imp","inf","ptc"], voice:["act","pas","dep","-"], fn:AFN, stype:["inf","utc","rel","ptc","abl","cumt","quod","utf","utk"], sfn:["suj","cd","adj","ptc","adv"]};
+const AFN = ["suj","v","cd","ci","cn","cc","atr","ady","ap","ca","voc","ag","nx"];
+const ALIST = {form:CASES, inv:["prep","conj","adv"], pers:["1","2","3"], num:["sg","pl"], gen:["m","f","n"], tense:["pres","impf","fut","perf","pqp"], mood:["ind","subj","imp","inf","ptc"], voice:["act","pas","dep","-"], fn:AFN, stype:["inf","utc","rel","ptc","abl","cumt","cumc","tmp","quod","utf","utk","cond","conc"], sfn:["suj","cd","adj","ptc","adv"]};
 /* hitz mota bakoitzari dagozkion laukiak / casillas según el tipo de palabra */
 const AIZEN = ["form","num","gen","fn"], AINV = ["form","fn"];
 const AKEYS = {n:AIZEN, a:AIZEN, pr:AIZEN, v:["pers","num","tense","mood","voice"], inf:["tense","mood","voice"], pt:["form","num","gen","tense","mood","voice","fn"], p:AINV, c:AINV, ad:AINV};
@@ -208,14 +208,15 @@ function aSel(i, j, k, list = ALIST[k]){
   const key = `ans-${i}-${j}-${k}`, v = S.r[key] || "", done = S.r["an-"+i];
   return `<select data-an="${key}" aria-label="${esc(t("an_"+k))}"${done ? ' class="ok"' : ""}><option value="">${t("an_"+k)}…</option>${list.map(x => `<option value="${x}"${x === v ? " selected" : ""}>${aLab(k,x)}</option>`).join("")}</select>`;
 }
+const aSub = x => tx(L.anL.sub[x.type]) + (x.alt ? " / " + tx(L.anL.sub[x.alt]) : "");
 function anBlock(i){
   const it = L.analisia[i], A = L.anL, done = S.r["an-"+i];
   let sent = it.w.map(w => esc(w.f)).join(" "); if(!/[.!?]$/.test(sent)) sent += ".";
   const rows = it.w.map((w,j) => `<div class="aw"><b lang="la" dir="ltr">${esc(aClean(w.f))}</b><div class="af">${aKeys(w).map(k => `<div><span>${t("an_"+k)}</span>${aSel(i,j,k,aList(w,k))}</div>`).join("")}</div></div>`).join("");
   const subs = it.sub.length ? `<h4>${t("an_sub")}</h4><div class="scroll"><table class="atab asub"><thead><tr><th>${t("an_clause")}</th><th>${t("an_stype")}</th><th>${t("an_sfn")}</th></tr></thead><tbody>${it.sub.map((x,m) => `<tr><td lang="la"><i>${esc(x.f)}</i></td><td data-l="${esc(t("an_stype"))}">${aSel(i,"s"+m,"stype")}</td><td data-l="${esc(t("an_sfn"))}">${aSel(i,"s"+m,"sfn")}</td></tr>`).join("")}</tbody></table></div>` : "";
-  const subSol = it.sub.map(x => `<li><i lang="la">${esc(x.f)}</i>: ${tx(A.sub[x.type])} — <b>${tx(A.sfn[x.fn])}</b></li>`).join("");
+  const subSol = it.sub.map(x => `<li><i lang="la">${esc(x.f)}</i>: ${aSub(x)} — <b>${tx(A.sfn[x.fn])}</b></li>`).join("");
   const sol = it.w.map(w => `<li><b lang="la">${esc(aClean(w.f))}</b>: ${anDesc(w)} — <b>${tx(A.func[w.fn])}</b></li>`).join("");
-  return `<div class="ex an" id="an-${i}"><div class="s" lang="la"><bdi>${i+1}.</bdi> ${sent}</div>
+  return `<div class="ex an" id="an-${i}"><div class="s" lang="la"><bdi>${anIx(it.lv).indexOf(i)+1}.</bdi> ${sent}</div>
     <div class="aws">${rows}</div>
     ${subs}<div class="btns"><button class="btn" type="button" data-ancheck="${i}">${t("an_check")}</button></div>
     <div class="fb ok" aria-live="polite">${done ? t("an_ok") : ""}</div>
@@ -225,22 +226,32 @@ function anSet(){
   const N = L.analisia;
   /* lauki berriak falta dituen esaldia ez dago eginda / si faltan casillas nuevas, no cuenta como hecha */
   N.forEach((it,i) => { if(S.r["an-"+i] && it.w.some((w,j) => aKeys(w).some(k => !S.r[`ans-${i}-${j}-${k}`]))) delete S.r["an-"+i]; });
-  return meter("an", N.length) + [0,1,2].map(lv => `<h3>${tx(L.anL.lvl[lv])}</h3>` + N.map((it,i) => it.lv === lv ? anBlock(i) : "").join("")).join("");
+  return anHead() + `<h3>${tx(L.anL.lvl[AN.lv])}</h3>` + anIx(AN.lv).map(anBlock).join("");
+}
+/* #analisia orria: maila bat aldiko / página #analisia: un nivel cada vez */
+const AN = {lv:0}, anIx = lv => L.analisia.map((it,i) => it.lv === lv ? i : -1).filter(i => i >= 0);
+const anHead = () => `<div id="anH">${meter("an", L.analisia.length)}<div class="pick anp" role="group" aria-label="${esc(tx(L.anP.hL))}">${L.anL.lvl.map((x,lv) => { const I = anIx(lv); return `<button type="button" class="c-mint" data-anlv="${lv}" aria-pressed="${AN.lv === lv}">${tx(x)} <bdi>(${I.filter(i => S.r["an-"+i]).length}/${I.length})</bdi></button>`; }).join("")}</div></div>`;
+function analisia(){
+  const P = L.anP, cr = `<nav class="crumb" aria-label="${esc(tx(L.web.here))}"><a href="#hasiera">${tx(L.web.home)}</a><span aria-hidden="true">›</span><a href="#ariketak">${secName("ariketak")}</a><span aria-hidden="true">›</span><span aria-current="page">${tx(P.title)}</span></nav>`;
+  return phead("c-mint", tx(P.title), tx(P.lead), cr + prtBar(["a","ak"]), ["lvl_dbh","lvl_b1","lvl_b2"], L.azala.analisia()) + `
+  <section class="band"><div class="wrap doc">${h2first(tx(P.hH))}<div class="box tip">${md(tx(P.how))}</div><p>${t("an_D")}</p><div class="btns"><a class="btn alt" href="#gramatika">${tx(P.toM)}</a></div>
+    <h2>${tx(P.hL)}</h2><div id="anB">${anSet()}</div>
+    <div class="btns" style="margin-top:20px"><a class="btn alt" href="#kasuak">${t("toTheory")}</a><a class="btn alt" href="#deklinabideak">${t("toDecl")}</a><a class="btn alt" href="#aditza">${gShort("aditza")}</a>${resetBtn("an,ans")}</div></div></section>`;
 }
 function practice(){
   const A = L.ariketak, E3 = A.e3;
-  return phead("c-mint", t("p_title"), t("p_lead"), prtBar(["e","k","a","ak"]), undefined, L.argIrudi("idazleak", "cov", 800, 375, 1)) + `
+  return phead("c-mint", t("p_title"), t("p_lead"), prtBar(["e","k"]), undefined, L.argIrudi("idazleak", "cov", 800, 375, 1)) + `
   <section class="band"><div class="wrap doc">
     ${h2first(t("p_e1T"))}<p>${t("p_e1D")}</p>${exSet("e1")}
     <h2>${tx(L.kp.kf[0])}</h2><p>${tx(L.kp.kf[1])}</p>${exSet("kf")}
     <h2>${t("p_e2T")}</h2><p>${t("p_e2D")}</p>${exSet("e2")}
     <h2>${tx(L.kp.kt[0])}</h2><p>${tx(L.kp.kt[1])}</p>${exSet("kt")}
-    <h2>${t("an_T")}</h2><p>${t("an_D")}</p>${anSet()}
+    <h2>${t("an_T")}</h2><p>${tx(L.anP.cta)}</p>${meter("an", L.analisia.length)}<div class="btns"><a class="btn" href="#analisia">${tx(L.anP.title)}</a></div>
     <h2>${tx(L.wr.title)}</h2><p>${tx(L.wr.cta)}</p><div class="btns"><a class="btn" href="#idatzi">${tx(L.wr.title)}</a></div>
     <h2>${tx(L.mx.ui.pT)}</h2><p>${tx(L.mx.ui.pD)}</p><div class="btns"><a class="btn" href="#errepasoa">${tx(L.mx.ui.go)}</a></div>
     <h2>${t("p_e3T")}</h2><p>${t("p_e3D")}</p>
     ${writing("e3", E3.prompt, E3.model, E3.crit)}
-    <div class="btns" style="margin-top:20px"><a class="btn alt" href="#kasuak">${t("toTheory")}</a><a class="btn alt" href="#deklinabideak">${t("toDecl")}</a><a class="btn alt" href="#aditza">${gShort("aditza")}</a>${resetBtn("e1,kf,e2,kt,e3,an,ans")}</div>
+    <div class="btns" style="margin-top:20px"><a class="btn alt" href="#kasuak">${t("toTheory")}</a><a class="btn alt" href="#deklinabideak">${t("toDecl")}</a><a class="btn alt" href="#aditza">${gShort("aditza")}</a>${resetBtn("e1,kf,e2,kt,e3")}</div>
   </div></section>`;
 }
 
@@ -1168,7 +1179,7 @@ function prCat(){
   const txt = g => itzOf(g).map(([T,i]) => ({id:T.id, href:g, i, keys:[T.id], name:() => tx(T.title)}));
   return PRC = [
     gp("gramatika", () => t("s_gram"), GRAM.filter(g => g !== "kasuak").map(un)),
-    gp("ariketak", () => t("s_praktika"), [{id:"e", href:"ariketak", keys:["e1","kf","e2","kt"], name:() => tx(L.pr.forms)}, {id:"an", href:"ariketak", keys:["an"], name:() => t("an_T")}, {id:"wr", href:"idatzi", voc:1, wr:1, keys:[], name:() => tx(L.wr.pr)}]),
+    gp("ariketak", () => t("s_praktika"), [{id:"e", href:"ariketak", keys:["e1","kf","e2","kt"], name:() => tx(L.pr.forms)}, {id:"an", href:"analisia", keys:["an"], name:() => t("an_T")}, {id:"wr", href:"idatzi", voc:1, wr:1, keys:[], name:() => tx(L.wr.pr)}]),
     gp("fabulae", () => `${t("s_itz")}: ${tx(L.itz.groups.fabulae.name)}`, txt("fabulae")),
     gp("caesar", () => `${t("s_itz")}: ${tx(L.itz.groups.caesar.name)}`, txt("caesar")),
     gp("eutropius", () => `${t("s_itz")}: ${tx(L.itz.groups.eutropius.name)}`, txt("eutropius")),
@@ -1353,10 +1364,10 @@ function prtText(T, key){
 /* analisia: hitz bakoitzeko lauki hutsak; ez dagozkionak, grisez */
 function prtAn(key){
   const A = L.anL, ks = ["form","num","gen","pers","tense","mood","voice","fn"];
-  return [0,1,2].map(lv => `<h2>${tx(A.lvl[lv])}</h2>` + L.analisia.map((it,i) => { if(it.lv !== lv) return "";
+  return [AN.lv].map(lv => `<h2>${tx(A.lvl[lv])}</h2>` + L.analisia.map((it,i) => { if(it.lv !== lv) return "";
     let s = it.w.map(w => esc(w.f)).join(" "); if(!/[.!?]$/.test(s)) s += ".";
-    const top = `<p><b>${i+1}.</b> <i lang="la"><bdi>${s}</bdi></i></p>`;
-    if(key) return `<div class="pit">${top}<ul>${it.w.map(w => `<li><b lang="la">${esc(aClean(w.f))}</b>: ${anDesc(w)} — <b>${tx(A.func[w.fn])}</b></li>`).join("")}${it.sub.map(x => `<li><i lang="la">${esc(x.f)}</i>: ${tx(A.sub[x.type])} — <b>${tx(A.sfn[x.fn])}</b></li>`).join("")}</ul>${md(it.n)}<p><b>${t("an_tr")}:</b> «${md(it.tr)}»</p></div>`;
+    const top = `<p><b>${anIx(lv).indexOf(i)+1}.</b> <i lang="la"><bdi>${s}</bdi></i></p>`;
+    if(key) return `<div class="pit">${top}<ul>${it.w.map(w => `<li><b lang="la">${esc(aClean(w.f))}</b>: ${anDesc(w)} — <b>${tx(A.func[w.fn])}</b></li>`).join("")}${it.sub.map(x => `<li><i lang="la">${esc(x.f)}</i>: ${aSub(x)} — <b>${tx(A.sfn[x.fn])}</b></li>`).join("")}</ul>${md(it.n)}<p><b>${t("an_tr")}:</b> «${md(it.tr)}»</p></div>`;
     return `<div class="pit">${top}<table class="pan"><thead><tr><th>${tx(PRT.o)}</th>${ks.map(k => `<th>${t("an_"+k)}</th>`).join("")}</tr></thead><tbody>${it.w.map(w => `<tr><td lang="la">${esc(aClean(w.f))}</td>${ks.map(k => `<td${aKeys(w).includes(k) ? "" : ' class="na"'}></td>`).join("")}</tr>`).join("")}</tbody></table>${it.sub.length ? `<table class="pan"><thead><tr><th>${t("an_clause")}</th><th>${t("an_stype")}</th><th>${t("an_sfn")}</th></tr></thead><tbody>${"<tr><td></td><td></td><td></td></tr>".repeat(it.sub.length)}</tbody></table>` : ""}<p><b>${t("an_tr")}:</b></p>${prtLines(1)}</div>`; }).join("")).join("");
 }
 function prtTheory(id){
@@ -1484,13 +1495,13 @@ function spy(){ SPYT = 0;
 }
 addEventListener("scroll", () => { if(!SPYT) SPYT = requestAnimationFrame(spy); }, {passive:true});
 
-const VIEWS = {hasiera:home, bilaketa, idatzi, latinpraktika, kronologia, gramatika:() => gram("gramatika"), fonetika:() => gram("fonetika"), literatura:() => gram("literatura"), historia:() => gram("historia"), artea:() => gram("artea"), kasuak:theory, deklinabideak:decl, ariketak:practice, mitologia:myth, bilbo:sa, latinismoak:latin, ebau, itzulpena:itzuli, caesar:() => itzGroup("caesar"), eutropius:() => itzGroup("eutropius"), fabulae:() => itzGroup("fabulae"), hiztegia, aurrerapena, hutsak, buruz};
+const VIEWS = {hasiera:home, bilaketa, idatzi, analisia, latinpraktika, kronologia, gramatika:() => gram("gramatika"), fonetika:() => gram("fonetika"), literatura:() => gram("literatura"), historia:() => gram("historia"), artea:() => gram("artea"), kasuak:theory, deklinabideak:decl, ariketak:practice, mitologia:myth, bilbo:sa, latinismoak:latin, ebau, itzulpena:itzuli, caesar:() => itzGroup("caesar"), eutropius:() => itzGroup("eutropius"), fabulae:() => itzGroup("fabulae"), hiztegia, aurrerapena, hutsak, buruz};
 Object.keys(L.units).forEach(k => VIEWS[k] = () => unit(k));
 function route(scroll){
   const id = VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : "hasiera";
   if(id !== "hutsak") HU.q = null; else if(!HU.q) huDeal();
   main.innerHTML = VIEWS[id]();
-  const navId = GRAM.includes(id) ? "gramatika" : FON.includes(id) ? "fonetika" : LIT.includes(id) ? "literatura" : HIST.includes(id) ? "historia" : ART.includes(id) ? "artea" : L.itz.groups[id] || id === "hiztegia" ? "itzulpena" : id === "idatzi" ? "ariketak" : id === "latinpraktika" ? "latinismoak" : id === "kronologia" ? "historia" : id === "hutsak" ? "aurrerapena" : id;
+  const navId = GRAM.includes(id) ? "gramatika" : FON.includes(id) ? "fonetika" : LIT.includes(id) ? "literatura" : HIST.includes(id) ? "historia" : ART.includes(id) ? "artea" : L.itz.groups[id] || id === "hiztegia" ? "itzulpena" : id === "idatzi" || id === "analisia" ? "ariketak" : id === "latinpraktika" ? "latinismoak" : id === "kronologia" ? "historia" : id === "hutsak" ? "aurrerapena" : id;
   document.querySelectorAll(".nav a,.util a").forEach(a => {
     if(a.getAttribute("href") === "#"+navId) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");
   });
@@ -1627,6 +1638,8 @@ main.addEventListener("click", e => {
     if(open) card.querySelector("details").open = true;
     return;
   }
+  const al = e.target.closest("button[data-anlv]");
+  if(al){ AN.lv = +al.dataset.anlv; document.getElementById("anB").innerHTML = anSet(); main.querySelector(`[data-anlv="${AN.lv}"]`).focus({preventScroll:true}); return; }
   const ac = e.target.closest("button[data-ancheck]");
   if(ac){
     const i = +ac.dataset.ancheck, it = L.analisia[i], box = document.getElementById("an-"+i), fb = box.querySelector(".fb");
@@ -1637,10 +1650,10 @@ main.addEventListener("click", e => {
       el.classList.toggle("ok", good); el.classList.toggle("no", !!el.value && !good);
     };
     it.w.forEach((w,j) => aKeys(w).forEach(k => mark(`ans-${i}-${j}-${k}`, w[k])));
-    it.sub.forEach((x,m) => { mark(`ans-${i}-s${m}-stype`, x.type); mark(`ans-${i}-s${m}-sfn`, x.fn); });
+    it.sub.forEach((x,m) => { mark(`ans-${i}-s${m}-stype`, x.alt ? x.type+"/"+x.alt : x.type); mark(`ans-${i}-s${m}-sfn`, x.fn); });
     if(ok === all){ S.r["an-"+i] = 1; prMark("an-"+i, 1); fb.className = "fb ok"; fb.innerHTML = t("an_ok"); }
     else{ delete S.r["an-"+i]; fb.className = "fb no"; fb.innerHTML = t("an_some").replace("{n}", ok).replace("{m}", all); }
-    save(); document.getElementById("m-an").outerHTML = meter("an", L.analisia.length);
+    save(); document.getElementById("anH").outerHTML = anHead();
     return;
   }
   const mb = e.target.closest("button[data-model]");
