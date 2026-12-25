@@ -219,22 +219,23 @@ A.hk3 = [
  ["contineo",["contra + eo","cum + teneo","cum + tango"],1,"*e* → *i*: *teneo* → *-tineo*.|*e* → *i*: *teneo* → *-tineo*.|*e* → *i* : *teneo* → *-tineo*.|*e* → *i*: *teneo* → *-tineo*."]
 ].map(([s,o,a,h]) => ({s:"*"+s+"*", nl:1, o:o.map(x => all("*"+x+"*")), a, h:SPLIT(h)}));
 A.hk4 = [
- ["duco","aquaeductus dulcis reduco",1,"*Dulcis*: gozoa.|*Dulcis*: dulce.|*Dulcis* : doux.|*dulcis*: حلو."],
- ["scribo","scriba inscriptio scutum",2,"*Scutum*: ezkutua.|*Scutum*: escudo.|*Scutum* : bouclier.|*scutum*: ترس."],
- ["capio","caput accipio captivus",0,"*Caput, capitis*: burua.|*Caput, capitis*: cabeza.|*Caput, capitis* : tête.|*caput, capitis*: رأس."],
- ["fero","ferrum signifer offero",0,"*Ferrum*: burdina.|*Ferrum*: hierro.|*Ferrum* : fer.|*ferrum*: حديد."],
- ["facio","efficio facilis fax",2,"*Fax*: zuzia. *Facilis*: egin daitekeena.|*Fax*: antorcha. *Facilis*: que se puede hacer.|*Fax* : torche. *Facilis* : qu’on peut faire.|*fax*: شعلة. *facilis*: ما يمكن فعله."],
- ["venio","adventus ventus convenio",1,"*Ventus*: haizea.|*Ventus*: viento.|*Ventus* : vent.|*ventus*: ريح."],
- ["mitto","missio promitto mitis",2,"*Mitis*: otzana, leuna.|*Mitis*: manso, suave.|*Mitis* : doux.|*mitis*: وديع."],
- ["pono","positio pons oppono",1,"*Pons, pontis*: zubia.|*Pons, pontis*: puente.|*Pons, pontis* : pont.|*pons, pontis*: جسر."]
-].map(([s,o,a,h]) => ({s:"*"+s+"*", nl:1, o:o.split(" ").map(x => all("*"+x+"*")), a, h:SPLIT(h)}));
+ ["duco","eraman, gidatu|llevar, guiar|mener, guider|قاد","aquaeductus dulcis reduco",1,"*Dulcis*: gozoa.|*Dulcis*: dulce.|*Dulcis* : doux.|*dulcis*: حلو."],
+ ["scribo","idatzi|escribir|écrire|كتب","scriba inscriptio scutum",2,"*Scutum*: ezkutua.|*Scutum*: escudo.|*Scutum* : bouclier.|*scutum*: ترس."],
+ ["capio","hartu|tomar, coger|prendre|أخذ","caput accipio captivus",0,"*Caput, capitis*: burua.|*Caput, capitis*: cabeza.|*Caput, capitis* : tête.|*caput, capitis*: رأس."],
+ ["fero","eraman, ekarri|llevar, traer|porter|حمل","ferrum signifer offero",0,"*Ferrum*: burdina.|*Ferrum*: hierro.|*Ferrum* : fer.|*ferrum*: حديد."],
+ ["facio","egin|hacer|faire|فعل","efficio facilis fax",2,"*Fax*: zuzia. *Facilis*: egin daitekeena.|*Fax*: antorcha. *Facilis*: que se puede hacer.|*Fax* : torche. *Facilis* : qu’on peut faire.|*fax*: شعلة. *facilis*: ما يمكن فعله."],
+ ["venio","etorri|venir|venir|أتى","adventus ventus convenio",1,"*Ventus*: haizea.|*Ventus*: viento.|*Ventus* : vent.|*ventus*: ريح."],
+ ["mitto","bidali|enviar|envoyer|أرسل","missio promitto mitis",2,"*Mitis*: otzana, leuna.|*Mitis*: manso, suave.|*Mitis* : doux.|*mitis*: وديع."],
+ ["pono","jarri|poner|poser|وضع","positio pons oppono",1,"*Pons, pontis*: zubia.|*Pons, pontis*: puente.|*Pons, pontis* : pont.|*pons, pontis*: جسر."]
+].map(([s,m,o,a,h]) => { const [eu,es,fr,ar] = m.split("|"); return {s:"*"+s+"*", nl:1, o:o.split(" ").map(x => all("*"+x+"*")), a, tr:SPLIT(h),
+  h:SPLIT(`*${s}* «${eu}» da. Pentsatu zer esan nahi duen hitz bakoitzak: zeinek ez du horrekin zerikusirik?|*${s}* es «${es}». Piensa qué significa cada palabra: ¿cuál no tiene que ver con eso?|*${s}* veut dire « ${fr} ». Pense au sens de chaque mot : lequel n’a rien à voir ?|*${s}* تعني «${ar}». فكّر في معنى كلّ كلمة: أيّها لا علاقة لها بذلك؟`)}; });
 A.hk5 = mk([
- ["armiger","arma + gero|arma + gero|arma + gero|arma + gero",["armak daramatzana|el que lleva las armas|celui qui porte les armes|حامل السلاح","armak egiten dituena|el que hace armas|celui qui fabrique des armes|صانع السلاح","armarik gabea|sin armas|sans armes|بلا سلاح"],0,"*Gero*: eraman.|*Gero*: llevar.|*Gero* : porter.|*gero*: حمل."],
+ ["armiger","arma + gero|arma + gero|arma + gero|arma + gero",["armak daramatzana|el que lleva las armas|celui qui porte les armes|حامل السلاح","armak egiten eta saltzen dituena|el que hace y vende armas|celui qui fabrique et vend des armes|من يصنع الأسلحة ويبيعها","armarik gabea|sin armas|sans armes|بلا سلاح"],0,"*Gero*: eraman.|*Gero*: llevar.|*Gero* : porter.|*gero*: حمل."],
  ["omnipotens","omnis + potens|omnis + potens|omnis + potens|omnis + potens",["denek nahi dutena|que todos quieren|que tous veulent|ما يريده الجميع","dena egin dezakeena|que lo puede todo|qui peut tout|القادر على كلّ شيء","ia ezer ezin duena|que apenas puede nada|qui ne peut presque rien|العاجز"],1,"*Potens*: ahal duena (*possum*).|*Potens*: que puede (*possum*).|*Potens* : qui peut (*possum*).|*potens*: القادر (*possum*)."],
  ["homicida","homo + caedo|homo + caedo|homo + caedo|homo + caedo",["gizakia zaintzen duena|el que cuida a las personas|celui qui soigne les gens|راعي الناس","gizaki eroria|persona caída|personne tombée|شخص ساقط","gizakia hiltzen duena|el que mata a una persona|celui qui tue un être humain|قاتل إنسان"],2,"*Caedo* «hil, moztu»; ez *cado* «erori».|*Caedo* «matar, cortar»; no *cado* «caer».|*Caedo* « tuer, couper » ; non *cado* « tomber ».|*caedo* «قتل، قطع» لا *cado* «سقط»."],
- ["beneficium","bene + facio|bene + facio|bene + facio|bene + facio",["mesedea|favor, buena acción|bienfait|معروف","opari garestia|regalo caro|cadeau cher|هدية ثمينة","lan zaila|trabajo difícil|travail difficile|عمل صعب"],0,"Ongi egindako gauza.|Cosa bien hecha.|Chose bien faite.|شيء حسن الصنع."],
+ ["beneficium","bene + facio|bene + facio|bene + facio|bene + facio",["mesedea|favor, buena acción|bienfait|معروف","opari garestia|regalo caro|cadeau cher|هدية ثمينة","lan luze eta zaila|trabajo largo y difícil|travail long et difficile|عمل طويل وصعب"],0,"Ongi egindako gauza.|Cosa bien hecha.|Chose bien faite.|شيء حسن الصنع."],
  ["tergeminus","ter + geminus|ter + geminus|ter + geminus|ter + geminus",["bizkarrekoa|de la espalda|du dos|ظهري","hirukoitza|trillizo, triple|triple, triplé|ثلاثي (توأم)","lurrekoa|de la tierra|de la terre|أرضي"],1,"*Ter*: hiru aldiz; *geminus*: bikia.|*Ter*: tres veces; *geminus*: gemelo.|*Ter* : trois fois ; *geminus* : jumeau.|*ter*: ثلاث مرّات؛ *geminus*: توأم."],
- ["magnanimus","magnus + animus|magnus + animus|magnus + animus|magnus + animus",["animalia handia|animal grande|grand animal|حيوان كبير","zaharra|muy viejo|très vieux|طاعن في السنّ","bihotz handikoa|de gran corazón|au grand cœur|كبير القلب"],2,"*Animus*: gogoa, kemena.|*Animus*: ánimo, espíritu.|*Animus* : esprit, courage.|*animus*: روح وعزم."]
+ ["magnanimus","magnus + animus|magnus + animus|magnus + animus|magnus + animus",["basoko animalia handia|animal grande del bosque|grand animal de la forêt|حيوان كبير في الغابة","zaharra|muy viejo|très vieux|طاعن في السنّ","bihotz handikoa|de gran corazón|au grand cœur|كبير القلب"],2,"*Animus*: gogoa, kemena.|*Animus*: ánimo, espíritu.|*Animus* : esprit, courage.|*animus*: روح وعزم."]
 ]);
 /* arabieraz: latinezko kateak ezkerretik eskuinera / en árabe, las cadenas latinas van de izquierda a derecha */
 const ltr = o => { if(Array.isArray(o)) o.forEach(ltr); else if(o && typeof o === "object") for(const k in o) if(k === "ar" && typeof o[k] === "string") o[k] = o[k].replace(/\*+[^*]+\*+(?: (?:[+→]|→) \*+[^*]+\*+)+/g, '<bdi dir="ltr">$&</bdi>'); else ltr(o[k]); };

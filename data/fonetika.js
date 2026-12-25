@@ -329,4 +329,4 @@ LATINA.ariketak.du2 = [
  ["frigidum","frío",["frígido","fresco","fritura"],0],
  ["solitarium","soltero",["solar","solitario","soldado"],1],
  ["strictum","estrecho",["estrella","estricnina","estricto"],2]
-].map(([s,p,o,a]) => ({s, cue:SPLIT(`Herrikoia: **${p}**|Patrimonial: **${p}**|Populaire : **${p}**|الموروثة: **${p}**`), o:o.map(W), a, h:cultH(s, o[a])}));
+].map(([s,p,o,a]) => ({s, cue:SPLIT(`Herrikoia: **${p}**|Patrimonial: **${p}**|Populaire : **${p}**|الموروثة: **${p}**`), o:o.map(W), a, tr:cultH(s, o[a]), h:SPLIT(`Kultismoa liburuetatik sartu zen eta ia ez da aldatu: kendu *-m* hitzari (*${s}*) eta bilatu antz handiena duena.|El cultismo entró por los libros y apenas cambió: quita la *-m* de *${s}* y busca la palabra que más se le parece.|Le mot savant est venu par les livres et n’a presque pas changé : enlève le *-m* de *${s}* et cherche le mot le plus ressemblant.|دخلت الكلمة العالِمة عبر الكتب ولم تتغيّر تقريبًا: احذف *-m* من *${s}* وابحث عن الكلمة الأكثر شبهًا بها.`)}));
