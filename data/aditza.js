@@ -202,7 +202,7 @@ LATINA.ariketak.vb2 = [
  ["Servi cibum ___.","paro, parāre, paravi","impf","parabant parabunt parabat",0,"Esklaboek janaria prestatzen zuten.¦Los esclavos preparaban la comida.¦Les esclaves préparaient le repas.¦كان العبيد يُحضّرون الطعام."],
  ["Agricola villam ___.","aedifico, aedificāre, aedificavi","pqp","aedificavit aedificaverat aedificabit",1,"Nekazariak etxaldea eraikia zuen.¦El campesino había construido la casa de campo.¦Le paysan avait construit la ferme.¦كان الفلّاح قد بنى البيت الريفي."]
 ].map(([s,la,k,o,a,tr]) => {
-  const r = "perf pqp futp".includes(k) ? R2 : R1, cue = {}, h = {};
+  const r = ["perf","pqp","futp"].includes(k) ? R2 : R1, cue = {}, h = {};
   const H = {eu:x => `Behar duzun erroa: ${x}. Begiratu ere subjektuaren zenbakiari.`, es:x => `Necesitas la ${x}. Mira también el número del sujeto.`, fr:x => `Il te faut le ${x}. Regarde aussi le nombre du sujet.`, ar:x => `تحتاج إلى ${x}. وانظر أيضًا إلى عدد الفاعل.`};
   ["eu","es","fr","ar"].forEach(l => { cue[l] = `*${la}* · ${TX[k][l]}`; h[l] = H[l](r[l]); });
   return {s, o:o.split(" "), a, tr:S4(tr), cue, h};

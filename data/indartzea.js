@@ -4,7 +4,7 @@
 const S = SPLIT, A = LATINA.ariketak, U = LATINA.units;
 /* x:1 → azalpena asmatzean ere agertzen da / la explicación sale también al acertar */
 /* aukera zuzena beti lehena idatzita; hemen lekuz aldatzen da / la correcta va siempre primera; aquí se cambia de sitio */
-const spin = (o, i) => { const k = (i*2+1) % 3, r = o.slice(); r.splice(k, 0, r.shift()); return [r, k]; };
+const POS = "102210120021", spin = (o, i) => { const k = +POS[i % 12], r = o.slice(); r.splice(k, 0, r.shift()); return [r, k]; };
 const lab = (w, o, R) => R.map(([s,a,h,tr,ww]) => ({s, w:ww || w, o, a, h:S(h), tr:S(tr)}));
 const tra = R => R.map(([s,w,o,h],i) => { const [r,a] = spin(o.map(S), i); return {s, w, o:r, a, h:S(h), x:1}; });
 const frm = R => R.map(([s,o,h,tr],i) => { const [r,a] = spin(o, i), x = {s, o:r, a, h:S(h), x:1}; if(tr) x.tr = S(tr); return x; });
@@ -12,6 +12,8 @@ const frm = R => R.map(([s,o,h,tr],i) => { const [r,a] = spin(o, i), x = {s, o:r
 const add = (id, list) => { const u = U[id]; list.forEach(([k,T,D,q]) => { const n = u.ex.length + 1, t = S(T); Object.keys(t).forEach(l => t[l] = `${n}. ${t[l]}`); A[k] = q; u.ex.push({k, T:t, D:S(D)}); });
   Object.keys(u.task.T).forEach(l => u.task.T[l] = u.task.T[l].replace(/^\d+/, u.ex.length + 1)); };
 const TT = "Aukeratu itzulpena|Elige la traducción|Choisis la traduction|اختر الترجمة";
+
+LATINA.gehitu = {spin, lab, tra, frm, add};
 
 /* ---------- agintera ---------- */
 const one = ["bati","a uno","à une personne","لشخص واحد"], many = ["askori","a varios","à plusieurs","لعدّة أشخاص"];
