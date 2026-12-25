@@ -229,13 +229,15 @@ function practice(){
   return phead("c-mint", t("p_title"), t("p_lead"), prtBar(["e","k","a","ak"]), undefined, L.argIrudi("idazleak", "cov", 800, 375, 1)) + `
   <section class="band"><div class="wrap doc">
     ${h2first(t("p_e1T"))}<p>${t("p_e1D")}</p>${exSet("e1")}
+    <h2>${tx(L.kp.kf[0])}</h2><p>${tx(L.kp.kf[1])}</p>${exSet("kf")}
     <h2>${t("p_e2T")}</h2><p>${t("p_e2D")}</p>${exSet("e2")}
+    <h2>${tx(L.kp.kt[0])}</h2><p>${tx(L.kp.kt[1])}</p>${exSet("kt")}
     <h2>${t("an_T")}</h2><p>${t("an_D")}</p>${anSet()}
     <h2>${tx(L.wr.title)}</h2><p>${tx(L.wr.cta)}</p><div class="btns"><a class="btn" href="#idatzi">${tx(L.wr.title)}</a></div>
     <h2>${tx(L.mx.ui.pT)}</h2><p>${tx(L.mx.ui.pD)}</p><div class="btns"><a class="btn" href="#errepasoa">${tx(L.mx.ui.go)}</a></div>
     <h2>${t("p_e3T")}</h2><p>${t("p_e3D")}</p>
     ${writing("e3", E3.prompt, E3.model, E3.crit)}
-    <div class="btns" style="margin-top:20px"><a class="btn alt" href="#kasuak">${t("toTheory")}</a><a class="btn alt" href="#deklinabideak">${t("toDecl")}</a><a class="btn alt" href="#aditza">${gShort("aditza")}</a>${resetBtn("e1,e2,e3,an,ans")}</div>
+    <div class="btns" style="margin-top:20px"><a class="btn alt" href="#kasuak">${t("toTheory")}</a><a class="btn alt" href="#deklinabideak">${t("toDecl")}</a><a class="btn alt" href="#aditza">${gShort("aditza")}</a>${resetBtn("e1,kf,e2,kt,e3,an,ans")}</div>
   </div></section>`;
 }
 
@@ -1175,7 +1177,7 @@ function prCat(){
   const txt = g => itzOf(g).map(([T,i]) => ({id:T.id, href:g, i, keys:[T.id], name:() => tx(T.title)}));
   return PRC = [
     gp("gramatika", () => t("s_gram"), GRAM.filter(g => g !== "kasuak").map(un)),
-    gp("ariketak", () => t("s_praktika"), [{id:"e", href:"ariketak", keys:["e1","e2"], name:() => tx(L.pr.forms)}, {id:"an", href:"ariketak", keys:["an"], name:() => t("an_T")}, {id:"wr", href:"idatzi", voc:1, wr:1, keys:[], name:() => tx(L.wr.pr)}]),
+    gp("ariketak", () => t("s_praktika"), [{id:"e", href:"ariketak", keys:["e1","kf","e2","kt"], name:() => tx(L.pr.forms)}, {id:"an", href:"ariketak", keys:["an"], name:() => t("an_T")}, {id:"wr", href:"idatzi", voc:1, wr:1, keys:[], name:() => tx(L.wr.pr)}]),
     gp("fabulae", () => `${t("s_itz")}: ${tx(L.itz.groups.fabulae.name)}`, txt("fabulae")),
     gp("caesar", () => `${t("s_itz")}: ${tx(L.itz.groups.caesar.name)}`, txt("caesar")),
     gp("eutropius", () => `${t("s_itz")}: ${tx(L.itz.groups.eutropius.name)}`, txt("eutropius")),
@@ -1294,7 +1296,7 @@ function prtUnit(id, key){
   if(id === "kronologia") return L.kr.ari.map(([k,T,D]) => h(T, D) + prtSet(k, key)).join("");
   if(id === "latinpraktika") return LNK.map((k,j) => h(L.ln.h[j], tx(L.ln.d).match(/^[^?؟]*[?؟]/)[0]) + prtSet(k, key)).join("") + (key ? "" : h(L.ln.hW) + `<p>${tx(L.ln.pick)} ${LN.q.map(i => `<i lang="la"><bdi>${esc(L.latin[i].la)}</bdi></i>`).join(" · ")}</p>` + prtLines(5));
   if(id === "deklinabideak"){ const D = L.decl; return ["d1","d2","d3"].map(k => h(D[k+"T"], D[k+"D"]) + prtSet(k, key)).join("") + h(D.d4T, D.d4D) + prtTask(key, D.text, D.prompt, D.model); }
-  if(id === "ariketak"){ const E = L.ariketak.e3; return ["e1","e2"].map(k => h(t(`p_${k}T`), t(`p_${k}D`)) + prtSet(k, key)).join("") + h(t("p_e3T"), t("p_e3D")) + prtTask(key, "", E.prompt, E.model); }
+  if(id === "ariketak"){ const E = L.ariketak.e3; return ["e1","kf","e2","kt"].map(k => (L.kp[k] ? h(...L.kp[k]) : h(t(`p_${k}T`), t(`p_${k}D`))) + prtSet(k, key)).join("") + h(t("p_e3T"), t("p_e3D")) + prtTask(key, "", E.prompt, E.model); }
   const U = L.units[id], T = U.task;
   return U.ex.map(e => h(e.T, e.D) + (e.x === "mx" ? prtMx(e.lv, key) : e.x === "tl" ? prtTl(key) : (e.x?.startsWith("hq_") && !key ? hmMute(e.x.slice(3)) : "") + prtSet(e.k, key))).join("") + h(T.T) + prtTask(key, T.text, T.prompt, T.model);
 }
