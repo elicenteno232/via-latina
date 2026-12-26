@@ -59,8 +59,8 @@ const secN = k => { const N = L.web.n, f = (n,u) => `<bdi>${n}</bdi> ${tx(N[u])}
 /* azaleko arkuak: atal bakoitzaren argazkia, img/argazkiak/arku/ karpetan / arcos de la portada: la foto de cada sección */
 const ARK = {gramatika:"bikotea", ariketak:"femina", itzulpena:"armada", fonetika:"apollo", mitologia:"proserpina", literatura:"antzerkia", historia:"augustus", artea:"panteoia", hiztegia:"vergilius", latinismoak:"cicero", ebau:"gaztea", bilbo:"diana"};
 /* atal bakoitzaren goiburuko obra (img/argazkiak/buru/ATALA.jpg) eta haren kreditua / obra de la cabecera de cada sección y su crédito */
-const BURU = {gramatika:"b-grammatica", fonetika:"g-apollo", hiztegia:"b-vocabula", latinismoak:"prosa", mitologia:"m-proserpina", literatura:"antzerkia", historia:"exempla", artea:"arkitektura", ariketak:"b-exercitatio", itzulpena:"b-textus", ebau:"b-probatio"};
-const buru = k => BURU[k] ? `<figure class="obr"><img src="img/argazkiak/buru/${k}.jpg" alt=""><figcaption>${L.argOin(BURU[k])}</figcaption></figure>` : "";
+const BURU = {gramatika:"b-lectio", fonetika:"g-apollo", hiztegia:"b-vocabula", latinismoak:"prosa", mitologia:"m-proserpina", literatura:"antzerkia", historia:"exempla", artea:"arkitektura", ariketak:"b-exercitatio", itzulpena:"b-textus", ebau:"b-probatio"};
+const buru = k => BURU[k] ? `<figure class="obr"><img src="img/argazkiak/buru/${k === "gramatika" ? "gramatika-homero" : k}.jpg" alt=""><figcaption>${L.argOin(BURU[k])}</figcaption></figure>` : "";
 
 function home(){
   const W = L.web, T = prTotals(), U = GRAM.length + FON.length + LIT.length + HIST.length + ART.length;

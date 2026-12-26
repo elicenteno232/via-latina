@@ -832,13 +832,21 @@ a.card.ready:hover{box-shadow:0 12px 24px -14px rgba(70,45,80,.5)}
 .phead:has(.obr) .phi{float:none;margin:0}
 .phead:has(.obr) .wrap{min-height:clamp(330px,29vw,420px);display:flex;flex-direction:column;justify-content:center}
 .phead:has(.obr) .wrap>*:not(.phi){position:relative;z-index:1;max-width:min(100%,620px)}
-[data-s=gramatika] .obr img{--y:22%;filter:brightness(1.15)}
+[data-s=gramatika] .obr img{--y:45%}
 [data-s=ebau] .obr img{--y:12%;--a:6%;--b:36%;filter:brightness(1.3) saturate(1.2)}
 [data-s=ariketak] .obr img{--y:70%}
 @media(max-width:699px){
- .obr img,[dir=rtl] .obr img{--m:0deg;--a:0%;--b:45%;width:100%;height:250px;inset-block:0 auto}
- .phead .obr figcaption{top:calc(100% + 8px);font-size:13px}
- .phead:has(.obr) .wrap{padding-top:226px;min-height:0}
+ .phead{--h:clamp(176px,44vw,260px)}
+ .obr img,[dir=rtl] .obr img{--m:0deg;--a:0%;--b:55%;width:100%;height:var(--h);inset-block:0 auto}
+ .phead .obr figcaption{top:calc(100% + 9px);inset-inline:max(16px,4vw);max-width:none;white-space:normal;text-align:start;font-size:13px}
+ .phead:has(.obr) .wrap{padding-top:calc(var(--h) - 58px);padding-bottom:18px;min-height:0}
+ .phead:has(.obr) h1{font-size:clamp(28px,8vw,40px);margin-block:8px 6px}
+ .phead:has(.obr) .lead{font-size:16px;line-height:1.45;margin-bottom:0}
+ .phead:has(.obr)+*{padding-top:62px}
+ .phead:has(.obr) .lead+*{margin-top:16px}
+ .phead:has(.obr) .tag{background:color-mix(in srgb,var(--w) 82%,transparent)}
+ [data-s=gramatika] .obr img{--y:30%}
+ [data-s=itzulpena] .obr img{--y:12%}
 }
 /* edukia / contenido */
 main .band h2{color:var(--w)}
