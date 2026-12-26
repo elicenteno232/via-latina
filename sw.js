@@ -27,7 +27,7 @@ async function photos(){
   const c = await caches.open(CACHE), p = await caches.open(PHOTOS), k = (await c.keys()).find(r => r.url.includes("/data/argazkiak.js"));
   if(!k) return;
   const t = await (await c.match(k)).text(), N = [...t.matchAll(/^ "([a-z-]+)":\[/gm)].map(m => m[1]);
-  for(const n of [...N, "tenplua-e","tenplua-m","h-gramatika","h-bilbo","l-toga","l-lar"]){
+  for(const n of [...N, "safo","safo-m","h-gramatika","h-bilbo","l-toga","l-lar"]){
     const u = new URL(`img/argazkiak/${n}.jpg`, ROOT).href;
     if(!await p.match(u)) await p.add(u).catch(() => {});
   }
