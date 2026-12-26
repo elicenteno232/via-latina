@@ -16,7 +16,7 @@ LATINA.web = {
   [S("Kultura|La cultura|La culture|الثقافة"), ["mitologia","literatura","historia","artea"]],
   [S("Praktika eta azterketa|Práctica y examen|Pratique et examen|التطبيق والامتحان"), ["ariketak","itzulpena","ebau","bilbo"]]],
  d:{
-  gramatika:S("Kasuetatik mendeko perpausetara, urratsez urrats.|De los casos a las subordinadas, paso a paso.|Des cas aux subordonnées, pas à pas.|من الحالات إلى الجمل التابعة، خطوة خطوة."),
+  gramatika:S("Kasuetatik menpeko perpausetara, urratsez urrats.|De los casos a las subordinadas, paso a paso.|Des cas aux subordonnées, pas à pas.|من الحالات إلى الجمل التابعة، خطوة خطوة."),
   ariketak:S("Kasuak ezagutu eta esaldi osoak analizatu, pistekin.|Reconoce los casos y analiza oraciones completas, con pistas.|Reconnais les cas et analyse des phrases complètes, avec des indices.|تعرّف على الحالات وحلّل جملًا كاملة مع تلميحات."),
   itzulpena:S("Mito errazak, Zesar eta Eutropio, esaldiz esaldi.|Mitos sencillos, César y Eutropio, frase a frase.|Mythes faciles, César et Eutrope, phrase par phrase.|أساطير سهلة وقيصر وأوتروبيوس، جملةً جملة."),
   fonetika:S("Ahoskera, eta latinetik gaztelaniarako eta euskararako bidea.|La pronunciación y el camino del latín al castellano y al euskera.|La prononciation et le chemin du latin au castillan et au basque.|النطق، والطريق من اللاتينية إلى القشتالية والباسكية."),

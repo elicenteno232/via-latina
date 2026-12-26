@@ -236,6 +236,10 @@ task:{k:"eh4", T:O("4. Zeregina: EBAU motako galdera","4. Tarea: pregunta tipo P
   O("Aldaketei izena eman diet.","He puesto nombre a los cambios.","J’ai nommé les changements.","سمّيت التغيّرات."),
   O("Gaztelaniarekin alderatu dut edo eratorri bat gehitu dut.","He comparado con el castellano o he añadido un derivado.","J’ai comparé avec le castillan ou ajouté un dérivé.","قارنت بالقشتالية أو أضفت مشتقًّا.")]}
 };
+/* legeen txartelak: {…} = aldatzen diren (edo gordetzen diren) letrak; hitzak taulakoak dira, ordena berean / tarjetas de las leyes */
+[[["r{o}tam → err{o}ta","t{e}mpora → d{e}nbora"],["lac{u}m → lak{u}","libr{u}m → libur{u}"],["c{au}sam → g{au}za"],["c{ae}lum → z{e}ru"],["pu{te}um → pu{tz}u","casta{ne}am → gaztai{n}a"]],
+ [["{p}eccatum → {b}ekatu","{t}urrem → {d}orre","{c}astellum → {g}aztelu"],["sa{p}orem → za{p}ore","spa{t}ham → ezpa{t}a","la{c}um → la{k}u"],["gen{t}em → jen{d}e","al{t}arem → al{d}are"],["{f}agum → {p}ago","{f}ormam → {h}orma"],["{r}egem → {err}ege","{r}ationem → {arr}azoi"],["{s}cholam → {es}kola","{s}peculum → {iz}pilu"],["gu{l}am → gu{r}a","ange{l}um → ainge{r}u"],["coro{n}am → koroa","ho{n}orem → ohore"],["li{br}um → li{bur}u","{cr}ucem → {gur}utze"],["{p}lumam → luma","{f}lorem → lore"],["{s}aporem → {z}apore","cau{s}am → gau{z}a"],["corpu{s} → gorpu{tz}","pen{s}atum → pen{ts}atu"],["ca{tt}um → ka{t}u","caste{ll}um → gazte{l}u"]]
+].forEach((M,k) => Object.assign(LATINA.units.euskara.parts[k+2], {lg:M, lgL:"eu"}));
 
 /* 1. ariketa: pista eta azalpena hitzaren urratsetatik ateratzen dira */
 const ehW = la => LATINA.eh.words.find(w => w.la === la);

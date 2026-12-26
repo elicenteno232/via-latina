@@ -26,7 +26,7 @@ signum, -i|n n 2|seinalea; ikurra, estandartea¦señal; estandarte¦signal ; ens
 aquila, -ae|n f 1|arranoa; legioaren ikurra¦águila; insignia de la legión¦aigle ; enseigne de la légion¦نسر؛ راية الفيلق|-¦águila¦aigle
 munitio, munitionis|n f 3|gotorlekua, defentsa-lana¦fortificación¦fortification¦تحصين|munizio¦munición¦munition
 vallum, -i|n n 2|hesola, harresia¦empalizada, muralla¦palissade, rempart¦سياج، سور|-¦valla, intervalo¦intervalle
-virtus, virtutis|n f 3|adorea; bertutea¦valor, valentía; virtud¦courage ; vertu¦شجاعة؛ فضيلة|birtute¦virtud¦vertu
+virtus, virtutis|n f 3|adorea; bertutea¦valor, valentía; virtud¦courage ; vertu¦شجاعة؛ فضيلة|bertute¦virtud¦vertu
 fuga, -ae|n f 1|ihesa¦huida, fuga¦fuite¦هروب|fuga¦fuga¦fugue`],
 ["jendea", "c-lav", "Jendea eta agintea¦La gente y el poder¦Les gens et le pouvoir¦الناس والسلطة", `
 vir, viri|n m 2|gizona¦hombre, varón¦homme¦رجل|biril¦viril¦viril

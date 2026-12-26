@@ -29,6 +29,7 @@ gods:[
 h2:{eu:"Hamabi mito", es:"Doce mitos", fr:"Douze mythes", ar:"اثنتا عشرة أسطورة"},
 p2:{eu:"<p>Hamabi mito ezagun. Bakoitzak laburpena eta kontakizun osoa ditu, baita iturri klasikoa, gaur arte iritsi den arrastoa eta eztabaidarako galdera bat ere.</p>", es:"<p>Doce mitos conocidos. Cada uno tiene un resumen y el relato completo, además de su fuente clásica, la huella que ha llegado hasta hoy y una pregunta para debatir.</p>", fr:"<p>Douze mythes célèbres. Chacun a un résumé et un récit complet, ainsi que sa source antique, la trace qu’il a laissée jusqu’à aujourd’hui et une question à débattre.</p>", ar:"<p>اثنتا عشرة أسطورة مشهورة. لكلّ منها ملخّص وقصّة كاملة، وكذلك مصدره الكلاسيكي وأثره الباقي حتى اليوم وسؤال للنقاش.</p>"},
 srcL:{eu:"Iturria",es:"Fuente",fr:"Source",ar:"المصدر"},
+moreL:{eu:"Irudia, arrastoa eta iturria",es:"Imagen, huella y fuente",fr:"Image, trace et source",ar:"الصورة والأثر والمصدر"},
 legL:{eu:"Arrastoa",es:"Huella",fr:"Trace",ar:"الأثر"},
 myths:[
  {n:"Prometheus", c:"c-peach", src:"Hesiodus, Theogonia · Aeschylus, Prometheus vinctus",
