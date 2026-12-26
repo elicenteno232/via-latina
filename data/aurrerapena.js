@@ -24,10 +24,21 @@ LATINA.pr = {
  forms:S("Kasuak eta formak¦Casos y formas¦Cas et formes¦الحالات والصيغ"),
  cards:S("Errepaso-kartak¦Tarjetas de repaso¦Cartes de révision¦بطاقات المراجعة"),
  vex:S("Hiztegiko ariketak¦Ejercicios de vocabulario¦Exercices de vocabulaire¦تمارين المفردات"),
+ rep:S("Unitatea¦Unidad¦Unité¦الوحدة"),
+ hMv:S("Beste gailu batean jarraitu¦Seguir en otro aparato¦Continuer sur un autre appareil¦المتابعة على جهاز آخر"),
+ pMv:S("Gorde kopia bat fitxategi batean eta ireki beste ordenagailuan, tabletan edo mugikorrean. Kopian asmatutakoak, hutsegiteak, ikasitako hitzak eta idatzi dituzun testuak daude. Fitxategia ez da inora bidaltzen: zuk eramaten duzu.¦Guarda una copia en un archivo y ábrela en el otro ordenador, tableta o móvil. Lleva tus aciertos, tus fallos, las palabras aprendidas y los textos que has escrito. El archivo no se envía a ningún sitio: lo llevas tú.¦Enregistre une copie dans un fichier et ouvre-la sur l’autre ordinateur, tablette ou téléphone. Elle contient tes réussites, tes erreurs, les mots appris et les textes que tu as écrits. Le fichier n’est envoyé nulle part : c’est toi qui l’emportes.¦احفظ نسخة في ملفّ وافتحها على الحاسوب أو اللوح أو الهاتف الآخر. تضمّ إجاباتك الصحيحة وأخطاءك والكلمات المحفوظة والنصوص التي كتبتها. لا يُرسل الملفّ إلى أيّ مكان: أنت من يحمله."),
+ exp:S("Gorde kopia bat¦Guardar una copia¦Enregistrer une copie¦احفظ نسخة"),
+ imp:S("Ireki kopia bat¦Abrir una copia¦Ouvrir une copie¦افتح نسخة"),
+ sav:S("Kopia deskargetan gorde da: {f}¦La copia está en las descargas: {f}¦La copie est dans les téléchargements : {f}¦النسخة في مجلّد التنزيلات: {f}"),
+ bad:S("Fitxategi hori ez da Via Latinaren kopia bat. Ez da ezer aldatu.¦Ese archivo no es una copia de Via Latina. No se ha cambiado nada.¦Ce fichier n’est pas une copie de Via Latina. Rien n’a changé.¦هذا الملفّ ليس نسخة من Via Latina. لم يتغيّر شيء."),
+ ask:S("Kopian: {n} ariketa eginda eta {m} testu idatzita. Gailu honetan ere badago lana gordeta. Zer egin nahi duzu?¦En la copia: ejercicios resueltos, {n}; textos escritos, {m}. En este aparato también hay trabajo guardado. ¿Qué quieres hacer?¦Dans la copie : exercices réussis, {n} ; textes écrits, {m}. Il y a aussi du travail enregistré sur cet appareil. Que veux-tu faire ?¦في النسخة: تمارين منجزة {n}، ونصوص مكتوبة {m}. وفي هذا الجهاز أيضًا عمل محفوظ. ماذا تريد أن تفعل؟"),
+ mer:S("Biak elkartu¦Juntar los dos¦Réunir les deux¦اجمع الاثنين"),
+ sub:S("Kopia bakarrik utzi¦Quedarme solo con la copia¦Garder seulement la copie¦أبقِ النسخة فقط"),
+ opn:S("Kopia irekita dago. Ariketak eginda: {n}¦Copia abierta. Ejercicios resueltos: {n}¦Copie ouverte. Exercices réussis : {n}¦فُتحت النسخة. تمارين منجزة: {n}"),
  hDel:S("Ordenagailu partekatua?¦¿Ordenador compartido?¦Ordinateur partagé ?¦حاسوب مشترك؟"),
  pDel:S("Beste norbaitek erabili badu, ezabatu dena eta hasi zerotik.¦Si lo ha usado otra persona, bórralo todo y empieza de cero.¦Si quelqu’un d’autre l’a utilisé, efface tout et repars de zéro.¦إذا استعمله شخص آخر فامحُ كلّ شيء وابدأ من الصفر."),
  del:S("Ezabatu gailu honetako aurrerapena¦Borrar el progreso de este dispositivo¦Effacer les progrès de cet appareil¦امحُ التقدّم المحفوظ في هذا الجهاز"),
- sure:S("Ziur zaude? Asmatutakoak, idatzi dituzun testuak eta ikasitako hitzak ezabatuko dira. Ezin da desegin.¦¿Seguro? Se borrarán los aciertos, los textos que has escrito y las palabras aprendidas. No se puede deshacer.¦Tu es sûr ? Les réponses justes, les textes que tu as écrits et les mots appris seront effacés. C’est irréversible.¦هل أنت متأكّد؟ ستُمحى الإجابات الصحيحة والنصوص التي كتبتها والكلمات المحفوظة. لا يمكن التراجع."),
+ sure:S("Ziur zaude? Asmatutakoak, idatzi dituzun testuak eta ikasitako hitzak ezabatuko dira. Ezin da desegin: gorde nahi baduzu, egin lehenago kopia bat.¦¿Seguro? Se borrarán los aciertos, los textos que has escrito y las palabras aprendidas. No se puede deshacer: si quieres conservarlo, guarda antes una copia.¦Tu es sûr ? Les réponses justes, les textes que tu as écrits et les mots appris seront effacés. C’est irréversible : pour les garder, enregistre d’abord une copie.¦هل أنت متأكّد؟ ستُمحى الإجابات الصحيحة والنصوص التي كتبتها والكلمات المحفوظة. لا يمكن التراجع: إن أردت الاحتفاظ بها فاحفظ نسخة أوّلًا."),
  yes:S("Bai, ezabatu dena¦Sí, borrar todo¦Oui, tout effacer¦نعم، امحُ كلّ شيء"), no:S("Ez, utzi¦No, dejarlo¦Non, annuler¦لا، ألغِ")
 };
 })();

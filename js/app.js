@@ -73,7 +73,7 @@ L.buru = buru; L.buruU = buruU; /* js/azalak.js */
 
 function home(){
   const W = L.web, T = prTotals(), U = GRAM.length + FON.length + LIT.length + HIST.length + ART.length;
-  const val = {ex:T.n.toLocaleString(S.lang === "ar" ? "en" : S.lang === "eu" ? "es" : S.lang, {useGrouping:"always"}), un:U, la:4, ze:"0 €"};
+  const val = {ex:nf(T.n), un:U, la:4, ze:"0 €"};
   return `<section class="hero hs"><div class="wrap">
     <div><h1><span lang="la" dir="ltr">${t("heroT")}</span></h1><p>${t("heroL")}</p>
     <div class="btns"><a class="btn" href="#kasuak">${t("heroB1")}</a><a class="btn alt" href="#latinismoak">${t("heroB2")}</a></div>${blForm("blHome")}</div>
@@ -1207,7 +1207,8 @@ function hiztegia(){
 
 /* ---------- aurrerapena / progreso ---------- */
 /* S.r: asmatuak · S.w: huts egindakoak (saiakera kopurua) · S.last: azken unitatea */
-let PRC = null, PRGO = "", PRDEL = 0;
+let PRC = null, PRGO = "", PRDEL = 0, PRIN = null, PRMS = "";
+const nf = n => n.toLocaleString(S.lang === "ar" ? "en" : S.lang === "eu" ? "es" : S.lang, {useGrouping:"always"});
 const exSize = k => k === "tl" ? L.tl.all.length : k === "an" ? L.analisia.length : L.ariketak[k].length;
 function prCat(){
   if(PRC) return PRC;
@@ -1269,7 +1270,7 @@ function prRecsH(){
 }
 function prSum(T){
   const P = L.pr;
-  return `<div class="prs"><div><b>${tx(P.ex)}${kl()} <bdi>${T.k} / ${T.n}</bdi></b>${prBar(T.k, T.n)}</div><div><b>${tx(P.voc)}${kl()} <bdi>${T.v.k} / ${T.v.n}</bdi></b>${prBar(T.v.k, T.v.n)}</div></div>
+  return `<div class="prs"><div><b>${tx(P.ex)}${kl()} <bdi>${nf(T.k)} / ${nf(T.n)}</bdi></b>${prBar(T.k, T.n)}</div><div><b>${tx(P.voc)}${kl()} <bdi>${T.v.k} / ${T.v.n}</bdi></b>${prBar(T.v.k, T.v.n)}</div></div>
     <p class="note">${tx(P.done)}${kl()} <bdi>${T.done}</bdi> · ${tx(P.half)}${kl()} <bdi>${T.half}</bdi> · ${tx(P.none)}${kl()} <bdi>${T.none}</bdi></p>`;
 }
 function prHome(){
@@ -1278,6 +1279,40 @@ function prHome(){
     ? `${prSum(T)}<h3>${tx(P.now)}</h3>${prRecsH()}<div class="btns" style="margin-top:16px"><a class="btn alt" href="#aurrerapena">${tx(P.see)}</a></div>`
     : `<p>${tx(P.empty)}</p><div class="btns"><a class="btn alt" href="#ariketak">${tx(P.begin)}</a></div>`}</div></section>`;
 }
+/* kopia: fitxategi batean gorde eta beste gailu batean ireki; kanpotik datorrena garbitu egiten da /
+   copia en un archivo para abrirla en otro aparato; lo que llega de fuera se limpia antes de usarlo */
+const prHas = () => prTotals().any || Object.values(S.notes).some(x => x && x.trim());
+const prCnt = o => ({n:Object.keys(o.r).filter(k => !/^(ans|wr)-/.test(k)).length, m:Object.values(o.notes).filter(x => x.trim()).length});
+function prClean(o){
+  if(!o || typeof o !== "object" || o.app !== "via-latina" || !o.d || typeof o.d !== "object") return null;
+  const f = (x, ok) => Object.fromEntries(Object.entries(x && typeof x === "object" && !Array.isArray(x) ? x : {}).slice(0,20000).filter(([k,v]) => /^[A-Za-z0-9][\w.-]{0,59}$/.test(k) && ok(v))), int = m => v => Number.isInteger(v) && v > 0 && v <= m;
+  return {r:f(o.d.r, v => v === 1 || (typeof v === "string" && /^[\p{L}\p{N} ._+-]{1,40}$/u.test(v))), w:f(o.d.w, int(9999)), v:f(o.d.v, int(3)), notes:f(o.d.notes, v => typeof v === "string" && v.length <= 50000), checks:f(o.d.checks, v => v === true || v === 1), last:/^[a-z0-9]{1,30}$/i.test(o.d.last) ? o.d.last : ""};
+}
+function prSave(){
+  const d = new Date(), f = `via-latina-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}.json`, a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify({app:"via-latina", v:1, d:{r:S.r, w:S.w, v:S.v, notes:S.notes, checks:S.checks, last:S.last}})], {type:"application/json"}));
+  a.download = f; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  return tx(L.pr.sav).replace("{f}", `<bdi>${f}</bdi>`);
+}
+function prJoin(o, only){
+  if(only) Object.assign(S, {r:{}, w:{}, v:{}, notes:{}, checks:{}, last:""});
+  Object.entries(o.r).forEach(([k,v]) => { if(!S.r[k]) S.r[k] = v; }); Object.assign(S.checks, o.checks);
+  ["w","v"].forEach(x => Object.entries(o[x]).forEach(([k,v]) => { S[x][k] = Math.max(S[x][k] || 0, v); }));
+  Object.entries(o.notes).forEach(([k,v]) => { const a = S.notes[k] || ""; S.notes[k] = !a.trim() || v.includes(a) ? v : a.includes(v) ? a : a + "\n\n" + v; });
+  S.last = o.last || S.last; TL = {}; WR.d = {}; WR.run = null; HZ.run = null; save();
+  return tx(L.pr.opn).replace("{n}", `<bdi>${nf(prTotals().k)}</bdi>`);
+}
+function prRead(file){
+  const end = (o, m) => { PRIN = o; PRMS = m; route(false); document.querySelector(o ? "#prAsk button" : "#prMs p")?.focus(); }, no = () => end(null, tx(L.pr.bad));
+  if(file.size > 5e6) return no();
+  file.text().then(s => { const o = prClean(JSON.parse(s)); if(!o) return no(); prHas() ? end(o, "") : end(null, prJoin(o)); }).catch(no);
+}
+const prCopy = () => { const P = L.pr, c = PRIN && prCnt(PRIN); return `<h2>${tx(P.hMv)}</h2><p>${tx(P.pMv)}</p>
+    ${PRIN ? `<div class="box q" id="prAsk"><p><b>${tx(P.ask).replace("{n}", `<bdi>${nf(c.n)}</bdi>`).replace("{m}", `<bdi>${nf(c.m)}</bdi>`)}</b></p><div class="btns"><button type="button" class="btn" data-prcp="mer">${tx(P.mer)}</button><button type="button" class="btn alt" data-prcp="sub">${tx(P.sub)}</button><button type="button" class="btn alt" data-prcp="no">${tx(P.no)}</button></div></div>`
+    : `<div class="btns">${prHas() ? `<button type="button" class="btn" data-prcp="exp">${tx(P.exp)}</button>` : ""}<button type="button" class="btn alt" data-prcp="imp">${tx(P.imp)}</button><input type="file" id="prFile" accept=".json,application/json" aria-label="${esc(tx(P.imp))}" hidden></div>`}
+    <div id="prMs" role="status">${PRMS ? `<p tabindex="-1"><b>${PRMS}</b></p>` : ""}</div>`; };
+/* inprimatzeko laburpena: hasitako unitateak bakarrik / resumen para imprimir: solo las unidades empezadas */
+const prtProg = () => { const P = L.pr, T = prTotals(); return `<p><b>${tx(P.ex)}${kl()}</b> <bdi>${nf(T.k)} / ${nf(T.n)}</bdi> · <b>${tx(P.voc)}${kl()}</b> <bdi>${T.v.k} / ${T.v.n}</bdi></p>` + prCat().map(g => { const R = g.us.map(u => [u, prCount(u)]).filter(([,c]) => c.any); return R.length ? `<h2>${g.name()}</h2><table class="pan prt"><thead><tr><th>${tx(P.rep)}</th><th>${tx(P.done)}</th><th>${tx(P.miss)}</th></tr></thead><tbody>${R.map(([u,c]) => `<tr><td>${u.name()}</td><td><bdi>${c.k} / ${c.n}</bdi></td><td>${c.w || "—"}</td></tr>`).join("")}</tbody></table>` : ""; }).join(""); };
 function aurrerapena(){
   const P = L.pr, T = prTotals();
   const groups = prCat().map(g => {
@@ -1285,10 +1320,10 @@ function aurrerapena(){
     return `<details class="vall exd prg"${C.some(([,c]) => c.any) ? " open" : ""}><summary><span class="prgn">${g.name()}</span> ${prBar(k, n)}<bdi class="exn">${k} / ${n}</bdi></summary>${C.map(([u,c]) => { const s = prState(c);
       return `<div class="prw"><div class="prn">${prLink(u)}</div>${prBar(c.k, c.n)}<bdi class="prk">${c.k} / ${c.n}</bdi><span class="pst ${s}">${tx(P[s])}</span>${c.w ? `<div class="prm"><span>${tx(P.miss)}${kl()} <bdi>${c.w}</bdi></span>${u.voc ? "" : prRetry(u)}</div>` : ""}</div>`; }).join("")}</details>`;
   }).join("");
-  return phead("c-butter", tx(P.title), tx(P.lead), "", ["lvl_dbh","lvl_b1","lvl_b2"]) + `
+  return phead("c-butter", tx(P.title), tx(P.lead), T.any ? prtBar(["r"]) : "", ["lvl_dbh","lvl_b1","lvl_b2"]) + `
   <section class="band"><div class="wrap doc">${T.any ? `${prSum(T)}<h2>${tx(P.now)}</h2>${prRecsH()}${huKeys().length ? `<div class="btns" style="margin-top:16px"><a class="btn" href="#hutsak">${tx(L.hu.go)}</a></div>` : ""}` : `<p>${tx(P.empty)}</p>`}
     <h2>${tx(L.gram.unitsH)}</h2><p class="note">${tx(P.retryN)}</p>${groups}
-    <p class="note">${tx(P.note)}</p></div></section>
+    <p class="note">${tx(P.note)}</p>${prCopy()}</div></section>
   <section class="band stone"><div class="wrap doc">${h2first(tx(P.hDel))}<p>${tx(P.pDel)}</p>
     ${PRDEL ? `<div class="box q" id="prSure"><p><b>${tx(P.sure)}</b></p><div class="btns"><button type="button" class="btn alt" data-prdel="0">${tx(P.no)}</button><button type="button" class="btn" data-prdel="2">${tx(P.yes)}</button></div></div>` : `<button type="button" class="reset" data-prdel="1">${tx(P.del)}</button>`}</div></section>`;
 }
@@ -1357,7 +1392,7 @@ function huMark(key, ok){
 const PRT = (S => ({
   b:S("Inprimatu¦Imprimir¦Imprimer¦طباعة"), t:S("Azalpena¦Explicación¦Explication¦الشرح"), e:S("Ariketak¦Ejercicios¦Exercices¦التمارين"), k:S("Erantzunak¦Soluciones¦Corrigé¦الإجابات"),
   a:S("Esaldiak aztertzeko¦Oraciones para analizar¦Phrases à analyser¦جمل للتحليل"), ak:S("Esaldien analisia: erantzunak¦Análisis de las oraciones: soluciones¦Analyse des phrases : corrigé¦تحليل الجمل: الإجابات"),
-  n:S("Izena¦Nombre¦Nom¦الاسم"), d:S("Data¦Fecha¦Date¦التاريخ"), x:S("Itxi¦Cerrar¦Fermer¦إغلاق"), w:S("Hiztegia¦Vocabulario¦Vocabulaire¦المفردات"), o:S("Hitza¦Palabra¦Mot¦الكلمة")
+  n:S("Izena¦Nombre¦Nom¦الاسم"), d:S("Data¦Fecha¦Date¦التاريخ"), x:S("Itxi¦Cerrar¦Fermer¦إغلاق"), w:S("Hiztegia¦Vocabulario¦Vocabulaire¦المفردات"), o:S("Hitza¦Palabra¦Mot¦الكلمة"), r:S("Laburpena¦Resumen¦Résumé¦ملخّص")
 }))(s => { const p = s.split("¦"); return {eu:p[0], es:p[1], fr:p[2], ar:p[3]}; });
 const prtBar = (ks, id = "") => `<div class="prb" role="group" aria-label="${esc(tx(PRT.b))}"><span>${tx(PRT.b)}${kl()}</span>${ks.map(k => `<button type="button" data-prt="${k}:${id}">${tx(PRT[k])}</button>`).join("")}</div>`;
 const prtLines = n => `<div class="pln">${"<i></i>".repeat(n)}</div>`;
@@ -1423,10 +1458,10 @@ let PRTY = 0, PRTB = null;
 function prtOpen(k, tid, btn){
   const id = location.hash.slice(1), T = tid && L.testuak.find(x => x.id === tid), key = k === "k" || k === "ak";
   const ttl = T ? tx(T.title) : main.querySelector("h1").innerHTML;
-  const body = k === "w" ? hzPrint() : k === "t" ? prtTheory(id) : k[0] === "a" ? prtAn(key) : T ? prtText(T, key) : prtUnit(id, key);
+  const body = k === "r" ? prtProg() : k === "w" ? hzPrint() : k === "t" ? prtTheory(id) : k[0] === "a" ? prtAn(key) : T ? prtText(T, key) : prtUnit(id, key);
   const el = document.createElement("div"); el.id = "prn";
   el.innerHTML = `<div class="pbar"><button type="button" class="btn" data-prx="p">${tx(PRT.b)}</button><button type="button" class="btn alt" data-prx="x">${tx(PRT.x)}</button></div>
-    <article class="k-${k}"><p class="phd">Via Latina · ${tx(PRT[k])}</p><h1>${ttl}</h1>${k === "e" || k === "a" ? `<p class="pnm">${tx(PRT.n)}${kl()} <span></span> ${tx(PRT.d)}${kl()} <span class="s"></span></p>` : ""}${body}</article>`;
+    <article class="k-${k}"><p class="phd">Via Latina · ${tx(PRT[k])}</p><h1>${ttl}</h1>${k === "e" || k === "a" || k === "r" ? `<p class="pnm">${tx(PRT.n)}${kl()} <span></span> ${tx(PRT.d)}${kl()} <span class="s"></span></p>` : ""}${body}</article>`;
   PRTY = scrollY; PRTB = btn; prtClose(1); document.body.append(el); document.body.classList.add("prn"); scrollTo(0,0);
   el.addEventListener("click", e => { const x = e.target.closest("[data-prx]"); if(x) x.dataset.prx === "p" ? window.print() : prtClose(); else if(e.target.closest("a")) prtClose(1); });
   el.querySelector("button").focus({preventScroll:true});
@@ -1442,14 +1477,30 @@ window.addEventListener("hashchange", () => prtClose(1));
 /* ---------- bilaketa orokorra / buscador general ---------- */
 /* indizea: orri guztiak uneko hizkuntzan sortzen dira memorian eta izenburuka zatitzen; ariketak eta ereduak kanpo */
 const BL = {q:"", lang:"", ix:null, hit:[], go:null}, BLH = "h2,h3:not(.lg h3),h4,.proz>summary";
-const blQ = q => norm(q).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+const blW = q => norm(q).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+const blQ = q => { const a = blW(q), st = L.bl.stop[S.lang].split(" ").map(norm), b = a.filter(x => !st.includes(x)); return b.length ? b : a; };
+/* bi hitz «berdinak» dira erroa berdina badute (declinación ~ declinaciones) / dos palabras valen si comparten la raíz */
+const blAl = x => x.replace(/^(?:وال|بال|ال)(?=..)/, "");
+const blSim = (k, a) => { k = blAl(k); a = blAl(a); if(k === a || (k.length > 3 && a.startsWith(k))) return true; let c = 0; while(c < k.length && k[c] === a[c]) c++; return c >= Math.max(Math.min(4, a.length), Math.max(k.length, a.length) - 3) && a.length > 3; };
+const blAlias = ks => { const o = {}; for(const id in L.bl.alias){ let v = 0; const all = new Set(); tx(L.bl.alias[id]).split(/[,،]/).forEach(f => { const p = blW(f); if(!p.length || !p.every(a => ks.some(k => blSim(k, a)))) return; ks.forEach(k => p.some(a => blSim(k, a)) && all.add(k)); v = Math.max(v, p.length * 10 + (p.every(a => ks.includes(a)) ? 2 : 0)); }); if(v) o[id] = v + all.size * 10; } const m = Math.max(0, ...Object.values(o)); return Object.fromEntries(Object.entries(o).filter(x => x[1] >= m - 9).sort((a,b) => b[1] - a[1]).slice(0,4)); };
+/* letra bat edo bi oker: webguneko hitzik hurbilena / una o dos letras mal: la palabra más cercana de la web */
+const blLev = (a, b, m) => { if(Math.abs(a.length - b.length) > m) return 9; let p = Array.from({length:b.length + 1}, (_,j) => j); for(let i = 1; i <= a.length; i++){ const q = [i]; let lo = i; for(let j = 1; j <= b.length; j++){ q[j] = Math.min(p[j] + 1, q[j-1] + 1, p[j-1] + (a[i-1] === b[j-1] ? 0 : 1)); lo = Math.min(lo, q[j]); } if(lo > m) return 9; p = q; } return p[b.length]; };
+function blNear(k){
+  const X = blIndex(); if(k.length < 4 || /\d/.test(k)) return k;
+  if(!X.voc){ X.voc = new Map(); [...X.pages.flatMap(p => [p.nt, ...p.sec.map(s => s.nh + " " + s.nx)]), ...X.words.map(w => w.n), norm(Object.values(L.bl.alias).map(tx).join(" "))].forEach(t => t.split(/[^\p{L}]+/u).forEach(x => { if(x.length > 3) X.voc.set(x, (X.voc.get(x) || 0) + 1); })); }
+  for(const x of X.voc.keys()) if(x.startsWith(k)) return k;
+  let best = k, d = 9, n = 0; const m = k.length > 7 ? 2 : 1;
+  for(const [x,c] of X.voc){ const e = blLev(k, x, m); if(e < d || (e === d && e < 9 && c > n)){ best = x; d = e; n = c; } }
+  return best;
+}
 function blIndex(){
   if(BL.ix && BL.lang === S.lang) return BL.ix;
   const pages = [], words = [];
   Object.keys(VIEWS).forEach(id => {
-    if(["hasiera","aurrerapena","hutsak","bilaketa","gramatika","fonetika","literatura","historia","artea"].includes(id)) return;
+    if(["hasiera","bilaketa"].includes(id)) return;
     const T = document.createElement("template"); T.innerHTML = VIEWS[id]();
-    const D = T.content, title = D.querySelector("h1").textContent.trim(), sec = [{h:title, i:-1, x:""}];
+    const D = T.content, title = D.querySelector("h1").textContent.trim(), sec = [{h:title, i:-1, x:""}], lead = D.querySelector(".lead,h1+p")?.textContent.trim() || "";
+    if(["aurrerapena","hutsak","gramatika","fonetika","literatura","historia","artea"].includes(id)){ pages.push({id, title, lead, nt:norm(title), sec:[]}); return; }
     D.querySelectorAll(BLH).forEach((h,i) => h.dataset.hi = i);
     D.querySelectorAll(".cov,.krc li a,.gnav,.crumb,.unav,.pnav,.prb,.pbar,.btns,.ex,.tags,.pick,.meter,.chips,.tools,.egb,.check,.saved+details,textarea,button,select,label,svg,h1,.exf,.fewb,#itzB,#hzCard,#hzStat,#hzList,#ehList,.exn").forEach(e => e.remove());
     D.querySelectorAll("p,li,td,th,div,h2,h3,h4,summary,tr,figcaption,br,.hleg b,.hleg i,.htl b,.krc b,.ph b,.ph span,.lgw i,.lgw span,.stop span,.stop b").forEach(e => e.tagName === "BR" ? e.after(" ") : e.append(" "));
@@ -1460,7 +1511,7 @@ function blIndex(){
       else if(!head?.contains(n)) sec[sec.length-1].x += n.data;
     }
     sec.forEach(s => { s.x = s.x.replace(/\s+/g," ").trim(); s.nh = norm(s.h); s.nx = norm(s.x); });
-    pages.push({id, title, nt:norm(title), sec});
+    pages.push({id, title, lead, nt:norm(title), sec});
   });
   const plain = s => tx(s).replace(/\*|<[^>]+>/g, "");
   const add = (k, id, la, x, o, n = "") => words.push({k, id, la, x, o, nl:norm(la), n:norm(`${la} ${x} ${n}`)});
@@ -1483,21 +1534,31 @@ function blMark(s, ks, len){
   for(let i = a; i < b; i++){ const y = on.has(i); if(y !== open){ o += y ? "<mark>" : "</mark>"; open = y; } o += esc(s[i]); }
   return o + (open ? "</mark>" : "") + (b < s.length ? " …" : "");
 }
-function blOut(){
-  const B = L.bl, ks = blQ(BL.q); BL.hit = [];
-  if(!ks.length || ks.join("").length < 2) return `<p class="blx">${tx(B.ex)} ${B.exs[S.lang].map(x => `<button type="button" class="reset" data-blq="${esc(x)}">${esc(x)}</button>`).join(" ")}</p>`;
-  const {pages, words} = blIndex(), re = ks.map(blRe), has = s => re.every(r => (r.lastIndex = 0, r.test(s))), cnt = s => re.filter(r => (r.lastIndex = 0, r.test(s))).length, all = ks.join(" ");
-  const W = words.filter(w => has(w.n)).map(w => ({w, p:(w.nl === all ? 0 : w.nl.split(/[ ,]/)[0] === all ? 1 : has(w.nl) ? 2 : 3)})).sort((a,b) => a.p - b.p);
+function blFind(ks, raw, any){
+  const {pages, words} = blIndex(), re = ks.map(blRe), cnt = s => re.filter(r => (r.lastIndex = 0, r.test(s))).length, need = any ? 1 : ks.length, has = s => cnt(s) >= need, all = ks.join(" "), al = any ? {} : blAlias(ks);
+  const W = any ? [] : words.filter(w => has(w.n)).map(w => ({w, p:(w.nl === all || w.nl === raw ? 0 : w.nl.split(/[ ,]/)[0] === all ? 1 : has(w.nl) ? 2 : 3)})).sort((a,b) => a.p - b.p);
   const P = pages.map(p => {
-    const sec = p.sec.map(s => ({s, v:has(`${s.nh} ${s.nx}`) || (cnt(s.nh) && has(`${p.nt} ${s.nh}`)) ? (s.i < 0 && has(p.nt) ? 90 : 0) + cnt(s.nh) * 40 / ks.length + (s.nx.includes(all) || s.nh.includes(all) ? 20 : 0) + cnt(p.nt) * 10 : -1})).filter(x => x.v >= 0).sort((a,b) => b.v - a.v);
-    return {p, sec, v:sec[0]?.v ?? -1};
+    const val = s => (s.i < 0 && has(p.nt) ? 90 : 0) + cnt(s.nh) * 40 / ks.length + (s.nx.includes(all) || s.nh.includes(all) || s.nh.includes(raw) || s.nx.includes(raw) ? 20 : 0) + cnt(p.nt) * 10 + (any ? cnt(`${s.nh} ${s.nx}`) * 60 : 0);
+    let sec = p.sec.filter(s => has(`${s.nh} ${s.nx}`) || (cnt(s.nh) && has(`${p.nt} ${s.nh}`))).map(s => ({s, v:val(s)})).sort((a,b) => b.v - a.v), v = sec[0]?.v ?? -1;
+    if(al[p.id]){ v = 1000 + al[p.id] * 10 + Math.max(0, v); if(!sec.length){ const h = p.sec.filter(s => s.i >= 0 && cnt(s.nh)), g = L.bl.ord.findIndex((o,i) => o.split(" ").map(norm).some(x => ks.includes(x)) || ks.some(k => k.replace(/[ªº]$/, "") === String(i + 1))) + 1, o = g ? h.filter(s => new RegExp(`(^|\\D)${g}(\\D|$)`).test(s.nh)) : []; sec = (o.length ? o : h).slice(0,3).map(s => ({s, v:0})); } if(!sec.length) sec = [{s:{i:-1, x:p.lead}, v:0}]; }
+    return {p, sec, v};
   }).filter(x => x.v >= 0).sort((a,b) => b.v - a.v);
-  const tot = W.length + P.reduce((a,x) => a + x.sec.length, 0);
-  if(!tot) return `<p class="empty">${tx(B.none)}</p>`;
+  return {W, P, al:Object.keys(al).length, tot:W.length + P.reduce((a,x) => a + x.sec.length, 0)};
+}
+function blOut(){
+  const B = L.bl; let ks = blQ(BL.q), note = ""; BL.hit = [];
+  const exs = `<p class="blx">${tx(B.ex)} ${B.exs[S.lang].map(x => `<button type="button" class="reset" data-blq="${esc(x)}">${esc(x)}</button>`).join(" ")}</p>`;
+  if(!ks.length || ks.join("").length < 2) return exs;
+  const raw = blW(BL.q).join(" "); let R = blFind(ks, raw);
+  if(!R.tot){ const k2 = ks.map(blNear); if(k2.join() !== ks.join()){ const R2 = blFind(k2, k2.join(" ")); if(R2.tot || k2.length > 1){ ks = k2; R = R2; note = `${tx(B.fix)} <b>${esc(k2.join(" "))}</b>`; } } }
+  if(!R.tot && ks.length > 1){ R = blFind(ks, raw, true); note = tx(B.any); }
+  const {W, P, al, tot} = R;
+  if(!tot) return `<p class="empty">${tx(B.none)}</p>${exs}`;
   const link = (id, o, h) => `<a href="#${id}" data-bl="${BL.hit.push(o) - 1}">${h}</a>`;
   const hw = W.slice(0,8).map(({w}) => `<li>${link(w.id, w.o, `<bdi${w.k === "txt" ? "" : ' lang="la"'}>${blMark(w.la, ks)}</bdi>`)} <bdi>${blMark(w.x, ks, 110)}</bdi> <small>${tx(B.kind[w.k])}</small></li>`).join("");
   const hp = P.slice(0,15).map(({p, sec}) => `<li><h3>${link(p.id, {}, blMark(p.title, ks))}</h3><ul>${sec.slice(0,3).map(({s}) => `<li>${s.i < 0 ? "" : link(p.id, {i:s.i}, blMark(s.h, ks)) + (s.x ? "<br>" : "")}<span>${blMark(s.x, ks, 170)}</span></li>`).join("")}</ul></li>`).join("");
-  return `<p class="count" role="status"><bdi>${tot}</bdi> ${tx(B.n)}</p>` + (hw ? `<h2>${tx(B.words)}</h2><ul class="blw">${hw}</ul>` : "") + (hp ? `<h2>${tx(B.pages)}</h2><ul class="blp">${hp}</ul>` : "") + (W.length > 8 || P.length > 15 ? `<p class="note">${tx(B.more)}</p>` : "");
+  const H = [hw ? `<h2>${tx(B.words)}</h2><ul class="blw">${hw}</ul>` : "", hp ? `<h2>${tx(B.pages)}</h2><ul class="blp">${hp}</ul>` : ""]; if(al) H.reverse();
+  return `<p class="count" role="status"><bdi>${tot}</bdi> ${tx(tot === 1 ? B.n1 : B.n)}${note ? `<span class="bln">${note}</span>` : ""}</p>${H.join("")}` + (W.length > 8 || P.length > 15 ? `<p class="note">${tx(B.more)}</p>` : "");
 }
 const blForm = id => `<form class="tools blf" role="search" data-blf><input id="${id}" type="search" placeholder="${esc(tx(L.bl.ph))}" aria-label="${esc(tx(L.bl.title))}" autocomplete="off" value="${id === "blFind" ? esc(BL.q) : ""}"><button class="btn">${tx(L.bl.go)}</button></form>`;
 const bilaketa = () => `<section class="phead c-sky"><div class="wrap"><h1>${tx(L.bl.title)}</h1><p class="lead">${tx(L.bl.lead)}</p>${blForm("blFind")}</div></section><section class="band"><div class="wrap doc bl" id="blOut">${blOut()}</div></section>`;
@@ -1603,7 +1664,7 @@ function setLang(l){
 document.querySelector(".langs").addEventListener("click", e => {
   const b = e.target.closest("button[data-l]"); if(b) setLang(b.dataset.l);
 });
-window.addEventListener("hashchange", () => { PRDEL = 0; TOL.clear(); menuSet(false); route(true); if(PRGO){ goQ(PRGO); PRGO = ""; } if(HZ.go){ HZ.go = 0; document.getElementById("itzT")?.scrollIntoView(); } if(PZGO){ pzOpen(PZGO); PZGO = ""; } if(EHF.go){ EHF.go = 0; document.getElementById("ehLaw")?.scrollIntoView({block:"center"}); } blGo(); });
+window.addEventListener("hashchange", () => { PRDEL = 0; PRIN = null; PRMS = ""; TOL.clear(); menuSet(false); route(true); if(PRGO){ goQ(PRGO); PRGO = ""; } if(HZ.go){ HZ.go = 0; document.getElementById("itzT")?.scrollIntoView(); } if(PZGO){ pzOpen(PZGO); PZGO = ""; } if(EHF.go){ EHF.go = 0; document.getElementById("ehLaw")?.scrollIntoView({block:"center"}); } blGo(); });
 
 main.addEventListener("click", e => {
   const bg = e.target.closest("[data-big]"); if(bg) return bigOpen(bg.dataset.big);
@@ -1679,6 +1740,9 @@ main.addEventListener("click", e => {
     if(pd.dataset.prdel === "2"){ Object.assign(S, {r:{}, w:{}, v:{}, notes:{}, checks:{}, last:""}); TL = {}; WR.d = {}; WR.run = null; HZ.run = null; save(); }
     route(pd.dataset.prdel === "2"); document.querySelector("#prSure button")?.focus(); return;
   }
+  const cp = e.target.closest("button[data-prcp]");
+  if(cp){ const a = cp.dataset.prcp; if(a === "imp"){ document.getElementById("prFile").click(); return; }
+    PRMS = a === "exp" ? prSave() : a === "no" ? "" : prJoin(PRIN, a === "sub"); PRIN = null; route(false); (document.querySelector("#prMs p") || document.querySelector('[data-prcp="imp"]'))?.focus(); return; }
   const dk = e.target.closest("[data-hzdk]");
   if(dk){ hzTo(dk.dataset.hzdk); if(dk.tagName === "BUTTON"){ const at = "data-hzdk"; route(false); document.querySelector(`button[${at}="${HZ.d}"]`)?.focus({preventScroll:true}); } return; }
   const hz = e.target.closest("button[data-hz]"); if(hz){ hzAct(hz.dataset.hz); return; }
@@ -1780,6 +1844,7 @@ main.addEventListener("input", e => {
 });
 main.addEventListener("change", e => {
   const el = e.target;
+  if(el.id === "prFile"){ if(el.files[0]) prRead(el.files[0]); el.value = ""; return; }
   if(el.id === "wrTn"){ WR.tn = el.value; WR.run = null; document.getElementById("wrB").innerHTML = wrOut(); wrPaint(); document.getElementById("wrTn").focus({preventScroll:true}); return; }
   if(el.id === "ehLaw"){ EHF.law = el.value; EHF.q = document.getElementById("ehFind").value = ""; document.getElementById("ehList").innerHTML = ehOut(); }
   if(el.dataset.ck){ S.checks[el.dataset.ck] = el.checked; save(); }
