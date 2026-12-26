@@ -958,7 +958,7 @@ function myth(){
 function sa(){
   const B = L.bilbo;
   const row = r => `<tr><th scope="row">${tx(r[0])}</th><td>${md(r[1])}</td></tr>`;
-  const stops = B.stops.map(s => `<div class="stop"><span class="n">${s.n}</span><span class="who">${esc(s.who)}</span><span>${md(s.dom)}</span><span class="sym">${md(s.sym)}</span><span class="meta">${esc(s.place)}<br>${esc(s.by)}</span></div>`).join("");
+  const stops = B.stops.map(s => `<div class="stop"><span class="n">${s.n}</span><span class="who">${esc(s.who)}</span><span>${md(s.dom)}</span><span class="sym">${md(s.sym)}</span><span class="meta">${tx(s.place)}<br>${esc(s.by)}</span></div>`).join("");
   const line = B.stops.map(s => `<li><b>${s.n}</b> ${esc(s.who)}</li>`).join("");
   const acts = B.acts.map(a => `<li><h3>${md(a.t)}</h3>${md(a.d)}<div class="m">${a.m.map(m => `<span><b>${tx(B.lab[m[0]])}${kl()}</b> ${md(m[1])}</span>`).join("")}</div></li>`).join("");
   const C = B.curr;
@@ -1030,13 +1030,18 @@ function ebau(){
   const E = L.ebau;
   const lk = (p, lab) => `<a href="${EHU}${p}" target="_blank" rel="noopener">${tx(lab)}</a>`;
   const cell = c => `${lk(c[0], E.exam)}${c[1] ? " · " + lk(c[1], E.sol) : ""}`;
-  const rows = E.years.map(([y,o,x]) => `<tr><td class="k"><bdi>${y}</bdi></td><td>${cell(o)}</td><td>${cell(x)}</td></tr>`).join("");
+  const rows = Y => Y.map(([y,o,x]) => `<tr><td class="k"><bdi>${y}</bdi></td><td>${cell(o)}</td><td>${cell(x)}</td></tr>`).join("");
+  const tab = Y => `<div class="scroll"><table class="stack exams"><thead><tr>${E.cols.map(c => `<th>${tx(c)}</th>`).join("")}</tr></thead><tbody>${rows(Y)}</tbody></table></div>`;
+  const qs = A => `<div class="stops ebq">${A.map(q => `<div class="stop"><span class="n"><b>${q[0]}</b> ${tx(E.pt[q[0] > 1 ? 0 : 1])}</span><h4 class="who">${tx(q[1])}</h4><span>${md(q[2])}</span><span class="meta">${md(q[3])}</span></div>`).join("")}</div>`;
+  const N = E.years.filter(y => y[0] > 2019), Z = E.years.filter(y => y[0] < 2020);
   return phead("c-sky", tx(E.title), md(E.lead), "", ["lvl_b2"], buru("ebau")) + `
   <section class="band"><div class="wrap doc">
     ${h2first(tx(E.hS))}${md(E.struct)}
-    <h2>${tx(E.hP)}</h2><div class="box tip">${md(E.prep)}</div>
+    <h3>${tx(E.hB[0])}</h3><p>${md(E.pA)}</p>${qs(E.qs[0])}
+    <h3>${tx(E.hB[1])}</h3>${qs(E.qs[1])}
+    <h2>${tx(E.hG)}</h2>${md(E.gram)}
     <h2>${tx(E.hY)}</h2>
-    <div class="scroll"><table class="stack exams"><thead><tr>${E.cols.map(c => `<th>${tx(c)}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>
+    ${tab(N)}${tolBox("ebz", `${Z[Z.length-1][0]} – ${Z[0][0]}`, tab(Z))}
     ${md(E.note)}
   </div></section>`;
 }

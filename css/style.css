@@ -1028,3 +1028,9 @@ main .sek>summary h2{flex:1;margin:0;padding:0;border:0;font-size:20px;line-heig
 /* oina / pie */
 .foot{background:var(--s);color:var(--ink);border-top-color:color-mix(in srgb,var(--w) 45%,var(--s))}
 @media print{.phead,.sa-hero{background:none;border-bottom:2px solid #000}.phead *,.sa-hero *,.card .ins,.card .ins *{color:#1d1a22!important}.obr{display:none}.phead:has(.obr) .wrap{min-height:0;display:block;padding-block:0}}
+/* EBAU: galdera bakoitza, puntuak eta non praktikatu / cada pregunta, sus puntos y dónde practicarla */
+.ebq h4{margin:0;font-weight:700;color:inherit}.ebq .meta a{display:block}
+@media screen{.ebq .stop{grid-template-columns:62px minmax(0,1fr)}.ebq .stop .n{width:62px;height:auto;border-radius:12px;padding:8px 2px;font:600 13px/1.2 var(--sans);text-align:center}.ebq .stop .n b{font:700 24px/1.1 var(--serif)}.ebq .meta{font-size:16px}.ebq .meta a{padding:5px 0}}
+@media screen and (min-width:900px){.ebq .stop{grid-template-columns:62px minmax(0,1fr) minmax(0,1.15fr)}}
+@media screen{.ebq+h3{margin-top:34px}}
+@media screen and (min-width:1200px){.phead:has(.obr) .lead{max-width:560px}[data-s=ebau] .obr img{--a:11%;--b:42%}}
