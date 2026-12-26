@@ -1044,7 +1044,7 @@ function itzText(T){
     <h2>${tx(T.hE || I.hE)}</h2>${md(T.exam.p)}
     <label for="${xk}"><b>${t("yours")}</b></label><textarea id="${xk}" data-note="${xk}">${esc(S.notes[xk] || "")}</textarea><div class="saved">${t("saved")}</div>
     <details><summary>${tx(I.solE)}</summary>${md(T.exam.sol)}</details>
-    <div class="btns" style="margin-top:20px">${T.arg ? `<a class="btn" href="#hiztegia" data-hzdk="f">${tx(L.hz.toF)}</a><a class="btn alt" href="#mitologia">${tx(I.toMyth)}</a>` : `<a class="btn" href="#ebau">${tx(I.next)}</a>`}<a class="btn alt" href="#gramatika">${t("nav_gram")}</a>${resetBtn([T.id, xk, ...T.s.map((_,p) => T.id+"t"+p)].join(","))}</div>
+    <div class="btns" style="margin-top:20px">${T.arg ? `<a class="btn" href="#hiztegia" data-hzdk="f">${tx(L.hz.toF)}</a><a class="btn alt" href="#mitologia">${tx(I.toMyth)}</a>` : `<a class="btn" href="#hiztegia" data-hzdk="${T.id}">${tx(L.hz.toT)}</a><a class="btn alt" href="#ebau">${tx(I.next)}</a>`}<a class="btn alt" href="#gramatika">${t("nav_gram")}</a>${resetBtn([T.id, xk, ...T.s.map((_,p) => T.id+"t"+p)].join(","))}</div>
   </div></section>`;
 }
 const ITX = {};
@@ -1073,13 +1073,13 @@ let HZX = null;
 const HZ = {d:"z", g:"*", q:"", lg:"*", run:null};
 function hzInfo(){
   if(HZX) return HZX;
-  const W = L.hz.W, by = {}; W.forEach(x => { (by[x.w] ??= []).push(x); x.n = 0; x.f = 0; x.ex = x.exf = null; });
+  const W = L.hz.W, by = {}; W.forEach(x => { (by[x.w] ??= []).push(x); x.n = 0; x.f = 0; x.t = {}; x.ex = x.exf = null; });
   let all = 0, hit = 0;
   L.testuak.forEach((T,i) => T.s.forEach((P,p) => { const len = P.w.length, F = T.g === "fabulae"; P.w.forEach((w,j) => {
     if(!F) all++;
     const c = by[w.lem.split(/[ ,;(]/)[0].toLowerCase()]; if(!c) return;
     const k = w.code.split(" ")[0], x = c.length > 1 ? c.find(y => y.k[0] === k) || c[0] : c[0];
-    const q = F ? "exf" : "ex"; if(F) x.f++; else if(x.z) hit++; x.n++; if(!x[q] || len < x[q].len) x[q] = {i, p, j, len};
+    const q = F ? "exf" : "ex"; if(F) x.f++; else { x.z = true; hit++; } x.t[T.id] ??= {i, p, j, len}; x.n++; if(!x[q] || len < x[q].len) x[q] = {i, p, j, len};
   }); }));
   return HZX = {p:hit/all, all, hit};
 }
@@ -1093,7 +1093,9 @@ function hzKind(x){
 const hzFam = x => ["eu","es","fr"].filter(l => x.d[l] !== "-").map(l => `<span class="hzf"><b>${l}</b> <bdi lang="${l}">${esc(x.d[l])}</bdi></span>`).join(" ");
 const hzTimes = x => x.n === 1 ? tx(L.hz.once) : `<bdi>${x.n}</bdi> ${tx(L.hz.times)}`;
 /* bi sorta: z = Zesar eta Eutropio, f = mitoak (hitz batzuk bietan daude) / dos colecciones */
-const hzDeck = d => { hzInfo(); return L.hz.W.filter(x => d === "f" ? x.f : x.z); };
+const hzDeck = d => { hzInfo(); return L.hz.W.filter(x => d === "f" ? x.f : d === "z" ? x.z : x.t[d]); };
+const hzTxt = () => L.testuak.find(T => T.id === HZ.d), hzDk = () => { const T = hzTxt(); return tx(T ? T.title : L.hz.dk[HZ.d]); };
+const hzSel = () => `<p class="hzt1"><label for="hzTx">${tx(L.hz.hT)}</label> <select id="hzTx"><option value="">${tx(L.hz.allT)}</option>${["fabulae","caesar","eutropius"].map(g => `<optgroup label="${esc(tx(L.itz.groups[g].name))}">${itzOf(g).map(([T]) => `<option value="${T.id}"${HZ.d === T.id ? " selected" : ""}>${esc(tx(T.title).replace(/\*/g, ""))}</option>`).join("")}</optgroup>`).join("")}</select></p>`;
 const hzPool = g => hzDeck(HZ.d).filter(x => g === "*" || x.g === g);
 const shuf = a => { for(let i = a.length-1; i > 0; i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; };
 /* txanda: lehenik huts egindakoak, gero behin asmatuak, gero berriak / primero las falladas, luego las acertadas una vez, luego las nuevas */
@@ -1112,7 +1114,7 @@ function hzCard(){
     const bad = L.hz.W.filter(x => R.miss.has(x.id));
     return `<div class="hzc done"><p><b>${tx(Z.done)}: <bdi>${R.n - bad.length} / ${R.n}</bdi></b></p>${bad.length ? `<p>${tx(Z.rev)}:</p><ul>${bad.map(x => `<li><b lang="la" dir="ltr">${esc(x.la)}</b>: ${md(x.m)}</li>`).join("")}</ul>` : ""}<div class="btns"><button class="btn" type="button" data-hz="again">${tx(Z.again)}</button></div></div>`;
   }
-  const x = R.q[0], e = HZ.d === "f" ? x.exf : x.ex || x.exf;
+  const x = R.q[0], e = x.t[HZ.d] || (HZ.d === "f" ? x.exf : x.ex || x.exf);
   const head = `<p class="note">${tx(Z.left)}: <bdi>${R.q.length}</bdi></p><p class="hzw" lang="la" dir="ltr">${esc(x.la)}</p><p class="note">${hzKind(x)}</p>`;
   if(!R.open) return `<div class="hzc">${head}<div class="btns"><button class="btn" type="button" data-hz="show">${tx(Z.show)}</button></div></div>`;
   const T = e && L.testuak[e.i], P = e && T.s[e.p], fam = hzFam(x);
@@ -1141,18 +1143,18 @@ function hzList(){
   const H = Z.th.map(tx);
   return `<p class="note"><bdi>${rows.length}</bdi> ${tx(Z.words)}</p>` + Z.groups.map(g => { const R = rows.filter(x => x.g === g.id); return R.length ? `<h3>${tx(g.n)}</h3><div class="scroll"><table class="stack hzt"><thead><tr>${H.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${R.map(x => `<tr><td data-l="${esc(H[0])}"><b lang="la" dir="ltr">${esc(x.la)}</b>${S.v[x.id] === 3 ? ` <span class="hzok" title="${esc(tx(Z.learned))}">✓</span>` : ""}<br><span class="note">${hzKind(x)}</span></td><td data-l="${esc(H[1])}">${md(x.m)}</td><td data-l="${esc(H[2])}">${hzFam(x) || "—"}</td><td data-l="${esc(H[3])}">${x.n ? hzTimes(x) : "—"}</td></tr>`).join("")}</tbody></table></div>` : ""; }).join("");
 }
-const hzCov = () => { const Z = L.hz; return HZ.d === "f" ? tx(Z.covF).replace("{n}", hzDeck("f").length) : tx(Z.cov).replace("{n}", hzDeck("z").length).replace("{p}", Math.round(hzInfo().p*10)); };
+const hzCov = () => { const Z = L.hz, T = hzTxt(); if(T) return tx(Z.covT).replace("{n}", hzDeck(T.id).length); return HZ.d === "f" ? tx(Z.covF).replace("{n}", hzDeck("f").length) : tx(Z.cov).replace("{n}", hzDeck("z").length).replace("{p}", Math.round(hzInfo().p*10)); };
 function hzTo(d){ HZ.d = d; HZ.g = "*"; hzDeal(); }
 /* inprimatzeko zerrenda / lista para imprimir */
-const hzPrint = () => `<p>${tx(L.hz.dk[HZ.d])}. ${hzCov()}</p>` + L.hz.groups.map(g => { const R = hzDeck(HZ.d).filter(x => x.g === g.id); return R.length ? `<h2>${tx(g.n)}</h2><ul class="phz">${R.map(x => `<li><b lang="la"><bdi>${esc(x.la)}</bdi></b> ${md(x.m)}</li>`).join("")}</ul>` : ""; }).join("");
+const hzPrint = () => `<p>${hzDk()}. ${hzCov()}</p>` + L.hz.groups.map(g => { const R = hzDeck(HZ.d).filter(x => x.g === g.id); return R.length ? `<h2>${tx(g.n)}</h2><ul class="phz">${R.map(x => `<li><b lang="la"><bdi>${esc(x.la)}</bdi></b> ${md(x.m)}</li>`).join("")}</ul>` : ""; }).join("");
 function hiztegia(){
   const Z = L.hz, I = hzInfo(); if(!HZ.run) hzDeal();
   const pick = (at, cur, more = []) => `<div class="pick" role="group" aria-label="${esc(tx(Z.short))}">${[{id:"*", n:Z.all, c:"c-stone"}, ...Z.groups, ...more].map(g => `<button type="button" class="${g.c}" ${at}="${g.id}" aria-pressed="${cur === g.id}">${tx(g.n)}</button>`).join("")}</div>`;
   return phead("c-mint", tx(Z.title), tx(Z.lead), itzNav("hiztegia") + prtBar(["w","e","k"]), ["lvl_dbh","lvl_b1","lvl_b2"], L.argIrudi("literaturamix", "cov", 800, 375, 1)) + `
   <section class="band"><div class="wrap doc">${h2first(tx(Z.hC))}<p>${md(Z.pC)}</p>
-    <h3>${tx(Z.dH)}</h3><div class="pick" role="group" aria-label="${esc(tx(Z.dH))}">${["f","z"].map(d => `<button type="button" class="c-peach" data-hzdk="${d}" aria-pressed="${HZ.d === d}">${tx(Z.dk[d])} <bdi>(${hzDeck(d).length})</bdi></button>`).join("")}</div>
+    <h3>${tx(Z.dH)}</h3><div class="pick" role="group" aria-label="${esc(tx(Z.dH))}">${["f","z"].map(d => `<button type="button" class="c-peach" data-hzdk="${d}" aria-pressed="${HZ.d === d}">${tx(Z.dk[d])} <bdi>(${hzDeck(d).length})</bdi></button>`).join("")}</div>${hzSel()}
     <p class="note" id="hzCov">${hzCov()}</p>
-    ${pick("data-hzg", HZ.g)}<div id="hzStat">${hzStat()}</div><div id="hzCard" aria-live="polite">${hzCard()}</div><div class="btns">${resetBtn("hzv")}</div></div></section>
+    ${hzTxt() ? "" : pick("data-hzg", HZ.g)}<div id="hzStat">${hzStat()}</div><div id="hzCard" aria-live="polite">${hzCard()}</div><div class="btns">${resetBtn("hzv")}</div></div></section>
   <section class="band"><div class="wrap doc">${h2first(tx(Z.hD))}<p>${md(Z.pD)}</p>
     <div class="scroll"><table class="stack"><thead><tr>${Z.tD.map(h => `<th>${tx(h)}</th>`).join("")}</tr></thead><tbody>${Z.D.map(r => `<tr>${r.map((c,j) => `<td data-l="${esc(tx(Z.tD[j]))}" lang="${["la","es","fr","eu"][j]}"><bdi dir="ltr">${j ? esc(c) : `<b>${esc(c)}</b>`}</bdi></td>`).join("")}</tr>`).join("")}</tbody></table></div>
     <p><a href="#prozesuak">${tx(Z.toL)}</a></p>
@@ -1710,6 +1712,7 @@ main.addEventListener("input", e => {
   if(el.id === "blFind"){ BL.q = el.value; document.getElementById("blOut").innerHTML = blOut(); }
   if(el.id === "bilatu") drawLatin();
   if(/^eg[NDMY]$/.test(el.id)) return egInput(el);
+  if(el.id === "hzTx"){ hzTo(el.value || "z"); route(false); document.getElementById("hzTx").focus({preventScroll:true}); return; }
   if(el.id === "hzFind"){ HZ.q = el.value; document.getElementById("hzList").innerHTML = hzList(); }
   if(el.id === "ehFind"){ EHF.q = el.value; document.getElementById("ehList").innerHTML = ehOut(); }
 });
