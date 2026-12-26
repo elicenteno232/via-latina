@@ -63,7 +63,7 @@ function home(){
   return `<section class="hero"><div class="wrap">
     <div><h1><span lang="la" dir="ltr">${t("heroT")}</span></h1><p>${t("heroL")}</p>
     <div class="btns"><a class="btn" href="#kasuak">${t("heroB1")}</a><a class="btn alt" href="#latinismoak">${t("heroB2")}</a></div>${blForm("blHome")}</div>
-    <figure class="arg her"><img class="view" src="img/argazkiak/h-hasiera.jpg" alt="${esc(tx(L.argazki.ikuskizunak.o))}" width="1060" height="795"><figcaption>${L.argOin("ikuskizunak")}</figcaption></figure></div></section>
+    <figure class="arg her"><img class="view" src="img/argazkiak/h-hasiera.jpg" srcset="img/argazkiak/h-hasiera-m.jpg 700w, img/argazkiak/h-hasiera.jpg 1060w" sizes="(max-width:760px) 230px, 600px" alt="${esc(tx(L.argazki.ikuskizunak.o))}" width="1060" height="795"><figcaption>${L.argOin("ikuskizunak")}</figcaption></figure></div></section>
   <section class="factb"><div class="wrap"><ul class="fct">${W.facts.map(([x,k]) => `<li><b><bdi>${val[k]}</bdi></b> <span>${tx(x)}</span></li>`).join("")}</ul></div></section>
   ${T.any ? prHome() : ""}
   <section class="band"><div class="wrap secs">${W.g.map(([h,ks]) => `<h2>${tx(h)}</h2><div class="cards">${ks.map(card).join("")}</div>`).join("")}</div></section>`;
@@ -1748,7 +1748,9 @@ window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude
 
 /* ---------- konexiorik gabe / sin conexión ---------- */
 if("serviceWorker" in navigator && (location.hostname.endsWith(".github.io") || /[?&]sw=1/.test(location.search))){
-  const v = new URL(document.querySelector('script[src*="js/app.js"]').src).searchParams.get("v");
-  addEventListener("load", () => setTimeout(() => navigator.serviceWorker.register("sw.js?v=" + v, {updateViaCache:"none"}).catch(() => {}), 1500));
+  const v = document.documentElement.dataset.v, C = navigator.connection || {};
+  /* argazkiak gero eta banaka gordetzen dira, datu-sare motel edo mugatuetan izan ezik / las fotos se guardan después y poco a poco, salvo con datos móviles o red lenta */
+  const pics = () => { if(!C.saveData && C.type !== "cellular" && !/2g|3g/.test(C.effectiveType || "")) navigator.serviceWorker.ready.then(r => r.active?.postMessage("argazkiak")); };
+  addEventListener("load", () => setTimeout(() => navigator.serviceWorker.register("sw.js?v=" + v, {updateViaCache:"none"}).then(() => setTimeout(pics, 12000)).catch(() => {}), 1500));
 }
 }

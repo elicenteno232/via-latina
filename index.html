@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="eu" dir="ltr">
+<html lang="eu" dir="ltr" data-v="20261226c">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -19,9 +19,11 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<script>/* hasierako argazkia lehenbailehen, hasieran bakarrik / la foto de portada cuanto antes, solo en la portada */
+if(!/^#(?!hasiera$)./.test(location.hash)){ const k = document.createElement("link"); k.rel = "preload"; k.as = "image"; k.fetchPriority = "high"; k.imageSizes = "(max-width:760px) 230px, 600px"; k.imageSrcset = "img/argazkiak/h-hasiera-m.jpg 700w, img/argazkiak/h-hasiera.jpg 1060w"; document.head.append(k); }</script>
 <link rel="preload" href="fonts/cinzel-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=20261226b">
+<link rel="stylesheet" href="css/style.css?v=f15d16f4fe">
 </head>
 <body>
 <a class="skip" href="#main" data-w="skip">Joan edukira</a>
@@ -55,84 +57,95 @@
   </div></nav>
 </header>
 <main id="main" tabindex="-1"><div class="load"><b lang="la">VIA LATINA</b><i></i><p><bdi>Kargatzen…</bdi> · <bdi>Cargando…</bdi> · <bdi>Chargement…</bdi> · <bdi lang="ar">جارٍ التحميل…</bdi></p></div></main>
+<script>/* hasierako pantaila berehala, datuak iritsi aurretik / primera pantalla al momento, antes de que lleguen los datos (textos: tresnak/bertsioa.py) */
+(() => {
+  if(/^#(?!hasiera$)./.test(location.hash)) return;
+  let l = ""; try{ l = JSON.parse(localStorage.getItem("via-latina-v1") || "{}").lang; }catch(e){}
+  const T = /*T*/{"eu":["DBH 4 eta Batxilergorako latina: teoria argia, ariketa autozuzentzaileak eta egoera errealetan pentsatzeko erronkak. Euskaraz, gaztelaniaz, frantsesez eta arabieraz.","Hasi kasuekin","Latinismoen hiztegia"],"es":["Latín para 4.º de ESO y Bachillerato: teoría clara, ejercicios autocorregibles y retos para pensar en situaciones reales. En euskera, castellano, francés y árabe.","Empezar por los casos","Diccionario de latinismos"],"fr":["Le latin pour la fin du collège et le lycée : une théorie claire, des exercices autocorrigés et des défis pour réfléchir en situation réelle. En basque, espagnol, français et arabe.","Commencer par les cas","Dictionnaire des latinismes"],"ar":["اللاتينية للمرحلة الثانوية: نظرية واضحة، وتمارين تُصحَّح تلقائيًا، وتحدّيات للتفكير في مواقف حقيقية. بالباسكية والإسبانية والفرنسية والعربية.","ابدأ بالحالات الإعرابية","معجم العبارات اللاتينية"]}/*T*/, D = document.documentElement;
+  if(!T[l]) l = T[(navigator.language || "eu").slice(0,2)] ? navigator.language.slice(0,2) : "eu";
+  D.lang = l; D.dir = l === "ar" ? "rtl" : "ltr";
+  const M = document.getElementById("main"), W = M.querySelector("bdi:nth-of-type(" + (["eu","es","fr","ar"].indexOf(l) + 1) + ")").textContent;
+  M.innerHTML = `<section class="hero"><div class="wrap"><div><h1><span lang="la" dir="ltr">Non scholae, sed vitae discimus</span></h1><p>${T[l][0]}</p><div class="btns"><a class="btn" href="#kasuak">${T[l][1]}</a><a class="btn alt" href="#latinismoak">${T[l][2]}</a></div><div class="load lh" role="status"><i></i><p>${W}</p></div></div><figure class="arg her"><img class="view" src="img/argazkiak/h-hasiera.jpg" srcset="img/argazkiak/h-hasiera-m.jpg 700w, img/argazkiak/h-hasiera.jpg 1060w" sizes="(max-width:760px) 230px, 600px" alt="" width="1060" height="795" fetchpriority="high"><figcaption>&nbsp;</figcaption></figure></div></section>`;
+})();
+</script>
 <noscript><p class="wrap">Webgune honek JavaScript behar du. · Esta web necesita JavaScript. · Ce site a besoin de JavaScript. · يحتاج هذا الموقع إلى JavaScript.</p></noscript>
 <button type="button" id="goTop" hidden>↑</button>
 <footer class="foot">
   <div class="wrap" id="oina"></div>
 </footer>
-<script src="data/ui.js?v=20261226b"></script>
-<script src="data/kasuak.js?v=20261226b"></script>
-<script src="data/ariketak.js?v=20261226b"></script>
-<script src="data/deklinabideak.js?v=20261226b"></script>
-<script src="data/sintaxia1.js?v=20261226b"></script>
-<script src="data/izenondoak.js?v=20261226b"></script>
-<script src="data/aditza.js?v=20261226b"></script>
-<script src="data/sintaxia2.js?v=20261226b"></script>
-<script src="data/baldintzak.js?v=20261226b"></script>
-<script src="data/denborazkoak.js?v=20261226b"></script>
-<script src="data/kausazkoak.js?v=20261226b"></script>
-<script src="data/konparaziozkoak.js?v=20261226b"></script>
-<script src="data/errepasoa.js?v=20261226b"></script>
-<script src="data/sintaxia3.js?v=20261226b"></script>
-<script src="data/gerundioa.js?v=20261226b"></script>
-<script src="data/indartzea.js?v=20261226b"></script>
-<script src="data/mitologia.js?v=20261226b"></script>
-<script src="data/mitoak2.js?v=20261226b"></script>
-<script src="data/bilbo.js?v=20261226b"></script>
-<script src="data/latinismoak.js?v=20261226b"></script>
-<script src="data/fonetika.js?v=20261226b"></script>
-<script src="data/oinarriak.js?v=20261226b"></script>
-<script src="data/kasupraktika.js?v=20261226b"></script>
-<script src="data/euskara.js?v=20261226b"></script>
-<script src="data/gaztelania.js?v=20261226b"></script>
-<script src="data/prozesuak.js?v=20261226b"></script>
-<script src="data/urratsez.js?v=20261226b"></script>
-<script src="data/tailerra.js?v=20261226b"></script>
-<script src="data/literatura.js?v=20261226b"></script>
-<script src="data/poesia.js?v=20261226b"></script>
-<script src="data/prosa.js?v=20261226b"></script>
-<script src="data/idazleak.js?v=20261226b"></script>
-<script src="data/eraketa.js?v=20261226b"></script>
-<script src="data/grekoa.js?v=20261226b"></script>
-<script src="data/historia.js?v=20261226b"></script>
-<script src="data/aroak.js?v=20261226b"></script>
-<script src="data/gizartea.js?v=20261226b"></script>
-<script src="data/bizimodua.js?v=20261226b"></script>
-<script src="data/egutegia.js?v=20261226b"></script>
-<script src="data/ikuskizunak.js?v=20261226b"></script>
-<script src="data/foroa.js?v=20261226b"></script>
-<script src="data/armada.js?v=20261226b"></script>
-<script src="data/erlijioa.js?v=20261226b"></script>
-<script src="data/exempla.js?v=20261226b"></script>
-<script src="data/euskalerroma.js?v=20261226b"></script>
-<script src="data/historiamix.js?v=20261226b"></script>
-<script src="data/arkitektura.js?v=20261226b"></script>
-<script src="data/eskultura.js?v=20261226b"></script>
-<script src="data/pintura.js?v=20261226b"></script>
-<script src="data/artegehi.js?v=20261226b"></script>
-<script src="js/artea.js?v=20261226b"></script>
-<script src="js/marrazkiak.js?v=20261226b"></script>
-<script src="data/argazkiak.js?v=20261226b"></script>
-<script src="js/azalak.js?v=20261226b"></script>
-<script src="data/literaturamix.js?v=20261226b"></script>
-<script src="data/fonetikamix.js?v=20261226b"></script>
-<script src="data/morfologiamix.js?v=20261226b"></script>
-<script src="data/ebau.js?v=20261226b"></script>
-<script src="data/analisia.js?v=20261226b"></script>
-<script src="data/testuak.js?v=20261226b"></script>
-<script src="data/fabulae.js?v=20261226b"></script>
-<script src="data/hiztegia.js?v=20261226b"></script>
-<script src="data/hiztegigehi.js?v=20261226b"></script>
-<script src="data/mitoariketak.js?v=20261226b"></script>
-<script src="data/latinpraktika.js?v=20261226b"></script>
-<script src="data/idatzi.js?v=20261226b"></script>
-<script src="data/analisigehi.js?v=20261226b"></script>
-<script src="data/aurrerapena.js?v=20261226b"></script>
-<script src="data/bilaketa.js?v=20261226b"></script>
-<script src="data/kronologia.js?v=20261226b"></script>
-<script src="data/web.js?v=20261226b"></script>
-<script src="data/antzerkipraktika.js?v=20261226b"></script>
-<script src="data/ordena.js?v=20261226b"></script>
-<script src="js/app.js?v=20261226b"></script>
+<script defer src="data/ui.js?v=66bb4fa6d0"></script>
+<script defer src="data/kasuak.js?v=e5df4dc5b5"></script>
+<script defer src="data/ariketak.js?v=d1504d21a9"></script>
+<script defer src="data/deklinabideak.js?v=ff3c3454dc"></script>
+<script defer src="data/sintaxia1.js?v=82719edfd5"></script>
+<script defer src="data/izenondoak.js?v=b52b7ca55c"></script>
+<script defer src="data/aditza.js?v=6900a918a8"></script>
+<script defer src="data/sintaxia2.js?v=51118cf4f6"></script>
+<script defer src="data/baldintzak.js?v=86ec001586"></script>
+<script defer src="data/denborazkoak.js?v=9686f6b7e6"></script>
+<script defer src="data/kausazkoak.js?v=1854fe658f"></script>
+<script defer src="data/konparaziozkoak.js?v=96ef0291df"></script>
+<script defer src="data/errepasoa.js?v=11cef0f109"></script>
+<script defer src="data/sintaxia3.js?v=5b460f43a0"></script>
+<script defer src="data/gerundioa.js?v=cf59dcce43"></script>
+<script defer src="data/indartzea.js?v=cce6d4f2bf"></script>
+<script defer src="data/mitologia.js?v=419b94423c"></script>
+<script defer src="data/mitoak2.js?v=bf669175d8"></script>
+<script defer src="data/bilbo.js?v=e3619b5eba"></script>
+<script defer src="data/latinismoak.js?v=6e403f5544"></script>
+<script defer src="data/fonetika.js?v=fcb4aea452"></script>
+<script defer src="data/oinarriak.js?v=7543ba6cc7"></script>
+<script defer src="data/kasupraktika.js?v=7dc4f7f82a"></script>
+<script defer src="data/euskara.js?v=c70a345550"></script>
+<script defer src="data/gaztelania.js?v=85fbe53d84"></script>
+<script defer src="data/prozesuak.js?v=07c0ab8294"></script>
+<script defer src="data/urratsez.js?v=2f4d978e1d"></script>
+<script defer src="data/tailerra.js?v=05dacb130a"></script>
+<script defer src="data/literatura.js?v=fea72f77af"></script>
+<script defer src="data/poesia.js?v=e62bb270dd"></script>
+<script defer src="data/prosa.js?v=c05665528d"></script>
+<script defer src="data/idazleak.js?v=fe5d7d5ff9"></script>
+<script defer src="data/eraketa.js?v=457b491c10"></script>
+<script defer src="data/grekoa.js?v=47781fa8b8"></script>
+<script defer src="data/historia.js?v=657e446c6e"></script>
+<script defer src="data/aroak.js?v=7647f94ca4"></script>
+<script defer src="data/gizartea.js?v=060d35d2c0"></script>
+<script defer src="data/bizimodua.js?v=825d5046a6"></script>
+<script defer src="data/egutegia.js?v=149c74206f"></script>
+<script defer src="data/ikuskizunak.js?v=64cc7831da"></script>
+<script defer src="data/foroa.js?v=2035e4b9b6"></script>
+<script defer src="data/armada.js?v=65722b893c"></script>
+<script defer src="data/erlijioa.js?v=3e0f7cba0f"></script>
+<script defer src="data/exempla.js?v=78938deb2c"></script>
+<script defer src="data/euskalerroma.js?v=07a2de89a8"></script>
+<script defer src="data/historiamix.js?v=2dfab1870e"></script>
+<script defer src="data/arkitektura.js?v=e65ad130c9"></script>
+<script defer src="data/eskultura.js?v=a0ae590702"></script>
+<script defer src="data/pintura.js?v=6f154bb3b9"></script>
+<script defer src="data/artegehi.js?v=3d3cde2b3c"></script>
+<script defer src="js/artea.js?v=120ed68e8e"></script>
+<script defer src="js/marrazkiak.js?v=d1dfe345d6"></script>
+<script defer src="data/argazkiak.js?v=c48276b9f6"></script>
+<script defer src="js/azalak.js?v=ef2c0ed26f"></script>
+<script defer src="data/literaturamix.js?v=26b0d07f35"></script>
+<script defer src="data/fonetikamix.js?v=6e736c9b9f"></script>
+<script defer src="data/morfologiamix.js?v=af766067b6"></script>
+<script defer src="data/ebau.js?v=97bc07ad25"></script>
+<script defer src="data/analisia.js?v=0317e088a8"></script>
+<script defer src="data/testuak.js?v=b22f5d78dd"></script>
+<script defer src="data/fabulae.js?v=fe6e7192a5"></script>
+<script defer src="data/hiztegia.js?v=97e6661c45"></script>
+<script defer src="data/hiztegigehi.js?v=015383f260"></script>
+<script defer src="data/mitoariketak.js?v=a471675759"></script>
+<script defer src="data/latinpraktika.js?v=d83339d6fe"></script>
+<script defer src="data/idatzi.js?v=8d2ab8ec60"></script>
+<script defer src="data/analisigehi.js?v=9e1ba83dba"></script>
+<script defer src="data/aurrerapena.js?v=8c8d1db08f"></script>
+<script defer src="data/bilaketa.js?v=fc1143a3d4"></script>
+<script defer src="data/kronologia.js?v=0d62e7f1cc"></script>
+<script defer src="data/web.js?v=385b0f7dca"></script>
+<script defer src="data/antzerkipraktika.js?v=bf1663f9c5"></script>
+<script defer src="data/ordena.js?v=17409f1f94"></script>
+<script defer src="js/app.js?v=faa883ca3a"></script>
 </body>
 </html>
