@@ -95,8 +95,6 @@ const F = {
 LATINA.argazki = {};
 Object.keys(F).forEach(k => { const f = F[k]; LATINA.argazki[k] = {m:f[0] ? MU[f[0]] : null, o:S(f[1]), a:f[2], l:f[3], u:f[4], src:`img/argazkiak/${k}.jpg`}; });
 LATINA.mitoArg = {"Prometheus":"m-prometheus","Ceres · Proserpina":"m-proserpina","Deucalion · Pyrrha":"m-deucalion","Apollo · Daphne":"m-daphne","Echo · Narcissus":"m-narcissus","Pyramus · Thisbe":"m-pyramus","Arachne":"m-arachne","Niobe":"m-niobe","Icarus":"m-icarus","Orpheus · Eurydice":"m-orpheus","Perseus · Medusa":"m-medusa","Theseus · Minotaurus":"m-theseus"};
-/* Azaleko irudiak / imágenes de la página de inicio y de algunas cabeceras */
-LATINA.azalArg = {gramatika:"h-gramatika", ariketak:"antzerkia", itzulpena:"armada", fonetika:"miles", mitologia:"m-icarus", literatura:"poesia", historia:"foroa", artea:"pintura", hiztegia:"literaturamix", latinismoak:"prosa", ebau:"gizartea", bilbo:"h-bilbo"};
 /* Begiratu irudiari: [galdera, erantzuna] / pregunta de observación y respuesta */
 LATINA.begira = {
  "m-prometheus":[S("Bilatu Prometeoren «delitua» koadroaren behealdeko ezkerreko izkinan. Zer da?|Busca el «delito» de Prometeo en la esquina inferior izquierda. ¿Qué es?|Cherche le « délit » de Prométhée dans le coin inférieur gauche. Qu’est-ce que c’est ?|ابحث عن «جريمة» بروميثيوس في الزاوية السفلى اليسرى. ما هي؟"),
