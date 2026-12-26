@@ -820,7 +820,7 @@ a.card.ready:hover{box-shadow:0 12px 24px -14px rgba(70,45,80,.5)}
 .phi .arg .big{border-radius:4px}
 /* obra handia / obra grande */
 .obr{margin:0}
-.obr img{--m:90deg;--a:12%;--b:46%;position:absolute;inset-block:0;inset-inline-end:0;width:56%;height:100%;object-fit:cover;object-position:50% var(--y,40%);-webkit-mask:linear-gradient(var(--m),transparent var(--a),#000 var(--b));mask:linear-gradient(var(--m),transparent var(--a),#000 var(--b))}
+.obr img{--m:90deg;--a:12%;--b:46%;position:absolute;inset-block:0;inset-inline-end:0;width:56%;height:100%;object-fit:cover;object-position:var(--x,50%) var(--y,40%);-webkit-mask:linear-gradient(var(--m),transparent var(--a),#000 var(--b));mask:linear-gradient(var(--m),transparent var(--a),#000 var(--b))}
 [dir=rtl] .obr img{--m:270deg}
 .phead .obr figcaption{position:absolute;top:calc(100% + 11px);inset-inline-end:calc(max(0px,(100vw - 1240px)/2) + max(16px,4vw));max-width:calc(100vw - 32px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;line-height:1.3;color:var(--soft)}
 .obr figcaption a{color:inherit}
@@ -854,6 +854,39 @@ main .band h2{color:var(--w)}
 .gset>h3::after{height:2px;background:var(--k);opacity:.35}
 .card .insc{background:var(--ks)}
 .card .ins{background:var(--ks);color:color-mix(in srgb,var(--k) 86%,#000);border-top:0}
+/* kolore bateratua: atalaren kolorea taula, kutxa eta botoietan / un solo color por sección en tablas, cajas y botones */
+:root{--stone:color-mix(in srgb,var(--s) 55%,#fdf8ee);--line:color-mix(in srgb,var(--w) 20%,#f1e8d8)}
+.top{border-bottom:0;box-shadow:0 1px 0 var(--line)}
+.nav{background:none;border-top-color:var(--line);border-bottom:0}
+.langs button,#menuB{border-color:var(--line)}
+.langs button[aria-pressed=true],.chips button[aria-pressed=true],.gnav a[aria-current]{background:var(--w);border-color:var(--w);color:#fff}
+.band.stone{background:color-mix(in srgb,var(--s) 38%,var(--bg))}
+.btn{background:var(--w);border-color:var(--w);color:#fff}a.btn{color:#fff}
+.btn.alt,a.btn.alt{color:var(--w);border-color:color-mix(in srgb,var(--w) 60%,transparent)}
+.box,.box.bridge,.box.tip,.box.lav{background:var(--stone);border:0;border-inline-start:4px solid color-mix(in srgb,var(--w) 50%,var(--s));border-radius:4px 12px 12px 4px;padding:20px 24px}
+[dir=rtl] .box{border-radius:12px 4px 4px 12px}
+.box.q{background:#fffaf0;border:1px solid color-mix(in srgb,var(--w) 55%,transparent);border-radius:12px}
+.box th{background:color-mix(in srgb,var(--s) 80%,#fff)}
+.doc h2{border-top-width:1px}
+.ex{background:#fffaf0;padding:20px 22px;margin:16px 0}
+.opts button{background:#fff;border-color:color-mix(in srgb,var(--w) 28%,#eee4d4)}
+.opts button:hover{background:var(--stone);border-color:var(--w)}
+.opts button.no{background:var(--no-bg);border-color:var(--no)}.opts button.ok{background:var(--ok-bg);border-color:var(--ok)}
+/* inskripzioak, marko finagoarekin / inscripciones con marco más fino */
+.insc>div{border:1px solid color-mix(in srgb,var(--k,var(--w)) 55%,#fff);box-shadow:none}
+.insc>div::before,.insc>div::after{background:color-mix(in srgb,var(--k,var(--w)) 45%,#fff);border:0}
+.gset .cards.cvs:has(>:nth-child(5):last-child){grid-template-columns:repeat(3,minmax(0,1fr))!important}
+@media(max-width:899px){.gset .cards.cvs:has(>:nth-child(5):last-child){grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr))!important}}
+.card{border-color:var(--line);transition:transform .2s,box-shadow .2s}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){a.card:hover{transform:translateY(-3px);box-shadow:0 14px 28px -18px rgba(60,40,50,.5)}}
+/* unitateen goiburua / cabecera de las unidades */
+.phead.un h1{font-size:clamp(30px,3.5vw,46px)}
+.phead.un:has(.obr) .wrap{min-height:clamp(290px,24vw,350px)}
+.obr .big{position:absolute;inset-block:0;inset-inline-end:0;width:48%;border-radius:0}.obr .big img{width:100%!important}
+.obr .big>svg{z-index:2;inset-block-end:14px;inset-inline-end:14px}
+@media(min-width:700px){.un .obr img{width:48%}[data-s=gramatika] .un .obr img{--x:88%;--y:22%}}
+.obr .o-idazleak{--y:24%}
+@media(max-width:699px){.phead.un{--h:clamp(130px,34vw,200px)}.phead.un:has(.obr) .wrap{padding-top:calc(var(--h) + 2px);min-height:0}.obr .big{width:100%;height:var(--h);inset-block:0 auto}.obr .big>svg{inset-block:12px auto}}
 /* oina / pie */
 .foot{background:var(--s);color:var(--ink);border-top-color:color-mix(in srgb,var(--w) 45%,var(--s))}
 @media print{.phead,.sa-hero{background:none;border-bottom:2px solid #000}.phead *,.sa-hero *,.card .ins,.card .ins *{color:#1d1a22!important}.obr{display:none}.phead:has(.obr) .wrap{min-height:0;display:block;padding-block:0}}
