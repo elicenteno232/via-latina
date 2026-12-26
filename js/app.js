@@ -57,7 +57,7 @@ const secN = k => { const N = L.web.n, f = (n,u) => `<bdi>${n}</bdi> ${tx(N[u])}
   return ({ariketak:() => f(prUnits().find(u => u.href === "ariketak") ? prCat().flatMap(g => g.us).filter(u => u.href === "ariketak").reduce((a,u) => a + prCount(u).n, 0) : 0, "a"), itzulpena:() => f(L.testuak.length,"t"), mitologia:() => f(L.mito.myths.length,"m"), hiztegia:() => f(L.hz.W.length,"h"), latinismoak:() => f(L.latin.length,"l"), ebau:() => f(L.ebau.years.length,"e"), bilbo:() => f(L.bilbo.stops.length,"s")}[k] || (() => f(LIST(k).length,"u")))(); };
 
 /* azaleko arkuak: atal bakoitzaren argazkia, img/argazkiak/arku/ karpetan / arcos de la portada: la foto de cada sección */
-const ARK = {gramatika:"harria", ariketak:"femina", itzulpena:"armada", fonetika:"apollo", mitologia:"proserpina", literatura:"antzerkia", historia:"augustus", artea:"panteoia", hiztegia:"vergilius", latinismoak:"cicero", ebau:"uztaia", bilbo:"diana"};
+const ARK = {gramatika:"bikotea", ariketak:"femina", itzulpena:"armada", fonetika:"apollo", mitologia:"proserpina", literatura:"antzerkia", historia:"augustus", artea:"panteoia", hiztegia:"vergilius", latinismoak:"cicero", ebau:"gaztea", bilbo:"diana"};
 
 function home(){
   const W = L.web, T = prTotals(), U = GRAM.length + FON.length + LIT.length + HIST.length + ART.length;

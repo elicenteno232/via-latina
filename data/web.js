@@ -12,9 +12,9 @@ LATINA.web = {
  here:S("Non zaude|Dónde estás|Où tu es|أين أنت"),
  home:S("Hasiera|Inicio|Accueil|الرئيسية"),
  g:[
-  [S("Hizkuntza|La lengua|La langue|اللغة"), ["gramatika","ariketak","itzulpena","fonetika"]],
+  [S("Hizkuntza|La lengua|La langue|اللغة"), ["gramatika","fonetika","hiztegia","latinismoak"]],
   [S("Kultura|La cultura|La culture|الثقافة"), ["mitologia","literatura","historia","artea"]],
-  [S("Tresnak eta azterketa|Herramientas y examen|Outils et examen|أدوات وامتحان"), ["hiztegia","latinismoak","ebau","bilbo"]]],
+  [S("Praktika eta azterketa|Práctica y examen|Pratique et examen|التطبيق والامتحان"), ["ariketak","itzulpena","ebau","bilbo"]]],
  d:{
   gramatika:S("Kasuetatik mendeko perpausetara, urratsez urrats.|De los casos a las subordinadas, paso a paso.|Des cas aux subordonnées, pas à pas.|من الحالات إلى الجمل التابعة، خطوة خطوة."),
   ariketak:S("Kasuak ezagutu eta esaldi osoak analizatu, pistekin.|Reconoce los casos y analiza oraciones completas, con pistas.|Reconnais les cas et analyse des phrases complètes, avec des indices.|تعرّف على الحالات وحلّل جملًا كاملة مع تلميحات."),

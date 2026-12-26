@@ -31,6 +31,7 @@ const MU = {
  mun:S("Gliptoteka, Munich|Gliptoteca, Múnich|Glyptothèque, Munich|متحف الغليبتوتيك، ميونخ"),
  pal:S("Palatino Museoa, Erroma|Museo Palatino, Roma|Musée du Palatin, Rome|متحف البالاتين، روما"),
  wur:S("Martin von Wagner Museoa, Wurtzburgo|Museo Martin von Wagner, Wurzburgo|Musée Martin von Wagner, Wurtzbourg|متحف مارتن فون فاغنر، فورتسبورغ"),
+ pus:S("Puxkin Museoa, Mosku|Museo Pushkin, Moscú|Musée Pouchkine, Moscou|متحف بوشكين، موسكو"),
  ber:S("Antikensammlung, Berlin|Antikensammlung, Berlín|Antikensammlung, Berlin|مجموعة الآثار القديمة، برلين"),
 };
 const F = {
@@ -91,6 +92,9 @@ const F = {
  "g-vulcanus":["ber","Hefestok Akilesen armak ematen dizkio Tetisi, kopa grekoa|Hefesto entrega a Tetis las armas de Aquiles, copa griega|Héphaïstos remet à Thétis les armes d’Achille, coupe grecque|هيفايستوس يسلّم ثيتيس أسلحة أخيل، كأس يونانية","Bibi Saint-Pol","PD","https://commons.wikimedia.org/wiki/File:Hephaistos_Thetis_at_Kylix_by_the_Foundry_Painter_Antikensammlung_Berlin_F2294.jpg"],
  "g-mercurius":["vat","Ingenui Hermes|Hermes Ingenui|Hermès Ingenui|هرمس إنجينوي","Marie-Lan Nguyen","PD","https://commons.wikimedia.org/wiki/File:Hermes_Ingenui_Pio-Clementino_Inv544.jpg"],
  "g-bacchus":["cap","Dionisoren burua|Cabeza de Dioniso|Tête de Dionysos|رأس ديونيسوس","Marie-Lan Nguyen","PD","https://commons.wikimedia.org/wiki/File:Head_Dionysos_Musei_Capitolini_MC1129_n2.jpg"],
+/* azaleko arkuetan bakarrik (arku/…): hemen kreditua baino ez; bi hutsunek sw.js zerrendatik kanpo uzten dituzte / solo en los arcos de la portada: aquí va el crédito; los dos espacios las dejan fuera de la lista de sw.js */
+  "bikotea":["nap","Terentzio Neo eta emaztea, freskoa (Ponpeia)|Terencio Neo y su esposa, fresco (Pompeya)|Terentius Neo et son épouse, fresque (Pompéi)|تيرينتيوس نيو وزوجته، جدارية (بومبي)","Jebulon","CC0","https://commons.wikimedia.org/wiki/File:MANNapoli_9058_couple_painting.jpg"],
+  "gaztea":["pus","Urrezko koroadun gaztea, Egipto erromatarra (II. mendea)|Joven con corona de oro, Egipto romano (s. II)|Jeune homme à la couronne d’or, Égypte romaine (IIᵉ s.)|شابّ بإكليل من ذهب، مصر الرومانية (القرن 2)","","PD","https://commons.wikimedia.org/wiki/File:A_young_man_in_a_gold_wreath_-_Google_Art_Project.jpg"],
 };
 LATINA.argazki = {};
 Object.keys(F).forEach(k => { const f = F[k]; LATINA.argazki[k] = {m:f[0] ? MU[f[0]] : null, o:S(f[1]), a:f[2], l:f[3], u:f[4], src:`img/argazkiak/${k}.jpg`}; });
