@@ -15,7 +15,7 @@ LATINA.bl = {
  n:S("emaitza|resultados|résultats|نتيجة"),
  more:S("Emaitza gehiago daude: idatzi beste hitz bat zehazteko.|Hay más resultados: escribe otra palabra para afinar.|Il y a d’autres résultats : ajoute un mot pour préciser.|هناك نتائج أخرى: أضف كلمة لتضييق البحث."),
  kind:{latin:S("Latinismoa|Latinismo|Latinisme|عبارة لاتينية"), hz:S("Hiztegia|Vocabulario|Vocabulaire|المفردات"), txt:S("Testu gidatua|Texto guiado|Texte guidé|نصّ موجَّه"), gz:S("Latinetik gaztelaniara|Del latín al castellano|Du latin au castillan|من اللاتينية إلى القشتالية"), eh:S("Latinetik euskarara|Del latín al euskera|Du latin au basque|من اللاتينية إلى الباسكية")},
- toc:S("Orri honetan|En esta página|Sur cette page|في هذه الصفحة"),
+ toc:S("Aurkibidea|Índice|Sommaire|الفهرس"),
  top:S("Gora|Subir|Haut de page|إلى الأعلى")
 };
 const U = LATINA.ui; ["eu","es","fr","ar"].forEach(l => U[l].nav_bil = LATINA.bl.nav[l]);

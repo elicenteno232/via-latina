@@ -326,8 +326,7 @@ function gsets(grp, cards){
   const X = []; let k = 0;
   GSETS[grp].forEach(([n,T]) => { const p = T.split("|"); X.push({t:{eu:p[0],es:p[1],fr:p[2],ar:p[3]}, a:k, c:cards.slice(k, k += n)}); });
   if(k !== cards.length) throw new Error("GSETS " + grp);
-  return `<nav class="gjump" aria-label="${esc(tx(L.bl.toc))}">${X.map((x,i) => `<button type="button" data-gj="${i}">${tx(x.t)} <bdi>${x.c.length}</bdi></button>`).join("")}</nav>`
-    + X.map((x,i) => `<section class="gset"><h3 id="gs-${i}">${tx(x.t)}</h3><div class="cards cvs">${x.c.join("")}</div></section>`).join("");
+  return X.map(x => `<section class="gset"><h3>${tx(x.t)}</h3><div class="cards cvs">${x.c.join("")}</div></section>`).join("");
 }
 function gram(grp = "gramatika"){
   const G = {fonetika:L.fon, literatura:L.lit, historia:L.his, artea:L.art}[grp] || L.gram;
@@ -1477,17 +1476,19 @@ function blGo(){
   else if(o.txt != null) document.getElementById("itzT")?.scrollIntoView();
   else if(o.i != null){ const e = [...main.querySelectorAll(BLH)][o.i]; if(e) blFlash(e); }
 }
-/* orrialdeko aurkibidea: lau atal edo gehiago dituzten orrietan */
+/* aurkibidea: bakarra eta berdina orrialde guztietan / índice: uno solo e igual en todas las páginas.
+   Atal-orrietan, multzoak edo unitateak / en las páginas de sección, los bloques o las unidades */
+const PORT = ["fonetika","literatura","artea","itzulpena"];
+const tocH = () => [...main.querySelectorAll(main.querySelector(".gset") ? ".gset>h3,.band>.wrap.doc>h2" : main.dataset.port ? ".band>.wrap.doc>h2" : ".band h2")];
 const tocLi = H => H.map((h,i) => `<li><button type="button" data-toc="${i}">${h.innerHTML.replace(/^\s*\d+\.\s+/, "")}</button></li>`).join("");
 const WIDE = matchMedia("(min-width:1200px)");
-function tocDraw(){
-  main.classList.remove("sided");
-  const H = [...main.querySelectorAll(".band h2")]; if(H.length < 2 || main.querySelector("#blOut,.hero")) return;
-  const d = document.createElement("details"), bands = [...main.querySelectorAll(".band")], side = bands.every(b => b.querySelector(":scope>.wrap.doc"));
-  if(H.length < 4 && !side) return;
-  d.className = H.length < 4 ? "toc few" : "toc"; d.open = side ? WIDE.matches : innerWidth > 900;
-  d.innerHTML = `<summary>${tx(L.bl.toc)}</summary><ol>${tocLi(H)}</ol>`;
-  if(!side){ main.querySelector(".band .wrap").prepend(d); return; }
+function tocDraw(id){
+  main.classList.remove("sided"); if(PORT.includes(id)) main.dataset.port = id; else delete main.dataset.port;
+  const H = tocH(), A = main.dataset.port ? [...main.querySelectorAll(".band .cards>a.card")] : [];
+  if(H.length + A.length < 2 || main.querySelector("#blOut,.hero")) return;
+  const d = document.createElement("details"), bands = [...main.querySelectorAll(".band")];
+  d.className = H.length + A.length < 4 ? "toc few" : "toc"; d.open = WIDE.matches;
+  d.innerHTML = `<summary>${tx(L.bl.toc)}</summary><ol>${A.map(a => `<li><a href="${a.getAttribute("href")}">${a.querySelector(".tx b").innerHTML.replace(/^<bdi>\d+\.<\/bdi>\s*/, "")}</a></li>`).join("")}${tocLi(H)}</ol>`;
   /* pantaila zabaletan, alboko zutabe finkoa / en pantallas anchas, columna lateral fija */
   const pg = document.createElement("div"), as = document.createElement("aside"); pg.className = "page"; as.className = "side"; as.append(d);
   const rest = []; for(let e = bands[0]; e; e = e.nextElementSibling) rest.push(e);
@@ -1497,7 +1498,7 @@ WIDE.addEventListener("change", () => { const d = main.querySelector(".side>.toc
 let SPYT = 0;
 function spy(){ SPYT = 0;
   const B = main.querySelectorAll(".side [data-toc]"); if(!B.length || !WIDE.matches) return;
-  const H = main.querySelectorAll(".band h2"); let k = 0; H.forEach((h,i) => { if(h.getBoundingClientRect().top < 170) k = i; });
+  const H = tocH(); let k = main.dataset.port ? -1 : 0; H.forEach((h,i) => { if(h.getBoundingClientRect().top < 170) k = i; });
   B.forEach((b,i) => { if(i === k){ if(!b.hasAttribute("aria-current")){ b.setAttribute("aria-current","true"); const o = b.closest(".toc"), y = b.offsetTop; if(y < o.scrollTop + 30 || y > o.scrollTop + o.clientHeight - 60) o.scrollTop = y - o.clientHeight/2; } } else b.removeAttribute("aria-current"); });
 }
 addEventListener("scroll", () => { if(!SPYT) SPYT = requestAnimationFrame(spy); }, {passive:true});
@@ -1516,7 +1517,7 @@ function route(scroll){
   if(id === "latinismoak") drawLatin();
   if(id === "idatzi") wrPaint();
   document.title = id === "hasiera" ? "Via Latina" : `${main.querySelector("h1").textContent.trim().replace(/\u2060/g, "")} · Via Latina`;
-  tocDraw();
+  tocDraw(id);
   main.querySelectorAll("table.stack").forEach(tb => {
     const heads = [...tb.querySelectorAll("thead th")].map(th => th.textContent.trim());
     if(heads.length) tb.querySelectorAll("tbody tr").forEach(tr => [...tr.cells].forEach((td, i) => td.dataset.l = heads[i] || ""));
@@ -1583,8 +1584,7 @@ main.addEventListener("click", e => {
   const bl = e.target.closest("a[data-bl]");
   if(bl){ const o = BL.go = BL.hit[+bl.dataset.bl]; if(o.inp === "bilatu") S.cat = "*"; if(o.inp === "hzFind") HZ.lg = "*"; if(o.txt != null) ITX[L.testuak[o.txt].g] = o.txt; return; }
   const bq = e.target.closest("button[data-blq]"); if(bq){ BL.q = document.getElementById("blFind").value = bq.dataset.blq; document.getElementById("blOut").innerHTML = blOut(); return; }
-  const gj = e.target.closest("button[data-gj]"); if(gj){ blFlash(document.getElementById("gs-" + gj.dataset.gj)); return; }
-  const tc = e.target.closest("button[data-toc]"); if(tc){ blFlash(main.querySelectorAll(".band h2")[+tc.dataset.toc]); return; }
+  const tc = e.target.closest("button[data-toc]"); if(tc){ blFlash(tocH()[+tc.dataset.toc]); return; }
   const gz = e.target.closest("a[data-gzlaw]"); if(gz) Object.assign(EHF, {bank:"gz", law:gz.dataset.gzlaw, q:"", go:1});
   const b = e.target.closest("button[data-ex]");
   if(b){
@@ -1613,7 +1613,7 @@ main.addEventListener("click", e => {
     const i = +ix.dataset.itx;
     ITX[L.testuak[i].g] = i;
     document.querySelectorAll("button[data-itx]").forEach(x => x.setAttribute("aria-pressed", x === ix));
-    document.getElementById("itzB").innerHTML = itzText(L.testuak[i]); { const o = main.querySelector(".toc ol"); if(o) o.innerHTML = tocLi([...main.querySelectorAll(".band h2")]); }
+    document.getElementById("itzB").innerHTML = itzText(L.testuak[i]); { const o = main.querySelector(".toc ol"); if(o) o.innerHTML = tocLi(tocH()); }
     return;
   }
   if(e.target.closest("button[data-hunext]")){ huDeal(); route(true); main.querySelector("h1").setAttribute("tabindex","-1"); main.querySelector("h1").focus({preventScroll:true}); return; }
