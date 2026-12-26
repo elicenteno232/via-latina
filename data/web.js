@@ -8,7 +8,6 @@ LATINA.web = {
  skip:S("Joan edukira|Saltar al contenido|Aller au contenu|انتقل إلى المحتوى"),
  menu:S("Menua|Menú|Menu|القائمة"),
  unitN:S("# / @ unitatea|Unidad # de @|Unité # sur @|الوحدة # من @"),
- all:S("Webguneko atal guztiak|Todas las secciones de la web|Toutes les sections du site|كلّ أقسام الموقع"),
  allU:S("Ikusi unitate guztiak|Ver todas las unidades|Voir toutes les unités|عرض كلّ الوحدات"),
  here:S("Non zaude|Dónde estás|Où tu es|أين أنت"),
  home:S("Hasiera|Inicio|Accueil|الرئيسية"),

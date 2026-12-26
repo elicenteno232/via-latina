@@ -56,25 +56,8 @@ const secName = k => SEC[k][1] ? t(SEC[k][1]) : tx(L.hz.short);
 const secN = k => { const N = L.web.n, f = (n,u) => `<bdi>${n}</bdi> ${tx(N[u])}`;
   return ({ariketak:() => f(prUnits().find(u => u.href === "ariketak") ? prCat().flatMap(g => g.us).filter(u => u.href === "ariketak").reduce((a,u) => a + prCount(u).n, 0) : 0, "a"), itzulpena:() => f(L.testuak.length,"t"), mitologia:() => f(L.mito.myths.length,"m"), hiztegia:() => f(L.hz.W.length,"h"), latinismoak:() => f(L.latin.length,"l"), ebau:() => f(L.ebau.years.length,"e"), bilbo:() => f(L.bilbo.stops.length,"s")}[k] || (() => f(LIST(k).length,"u")))(); };
 
-/* azaleko arkuak: hamabi atalak [atala, argazkia (ark/), ebakia] / arcos de la portada: las doce secciones */
-const ARK = [["gramatika","harria"],["ariketak","femina","50% 25%"],["itzulpena","armada"],["fonetika","maskarak"],["mitologia","proserpina"],["literatura","antzerkia"],["historia","augustus"],["artea","panteoia"],["hiztegia","vergilius"],["latinismoak","canis"],["ebau","minerva"],["bilbo","diana"]];
-/* azaleko aurkibidea: atal bakoitzak barruan duen guztia / índice de la portada: todo lo que hay en cada sección */
-function idxB(k){
-  const a = (h, x, go) => `<li><a href="#${h}"${go ? ` data-pg="${go}"` : ""}>${x}</a></li>`, ul = A => A.length ? `<ul>${A.join("")}</ul>` : "", un = A => A.map(g => a(g, gShort(g)));
-  let c = "", n = 0;
-  if(GSETS[k]) c = `<div class="idg">${GSETS[k].map(([m,T]) => { const p = T.split("|"), A = un(LIST(k).slice(n, n += m)); if(k === "historia" && n === LIST(k).length) A.push(a("kronologia", tx(L.kr.short))); return `<div><h4>${tx({eu:p[0], es:p[1], fr:p[2], ar:p[3]})}</h4>${ul(A)}</div>`; }).join("")}</div>`;
-  else c = ul(({
-    ariketak:() => [a("ariketak", tx(L.pr.forms)), a("analisia", tx(L.anP.title)), a("idatzi", tx(L.wr.title)), a("hutsak", tx(L.hu.title)), a("aurrerapena", tx(L.pr.title))],
-    itzulpena:() => Object.entries(L.itz.groups).map(([g,G]) => a(g, `${tx(G.name)} <bdi>(${itzOf(g).length})</bdi>`)),
-    mitologia:() => [a("mitologia", tx(L.mito.h1)), ...L.mito.myths.map((m,i) => a("mitologia", md(m.t), "mt-" + i))],
-    hiztegia:() => [],
-    latinismoak:() => [a("latinismoak", t("s_latin")), a("latinpraktika", tx(L.ln.title))],
-    ebau:() => [a("ebau", tx(L.ebau.hS)), a("ebau", tx(L.ebau.hP)), a("ebau", `${tx(L.ebau.hY)} <bdi dir="ltr">${L.ebau.years[L.ebau.years.length - 1][0]}–${L.ebau.years[0][0]}</bdi>`)],
-    bilbo:() => []
-  })[k]?.() || un(LIST(k)));
-  return `<section class="ib ${SEC[k][2]}${GSETS[k] ? " wide" : ""}"><header><i lang="la">${SEC[k][0]}</i><h3><a href="#${k}">${secName(k)}</a></h3><em>${secN(k)}</em></header><p>${md(L.web.d[k])}</p>${c}</section>`;
-}
-document.addEventListener("click", e => { const x = e.target.closest?.("[data-pg]"); if(x) PRGO = x.dataset.pg; });
+/* azaleko arkuak: atal bakoitzaren argazkia, img/argazkiak/arku/ karpetan / arcos de la portada: la foto de cada sección */
+const ARK = {gramatika:"harria", ariketak:"femina", itzulpena:"armada", fonetika:"apollo", mitologia:"proserpina", literatura:"antzerkia", historia:"augustus", artea:"panteoia", hiztegia:"vergilius", latinismoak:"cicero", ebau:"uztaia", bilbo:"diana"};
 
 function home(){
   const W = L.web, T = prTotals(), U = GRAM.length + FON.length + LIT.length + HIST.length + ART.length;
@@ -83,10 +66,9 @@ function home(){
     <div><h1><span lang="la" dir="ltr">${t("heroT")}</span></h1><p>${t("heroL")}</p>
     <div class="btns"><a class="btn" href="#kasuak">${t("heroB1")}</a><a class="btn alt" href="#latinismoak">${t("heroB2")}</a></div>${blForm("blHome")}</div>
     <figure class="arg sf"><img src="img/argazkiak/safo.jpg" srcset="img/argazkiak/safo-m.jpg 640w, img/argazkiak/safo.jpg 1150w" sizes="(max-width:899px) 250px, 560px" alt="${esc(tx(L.argazki.idazleak.o))}" width="1150" height="1150"><figcaption>${L.argOin("idazleak")}</figcaption></figure></div></section>
-  <nav class="ark" aria-label="${esc(tx(W.all))}"><ul>${ARK.map(([k,i,o]) => `<li><a href="#${k}"><span><img src="img/argazkiak/ark/${i}.jpg" alt="" width="260" height="350"${o ? ` style="object-position:${o}"` : ""} decoding="async"></span><b>${k === "itzulpena" ? t("nav_itz") : k === "ebau" ? t("nav_ebau") : secName(k)}</b></a></li>`).join("")}</ul></nav>
   <section class="factb"><div class="wrap"><ul class="fct">${W.facts.map(([x,k]) => `<li><b><bdi>${val[k]}</bdi></b> <span>${tx(x)}</span></li>`).join("")}</ul></div></section>
   ${T.any ? prHome() : ""}
-  <section class="band"><div class="wrap secs">${W.g.map(([h,ks]) => `<h2>${tx(h)}</h2><div class="idx">${ks.map(idxB).join("")}</div>`).join("")}</div></section>`;
+  <section class="band"><div class="wrap secs">${W.g.map(([h,ks]) => `<h2>${tx(h)}</h2><ul class="aks">${ks.map(k => `<li><a href="#${k}"><span><img src="img/argazkiak/arku/${ARK[k]}.jpg" alt="" width="480" height="600" loading="lazy" decoding="async"></span><i lang="la">${SEC[k][0]}</i><b>${secName(k)}</b></a><p>${md(W.d[k])}</p><em>${secN(k)}</em></li>`).join("")}</ul>`).join("")}</div></section>`;
 }
 /* webgune honi buruz / sobre esta web */
 function buruz(){
@@ -921,7 +903,7 @@ const mitoImg = n => L.mitoArg[n] ? L.argIrudi(L.mitoArg[n], "mi", 900, 506) : "
 function myth(){
   const M = L.mito;
   const gods = M.gods.map(g => `<li class="god">${L.argazki["g-"+g[1].toLowerCase()].img()}<div><h3><i lang="la">${g[1]}</i></h3><p class="gr"><span lang="grc" dir="ltr">${L.web.grc[g[1]]}</span> · <bdi>${g[0]}</bdi></p><p class="am">${md(g[2])}</p><p><b>${tx(M.cols[3])}:</b> ${md(g[3])}</p><p><b>${tx(M.cols[4])}:</b> ${md(g[4])}</p><p class="ob">${L.argOin("g-"+g[1].toLowerCase())}</p></div></li>`).join("");
-  const cards = M.myths.map((m,i) => `<article class="myth ${m.c}">${mitoImg(m.n)}<div class="mh" id="mt-${i}"><h3>${md(m.t)}</h3><small lang="la">${m.n}</small></div>
+  const cards = M.myths.map(m => `<article class="myth ${m.c}">${mitoImg(m.n)}<div class="mh"><h3>${md(m.t)}</h3><small lang="la">${m.n}</small></div>
     <div class="mb"><p>${md(m.s)}</p>${L.mitoLong?.[m.n] ? `<details class="more"><summary>${t("mFull")}</summary>${md(L.mitoLong[m.n])}</details>` : ""}
     <div class="beg"><b>${tx(L.argT.look)}.</b> ${md(L.begira[L.mitoArg[m.n]][0])} <button type="button" class="lnk" data-big="${L.mitoArg[m.n]}">${tx(L.argT.big)}</button></div>
     <div class="leg"><b>${tx(M.legL)}:</b> ${md(m.l)}</div>
