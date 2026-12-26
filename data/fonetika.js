@@ -69,7 +69,7 @@ parts:[
    "<p>**Cuidado:** oclusiva + *l* / *r* (*tr, pl, cr, br*…) no siempre alarga la sílaba: *té-ne-brae*.</p>",
    "<p>**Attention :** occlusive + *l* / *r* (*tr, pl, cr, br*…) n’allonge pas toujours la syllabe : *té-ne-brae*.</p>",
    "<p>**انتبه:** الصامت الانفجاري + *l* أو *r* (*tr, pl, cr, br*…) لا يجعل المقطع طويلًا دائمًا: *té-ne-brae*.</p>")},
- {h:O("Azentuaren araua","La regla del acento","La règle de l’accent","قاعدة النبر"),
+ {h:O("Azentua","El acento","L’accent","النبر"),
   p:O("<ul><li>**Silaba bakarra:** azentua silaba horretan (*pax*, *res*).</li><li>**Bi silaba:** beti lehenengoan (*ró-sa*, *pá-ter*).</li><li>**Hiru silaba edo gehiago:** azken-aurrekoa **luzea** bada, hantxe (*a-mí-cus*); **laburra** bada, hiru-aurrekoan (*dó-mi-nus*).</li></ul><p>Beraz, latinez ez dago hitz **zorrotzik** (silaba bat baino gehiagokoetan), eta azentua ez da inoiz hiru-aurreko silaba baino atzerago joaten.</p>",
    "<ul><li>**Una sílaba:** el acento va en ella (*pax*, *res*).</li><li>**Dos sílabas:** siempre en la primera (*ró-sa*, *pá-ter*).</li><li>**Tres o más sílabas:** si la penúltima es **larga**, en la penúltima (*a-mí-cus*); si es **breve**, en la antepenúltima (*dó-mi-nus*).</li></ul><p>Por eso en latín no hay palabras **agudas** (de más de una sílaba), y el acento nunca va más atrás de la antepenúltima.</p>",
    "<ul><li>**Une syllabe :** l’accent tombe sur elle (*pax*, *res*).</li><li>**Deux syllabes :** toujours sur la première (*ró-sa*, *pá-ter*).</li><li>**Trois syllabes ou plus :** si l’avant-dernière est **longue**, sur l’avant-dernière (*a-mí-cus*) ; si elle est **brève**, sur l’antépénultième (*dó-mi-nus*).</li></ul><p>En latin, l’accent ne tombe donc jamais sur la dernière syllabe d’un mot de plusieurs syllabes, ni avant l’antépénultième.</p>",
@@ -135,8 +135,8 @@ LATINA.ariketak.vo2 = [
 /* =============== 2. BILAKAERA FONETIKOA =============== */
 LATINA.units.bilakaera = {
 ins:"MVTATIO", c:"c-lav", lv:["lvl_b1","lvl_b2"],
-short:O("Bilakaera fonetikoa","Evolución fonética","Évolution phonétique","التطوّر الصوتي"),
-title:O("Latinetik gaztelaniara: bilakaera fonetikoa","Del latín al castellano: la evolución fonética","Du latin au castillan : l’évolution phonétique","من اللاتينية إلى القشتالية: التطوّر الصوتي"),
+short:O("Bilakaera fonetikoa latinetik gaztelerara","Evolución fonética del latín al castellano","Évolution phonétique du latin au castillan","التطوّر الصوتي من اللاتينية إلى القشتالية"),
+title:O("Bilakaera fonetikoa latinetik gaztelerara","Evolución fonética del latín al castellano","Évolution phonétique du latin au castillan","التطوّر الصوتي من اللاتينية إلى القشتالية"),
 lead:O("Herriaren ahoan, mendez mende, latinezko hitzak aldatuz joan ziren, baina ez edonola: aldaketak erregularrak dira, eta horregatik «lege fonetiko» deitzen diegu. Lege gutxi batzuk jakinda, ehunka hitzen historia uler daiteke.",
  "En boca del pueblo, siglo tras siglo, las palabras latinas fueron cambiando, pero no de cualquier manera: los cambios son regulares, y por eso los llamamos «leyes fonéticas». Con unas pocas leyes se entiende la historia de cientos de palabras.",
  "Dans la bouche du peuple, siècle après siècle, les mots latins ont changé, mais pas n’importe comment : les changements sont réguliers, c’est pourquoi on parle de « lois phonétiques ». Quelques lois suffisent à comprendre l’histoire de centaines de mots.",
@@ -147,29 +147,70 @@ parts:[
    "<p>Las lenguas romances proceden del **latín vulgar** (el que hablaba el pueblo), no del latín literario. Los sustantivos vienen casi siempre del **acusativo**, sin la *-m*: *filium* → hijo, *patrem* → padre, *rosam* → rosa. Por eso en los exámenes las palabras se dan en acusativo.</p><p>La segunda clave es la **sílaba tónica**: casi siempre se conserva. Las sílabas átonas, en cambio, se debilitan o se pierden.</p>",
    "<p>Les langues romanes viennent du **latin populaire** (celui que parlait le peuple), non du latin littéraire. Les noms viennent presque toujours de l’**accusatif**, sans le *-m* : *filium* → hijo, *patrem* → padre, *rosam* → rosa. C’est pourquoi on donne les mots à l’accusatif.</p><p>La deuxième clé est la **syllabe accentuée** : elle se conserve presque toujours. Les syllabes non accentuées, elles, s’affaiblissent ou disparaissent.</p>",
    "<p>نشأت اللغات الرومانسية من **اللاتينية العامّية** (لغة الناس)، لا من لاتينية الأدب. وتأتي الأسماء غالبًا من **حالة النصب** Accusativus بلا *-m*: *filium* → hijo، *patrem* → padre، *rosam* → rosa. لذلك تُعطى الكلمات في الامتحانات بهذه الحالة.</p><p>والمفتاح الثاني هو **المقطع المنبور**: يُحفَظ في أغلب الأحيان، أمّا المقاطع غير المنبورة فتضعف أو تسقط.</p>")},
- {h:O("Bokalak","Las vocales","Les voyelles","الصوائت"),
+ {h:O("Bokal tonikoak","Vocales tónicas","Voyelles toniques","الصوائت المنبورة"),
   table:{head:[O("Legea","Ley","Loi","القانون"),O("Adibideak","Ejemplos","Exemples","أمثلة")],
    rows:[
-    [SPLIT("*ĕ* tonikoa → **ie** (diptongazioa)|*ĕ* tónica → **ie** (diptongación)|*ĕ* accentué → **ie** (diphtongaison)|*ĕ* المنبورة → **ie** (تحوّل إلى صائت مزدوج)"),"*pĕtram* → piedra, *bĕne* → bien, *sĕptem* → siete"],
-    [SPLIT("*ŏ* tonikoa → **ue** (diptongazioa)|*ŏ* tónica → **ue** (diptongación)|*ŏ* accentué → **ue** (diphtongaison)|*ŏ* المنبورة → **ue** (تحوّل إلى صائت مزدوج)"),"*pŏrtam* → puerta, *nŏvum* → nuevo, *fŏcum* → fuego"],
-    [SPLIT("*ĭ* tonikoa → **e**; *ŭ* tonikoa → **o**|*ĭ* tónica → **e**; *ŭ* tónica → **o**|*ĭ* accentué → **e** ; *ŭ* accentué → **o**|*ĭ* المنبورة → **e**؛ *ŭ* المنبورة → **o**"),"*pĭlum* → pelo, *lŭpum* → lobo"],
-    [SPLIT("*ae* → **e** / **ie**; *oe* → **e**; *au* → **o**|*ae* → **e** / **ie**; *oe* → **e**; *au* → **o**|*ae* → **e** / **ie** ; *oe* → **e** ; *au* → **o**|*ae* → **e** / **ie**؛ *oe* → **e**؛ *au* → **o**"),"*caelum* → cielo, *poenam* → pena, *aurum* → oro, *causam* → cosa"],
-    [SPLIT("*-u* amaierakoa → **o**|*-u* final → **o**|*-u* final → **o**|*-u* الأخيرة → **o**"),"*murum* → muro, *lupum* → lobo"],
-    [SPLIT("Sinkopa: barneko bokal atonoa galtzen da|Síncopa: se pierde la vocal átona interior|Syncope : la voyelle non accentuée intérieure tombe|الحذف الداخلي: تسقط الصائتة غير المنبورة في وسط الكلمة"),"*tabulam* → tabla, *calidum* → caldo, *bonitatem* → bondad"],
-    [SPLIT("Apokopea: *-e* amaierakoa galtzen da *l, r, n, d, s* ondoren|Apócope: se pierde la *-e* final tras *l, r, n, d, s*|Apocope : le *-e* final tombe après *l, r, n, d, s*|حذف الآخر: تسقط *-e* الأخيرة بعد *l, r, n, d, s*"),"*amorem* → amor, *panem* → pan, *mare* → mar"],
-    [SPLIT("*e-* protetikoa: *s* + kontsonantearen aurrean|*e-* protética: ante *s* + consonante|*e-* prothétique : devant *s* + consonne|إضافة *e-* قبل *s* + صامت"),"*scutum* → escudo, *spinam* → espina, *scholam* → escuela"]]}},
- {h:O("Kontsonanteak","Las consonantes","Les consonnes","الصوامت"),
+    [SPLIT("*ĕ* laburra → **ie** (diptongazioa)|*ĕ* breve → **ie** (diptongación)|*ĕ* bref → **ie** (diphtongaison)|*ĕ* القصيرة → **ie** (تحوّل إلى صائت مزدوج)"),"*pĕtram* → piedra, *bĕne* → bien, *sĕptem* → siete"],
+    [SPLIT("*ŏ* laburra → **ue** (diptongazioa)|*ŏ* breve → **ue** (diptongación)|*ŏ* bref → **ue** (diphtongaison)|*ŏ* القصيرة → **ue** (تحوّل إلى صائت مزدوج)"),"*pŏrtam* → puerta, *nŏvum* → nuevo, *fŏcum* → fuego"],
+    [SPLIT("*ĭ* laburra → **e**; *ŭ* laburra → **o**|*ĭ* breve → **e**; *ŭ* breve → **o**|*ĭ* bref → **e** ; *ŭ* bref → **o**|*ĭ* القصيرة → **e**؛ *ŭ* القصيرة → **o**"),"*pĭlum* → pelo, *lŭpum* → lobo"]]}},
+ {h:O("Bokal atonoak","Vocales átonas","Voyelles atones","الصوائت غير المنبورة"),
   table:{head:[O("Legea","Ley","Loi","القانون"),O("Adibideak","Ejemplos","Exemples","أمثلة")],
    rows:[
-    [SPLIT("*f-* hasierakoa → **h-**|*f-* inicial → **h-**|*f-* initial → **h-**|*f-* في البداية → **h-**"),"*filium* → hijo, *fumum* → humo, *facere* → hacer"],
+    [SPLIT("Barneko silaban, galdu egiten dira (sinkopa)|En sílaba interior, se pierden (síncopa)|En syllabe intérieure, elles tombent (syncope)|في المقطع الداخلي تسقط (الحذف الداخلي)"),"*tabulam* → tabla, *calidum* → caldo, *bonitatem* → bondad"],
+    [SPLIT("Amaierako silaban, *-u* → **o**|En sílaba final, *-u* → **o**|En syllabe finale, *-u* → **o**|في المقطع الأخير، *-u* → **o**"),"*murum* → muro, *lupum* → lobo"],
+    [SPLIT("Amaierako silaban, *-e* galtzen da *l, r, n, d, s* ondoren (apokopea)|En sílaba final, *-e* se pierde tras *l, r, n, d, s* (apócope)|En syllabe finale, *-e* tombe après *l, r, n, d, s* (apocope)|في المقطع الأخير تسقط *-e* بعد *l, r, n, d, s* (حذف الآخر)"),"*amorem* → amor, *panem* → pan, *mare* → mar"]]}},
+ {h:O("Diptongoak","Diptongos","Diphtongues","الصوائت المزدوجة"),
+  table:{head:[O("Legea","Ley","Loi","القانون"),O("Adibideak","Ejemplos","Exemples","أمثلة")],
+   rows:[
+    [SPLIT("*ae* → **e** / **ie**|*ae* → **e** / **ie**|*ae* → **e** / **ie**|*ae* → **e** / **ie**"),"*aetatem* → edad, *caelum* → cielo"],
+    [SPLIT("*oe* → **e**|*oe* → **e**|*oe* → **e**|*oe* → **e**"),"*poenam* → pena"],
+    [SPLIT("*au* → **o**|*au* → **o**|*au* → **o**|*au* → **o**"),"*aurum* → oro, *causam* → cosa"]]}},
+ {h:O("Kontsonante bakunak hasierako silaban","Consonantes simples en sílaba inicial","Consonnes simples en syllabe initiale","الصوامت المفردة في المقطع الأوّل"),
+  table:{head:[O("Legea","Ley","Loi","القانون"),O("Adibideak","Ejemplos","Exemples","أمثلة")],
+   rows:[
+    [SPLIT("*f-* → **h-**|*f-* → **h-**|*f-* → **h-**|*f-* → **h-**"),"*filium* → hijo, *fumum* → humo, *facere* → hacer"],
+    [SPLIT("*i-* kontsonantikoa → **j-**|*i-* consonántica → **j-**|*i-* consonne → **j-**|*i-* الصامتة → **j-**"),"*iuvenem* → joven"],
+    [SPLIT("*g-* + *e* → **y-** edo **h-**|*g-* + *e* → **y-** o **h-**|*g-* + *e* → **y-** ou **h-**|*g-* + *e* → **y-** أو **h-**"),"*generum* → yerno, *germanum* → hermano"]]}},
+ {h:O("Kontsonante bakunak barneko silaban","Consonantes simples en sílaba interior","Consonnes simples en syllabe intérieure","الصوامت المفردة في المقطع الداخلي"),
+  table:{head:[O("Legea","Ley","Loi","القانون"),O("Adibideak","Ejemplos","Exemples","أمثلة")],
+   rows:[
     [SPLIT("Ahostunketa: *p, t, c* bokal artean → **b, d, g**|Sonorización: *p, t, c* entre vocales → **b, d, g**|Sonorisation : *p, t, c* entre voyelles → **b, d, g**|التجهير: *p, t, c* بين صائتين → **b, d, g**"),"*lupum* → lobo, *vitam* → vida, *amicum* → amigo"],
     [SPLIT("*d, g* bokal artean → galdu egiten dira|*d, g* entre vocales → se pierden|*d, g* entre voyelles → tombent|*d, g* بين صائتين → تسقط"),"*cadere* → caer, *regina* → reina, *legere* → leer"],
+    [SPLIT("*x* → **j**|*x* → **j**|*x* → **j**|*x* → **j**"),"*fixum* → fijo, *proximum* → prójimo"]]}},
+ {h:O("Kontsonante bakunak amaierako silaban","Consonantes simples en sílaba final","Consonnes simples en syllabe finale","الصوامت المفردة في المقطع الأخير"),
+  table:{head:[O("Legea","Ley","Loi","القانون"),O("Adibideak","Ejemplos","Exemples","أمثلة")],
+   rows:[
+    [SPLIT("*-m* galtzen da; silaba bakarrekoetan, **n**|*-m* se pierde; en los monosílabos, **n**|*-m* tombe ; dans les monosyllabes, **n**|تسقط *-m*؛ وفي الكلمات ذات المقطع الواحد تصير **n**"),"*rosam* → rosa, *murum* → muro; *cum* → con, *quem* → quien"],
+    [SPLIT("*-s* eta *-l* gordetzen dira|*-s* y *-l* se conservan|*-s* et *-l* se conservent|تبقى *-s* و*-l*"),"*amas* → amas, *mel* → miel"],
+    [SPLIT("*-r* hitzaren barrura pasatzen da (metatesia)|*-r* pasa al interior de la palabra (metátesis)|*-r* passe à l’intérieur du mot (métathèse)|تنتقل *-r* إلى داخل الكلمة (القلب المكاني)"),"*inter* → entre, *semper* → siempre"],
+    [SPLIT("Gainerakoak galtzen dira|Las demás se pierden|Les autres tombent|تسقط البقيّة"),"*amat* → ama"]]}},
+ {h:O("Kontsonantea + yod","Consonantes + yod","Consonnes + yod","صامت + يود"),
+  table:{head:[O("Legea","Ley","Loi","القانون"),O("Adibideak","Ejemplos","Exemples","أمثلة")],
+   rows:[
+    [SPLIT("*-li-* + bokala → **j**|*-li-* + vocal → **j**|*-li-* + voyelle → **j**|*-li-* + صائت → **j**"),"*filium* → hijo, *mulierem* → mujer"],
+    [SPLIT("*-ni-, -ne-* + bokala → **ñ**|*-ni-, -ne-* + vocal → **ñ**|*-ni-, -ne-* + voyelle → **ñ**|*-ni-, -ne-* + صائت → **ñ**"),"*Hispaniam* → España, *castaneam* → castaña"],
+    [SPLIT("*-ti-, -te-, -ci-, -ce-* + bokala → **z**|*-ti-, -te-, -ci-, -ce-* + vocal → **z**|*-ti-, -te-, -ci-, -ce-* + voyelle → **z**|*-ti-, -te-, -ci-, -ce-* + صائت → **z**"),"*plateam* → plaza, *rationem* → razón, *lancea* → lanza"],
+    [SPLIT("*-ari-* → **er**|*-ari-* → **er**|*-ari-* → **er**|*-ari-* → **er**"),"*primarium* → primero, *ferrarium* → herrero"]]}},
+ {h:O("Hasierako kontsonante-taldeak","Grupos consonánticos iniciales","Groupes consonantiques initiaux","مجموعات الصوامت في بداية الكلمة"),
+  table:{head:[O("Legea","Ley","Loi","القانون"),O("Adibideak","Ejemplos","Exemples","أمثلة")],
+   rows:[
     [SPLIT("*pl-, cl-, fl-* → **ll-**|*pl-, cl-, fl-* → **ll-**|*pl-, cl-, fl-* → **ll-**|*pl-, cl-, fl-* → **ll-**"),"*plenum* → lleno, *clavem* → llave, *flammam* → llama"],
-    [SPLIT("*-ct-* → **ch**|*-ct-* → **ch**|*-ct-* → **ch**|*-ct-* → **ch**"),"*noctem* → noche, *factum* → hecho, *octo* → ocho"],
-    [SPLIT("*-li-* eta *-c’l-* → **j**|*-li-* y *-c’l-* → **j**|*-li-* et *-c’l-* → **j**|*-li-* و*-c’l-* → **j**"),"*filium* → hijo, *mulierem* → mujer, *oculum* → ojo"],
-    [SPLIT("*-ni-, -gn-, -mn-, -nn-* → **ñ**|*-ni-, -gn-, -mn-, -nn-* → **ñ**|*-ni-, -gn-, -mn-, -nn-* → **ñ**|*-ni-, -gn-, -mn-, -nn-* → **ñ**"),"*Hispaniam* → España, *pugnum* → puño, *somnum* → sueño, *annum* → año"],
+    [SPLIT("*s-* + kontsonantea → **es-** (*e* protetikoa)|*s-* + consonante → **es-** (*e* protética)|*s-* + consonne → **es-** (*e* prothétique)|*s-* + صامت → **es-** (إضافة *e*)"),"*scutum* → escudo, *spinam* → espina, *scholam* → escuela"]]}},
+ {h:O("Barneko kontsonante-taldeak","Grupos consonánticos interiores","Groupes consonantiques intérieurs","مجموعات الصوامت في وسط الكلمة"),
+  table:{head:[O("Legea","Ley","Loi","القانون"),O("Adibideak","Ejemplos","Exemples","أمثلة")],
+   rows:[
     [SPLIT("Kontsonante bikoitzak → bakun (baina *ll* gorde)|Geminadas → simples (pero *ll* se mantiene)|Consonnes doubles → simples (sauf *ll*)|الصوامت المضاعفة → مفردة (إلا *ll*)"),"*cuppam* → copa, *mittere* → meter; *castellum* → castillo"],
-    [SPLIT("*-m* amaierakoa galtzen da|La *-m* final se pierde|Le *-m* final tombe|تسقط *-m* الأخيرة"),"*rosam* → rosa, *murum* → muro"]]},
+    [SPLIT("*-ct-* → **ch**; *-ult-* → **uch**|*-ct-* → **ch**; *-ult-* → **uch**|*-ct-* → **ch** ; *-ult-* → **uch**|*-ct-* → **ch**؛ *-ult-* → **uch**"),"*noctem* → noche, *factum* → hecho, *octo* → ocho; *multum* → mucho"],
+    [SPLIT("*-gn-, -mn-, -nn-* → **ñ**|*-gn-, -mn-, -nn-* → **ñ**|*-gn-, -mn-, -nn-* → **ñ**|*-gn-, -mn-, -nn-* → **ñ**"),"*pugnum* → puño, *somnum* → sueño, *annum* → año"],
+    [SPLIT("*-ns-, -rs-* → **s**|*-ns-, -rs-* → **s**|*-ns-, -rs-* → **s**|*-ns-, -rs-* → **s**"),"*mensam* → mesa, *ursum* → oso"],
+    [SPLIT("*-mb-* → **m**; *-pt-* → **t**; *-nct-* → **nt**|*-mb-* → **m**; *-pt-* → **t**; *-nct-* → **nt**|*-mb-* → **m** ; *-pt-* → **t** ; *-nct-* → **nt**|*-mb-* → **m**؛ *-pt-* → **t**؛ *-nct-* → **nt**"),"*plumbum* → plomo, *septem* → siete, *sanctum* → santo"]]}},
+ {h:O("Bigarren mailako kontsonante-taldeak (talde erromantzeak)","Grupos consonánticos secundarios (grupos romances)","Groupes consonantiques secondaires (groupes romans)","مجموعات الصوامت الثانوية (الرومانسية)"),
+  table:{head:[O("Legea","Ley","Loi","القانون"),O("Adibideak","Ejemplos","Exemples","أمثلة")],
+   rows:[
+    [SPLIT("*-c’l-, -g’l-, -t’l-* → **j**|*-c’l-, -g’l-, -t’l-* → **j**|*-c’l-, -g’l-, -t’l-* → **j**|*-c’l-, -g’l-, -t’l-* → **j**"),"*oculum* → ojo, *tegulam* → teja, *vetulum* → viejo"],
+    [SPLIT("*m’n* → **mbr**, *m’l* → **mbl**, *m’r* → **mbr**|*m’n* → **mbr**, *m’l* → **mbl**, *m’r* → **mbr**|*m’n* → **mbr**, *m’l* → **mbl**, *m’r* → **mbr**|*m’n* → **mbr**، *m’l* → **mbl**، *m’r* → **mbr**"),"*hominem* → hombre, *tremulare* → temblar, *humerum* → hombro"],
+    [SPLIT("*n’r* → **rn** (metatesia)|*n’r* → **rn** (metátesis)|*n’r* → **rn** (métathèse)|*n’r* → **rn** (القلب المكاني)"),"*tenerum* → tierno"]]},
+  p:O("<p>Barneko bokal atonoa galdu ondoren (sinkopa) elkartu diren kontsonanteak dira.</p>","<p>Son consonantes que han quedado juntas al perderse una vocal átona interior (síncopa).</p>","<p>Ce sont des consonnes qui se sont rencontrées après la chute d’une voyelle atone intérieure (syncope).</p>","<p>هي صوامت تجاورت بعد سقوط صائت داخلي غير منبور (الحذف الداخلي).</p>"),
   p2:O("<p>**Kontuz:** legeek elkarri eragiten diote. Adibidez, *ct* eta *c’l* taldeek **diptongazioa eragozten dute**: *nŏctem* → noche (ez *nueche*), *ŏculum* → ojo (ez *uejo*). Eta *f-* askotan gordetzen da *ue* eta *ie* aurrean: *fŏntem* → fuente, *fĕbrem* → fiebre.</p>",
    "<p>**Cuidado:** las leyes se influyen entre sí. Por ejemplo, los grupos *ct* y *c’l* **impiden la diptongación**: *nŏctem* → noche (no *nueche*), *ŏculum* → ojo (no *uejo*). Y la *f-* suele conservarse ante *ue* e *ie*: *fŏntem* → fuente, *fĕbrem* → fiebre.</p>",
    "<p>**Attention :** les lois agissent les unes sur les autres. Par exemple, les groupes *ct* et *c’l* **empêchent la diphtongaison** : *nŏctem* → noche (et non *nueche*), *ŏculum* → ojo. Et le *f-* se conserve souvent devant *ue* et *ie* : *fŏntem* → fuente, *fĕbrem* → fiebre.</p>",
@@ -249,8 +290,8 @@ LATINA.ariketak.mu2 = [
 /* =============== 3. HITZ HERRIKOIAK ETA KULTISMOAK =============== */
 LATINA.units.hitzak = {
 ins:"VERBA DVPLICIA", c:"c-mint", lv:["lvl_b1","lvl_b2"],
-short:O("Herrikoiak eta kultismoak","Patrimoniales y cultismos","Mots populaires et savants","الموروثة والعالِمة"),
-title:O("Hitz herrikoiak, kultismoak eta hitz-familiak","Palabras patrimoniales, cultismos y familias de palabras","Mots populaires, mots savants et familles de mots","الكلمات الموروثة والكلمات العالِمة وعائلات الكلمات"),
+short:O("Hitz herrikoiak, kultismoak, semikultismoak, latinismoak","Palabras patrimoniales, cultismos, semicultismos, latinismos","Mots populaires, savants, semi-savants et latinismes","الكلمات الموروثة والعالِمة وشبه العالِمة والعبارات اللاتينية"),
+title:O("Hitz herrikoiak, kultismoak, semikultismoak, latinismoak","Palabras patrimoniales, cultismos, semicultismos, latinismos","Mots populaires, savants, semi-savants et latinismes","الكلمات الموروثة والعالِمة وشبه العالِمة والعبارات اللاتينية"),
 lead:O("Latinezko hitz batek bi bide izan ditzake gaztelaniara iristeko: herriaren ahotik, mendez mende aldatuz, edo idatziz, ia aldatu gabe. Horregatik ditugu *habla* eta *fábula*, *lleno* eta *pleno*. Bikote horiek ulertzea da EBAUko B multzoko galderaren gakoa.",
  "Una palabra latina puede llegar al castellano por dos caminos: de boca en boca, cambiando siglo tras siglo, o por escrito, casi sin cambios. Por eso tenemos *habla* y *fábula*, *lleno* y *pleno*. Entender estas parejas es la clave de la pregunta de léxico de la PAU.",
  "Un mot latin peut arriver dans nos langues par deux chemins : de bouche à oreille, en changeant siècle après siècle, ou par l’écrit, presque sans changement. C’est pourquoi le castillan a *habla* et *fábula*, et le français *chose* et *cause*.",
@@ -261,7 +302,7 @@ parts:[
    rows:[
     [SPLIT("**Hitz herrikoia** (patrimoniala)|**Palabra patrimonial**|**Mot populaire**|**كلمة موروثة**"),SPLIT("Ahoz, latin arruntetik; bilakaera osoa izan du.|De forma oral, desde el latín vulgar; ha tenido una evolución completa.|Oralement, depuis le latin populaire ; évolution complète.|شفهيًّا من اللاتينية العامّية؛ تطوّرت تطوّرًا كاملًا."),"*fabulam* → habla, *plenum* → lleno"],
     [SPLIT("**Kultismoa**|**Cultismo**|**Mot savant**|**كلمة عالِمة**"),SPLIT("Idatziz, beranduago (zientzia, erlijioa, literatura); ia aldaketarik gabe.|Por escrito, más tarde (ciencia, religión, literatura); casi sin cambios.|Par l’écrit, plus tard (science, religion, littérature) ; presque sans changement.|عبر الكتابة لاحقًا (العلوم والدين والأدب)؛ بلا تغيير تقريبًا."),"fábula, pleno"],
-    [SPLIT("**Erdikultismoa**|**Semicultismo**|**Mot semi-savant**|**كلمة شبه عالِمة**"),SPLIT("Bilakaera erdizka geratu zen.|Su evolución se quedó a medias.|Son évolution s’est arrêtée à mi-chemin.|توقّف تطوّرها في منتصف الطريق."),"*saeculum* → siglo, *periculum* → peligro"],
+    [SPLIT("**Semikultismoa**|**Semicultismo**|**Mot semi-savant**|**كلمة شبه عالِمة**"),SPLIT("Bilakaera erdizka geratu zen.|Su evolución se quedó a medias.|Son évolution s’est arrêtée à mi-chemin.|توقّف تطوّرها في منتصف الطريق."),"*saeculum* → siglo, *periculum* → peligro"],
     [SPLIT("**Latinismoa**|**Latinismo**|**Latinisme**|**عبارة لاتينية**"),SPLIT("Latinez, bere horretan.|En latín, tal cual.|En latin, tel quel.|باللاتينية كما هي."),"*ipso facto*, *déficit*, *currículum*"]]}},
  {h:O("Dobleteak: hitz bat, bi bide","Dobletes: una palabra, dos caminos","Doublets : un mot, deux chemins","الثنائيات: كلمة واحدة وطريقان"),
   p:O("<p>Latinezko hitz berak hitz herrikoi bat eta kultismo bat eman dituenean, **dobletea** dugu. Askotan esanahia ere bereizi egin da.</p>",
@@ -284,7 +325,7 @@ bridge:O("<h3>Euskaraz ere badira dobleteak</h3><p>Euskarak latinetik bi alditan
  "<h3>También en euskera y en francés</h3><p>En euskera, *causam* dio **gauza** (préstamo antiguo y oral) y, mucho después, **kausa** (cultismo), igual que el castellano tiene *cosa* y *causa*. En francés hay dobletes famosos: **chose / cause** (*causam*), **hôtel / hôpital** (*hospitalem*), **frêle / fragile** (*fragilem*), **loyal / légal** (*legalem*).</p>",
  "<h3>Les doublets en français</h3><p>Le français est riche en doublets : **chose / cause** (*causam*), **hôtel / hôpital** (*hospitalem*), **frêle / fragile** (*fragilem*), **loyal / légal** (*legalem*), **écouter / ausculter** (*auscultare*). Le mot populaire est toujours le plus « usé », le mot savant le plus proche du latin. Le basque aussi : *causam* → **gauza** « chose » et **kausa** « cause ».</p>",
  "<h3>وفي الفرنسية والباسكية</h3><p>في الفرنسية ثنائيات مشهورة: **chose / cause** من *causam*، و**hôtel / hôpital** من *hospitalem*. وفي الباسكية: *causam* → **gauza** «شيء» (قديمة وشفهية) و**kausa** «سبب» (عالِمة). الكلمة الموروثة تغيّرت كثيرًا، والعالِمة بقيت قريبة من اللاتينية.</p>"),
-self:[O("…hitz herrikoia, kultismoa, erdikultismoa eta latinismoa bereizten.","…distinguir palabra patrimonial, cultismo, semicultismo y latinismo.","…distinguer mot populaire, mot savant, mot semi-savant et latinisme.","…أميّز الكلمة الموروثة والعالِمة وشبه العالِمة والعبارة اللاتينية."),
+self:[O("…hitz herrikoia, kultismoa, semikultismoa eta latinismoa bereizten.","…distinguir palabra patrimonial, cultismo, semicultismo y latinismo.","…distinguer mot populaire, mot savant, mot semi-savant et latinisme.","…أميّز الكلمة الموروثة والعالِمة وشبه العالِمة والعبارة اللاتينية."),
  O("…doblete bat ezagutzen eta bi hitzak latinezko jatorriarekin lotzen.","…reconocer un doblete y relacionar las dos palabras con su origen latino.","…reconnaître un doublet et relier les deux mots à leur origine latine.","…أتعرّف على الثنائية وأربط الكلمتين بأصلهما اللاتيني."),
  O("…hitz-familia bat osatzen (herrikoia, kultismoak, eratorriak).","…completar una familia de palabras (patrimonial, cultismos, derivados).","…compléter une famille de mots (populaire, savants, dérivés).","…أكمل عائلة كلمات (موروثة وعالِمة ومشتقّات)."),
  O("…EBAU motako galdera bati egitura onarekin erantzuten.","…responder a una pregunta tipo PAU con una buena estructura.","…répondre à une question d’examen avec une bonne structure.","…أجيب عن سؤال امتحان ببنية جيّدة.")],
@@ -305,7 +346,7 @@ task:{k:"du3", T:O("3. Zeregina: EBAU motako galdera","3. Tarea: pregunta tipo P
   O("Eratorriak edo familiako beste hitz batzuk gehitu ditut.","He añadido derivados u otras palabras de la familia.","J’ai ajouté des dérivés ou d’autres mots de la famille.","أضفت مشتقّات أو كلمات أخرى من العائلة.")]}
 };
 
-const KIND = [O("Herrikoia","Patrimonial","Populaire","موروثة"),O("Kultismoa","Cultismo","Savant","عالِمة"),O("Erdikultismoa","Semicultismo","Semi-savant","شبه عالِمة"),O("Latinismoa","Latinismo","Latinisme","عبارة لاتينية")];
+const KIND = [O("Herrikoia","Patrimonial","Populaire","موروثة"),O("Kultismoa","Cultismo","Savant","عالِمة"),O("Semikultismoa","Semicultismo","Semi-savant","شبه عالِمة"),O("Latinismoa","Latinismo","Latinisme","عبارة لاتينية")];
 LATINA.ariketak.du1 = [
  ["**habla** (< *fabulam*)",0,"Bilakaera osoa: sinkopa eta *f-* → h-.|Evolución completa: síncopa y *f-* → h-.|Évolution complète : syncope et *f-* → h-.|تطوّر كامل: حذف داخلي و*f-* → h-."],
  ["**fábula** (< *fabulam*)",1,"Ia aldatu gabe: *-m* bakarrik galdu du.|Casi sin cambios: solo ha perdido la *-m*.|Presque inchangé : seul le *-m* est tombé.|بلا تغيير تقريبًا: سقطت *-m* فقط."],

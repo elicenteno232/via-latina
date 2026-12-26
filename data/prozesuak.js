@@ -1,4 +1,4 @@
-/* PROZESUAK · Prozesu fonetikoak, banan-banan azalduta: zer den, zergatik gertatzen den, adibidea urratsez urrats, salbuespenak.
+/* PROZESUAK · Aldaketa fonetiko ohikoenak azalduta: zer den, zergatik gertatzen den, adibidea urratsez urrats, salbuespenak.
    Terminologia irakaslearen «Fonetika arauak» eta «Evolución fonética» apunteetakoa da; azalpenak, adibideen urratsak eta ariketak geureak.
    Testuak: "eu¦es¦fr¦ar". Katea (ch): "forma,prozesua|forma,prozesua…"; lehen forma abiapuntua da. (O() sintaxia1.js-en dago.) */
 (() => {
@@ -189,8 +189,8 @@ ALL.forEach(p => { p.law = p.law ? p.law.split(",") : []; p.law.forEach(l => { i
 /* =============== UNITATEA =============== */
 LATINA.units.prozesuak = {
 ins:"PROCESSVS", c:"c-mint", lv:["lvl_b1","lvl_b2"],
-short:S("Prozesu fonetikoak¦Los procesos fonéticos¦Les processus phonétiques¦العمليات الصوتية"),
-title:S("Prozesu fonetikoak, banan-banan¦Los procesos fonéticos, uno a uno¦Les processus phonétiques, un par un¦العمليات الصوتية واحدة واحدة"),
+short:S("Aldaketa fonetiko ohikoenak¦Cambios fonéticos más frecuentes¦Changements phonétiques les plus fréquents¦أكثر التغيّرات الصوتية شيوعًا"),
+title:S("Aldaketa fonetiko ohikoenak¦Cambios fonéticos más frecuentes¦Changements phonétiques les plus fréquents¦أكثر التغيّرات الصوتية شيوعًا"),
 lead:S("Sinkopa, ahostunketa, palatalizazioa, metatesia… Unitate honetan prozesu bakoitza azaltzen da: zer den, zergatik gertatzen den, nola ikusten den hitz batean eta noiz ez den betetzen.¦Síncopa, sonorización, palatalización, metátesis… En esta unidad se explica cada proceso: qué es, por qué ocurre, cómo se ve en una palabra y cuándo no se cumple.¦Syncope, sonorisation, palatalisation, métathèse… Cette unité explique chaque processus : ce que c’est, pourquoi il se produit, comment on le voit dans un mot et quand il ne s’applique pas.¦الحذف الداخلي والتجهير والتحنيك والقلب المكاني… تشرح هذه الوحدة كلّ عملية: ما هي، ولماذا تحدث، وكيف نراها في كلمة، ومتى لا تتحقّق."),
 parts:[
  {h:S("Hasi aurretik: hitz gakoak¦Antes de empezar: palabras clave¦Avant de commencer : mots clés¦قبل البدء: كلمات أساسية"),
@@ -201,7 +201,7 @@ parts:[
    [S("**Ahoskabea (gorra) / ahostuna (ozena)**¦**Sorda / sonora**¦**Sourde / sonore**¦**مهموس / مجهور**"),S("Eztarriak dardararik egiten ez duenean / egiten duenean.¦Si la garganta no vibra / si vibra.¦Si la gorge ne vibre pas / si elle vibre.¦إذا لم تهتزّ الحنجرة / إذا اهتزّت."),"*p, t, c* / *b, d, g*"],
    [S("**Oklusiba (herskaria) / igurzkaria**¦**Oclusiva / fricativa**¦**Occlusive / fricative**¦**انفجاري / احتكاكي**"),S("Airea guztiz ixten da eta bat-batean ateratzen da / marruskatuz ateratzen da.¦El aire se corta del todo y sale de golpe / sale rozando.¦L’air est coupé puis sort d’un coup / il sort en frottant.¦ينحبس الهواء ثم يخرج دفعة واحدة / يخرج محتكًّا."),"*p, t, c, b, d, g* / *f, s*"],
    [S("**Belarra / palatala**¦**Velar / palatal**¦**Vélaire / palatale**¦**طبقي / حنكي**"),S("Mihia ahoaren atzealdean / ahosabaian.¦La lengua, atrás en la boca / en el paladar.¦La langue à l’arrière de la bouche / au palais.¦اللسان في مؤخّر الفم / عند الحنك."),"*c, g* / *ñ, ll, ch, y*"]]}},
- {h:S("Prozesuak¦Los procesos¦Les processus¦العمليات"),
+ {h:S("Aldaketak, banan-banan¦Los cambios, uno a uno¦Les changements, un par un¦التغيّرات واحدًا واحدًا"),
   p:S("<p>Sakatu prozesu bat azalpena irekitzeko. Forma guztiak **akusatibotik** abiatzen dira, eta urratsen ordena gutxi gorabeherakoa da: hobeto ulertzeko balio du.</p>¦<p>Pulsa un proceso para abrir su explicación. Todas las formas parten del **acusativo**, y el orden de los pasos es aproximado: sirve para entenderlo mejor.</p>¦<p>Clique sur un processus pour ouvrir son explication. Toutes les formes partent de l’**accusatif**, et l’ordre des étapes est approximatif : il sert à mieux comprendre.</p>¦<p>اضغط على عملية لفتح شرحها. تنطلق كلّ الصيغ من **Accusativus**، وترتيب الخطوات تقريبي وغايته تسهيل الفهم.</p>"),
   x:"proz"},
  {h:S("Nahastu ohi direnak¦Los que se suelen confundir¦Ceux que l’on confond souvent¦ما يكثر الخلط بينه"),
@@ -284,6 +284,6 @@ LATINA.ariketak.pz2 = [
  return {s:S(s), nl:1, o:o.map(S), a, h:S(h), tr:tr.includes("¦") ? S(tr) : tr}; });
 
 /* lotura bilakaera unitatetik / enlace desde la unidad de leyes */
-{ const p = LATINA.units.bilakaera.parts[0], add = S("<div class='box tip'><p style='margin:0'>Lege baten izena ez duzu ulertzen? <a href=\"#prozesuak\">Prozesu fonetikoak, banan-banan</a> unitateak azaltzen du bakoitza: zer den eta zergatik gertatzen den.</p></div>¦<div class='box tip'><p style='margin:0'>¿No entiendes el nombre de una ley? La unidad <a href=\"#prozesuak\">Los procesos fonéticos, uno a uno</a> explica cada uno: qué es y por qué ocurre.</p></div>¦<div class='box tip'><p style='margin:0'>Tu ne comprends pas le nom d’une loi ? L’unité <a href=\"#prozesuak\">Les processus phonétiques, un par un</a> les explique tous : ce que c’est et pourquoi cela arrive.</p></div>¦<div class='box tip'><p style='margin:0'>لا تفهم اسم أحد القوانين؟ تشرح وحدة <a href=\"#prozesuak\">العمليات الصوتية واحدة واحدة</a> كلًّا منها: ما هو ولماذا يحدث.</p></div>");
+{ const p = LATINA.units.bilakaera.parts[0], add = S("<div class='box tip'><p style='margin:0'>Lege baten izena ez duzu ulertzen? <a href=\"#prozesuak\">Aldaketa fonetiko ohikoenak</a> unitateak azaltzen du bakoitza: zer den eta zergatik gertatzen den.</p></div>¦<div class='box tip'><p style='margin:0'>¿No entiendes el nombre de una ley? La unidad <a href=\"#prozesuak\">Cambios fonéticos más frecuentes</a> explica cada uno: qué es y por qué ocurre.</p></div>¦<div class='box tip'><p style='margin:0'>Tu ne comprends pas le nom d’une loi ? L’unité <a href=\"#prozesuak\">Changements phonétiques les plus fréquents</a> les explique tous : ce que c’est et pourquoi cela arrive.</p></div>¦<div class='box tip'><p style='margin:0'>لا تفهم اسم أحد القوانين؟ تشرح وحدة <a href=\"#prozesuak\">أكثر التغيّرات الصوتية شيوعًا</a> كلًّا منها: ما هو ولماذا يحدث.</p></div>");
   p.p2 = Object.fromEntries(["eu","es","fr","ar"].map(l => [l, (p.p2 ? p.p2[l] ?? "" : "") + add[l]])); }
 })();

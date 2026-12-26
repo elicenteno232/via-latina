@@ -268,25 +268,6 @@ vota¦boda¦voto¦noce¦عرس¦oth:v- > b-;son:-t- > d
 
 /* ---------- unitatea osatu ---------- */
 { const U = LATINA.units.bilakaera;
-U.short = O("Latinetik gaztelaniara","Del latín al castellano","Du latin au castillan","من اللاتينية إلى القشتالية");
-U.title = O("Latinetik gaztelaniara: bilakaera fonetikoa","Del latín al castellano: la evolución fonética","Du latin au castillan : l’évolution phonétique","من اللاتينية إلى القشتالية: التطوّر الصوتي");
-const iSteps = U.parts.findIndex(p => p.table && p.table.head && p.table.head[1] === "*oculum* → ojo");
-if(iSteps < 0) throw new Error("bilakaera: urratsen taula");
-const row = (r, ex) => [SPLIT(r), ex];
-U.parts.splice(iSteps, 0, {
- h:O("Beste lege batzuk","Otras leyes que conviene saber","D’autres lois utiles","قوانين أخرى مفيدة"),
- table:{head:[O("Legea","Ley","Loi","القانون"),O("Adibideak","Ejemplos","Exemples","أمثلة")], rows:[
-  row("Yod: *ti, te, ci, ce* + bokala → **z**|Yod: *ti, te, ci, ce* + vocal → **z**|Yod : *ti, te, ci, ce* + voyelle → **z**|اليود: *ti, te, ci, ce* + صائت → **z**","*plateam* → plaza, *rationem* → razón, *lancea* → lanza"),
-  row("*x* → **j**|*x* → **j**|*x* → **j**|*x* → **j**","*fixum* → fijo, *proximum* → prójimo"),
-  row("*-ult-* → **uch**|*-ult-* → **uch**|*-ult-* → **uch**|*-ult-* → **uch**","*multum* → mucho"),
-  row("*-ns-, -rs-* → **s**|*-ns-, -rs-* → **s**|*-ns-, -rs-* → **s**|*-ns-, -rs-* → **s**","*mensam* → mesa, *ursum* → oso"),
-  row("*-mb-* → **m**; *-pt-* → **t**; *-nct-* → **nt**|*-mb-* → **m**; *-pt-* → **t**; *-nct-* → **nt**|*-mb-* → **m** ; *-pt-* → **t** ; *-nct-* → **nt**|*-mb-* → **m**؛ *-pt-* → **t**؛ *-nct-* → **nt**","*plumbum* → plomo, *septem* → siete, *sanctum* → santo"),
-  row("*-ari-* → **er**|*-ari-* → **er**|*-ari-* → **er**|*-ari-* → **er**","*primarium* → primero, *ferrarium* → herrero"),
-  row("Sinkoparen ondoren talde berriak: *m’n* → **mbr**, *m’l* → **mbl**, *m’r* → **mbr**|Grupos nuevos tras la síncopa: *m’n* → **mbr**, *m’l* → **mbl**, *m’r* → **mbr**|Groupes nés de la syncope : *m’n* → **mbr**, *m’l* → **mbl**, *m’r* → **mbr**|مجموعات جديدة بعد الحذف: *m’n* → **mbr**، *m’l* → **mbl**، *m’r* → **mbr**","*hominem* → hombre, *tremulare* → temblar, *humerum* → hombro"),
-  row("Metatesia: soinu bat lekuz aldatzen da|Metátesis: un sonido cambia de sitio|Métathèse : un son change de place|القلب المكاني: صوت يغيّر موضعه","*inter* → entre, *semper* → siempre, *tenerum* → tierno"),
-  row("Hasierako *i-* → **j-**; *g-* + *e* → **y-** edo **h-**|*i-* inicial → **j-**; *g-* + *e* → **y-** o **h-**|*i-* initial → **j-** ; *g-* + *e* → **y-** ou **h-**|*i-* في البداية → **j-**؛ *g-* + *e* → **y-** أو **h-**","*iuvenem* → joven, *generum* → yerno, *germanum* → hermano"),
-  row("Amaieran *-s* eta *-l* baino ez dira gordetzen; silaba bakarrekoetan *-m* → **n**|Al final solo se conservan *-s* y *-l*; en los monosílabos, *-m* → **n**|En finale, seuls *-s* et *-l* se conservent ; dans les monosyllabes, *-m* → **n**|في الآخر لا يبقى إلا *-s* و*-l*؛ وفي الكلمات ذات المقطع الواحد *-m* → **n**","*amas* → amas, *mel* → miel, *amat* → ama, *cum* → con, *quem* → quien")]}
-});
 U.parts.push({
  h:O("Zerrenda: hitzak eta aldaketak","Lista: palabras y cambios","Liste : mots et changements","القائمة: الكلمات والتغيّرات"),
  p:O("<p>Aukeratu lege bat eta ikusi zein hitzetan betetzen den, edo bilatu hitz bat. Txartel bakoitzean, aldaketak eta familia bereko **kultismo** bat daude: hori ere eskatzen du EBAUko B.1 galderak (bi hitz herrikoi eta bi kultismo).</p><p>**Kontuz:** *-m* beti galtzen da; horregatik ez dugu errepikatzen. EBAUn ez da nahikoa hori esatea, ezta infinitiboen *-e* galdu dela esatea ere: beste aldaketa bat azaldu behar da gutxienez.</p>",

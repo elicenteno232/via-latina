@@ -35,9 +35,9 @@
   --sky:#dbe6e6;
   --peach:#f7ddc5;
   /* azentuak (testurako, kontraste nahikoarekin) */
-  --accent:#96352a;
-  --accent-2:#80541c;
-  --gold:#d9a94a;
+  --accent:#8a4c47;
+  --accent-2:#695680;
+  --gold:#dcc9a3;
   --ok:#2d7350;
   --ok-bg:#e1f4e9;
   --no:#a8424f;
@@ -686,7 +686,7 @@ a.card.ready:hover{box-shadow:0 12px 24px -14px rgba(70,45,80,.5)}
 .cvd .tx{padding-top:12px}
 .insc{box-sizing:border-box;padding:5.5% 10%;background:color-mix(in srgb,var(--c,var(--stone)) 78%,#b79a72);container-type:inline-size;font-family:var(--sans)}
 .insc>div{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2em;text-align:center;background:#fffaf0;border:2px solid var(--ink);box-shadow:inset 0 0 0 3px #fffaf0,inset 0 0 0 4px #c9a86a}
-.insc>div::before,.insc>div::after{content:"";position:absolute;top:26%;bottom:26%;width:6cqw;background:#e6b84c;border:2px solid var(--ink)}
+.insc>div::before,.insc>div::after{content:"";position:absolute;top:26%;bottom:26%;width:6cqw;background:#ead6a8;border:2px solid var(--ink)}
 .insc>div::before{right:100%;clip-path:polygon(0 0,100% 34%,100% 66%,0 100%)}
 .insc>div::after{left:100%;clip-path:polygon(100% 0,0 34%,0 66%,100% 100%)}
 .cov.insc span{font-style:italic;font-weight:600;font-size:12cqw;line-height:1.15;color:var(--ink);letter-spacing:0}
@@ -743,27 +743,26 @@ a.card.ready:hover{box-shadow:0 12px 24px -14px rgba(70,45,80,.5)}
 .pol .huc{margin:0 0 2px;font-size:inherit}
 #huS{margin:14px 0 6px}
 #huS+h2,#huS~h2{overflow-wrap:anywhere}
-/* azala: Ponpeiako «Safo», Ponpeiako gorriaren gainean / portada: la «Safo» sobre rojo pompeyano */
-.hs{--hb:#8b2c24;position:relative;background:radial-gradient(120% 130% at 72% 38%,#a43a2d 0,#8b2c24 46%,#6f1f1b 100%);color:#fbf1de}
-.hs::before,.hs::after{content:"";position:absolute;inset:14px;border:1px solid #c79a4a;opacity:.75;pointer-events:none}
+/* azala: Ponpeiako «Safo», arrosa argiaren gainean / portada: la «Safo» sobre rosa claro */
+.hs{position:relative;background:radial-gradient(120% 130% at 72% 38%,#f9ebe4 0,#f3ddd5 55%,#ecd0c6 100%);color:var(--ink)}
+.hs::before,.hs::after{content:"";position:absolute;inset:14px;border:1px solid #c99f8f;opacity:.75;pointer-events:none}
 .hs::after{inset:19px;opacity:.35}
 .hs .wrap{position:relative;z-index:1;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);padding-block:48px 52px}
-.hs h1{font-size:clamp(38px,4.3vw,60px);line-height:1.08;max-width:9.4em;margin:0 0 14px}
+.hs h1{font-size:clamp(38px,4.3vw,60px);line-height:1.08;max-width:9.4em;margin:0 0 14px;color:#74403c}
 .hs .lh{min-height:46px}
-.hs .btn{background:#f2c879;color:#2f2a36;border-color:#f2c879}
-.hs .btn.alt{background:none;color:#fff6e4;border-color:#f3dcc0}
-.hs input{border-color:#f3dcc0}
-.hs :focus-visible{outline-color:#fff6e4}
+.hs .btn{background:var(--accent);color:#fff;border-color:var(--accent)}
+.hs .btn.alt{background:none;color:#74403c;border-color:var(--accent)}
+.hs input{border-color:#b98d80}
 .sf{width:100%;max-width:384px;margin-inline:auto}
-.sf img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;background:#a89a86;box-shadow:0 0 0 9px var(--hb),0 0 0 12px var(--gold),0 30px 60px -20px rgba(30,8,4,.65)}
-.sf figcaption{margin-top:18px;text-align:center;min-height:2.7em;color:#f3dcc0}
+.sf img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;background:#a89a86;box-shadow:0 0 0 9px #fbf1ea,0 0 0 11px #d9b7a8,0 24px 50px -24px rgba(80,40,30,.45)}
+.sf figcaption{margin-top:18px;text-align:center;min-height:2.7em;color:var(--soft)}.sf figcaption a{color:inherit}
 /* atalak, arkuetan / las secciones, en arcos */
 .secs h2:has(+.aks){text-align:center;margin-top:64px}
 .secs h2:first-child:has(+.aks){margin-top:0!important}
 .aks{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:44px clamp(28px,4.5vw,64px)}
 .aks li{text-align:center}
 .aks a{display:block;color:var(--ink);text-decoration:none}
-.aks span{display:block;width:100%;max-width:220px;margin:0 auto 16px;aspect-ratio:4/5;overflow:hidden;border-radius:999px 999px 0 0;background:#cdbfa6;border-bottom:5px solid #d0a552}
+.aks span{display:block;width:100%;max-width:220px;margin:0 auto 16px;aspect-ratio:4/5;overflow:hidden;border-radius:999px 999px 0 0;background:#cdbfa6;border-bottom:4px solid color-mix(in srgb,var(--w) 55%,#fff)}
 .aks img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s}
 /* argazki iluna: argi pixka bat / foto oscura: un poco más de luz */
 .aks img[src*="gaztea"]{filter:brightness(1.5)}
@@ -794,28 +793,25 @@ a.card.ready:hover{box-shadow:0 12px 24px -14px rgba(70,45,80,.5)}
 @media(max-width:480px){.hs .lh{min-height:102px}}
 @media(prefers-reduced-motion:reduce){.aks img{transition:none}}
 @media print{.sf,.aks span{display:none}}
-/* Ponpeiako hormak: atal bakoitzak bere kolorea / muros de Pompeya: cada sección, su color (html[data-s], js/app.js) */
-:root,.aks [href="#gramatika"],.aks [href="#literatura"],.aks [href="#ebau"]{--w:#8b2c24}
-[data-s=fonetika],[data-s=historia],[data-s=itzulpena],.aks [href="#fonetika"],.aks [href="#historia"],.aks [href="#itzulpena"]{--w:#1f4c66}
-[data-s=hiztegia],[data-s=artea],[data-s=ariketak],.aks [href="#hiztegia"],.aks [href="#artea"],.aks [href="#ariketak"]{--w:#8a5410}
-[data-s=latinismoak],[data-s=mitologia],[data-s=bilbo],.aks [href="#latinismoak"],.aks [href="#mitologia"],.aks [href="#bilbo"]{--w:#2c5747}
+/* atal bakoitzak bere kolorea: --w testua, --s hondoa / cada sección, su color: --w letra, --s fondo (html[data-s], js/app.js) */
+:root,.aks [href="#gramatika"],.aks [href="#literatura"],.aks [href="#ebau"]{--w:#8a4c47;--s:#f3ddd5}
+[data-s=fonetika],[data-s=historia],[data-s=itzulpena],.aks [href="#fonetika"],.aks [href="#historia"],.aks [href="#itzulpena"]{--w:#3a6078;--s:#d9e6ec}
+[data-s=hiztegia],[data-s=artea],[data-s=ariketak],.aks [href="#hiztegia"],.aks [href="#artea"],.aks [href="#ariketak"]{--w:#695680;--s:#e6dfec}
+[data-s=latinismoak],[data-s=mitologia],[data-s=bilbo],.aks [href="#latinismoak"],.aks [href="#mitologia"],.aks [href="#bilbo"]{--w:#3c6856;--s:#dbe8dc}
 .top{background:#fdf8ee}
 .nav{background:#f6ecd9}
 .nav a[aria-current=page]{background:none;color:var(--w);box-shadow:inset 0 -4px 0 var(--w)}
-.aks a img{border-bottom-color:var(--w)}
 .aks a>i{color:var(--w)}
 /* goiburua / cabecera */
-.phead,.sa-hero{position:relative;background:linear-gradient(100deg,color-mix(in srgb,var(--w) 88%,#000),var(--w) 60%,color-mix(in srgb,var(--w) 90%,#fff));color:#fdf1dc;border-bottom:5px solid var(--gold)}
-.phead h1,.sa-hero h1{color:#fff6e4}
+.phead,.sa-hero{position:relative;background:var(--s);color:var(--ink);border-bottom:3px solid color-mix(in srgb,var(--w) 45%,var(--s))}
+.phead h1,.sa-hero h1{color:color-mix(in srgb,var(--w) 86%,#000)}
 .phead h1{font-size:clamp(34px,4.6vw,60px)}
-.phead .lead{color:#fdeed6}
-.phead .crumb,.phead .crumb a,.phead figcaption,.phead .arg a{color:#fbe8c8}
-.phead .tag,.sa-hero .tag{background:none;color:#fdeed6;border-color:#e2bd78}
+.phead .crumb,.phead .crumb a,.phead figcaption,.phead .arg a{color:var(--ink)}
+.phead .tag,.sa-hero .tag{background:#fffaf0;color:var(--ink);border-color:color-mix(in srgb,var(--w) 45%,transparent)}
 .phead .box,.phead .unav,.phead .pbar button,.phead .unav a,.sa-hero .route,.sa-hero .route a{color:var(--ink)}
-.phead .btn.alt,.phead a.btn.alt{color:#fff6e4;border-color:#f3dcc0}
-.phead .btn:not(.alt){background:#f2c879;color:#2f2a36;border-color:#f2c879}
-.phead :focus-visible,.sa-hero :focus-visible{outline-color:#fff6e4}
-.sa-hero .lbl{color:#f7d795}
+.phead .btn.alt,.phead a.btn.alt{color:var(--w);border-color:var(--w)}
+.phead .btn:not(.alt){background:var(--w);color:#fff;border-color:var(--w)}
+.sa-hero .lbl{color:var(--w)}
 .sa-hero .gq{border-color:var(--gold)}
 .route li:not(:last-child)::after{background:#e4cfa3}
 .phead .insc{background:none;border-radius:0}
@@ -824,7 +820,7 @@ a.card.ready:hover{box-shadow:0 12px 24px -14px rgba(70,45,80,.5)}
 .phi .arg .big{border-radius:4px}
 /* obra handia / obra grande */
 .obr{margin:0}
-.obr img{--m:90deg;--a:4%;--b:42%;position:absolute;inset-block:0;inset-inline-end:0;width:56%;height:100%;object-fit:cover;object-position:50% var(--y,40%);-webkit-mask:linear-gradient(var(--m),transparent var(--a),#000 var(--b));mask:linear-gradient(var(--m),transparent var(--a),#000 var(--b))}
+.obr img{--m:90deg;--a:12%;--b:46%;position:absolute;inset-block:0;inset-inline-end:0;width:56%;height:100%;object-fit:cover;object-position:50% var(--y,40%);-webkit-mask:linear-gradient(var(--m),transparent var(--a),#000 var(--b));mask:linear-gradient(var(--m),transparent var(--a),#000 var(--b))}
 [dir=rtl] .obr img{--m:270deg}
 .phead .obr figcaption{position:absolute;top:calc(100% + 11px);inset-inline-end:calc(max(0px,(100vw - 1240px)/2) + max(16px,4vw));max-width:calc(100vw - 32px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;line-height:1.3;color:var(--soft)}
 .obr figcaption a{color:inherit}
@@ -843,7 +839,6 @@ a.card.ready:hover{box-shadow:0 12px 24px -14px rgba(70,45,80,.5)}
  .phead:has(.obr) .lead{font-size:16px;line-height:1.45;margin-bottom:0}
  .phead:has(.obr)+*{padding-top:62px}
  .phead:has(.obr) .lead+*{margin-top:16px}
- .phead:has(.obr) .tag{background:color-mix(in srgb,var(--w) 82%,transparent)}
  [data-s=gramatika] .obr img{--y:30%}
  [data-s=itzulpena] .obr img{--y:12%}
 }
@@ -852,15 +847,13 @@ main .band h2{color:var(--w)}
 .toc{border-inline-start:5px solid var(--w)}
 .toc summary{color:var(--w);font-size:18px}
 @media(min-width:1200px){.side .toc{border-inline-start:3px solid color-mix(in srgb,var(--w) 30%,transparent)}.side .toc summary{color:var(--w);font-size:19px;padding-bottom:4px}.side .toc button[aria-current]{border-inline-start-color:var(--w);color:var(--w)}.page .gset .cards.cvs{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}[data-s=itzulpena] .page .cards.c3{grid-template-columns:repeat(2,1fr)}}
-.card{--k:var(--w);background:#fffaf0}
-.gset:nth-of-type(5n+1){--k:#8b2c24}.gset:nth-of-type(5n+2){--k:#1f4c66}.gset:nth-of-type(5n+3){--k:#8a5410}.gset:nth-of-type(5n+4){--k:#2c5747}.gset:nth-of-type(5n){--k:#5d2c4d}
-.gset .card{--k:inherit}
+.card{--k:var(--w);--ks:var(--s);background:#fffaf0}
+.gset:nth-of-type(5n+1){--k:#8a4c47;--ks:#f3ddd5}.gset:nth-of-type(5n+2){--k:#3a6078;--ks:#d9e6ec}.gset:nth-of-type(5n+3){--k:#695680;--ks:#e6dfec}.gset:nth-of-type(5n+4){--k:#3c6856;--ks:#dbe8dc}.gset:nth-of-type(5n){--k:#7a4f68;--ks:#f0dde6}
+.gset .card{--k:inherit;--ks:inherit}
 .gset>h3{color:var(--k)}
 .gset>h3::after{height:2px;background:var(--k);opacity:.35}
-.card .insc{background:linear-gradient(180deg,var(--k),color-mix(in srgb,var(--k) 88%,#000))}
-.card .ins{background:color-mix(in srgb,var(--k) 88%,#000);color:#fbe3b4;border-top:0}
+.card .insc{background:var(--ks)}
+.card .ins{background:var(--ks);color:color-mix(in srgb,var(--k) 86%,#000);border-top:0}
 /* oina / pie */
-.foot{background:color-mix(in srgb,var(--w) 80%,#000);color:#fdeed6}
-.foot a,.foot li a,.foot .lic a,.foot .logo{color:#fdeed6}
-.foot .lic{border-top-color:#ffffff40}
+.foot{background:var(--s);color:var(--ink);border-top-color:color-mix(in srgb,var(--w) 45%,var(--s))}
 @media print{.phead,.sa-hero{background:none;border-bottom:2px solid #000}.phead *,.sa-hero *,.card .ins,.card .ins *{color:#1d1a22!important}.obr{display:none}.phead:has(.obr) .wrap{min-height:0;display:block;padding-block:0}}
