@@ -282,6 +282,21 @@ U.ex.push(
  {k:"gz3", T:O("5. Alderantziz: zein hitzetan?","5. Al revés: ¿en qué palabra?","5. À l’envers : dans quel mot ?","5. بالعكس: في أيّ كلمة؟"), D:O("Lege bat emanda, aukeratu hori betetzen duen hitza.","Dada una ley, elige la palabra en la que se cumple.","À partir d’une loi, choisis le mot où elle s’applique.","لديك قانون: اختر الكلمة التي يتحقّق فيها.")},
  {k:"gz4", T:O("6. Zein da kultismoa?","6. ¿Cuál es el cultismo?","6. Quel est le mot savant ?","6. ما الكلمة العالِمة؟"), D:O("Hiru hitzak familia berekoak dira. Zeinek gorde du latinezko erroa ia aldatu gabe?","Las tres palabras son de la misma familia. ¿Cuál conserva la raíz latina casi sin cambios?","Les trois mots sont de la même famille. Lequel garde la racine latine presque intacte ?","الكلمات الثلاث من عائلة واحدة. أيّها حافظ على الجذر اللاتيني دون تغيير تقريبًا؟")}
 );
+/* legeen txartelak: {…} = aldatzen diren letrak. Hitzak taulakoak dira, ordena berean / tarjetas de las leyes: {…} = letras que cambian */
+U.tol = 1;
+[[["p{ĕ}tram → p{ie}dra","b{ĕ}ne → b{ie}n","s{ĕ}ptem → s{ie}te"],["p{ŏ}rtam → p{ue}rta","n{ŏ}vum → n{ue}vo","f{ŏ}cum → f{ue}go"],["p{ĭ}lum → p{e}lo","l{ŭ}pum → l{o}bo"]],
+ [["tab{u}lam → tabla","cal{i}dum → caldo","bon{i}tatem → bondad"],["mur{u}m → mur{o}","lup{u}m → lob{o}"],["amor{e}m → amor","pan{e}m → pan","mar{e} → mar"]],
+ [["{ae}tatem → {e}dad","c{ae}lum → c{ie}lo"],["p{oe}nam → p{e}na"],["{au}rum → {o}ro","c{au}sam → c{o}sa"]],
+ [["{f}ilium → {h}ijo","{f}umum → {h}umo","{f}acere → {h}acer"],["{i}uvenem → {j}oven"],["{g}enerum → {y}erno","{g}ermanum → {h}ermano"]],
+ [["lu{p}um → lo{b}o","vi{t}am → vi{d}a","ami{c}um → ami{g}o"],["ca{d}ere → caer","re{g}ina → reina","le{g}ere → leer"],["fi{x}um → fi{j}o","pro{x}imum → pró{j}imo"]],
+ [["rosa{m} → rosa","muru{m} → muro","cu{m} → co{n}","que{m} → quie{n}"],["ama{s} → ama{s}","me{l} → mie{l}"],["inte{r} → ent{r}e","sempe{r} → siemp{r}e"],["ama{t} → ama"]],
+ [["fi{li}um → hi{j}o","mu{li}erem → mu{j}er"],["Hispa{ni}am → Espa{ñ}a","casta{ne}am → casta{ñ}a"],["pla{te}am → pla{z}a","ra{ti}onem → ra{z}ón","lan{ce}a → lan{z}a"],["prim{ari}um → prim{er}o","ferr{ari}um → herr{er}o"]],
+ [["{pl}enum → {ll}eno","{cl}avem → {ll}ave","{fl}ammam → {ll}ama"],["{s}cutum → {es}cudo","{s}pinam → {es}pina","{s}cholam → {es}cuela"]],
+ [["cu{pp}am → co{p}a","mi{tt}ere → me{t}er","caste{ll}um → casti{ll}o"],["no{ct}em → no{ch}e","fa{ct}um → he{ch}o","o{ct}o → o{ch}o","m{ult}um → m{uch}o"],["pu{gn}um → pu{ñ}o","so{mn}um → sue{ñ}o","a{nn}um → a{ñ}o"],["me{ns}am → me{s}a","u{rs}um → o{s}o"],["plu{mb}um → plo{m}o","se{pt}em → sie{t}e","sa{nct}um → sa{nt}o"]],
+ [["o{cul}um → o{j}o","te{gul}am → te{j}a","ve{tul}um → vie{j}o"],["ho{min}em → ho{mbr}e","tre{mul}are → te{mbl}ar","hu{mer}um → ho{mbr}o"],["te{ner}um → tie{rn}o"]]
+].forEach((M,j) => U.parts[j+1].lg = M);
+LATINA.gz.ui.rest = O("Ikusi gainerakoak","Ver las demás","Voir les autres","عرض البقيّة");
+LATINA.gz.ui.open = O("Sakatu ariketa bat irekitzeko. Zure emaitzak gordeta geratzen dira.","Pulsa un ejercicio para abrirlo. Tus resultados se guardan.","Clique sur un exercice pour l’ouvrir. Tes résultats sont conservés.","اضغط على تمرين لفتحه. تُحفَظ نتائجك.");
 U.task.T = O("7. Zeregina: hitz-detektibea","7. Tarea: detective de palabras","7. Tâche : détective des mots","7. مهمة: محقّق الكلمات");
 }
 
