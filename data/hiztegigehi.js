@@ -22,7 +22,8 @@ aquilifer, aquiliferi|n m 2|aquilifera, arranoaren eramailea¦aquilífero, porta
 evocatus, -i|n m 2|berriz deitutako beteranoa¦veterano reenganchado¦vétéran rengagé¦جندي قديم أُعيد استدعاؤه|-¦evocar¦évoquer
 manipularis, -is|n m 3|manipuluko kidea¦compañero de manípulo¦camarade de manipule¦رفيق في السريّة|-¦manípulo¦manipule
 comitatus, -us|n m 4|segizioa, eskolta¦escolta, séquito¦escorte, suite¦حاشية، موكب|-¦comitiva¦-
-insigne, insignis|n n 3|intsignia, ikurra¦insignia, distintivo¦insigne¦شارة|intsignia¦insignia, enseña¦insigne, enseigne`,
+insigne, insignis|n n 3|intsignia, ikurra¦insignia, distintivo¦insigne¦شارة|intsignia¦insignia, enseña¦insigne, enseigne
+spolium, -ii|n n 2|gerra-harrapakina¦botín, despojo¦butin, dépouille¦غنيمة|-¦expolio, despojo¦spolier, dépouille`,
 jendea:`
 dictator, dictatoris|n m 3|diktadorea¦dictador¦dictateur¦دكتاتور|diktadore¦dictador¦dictateur
 senator, senatoris|n m 3|senataria¦senador¦sénateur¦عضو مجلس الشيوخ|senatari¦senador¦sénateur
@@ -51,7 +52,10 @@ druides, -um|n m 3 pl|druidak¦druidas¦druides¦الدرويد (كهنة الغ
 divus, -i|n m 2|jainkoa, jainkotua¦dios, divinizado¦dieu, divinisé¦إله، مؤلَّه|-¦divo, divino¦divin
 civilitas, civilitatis|n f 3|adeitasuna, gizalegea¦afabilidad, cortesía¦affabilité, courtoisie¦دماثة، لطف|-¦civilidad¦civilité
 parricidium, -ii|n n 2|senide baten hilketa¦asesinato de un familiar¦meurtre d’un proche¦قتل قريب|-¦parricidio¦parricide
-deliciae, -arum|n f 1 pl|gozamena, maitea¦delicia, encanto¦délices¦بهجة|-¦delicia¦délice`,
+deliciae, -arum|n f 1 pl|gozamena, maitea¦delicia, encanto¦délices¦بهجة|-¦delicia¦délice
+consul, consulis|n m 3|kontsula¦cónsul¦consul¦قنصل|kontsul¦cónsul, consulado¦consul, consulat
+honor, honoris|n m 3|ohorea, errespetua¦honor, respeto¦honneur, respect¦شرف، احترام|ohore¦honor, honrar¦honneur, honorer
+fletus, -us|n m 4|negarra¦llanto¦larmes, pleurs¦بكاء|-¦-¦-`,
 mundua:`
 fluvius, -ii|n m 2|ibaia¦río¦fleuve¦نهر|-¦fluvial¦fleuve, fluvial
 porta, -ae|n f 1|atea¦puerta¦porte¦باب|portale¦puerta, portal¦porte, portail
@@ -88,7 +92,10 @@ labrum, -i|n n 2|ezpaina¦labio¦lèvre¦شفة|-¦labio, labial¦lèvre, labial
 vitrum, -i|n n 2|urdin-belarra (tindagaia); beira¦glasto (tinte azul); vidrio¦guède (teinture bleue) ; verre¦نيلة (صبغة زرقاء)؛ زجاج|-¦vidrio, vítreo¦verre, vitre
 navicula, -ae|n f 1|ontzitxoa¦barquita¦petite barque¦زورق صغير|-¦naveta¦nacelle
 iugerum, -i|n n 2|iugerum: hektarea-laurden bat¦yugada: un cuarto de hectárea¦jugère : un quart d’hectare¦يوغيروم: ربع هكتار|-¦-¦-
-modius, -ii|n m 2|modioa: 9 litro inguru¦modio: unos 9 litros¦boisseau : environ 9 litres¦مكيال من نحو 9 لترات|-¦moyo¦muid`,
+modius, -ii|n m 2|modioa: 9 litro inguru¦modio: unos 9 litros¦boisseau : environ 9 litres¦مكيال من نحو 9 لترات|-¦moyo¦muid
+orbis, orbis|n m 3|mundua; zirkulua¦mundo, orbe; círculo¦monde ; cercle¦العالم؛ دائرة|orbita¦orbe, órbita¦orbe, orbite
+campus, -i|n m 2|zelaia¦campo, llanura¦champ, plaine¦ساحة، سهل|kanpo¦campo¦champ, camp
+miliarium, -ii|n n 2|miliarria; milia¦miliario; milla¦borne milliaire ; mille¦حجر المسافة؛ ميل|miliarri¦miliario¦milliaire`,
 izenondoak:`
 quattuor|num|lau¦cuatro¦quatre¦أربعة|-¦cuatro¦quatre
 septem|num|zazpi¦siete¦sept¦سبعة|-¦siete, septiembre¦sept, septembre
@@ -131,7 +138,19 @@ citatus, -a, -um|a|bizkorra¦rápido, lanzado¦rapide, lancé¦سريع|-¦-¦-
 invius, -a, -um|a|biderik gabea¦sin caminos, impracticable¦sans chemin, impraticable¦بلا طرق، وعر|-¦-¦-
 frumentarius, -a, -um|a|gariarena, garia garraiatzen duena¦de trigo, que transporta trigo¦de blé, qui transporte du blé¦خاصّ بالقمح|-¦-¦-
 decumanus, -a, -um|a|dekumanoa: kanpalekuaren atzeko atea¦decumano: la puerta trasera del campamento¦décumane : la porte arrière du camp¦الباب الخلفي للمعسكر|-¦decumano¦décumane
-praetextus, -a, -um|a|purpuraz apaindua¦bordado de púrpura¦bordé de pourpre¦مطرّز بالأرجوان|-¦-¦prétexte (toge)`,
+praetextus, -a, -um|a|purpuraz apaindua¦bordado de púrpura¦bordé de pourpre¦مطرّز بالأرجوان|-¦-¦prétexte (toge)
+totus, -a, -um|a|osoa¦todo, entero¦tout entier¦كلّ، كامل|-¦todo, total¦tout, total
+cunctus, -a, -um|a|guztiak, osoa¦todo, todos¦tout, tous¦جميع|-¦-¦-
+iratus, -a, -um|a|haserre¦airado, furioso¦irrité, furieux¦غاضب|-¦ira, airado¦ire, irascible
+transmarinus, -a, -um|a|itsasoz bestaldekoa¦de ultramar¦d’outre-mer¦من وراء البحر|-¦marino, ultramarino¦marin, outremer
+incognitus, -a, -um|a|ezezaguna¦desconocido¦inconnu¦مجهول|inkognita¦incógnita, incógnito¦incognito
+liberalis, -e|a|eskuzabala¦generoso¦généreux¦كريم|liberal¦liberal¦libéral
+fidus, -a, -um|a|leiala¦fiel, leal¦fidèle, loyal¦وفيّ|-¦fiel, fidelidad¦fidèle, fidélité
+quintus, -a, -um|num|bosgarrena¦quinto¦cinquième¦خامس|-¦quinto¦quinte
+sextus, -a, -um|num|seigarrena¦sexto¦sixième¦سادس|-¦sexto¦sextuor
+quadraginta|num|berrogei¦cuarenta¦quarante¦أربعون|-¦cuarenta¦quarante
+septuagesimus, -a, -um|num|hirurogeita hamargarrena¦septuagésimo¦soixante-dixième¦السبعون (ترتيبي)|-¦septuagésimo¦septuagésime
+septingentesimus, -a, -um|num|zazpiehungarrena¦septingentésimo¦sept-centième¦السبعمئة (ترتيبي)|-¦-¦-`,
 aditzak:`
 fio, fieri, factus sum|v -|egin, bihurtu; izendatua izan¦hacerse, convertirse; ser nombrado¦devenir ; être nommé¦صار؛ عُيّن|-¦-¦-
 coepi, coepisse, coeptum|v -|hasi¦empezar¦commencer¦بدأ|-¦-¦-
@@ -237,7 +256,19 @@ edisco, -ere, edidici|v 3|buruz ikasi¦aprender de memoria¦apprendre par cœur�
 procurro, -ere, procucurri, procursum|v 3|aurrera korrika egin¦lanzarse a la carrera¦s’élancer en courant¦اندفع راكضًا|-¦-¦-
 desilio, -ire, desilui, desultum|v 4|behera jauzi egin¦saltar abajo¦sauter à bas¦قفز إلى الأسفل|-¦-¦-
 versor, versari, versatus sum|v 1 dep|ibili, egon¦moverse, estar¦se trouver, circuler¦تحرّك، كان موجودًا|-¦versar¦-
-obtestor, obtestari, obtestatus sum|v 1 dep|erregutu, lekuko jarri¦suplicar, poner por testigo¦supplier, prendre à témoin¦توسّل، أشهد|-¦-¦-`,
+obtestor, obtestari, obtestatus sum|v 1 dep|erregutu, lekuko jarri¦suplicar, poner por testigo¦supplier, prendre à témoin¦توسّل، أشهد|-¦-¦-
+dimico, -are, dimicavi, dimicatum|v 1|borrokatu¦luchar, combatir¦combattre¦قاتل|-¦-¦-
+tracto, -are, tractavi, tractatum|v 1|tratatu¦tratar¦traiter¦عامل|tratatu, tratu¦tratar, trato¦traiter, traitement
+removeo, -ere, removi, remotum|v 2|atzera eraman, kendu¦retirar, apartar¦retirer, écarter¦سحب، أبعد|-¦remover, remoto¦-
+deleo, -ere, delevi, deletum|v 2|suntsitu¦destruir¦détruire¦دمّر|-¦indeleble¦indélébile
+expello, -ere, expuli, expulsum|v 3|bota, kanporatu¦expulsar¦expulser, chasser¦طرد|-¦expeler, expulsar¦expulser, expulsion
+accedo, -ere, accessi, accessum|v 3|hurbildu¦acercarse¦s’approcher¦اقترب|-¦acceder, acceso¦accéder, accès
+expavesco, -ere, expavi|v 3|izutu, beldurtu¦asustarse de¦s’effrayer de¦ارتعب من|-¦pavor, despavorido¦-
+contingo, -ere, contigi, contactum|v 3|egokitu, suertatu; ukitu¦tocar en suerte; tocar¦échoir ; toucher¦كان من نصيب؛ لمس|kontaktu¦contacto, contingente¦contact, contingent
+diruo, -ere, dirui, dirutum|v 3|eraitsi, suntsitu¦derribar, arrasar¦démolir, raser¦هدم|-¦derruir¦-
+recognosco, -ere, recognovi, recognitum|v 3|ezagutu, onartu¦reconocer¦reconnaître¦تعرّف على|-¦reconocer¦reconnaître
+conficio, -ere, confeci, confectum|v m|amaitu, burutu¦terminar, llevar a cabo¦achever, accomplir¦أنهى، أتمّ|-¦confección¦confection
+obeo, obire, obii, obitum|v -|hil¦morir, fallecer¦mourir¦توفّي|-¦óbito, obituario¦-`,
 txikiak:`
 nam|c|izan ere, -eta¦pues, porque¦car, en effet¦لأنّ، إذ
 ne|c|(+ subj.) ez -tzeko, ez -(e)la¦(+ subj.) para que no, que no¦(+ subj.) pour que… ne pas, que… ne pas¦(مع Subiunctivus) لئلّا، ألّا
@@ -272,7 +303,13 @@ eo|ad|hara, leku hartara¦allí, a ese lugar¦là, vers cet endroit¦إلى هن
 protinus|ad|berehala¦enseguida¦aussitôt¦على الفور
 nimium|ad|gehiegi¦demasiado¦trop¦أكثر من اللازم|-¦nimio¦-
 difficile|ad|zailtasunez¦difícilmente¦difficilement¦بصعوبة|-¦difícil¦difficile
-liberaliter|ad|adeitasunez, eskuzabal¦amablemente, con generosidad¦aimablement, généreusement¦بلطف وكرم|-¦liberal¦libéral`
+liberaliter|ad|adeitasunez, eskuzabal¦amablemente, con generosidad¦aimablement, généreusement¦بلطف وكرم|-¦liberal¦libéral
+contra|p acc|aurka¦contra¦contre¦ضدّ|kontra¦contra, contrario¦contre, contraire
+si|c|baldin eta, ba-¦si¦si¦إذا، لو
+saepe|ad|askotan¦a menudo¦souvent¦غالبًا
+usque|ad|-raino¦hasta¦jusque¦حتّى
+primum|ad|lehenik; lehen aldiz¦en primer lugar; por primera vez¦d’abord ; pour la première fois¦أوّلًا؛ لأوّل مرّة|-¦primero¦premier
+civiliter|ad|adeitasunez, hiritar gisa¦con sencillez, como un ciudadano¦simplement, en citoyen¦بلطف، كمواطن|zibil¦civil, civilmente¦civil, civilement`
 };
 const seen = new Set(W.map(x => x.id)), G = Z.groups.map(g => g.id);
 Object.entries(N).forEach(([g, rows]) => { if(!G.includes(g)) throw new Error("hiztegigehi: " + g);
