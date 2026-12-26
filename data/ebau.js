@@ -3,7 +3,7 @@
    (2026-12-17an egiaztatua) */
 const EHU = "https://www.ehu.eus/documents/";
 LATINA.ebau = {
-title:O("EBAU: Latina II-ren azterketak","PAU: exámenes de Latín II","Examen d’accès à l’université : Latin II","امتحان الولوج إلى الجامعة: اللاتينية 2"),
+title:O("EBAU: Latina II-⁠ren azterketak","PAU: exámenes de Latín II","Examen d’accès à l’université : Latin II","امتحان الولوج إلى الجامعة: اللاتينية 2"),
 lead:O("Euskal Herriko Unibertsitateak (UPV/EHU) argitaratutako Latina II-ren azterketa guztiak, 2010etik aurrera. Estekek EHUren webgune ofizialeko PDFak irekitzen dituzte; 2025etik aurrera, ebazpenak ere bai.",
  "Todos los exámenes de Latín II publicados por la Universidad del País Vasco (UPV/EHU) desde 2010. Los enlaces abren los PDF de la web oficial de la EHU; desde 2025 también el solucionario.",
  "Tous les examens de Latin II publiés par l’Université du Pays basque (UPV/EHU) depuis 2010. Les liens ouvrent les PDF du site officiel de l’EHU ; depuis 2025, aussi le corrigé.",

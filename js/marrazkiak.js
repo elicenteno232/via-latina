@@ -162,7 +162,7 @@ LATINA.icon = {
   literatura:ic(`<path d="M9 9q15-5 30 0 2 16-3 24-5 8-12 8t-12-8Q7 25 9 9Z" ${w}/><path d="M14 19q3-3.500 6.500 0M27.500 19q3.500-3.500 6.500 0" stroke-width="2.400"/><path d="M14 26q10 3 20 0-1 9-10 9t-10-9Z" ${a}/><path d="M24 20v4"/><path d="M9 11q4 2 7-1 4 3 8 0 4 3 8 0 3 3 7 1" ${g}/>`),
   historia:ic(`<path d="M5 17L24 6l19 11Z" ${a}/><path d="M7 17h34v4H7zM6 37h36v5H6z" ${w}/><path d="M10 21h5v16h-5zM21.500 21h5v16h-5zM33 21h5v16h-5z" ${g}/>`),
   artea:ic(`<path d="M18 6h12v3l-2 2v4q9 4 9 13 0 9-9 13H20q-9-4-9-13 0-9 9-13v-4l-2-2Z" fill="#d98f6c"/><path d="M20 13Q9 12 11 22M28 13q11-1 9 9"/><path d="M12 26h24M12 31h24" /><path d="M13 28.500l2-1.500 2.500 3 2.500-3 2.500 3 2.500-3 2.500 3 2.500-3 2.500 3 2-1.500" stroke-width="1.300"/><path d="M19 41h10v2.500H19z" ${w}/>`),
-  mark:`<svg class="mk" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#a54a63"/><path d="M8 40V23a16 16 0 0 1 32 0v17h-7V23a9 9 0 0 0-18 0v17Z" fill="#fdf3df"/><path d="M22.600 22h2.800L31 40H17Z" fill="#e9c46a"/><path d="M24 25v2.500M24 30v3M24 35.500v3.500" stroke="#a54a63" stroke-width="1.500"/></svg>`
+  mark:`<svg class="mk" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#96352a"/><path d="M8 40V23a16 16 0 0 1 32 0v17h-7V23a9 9 0 0 0-18 0v17Z" fill="#fdf3df"/><path d="M22.600 22h2.800L31 40H17Z" fill="#e9c46a"/><path d="M24 25v2.500M24 30v3M24 35.500v3.500" stroke="#96352a" stroke-width="1.500"/></svg>`
 };
 for(const k in LATINA.icon) LATINA.icon[k] = LATINA.icon[k].replace(/(\.\d)00\b/g,"$1");
 })();

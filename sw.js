@@ -27,7 +27,7 @@ async function photos(){
   const c = await caches.open(CACHE), p = await caches.open(PHOTOS), k = (await c.keys()).find(r => r.url.includes("/data/argazkiak.js"));
   if(!k) return;
   const t = await (await c.match(k)).text(), N = [...t.matchAll(/^ "([a-z-]+)":\[/gm)].map(m => m[1]);
-  for(const n of [...N, "safo","safo-m","arku/bikotea","arku/femina","arku/armada","arku/apollo","arku/proserpina","arku/antzerkia","arku/augustus","arku/panteoia","arku/vergilius","arku/cicero","arku/gaztea","arku/diana","l-toga","l-lar"]){
+  for(const n of [...N, "safo","safo-m","arku/bikotea","arku/femina","arku/armada","arku/apollo","arku/proserpina","arku/antzerkia","arku/augustus","arku/panteoia","arku/vergilius","arku/cicero","arku/gaztea","arku/diana","buru/gramatika","buru/fonetika","buru/hiztegia","buru/latinismoak","buru/mitologia","buru/literatura","buru/historia","buru/artea","buru/ariketak","buru/itzulpena","buru/ebau","l-toga","l-lar"]){
     const u = new URL(`img/argazkiak/${n}.jpg`, ROOT).href;
     if(!await p.match(u)) await p.add(u).catch(() => {});
   }

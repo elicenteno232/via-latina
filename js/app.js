@@ -58,6 +58,9 @@ const secN = k => { const N = L.web.n, f = (n,u) => `<bdi>${n}</bdi> ${tx(N[u])}
 
 /* azaleko arkuak: atal bakoitzaren argazkia, img/argazkiak/arku/ karpetan / arcos de la portada: la foto de cada sección */
 const ARK = {gramatika:"bikotea", ariketak:"femina", itzulpena:"armada", fonetika:"apollo", mitologia:"proserpina", literatura:"antzerkia", historia:"augustus", artea:"panteoia", hiztegia:"vergilius", latinismoak:"cicero", ebau:"gaztea", bilbo:"diana"};
+/* atal bakoitzaren goiburuko obra (img/argazkiak/buru/ATALA.jpg) eta haren kreditua / obra de la cabecera de cada sección y su crédito */
+const BURU = {gramatika:"b-grammatica", fonetika:"g-apollo", hiztegia:"b-vocabula", latinismoak:"prosa", mitologia:"m-proserpina", literatura:"antzerkia", historia:"exempla", artea:"arkitektura", ariketak:"b-exercitatio", itzulpena:"b-textus", ebau:"b-probatio"};
+const buru = k => BURU[k] ? `<figure class="obr"><img src="img/argazkiak/buru/${k}.jpg" alt=""><figcaption>${L.argOin(BURU[k])}</figcaption></figure>` : "";
 
 function home(){
   const W = L.web, T = prTotals(), U = GRAM.length + FON.length + LIT.length + HIST.length + ART.length;
@@ -242,7 +245,7 @@ function analisia(){
 }
 function practice(){
   const A = L.ariketak, E3 = A.e3;
-  return phead("c-mint", t("p_title"), t("p_lead"), prtBar(["e","k"]), undefined, L.argIrudi("idazleak", "cov", 800, 375, 1)) + `
+  return phead("c-mint", t("p_title"), t("p_lead"), prtBar(["e","k"]), undefined, buru("ariketak")) + `
   <section class="band"><div class="wrap doc">
     ${h2first(t("p_e1T"))}<p>${t("p_e1D")}</p>${exSet("e1")}
     <h2>${tx(L.kp.kf[0])}</h2><p>${tx(L.kp.kf[1])}</p>${exSet("kf")}
@@ -333,7 +336,7 @@ function gram(grp = "gramatika"){
     const lv = U ? U.lv : ["lvl_dbh","lvl_b1"];
     return `<a class="card ready cvd ${m ? m.c : U.c}" href="#${g}">${L.azala[g]()}<div class="ins">${m ? m.ins : U.ins}</div><div class="tx"><b><bdi>${n+1}.</bdi> ${gShort(g)}</b><span>${m ? t(m.d) : brief(U.lead)}</span><em>${lv.map(t).join(" · ")}${prOf(g)}</em></div></a>`;
   });
-  return phead(SEC[grp][2], tx(G.title), md(G.lead), ["historia","literatura","artea"].includes(grp) ? krLink() : "") + `
+  return phead(SEC[grp][2], tx(G.title), md(G.lead), ["historia","literatura","artea"].includes(grp) ? krLink() : "", undefined, buru(grp)) + `
   <section class="band"><div class="wrap">${h2first(tx(G.unitsH))}${gsets(grp, cards)}</div></section>
   <section class="band stone"><div class="wrap doc">${h2first(tx(G.howH))}<div class="box tip">${md(G.how)}</div></div></section>`;
 }
@@ -910,7 +913,7 @@ function myth(){
     <div class="note"><b>${tx(M.srcL)}:</b> <i lang="la">${m.src}</i></div>
     <div class="mq">${md(m.q)}</div>${(i => i < 0 ? "" : `<p class="mla"><button type="button" class="btn alt" data-hzgo="${i}">${tx(L.itz.inLa)}</button></p>`)(L.testuak.findIndex(x => x.arg === L.mitoArg[m.n]))}</div></article>`).join("");
   const gq = `<div class="box q" style="margin-bottom:0"><div class="note" style="font-weight:700">${tx(M.gqL)}</div><p class="big" style="margin:0">${md(M.gq)}</p></div>`;
-  return phead("c-rose", tx(M.title), md(M.lead), prtBar(["e","k"]) + gq) + `
+  return phead("c-rose", tx(M.title), md(M.lead), prtBar(["e","k"]) + gq, undefined, buru("mitologia")) + `
   <section class="band"><div class="wrap">
     ${h2first(tx(M.h1))}${md(M.p1)}
     <ul class="godl">${gods}</ul>
@@ -974,7 +977,7 @@ const CATC = {d:"c-mint", z:"c-sky", e:"c-lav", k:"c-rose"};
 function latin(){
   const cats = ["*","p","d","z","e","k"];
   const chips = cats.map(c => `<button type="button" data-cat="${c}" aria-pressed="${S.cat === c}">${c === "*" ? t("l_all") : t("cat_"+c)}</button>`).join("");
-  return `<section class="phead c-butter"><div class="wrap"><div class="phi">${L.argIrudi("prosa", "cov", 800, 375, 1)}</div><h1>${t("l_title")}</h1><p class="lead">${t("l_lead")}</p>
+  return `<section class="phead c-butter"><div class="wrap"><div class="phi">${buru("latinismoak")}</div><h1>${t("l_title")}</h1><p class="lead">${t("l_lead")}</p>
     <div class="tools"><input id="bilatu" type="search" placeholder="${esc(t("l_search"))}" aria-label="${esc(t("l_search"))}" autocomplete="off"></div>
     <div class="chips" role="group">${chips}</div><div class="btns" style="margin-top:14px"><a class="btn" href="#latinpraktika">${tx(L.ln.title)}</a></div></div></section>
   <section class="band"><div class="wrap"><div class="box tip" id="lpau" hidden>${md(t("l_b2"))}<p style="margin-top:12px"><b>${t("l_b2m")}:</b> ${md(t("l_b2x"))}</p></div><p class="count" id="lcount" aria-live="polite"></p><h2 class="vh">${t("l_title")}</h2><div class="lat" id="list"></div><div class="box tip" style="margin-top:24px">${md(t("l_fon"))}</div></div></section>`;
@@ -1002,7 +1005,7 @@ function ebau(){
   const lk = (p, lab) => `<a href="${EHU}${p}" target="_blank" rel="noopener">${tx(lab)}</a>`;
   const cell = c => `${lk(c[0], E.exam)}${c[1] ? " · " + lk(c[1], E.sol) : ""}`;
   const rows = E.years.map(([y,o,x]) => `<tr><td class="k"><bdi>${y}</bdi></td><td>${cell(o)}</td><td>${cell(x)}</td></tr>`).join("");
-  return phead("c-sky", tx(E.title), md(E.lead), "", ["lvl_b2"], L.argIrudi("gizartea", "cov", 800, 375, 1)) + `
+  return phead("c-sky", tx(E.title), md(E.lead), "", ["lvl_b2"], buru("ebau")) + `
   <section class="band"><div class="wrap doc">
     ${h2first(tx(E.hS))}${md(E.struct)}
     <h2>${tx(E.hP)}</h2><div class="box tip">${md(E.prep)}</div>
@@ -1055,7 +1058,7 @@ const itzNav = id => `<nav class="gnav" aria-label="${esc(t("nav_itz"))}"><a hre
 function itzuli(){
   const I = L.itz;
   const cards = Object.entries(I.groups).map(([g,X]) => `<a class="card ready ${X.c}" href="#${g}"><div class="ins">${X.ins}</div><div class="tx"><b>${tx(X.name)}</b><span>${md(X.d)}</span><em><bdi>${itzOf(g).length}</bdi> ${tx(I.texts)}</em></div></a>`).join("") + `<a class="card ready c-mint" href="#hiztegia"><div class="ins">VOCABVLA</div><div class="tx"><b>${tx(L.hz.short)}</b><span>${tx(L.hz.card)}</span><em><bdi>${L.hz.W.length}</bdi> ${tx(L.hz.words)}</em></div></a>`;
-  return phead("c-peach", tx(I.title), tx(I.lead), "", ["lvl_dbh","lvl_b1","lvl_b2"], L.argIrudi("armada", "cov", 800, 375, 1)) + `
+  return phead("c-peach", tx(I.title), tx(I.lead), "", ["lvl_dbh","lvl_b1","lvl_b2"], buru("itzulpena")) + `
   <section class="band stone"><div class="wrap"><h2 style="margin-top:0">${tx(I.secs)}</h2><div class="cards c3">${cards}</div></div></section>
   <section class="band"><div class="wrap doc">${h2first(tx(I.hM))}<div class="box tip">${md(I.method)}</div></div></section>`;
 }
@@ -1152,7 +1155,7 @@ const hzPrint = () => `<p>${hzDk()}. ${hzCov()}</p>` + L.hz.groups.map(g => { co
 function hiztegia(){
   const Z = L.hz, I = hzInfo(); if(!HZ.run) hzDeal();
   const pick = (at, cur, more = []) => `<div class="pick" role="group" aria-label="${esc(tx(Z.short))}">${[{id:"*", n:Z.all, c:"c-stone"}, ...Z.groups, ...more].map(g => `<button type="button" class="${g.c}" ${at}="${g.id}" aria-pressed="${cur === g.id}">${tx(g.n)}</button>`).join("")}</div>`;
-  return phead("c-mint", tx(Z.title), tx(Z.lead), itzNav("hiztegia") + prtBar(["w","e","k"]), ["lvl_dbh","lvl_b1","lvl_b2"], L.argIrudi("literaturamix", "cov", 800, 375, 1)) + `
+  return phead("c-mint", tx(Z.title), tx(Z.lead), itzNav("hiztegia") + prtBar(["w","e","k"]), ["lvl_dbh","lvl_b1","lvl_b2"], buru("hiztegia")) + `
   <section class="band"><div class="wrap doc">${h2first(tx(Z.hC))}<p>${md(Z.pC)}</p>
     <h3>${tx(Z.dH)}</h3><div class="pick" role="group" aria-label="${esc(tx(Z.dH))}">${["f","z"].map(d => `<button type="button" class="c-peach" data-hzdk="${d}" aria-pressed="${HZ.d === d}">${tx(Z.dk[d])} <bdi>(${hzDeck(d).length})</bdi></button>`).join("")}</div>${hzSel()}
     <p class="note" id="hzCov">${hzCov()}</p>
@@ -1506,12 +1509,13 @@ function route(scroll){
   if(id !== "hutsak") HU.q = null; else if(!HU.q) huDeal();
   main.innerHTML = VIEWS[id]();
   const navId = GRAM.includes(id) ? "gramatika" : FON.includes(id) ? "fonetika" : LIT.includes(id) ? "literatura" : HIST.includes(id) ? "historia" : ART.includes(id) ? "artea" : L.itz.groups[id] || id === "hiztegia" ? "itzulpena" : id === "idatzi" || id === "analisia" ? "ariketak" : id === "latinpraktika" ? "latinismoak" : id === "kronologia" ? "historia" : id === "hutsak" ? "aurrerapena" : id;
+  document.documentElement.dataset.s = id === "hiztegia" ? id : navId; /* atalaren kolorea / color de la sección (css) */
   document.querySelectorAll(".nav a,.util a").forEach(a => {
     if(a.getAttribute("href") === "#"+navId) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");
   });
   if(id === "latinismoak") drawLatin();
   if(id === "idatzi") wrPaint();
-  document.title = id === "hasiera" ? "Via Latina" : `${main.querySelector("h1").textContent.trim()} · Via Latina`;
+  document.title = id === "hasiera" ? "Via Latina" : `${main.querySelector("h1").textContent.trim().replace(/\u2060/g, "")} · Via Latina`;
   tocDraw();
   main.querySelectorAll("table.stack").forEach(tb => {
     const heads = [...tb.querySelectorAll("thead th")].map(th => th.textContent.trim());
