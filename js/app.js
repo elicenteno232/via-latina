@@ -60,10 +60,9 @@ function home(){
   const W = L.web, T = prTotals(), U = GRAM.length + FON.length + LIT.length + HIST.length + ART.length;
   const card = k => `<a class="card ready cvd ${SEC[k][2]}" href="#${k}"><img class="cov" src="img/argazkiak/${L.azalArg[k]}.jpg" alt="" width="800" height="375" loading="lazy" decoding="async"><div class="ins" lang="la">${SEC[k][0]}</div><div class="tx"><b>${secName(k)}</b><span>${md(W.d[k])}</span><em>${secN(k)}</em></div></a>`;
   const val = {ex:T.n.toLocaleString(S.lang === "ar" ? "en" : S.lang === "eu" ? "es" : S.lang, {useGrouping:"always"}), un:U, la:4, ze:"0 €"};
-  return `<section class="hero"><div class="wrap">
-    <div><h1><span lang="la" dir="ltr">${t("heroT")}</span></h1><p>${t("heroL")}</p>
-    <div class="btns"><a class="btn" href="#kasuak">${t("heroB1")}</a><a class="btn alt" href="#latinismoak">${t("heroB2")}</a></div>${blForm("blHome")}</div>
-    <figure class="arg her"><img class="view" src="img/argazkiak/h-hasiera.jpg" srcset="img/argazkiak/h-hasiera-m.jpg 700w, img/argazkiak/h-hasiera.jpg 1060w" sizes="(max-width:760px) 230px, 600px" alt="${esc(tx(L.argazki.ikuskizunak.o))}" width="1060" height="795"><figcaption>${L.argOin("ikuskizunak")}</figcaption></figure></div></section>
+  return `<section class="hero hv"><figure class="arg her"><img src="img/argazkiak/tenplua.jpg" srcset="img/argazkiak/tenplua-m.jpg 960w, img/argazkiak/tenplua-e.jpg 1280w, img/argazkiak/tenplua.jpg 1920w" sizes="(max-width:599px) 60vw, 100vw" alt="${esc(tx(L.argazki.tenplua.o))}" width="1920" height="1170"><figcaption>${L.argOin("tenplua")}</figcaption></figure>
+    <div class="wrap"><div class="hcard"><h1><span lang="la" dir="ltr">${t("heroT")}</span></h1><p>${t("heroL")}</p>
+    <div class="btns"><a class="btn" href="#kasuak">${t("heroB1")}</a><a class="btn alt" href="#latinismoak">${t("heroB2")}</a></div>${blForm("blHome")}</div></div></section>
   <section class="factb"><div class="wrap"><ul class="fct">${W.facts.map(([x,k]) => `<li><b><bdi>${val[k]}</bdi></b> <span>${tx(x)}</span></li>`).join("")}</ul></div></section>
   ${T.any ? prHome() : ""}
   <section class="band"><div class="wrap secs">${W.g.map(([h,ks]) => `<h2>${tx(h)}</h2><div class="cards">${ks.map(card).join("")}</div>`).join("")}</div></section>`;

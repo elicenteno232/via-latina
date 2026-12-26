@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="eu" dir="ltr" data-v="20261226c">
+<html lang="eu" dir="ltr" data-v="20261226d">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,15 +15,15 @@
 <meta property="og:title" content="Via Latina · Latina ikasteko webgunea / Web para aprender latín">
 <meta property="og:description" content="Gramática, textos guiados, fonética, literatura, historia y arte, con ejercicios que se corrigen solos. Euskaraz, en castellano, en français, بالعربية.">
 <meta property="og:url" content="https://elicenteno232.github.io/via-latina/">
-<meta property="og:image" content="https://elicenteno232.github.io/via-latina/img/partekatu.jpg">
+<meta property="og:image" content="https://elicenteno232.github.io/via-latina/img/partekatu-2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script>/* hasierako argazkia lehenbailehen, hasieran bakarrik / la foto de portada cuanto antes, solo en la portada */
-if(!/^#(?!hasiera$)./.test(location.hash)){ const k = document.createElement("link"); k.rel = "preload"; k.as = "image"; k.fetchPriority = "high"; k.imageSizes = "(max-width:760px) 230px, 600px"; k.imageSrcset = "img/argazkiak/h-hasiera-m.jpg 700w, img/argazkiak/h-hasiera.jpg 1060w"; document.head.append(k); }</script>
+if(!/^#(?!hasiera$)./.test(location.hash)){ const k = document.createElement("link"); k.rel = "preload"; k.as = "image"; k.fetchPriority = "high"; k.imageSizes = "(max-width:599px) 60vw, 100vw"; k.imageSrcset = "img/argazkiak/tenplua-m.jpg 960w, img/argazkiak/tenplua-e.jpg 1280w, img/argazkiak/tenplua.jpg 1920w"; document.head.append(k); }</script>
 <link rel="preload" href="fonts/cinzel-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=f15d16f4fe">
+<link rel="stylesheet" href="css/style.css?v=26ad11519c">
 </head>
 <body>
 <a class="skip" href="#main" data-w="skip">Joan edukira</a>
@@ -65,7 +65,7 @@ if(!/^#(?!hasiera$)./.test(location.hash)){ const k = document.createElement("li
   if(!T[l]) l = T[(navigator.language || "eu").slice(0,2)] ? navigator.language.slice(0,2) : "eu";
   D.lang = l; D.dir = l === "ar" ? "rtl" : "ltr";
   const M = document.getElementById("main"), W = M.querySelector("bdi:nth-of-type(" + (["eu","es","fr","ar"].indexOf(l) + 1) + ")").textContent;
-  M.innerHTML = `<section class="hero"><div class="wrap"><div><h1><span lang="la" dir="ltr">Non scholae, sed vitae discimus</span></h1><p>${T[l][0]}</p><div class="btns"><a class="btn" href="#kasuak">${T[l][1]}</a><a class="btn alt" href="#latinismoak">${T[l][2]}</a></div><div class="load lh" role="status"><i></i><p>${W}</p></div></div><figure class="arg her"><img class="view" src="img/argazkiak/h-hasiera.jpg" srcset="img/argazkiak/h-hasiera-m.jpg 700w, img/argazkiak/h-hasiera.jpg 1060w" sizes="(max-width:760px) 230px, 600px" alt="" width="1060" height="795" fetchpriority="high"><figcaption>&nbsp;</figcaption></figure></div></section>`;
+  M.innerHTML = `<section class="hero hv"><figure class="arg her"><img src="img/argazkiak/tenplua.jpg" srcset="img/argazkiak/tenplua-m.jpg 960w, img/argazkiak/tenplua-e.jpg 1280w, img/argazkiak/tenplua.jpg 1920w" sizes="(max-width:599px) 60vw, 100vw" alt="" width="1920" height="1170" fetchpriority="high"><figcaption>&nbsp;</figcaption></figure><div class="wrap"><div class="hcard"><h1><span lang="la" dir="ltr">Non scholae, sed vitae discimus</span></h1><p>${T[l][0]}</p><div class="btns"><a class="btn" href="#kasuak">${T[l][1]}</a><a class="btn alt" href="#latinismoak">${T[l][2]}</a></div><div class="load lh" role="status"><i></i><p>${W}</p></div></div></div></section>`;
 })();
 </script>
 <noscript><p class="wrap">Webgune honek JavaScript behar du. · Esta web necesita JavaScript. · Ce site a besoin de JavaScript. · يحتاج هذا الموقع إلى JavaScript.</p></noscript>
@@ -125,7 +125,7 @@ if(!/^#(?!hasiera$)./.test(location.hash)){ const k = document.createElement("li
 <script defer src="data/artegehi.js?v=3d3cde2b3c"></script>
 <script defer src="js/artea.js?v=120ed68e8e"></script>
 <script defer src="js/marrazkiak.js?v=d1dfe345d6"></script>
-<script defer src="data/argazkiak.js?v=c48276b9f6"></script>
+<script defer src="data/argazkiak.js?v=af391c80e3"></script>
 <script defer src="js/azalak.js?v=ef2c0ed26f"></script>
 <script defer src="data/literaturamix.js?v=26b0d07f35"></script>
 <script defer src="data/fonetikamix.js?v=6e736c9b9f"></script>
@@ -146,6 +146,6 @@ if(!/^#(?!hasiera$)./.test(location.hash)){ const k = document.createElement("li
 <script defer src="data/web.js?v=385b0f7dca"></script>
 <script defer src="data/antzerkipraktika.js?v=bf1663f9c5"></script>
 <script defer src="data/ordena.js?v=17409f1f94"></script>
-<script defer src="js/app.js?v=faa883ca3a"></script>
+<script defer src="js/app.js?v=eb33f7e740"></script>
 </body>
 </html>
