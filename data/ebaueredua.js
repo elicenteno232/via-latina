@@ -6,6 +6,7 @@ const O = (eu,es,fr,ar) => ({eu,es,fr,ar});
 const GUIA = l => `<a href="https://www.ehu.eus/documents/d/unibertsitaterako-sarbidea/guia-acceso-upv-ehu-26-27-${l === "eu" ? "eusk" : "cast"}-pr3-dig" target="_blank" rel="noopener">`;
 LATINA.ebau.ev = {
 h:O("Nola erantzun: adibide ebatzi bat","Cómo responder: un ejemplo resuelto","Comment répondre : un exemple corrigé","كيف تجيب: مثال محلول"),
+hP:O("EBAUrako praktika","Práctica para la PAU","Entraînement à l’examen","تدريب على الامتحان"),
 p:O("Adibide honek EBAUren egitura bera du, baina **ez da azterketa ofiziala**: webgune honetarako prestatu dugu. Erantzun galdera bakoitzari, eta gero begiratu eredua.",
  "Este ejemplo tiene la misma estructura que la PAU, pero **no es un examen oficial**: está preparado para esta web. Responde a cada pregunta y después mira el modelo.",
  "Cet exemple a la même structure que l’examen basque, mais **ce n’est pas un sujet officiel** : il a été préparé pour ce site. Réponds à chaque question, puis regarde le modèle.",

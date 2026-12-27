@@ -73,7 +73,7 @@ L.buru = buru; L.buruU = buruU; /* js/azalak.js */
 
 function home(){
   const W = L.web, T = prTotals(), U = GRAM.length + FON.length + LIT.length + HIST.length + ART.length;
-  const val = {ex:nf(T.n), un:U, la:4, ze:"0 €"};
+  const val = {ex:nf(T.n), un:U, la:4};
   return `<section class="hero hs"><div class="wrap">
     <div><h1><span lang="la" dir="ltr">${t("heroT")}</span></h1><p>${t("heroL")}</p>
     <div class="btns"><a class="btn" href="#kasuak">${t("heroB1")}</a><a class="btn alt" href="#latinismoak">${t("heroB2")}</a></div>${blForm("blHome")}</div>
@@ -99,17 +99,27 @@ function ck(id, label){
 const checklist = (pre, items) => `<ul class="check">${items.map((c,i) => ck(pre+i, md(c))).join("")}</ul>`;
 
 /* ---------- teoria: kasuak ---------- */
+/* proba: ordena (o) eta amaierak (e) aldatu; m = azken aldaketa */
+const KZ = {o:0, e:0, m:""}, KZO = [[0,1,2],[1,0,2],[2,0,1],[1,2,0],[0,2,1],[2,1,0]];
+const ksPr = () => { const P = L.kasuak.pr, W = KZ.e ? ["puell|a","puer|um","videt"] : ["puer","puell|am","videt"], c = KZO[KZ.o].map(i => W[i].replace(/\|(.*)$/, '<span class="end">$1</span>')).join(" ");
+  return `<p>${tx(P.p)}</p><div aria-live="polite"><p class="kzl" lang="la" dir="ltr"><i>${c.replace(/^(<[^>]*>)?./, x => x.toUpperCase())}.</i></p><p><b>${tx(P.tr[KZ.e])}</b>${KZ.m ? ` ${md(P["m"+KZ.m])}` : ""}</p></div><div class="btns"><button type="button" class="btn alt" data-kz="o">${tx(P.o)}</button><button type="button" class="btn alt" data-kz="e">${tx(P.e)}</button></div>`; };
 function theory(){
   const K = L.kasuak;
   const rows = K.cases.map(c => `<tr><td class="k">${caseName(c.k)}</td><td>${md(c.f)}</td><td><i lang="la">${c.ex}</i></td><td>${md(c.tr)}</td></tr>`).join("");
-  return phead("c-sky", tx(K.title), md(K.lead), gnav("kasuak") + prtBar(["t"]), undefined, buruU("kasuak")) + `
+  return phead("c-sky", tx(K.title), md(K.lead), gnav("kasuak") + prtBar(["t","e","k"]), undefined, buruU("kasuak")) + `
   <section class="band"><div class="wrap doc">
-    ${h2first(tx(K.h1))}${md(K.p1)}
+    ${h2first(tx(K.h1))}${md(K.p1)}<div class="box kzp" id="kzp">${ksPr()}</div>
     <h2>${tx(K.h2)}</h2>${md(K.p2)}
     <div class="scroll"><table class="stack"><thead><tr>${K.cols.map(c => `<th>${tx(c)}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>${K.p3 ? md(K.p3) : ""}
     <div class="box bridge">${md(K.bridge)}</div>
+    <h2>${tx(K.am.h)}</h2>${md(K.am.p)}<div class="tgrid tks">${K.am.m.map(x => paradigm(L.decl.models.find(m => m.la === x), false)).join("")}</div>
+    <h3>${tx(K.am.h2)}</h3><div class="scroll"><table class="stack"><thead><tr>${K.am.c.map(c => `<th>${tx(c)}</th>`).join("")}</tr></thead><tbody>${K.am.r.map(r => `<tr><td class="k"><i lang="la" dir="ltr">${r[0]}</i></td><td>${md(r[1])}</td><td>${md(r[2])}</td></tr>`).join("")}</tbody></table></div><div class="box tip"><p style="margin:0">${md(K.am.t)}</p></div>
+    <h2>${tx(K.lau.h)}</h2><p>${md(K.lau.p)}</p><div class="box q"><p class="ttext" lang="la" dir="ltr">${K.lau.la}</p></div><ol class="steps">${K.lau.s.map(s => `<li>${md(s)}</li>`).join("")}</ol><p>${md(K.lau.f)}</p>
     <h2>${tx(K.self.h)}</h2>${checklist("th", K.self.items)}
-    <div class="btns" style="margin-top:20px"><a class="btn" href="#deklinabideak">${t("toDecl")}</a><a class="btn alt" href="#ariketak">${t("toPractice")}</a></div>
+  </div></section>
+  <section class="band"><div class="wrap doc">
+    ${h2first(tx(K.prT))}${tolP()}${K.ari.map(a => tolEx(...a)).join("")}
+    <div class="btns" style="margin-top:20px"><a class="btn" href="#deklinabideak">${t("toDecl")}</a><a class="btn alt" href="#ariketak">${t("toPractice")}</a>${resetBtn("ks1,ks2,ks3")}</div>
   </div></section>`;
 }
 
@@ -1038,7 +1048,7 @@ function drawLatin(){
 
 /* ---------- EBAU / PAU ---------- */
 /* adibide ebatzia: galdera, zure erantzuna, eredua eta berrikuspena / ejemplo resuelto: pregunta, tu respuesta, modelo y repaso */
-const ebEredu = () => { const E = L.ebau, V = E.ev, Q = E.qs.flat(); return `<h2>${tx(V.h)}</h2><p>${md(V.p)}</p><p>${md(V.t)}</p>
+const ebEredu = () => { const E = L.ebau, V = E.ev, Q = E.qs.flat(); return `<h2>${tx(V.h)}</h2><p>${md(V.p)}</p><p>${md(V.t)}</p>${prtBar(["e","k"])}
     <div class="box q"><p class="ttext" lang="la" dir="ltr">${V.la}</p><p class="note">${md(V.src)}</p></div>
     ${V.it.map((x,i) => { const k = "pb"+i, n = Q[i][0]; return `<details class="vall exd" data-tol="${k}"${!i || TOL.has(k) ? " open" : ""}><summary><h3>${tx(Q[i][1])}</h3><span class="exn"><bdi>${n} ${tx(E.pt[n > 1 ? 0 : 1])}</bdi> · <bdi>${x.m} ${tx(V.min)}</bdi></span></summary>
       <p>${md(x.q)}</p><label for="${k}t"><b>${t("yours")}</b></label><textarea id="${k}t"${i % 5 ? ' class="tshort"' : ""} data-note="${k}t">${esc(S.notes[k+"t"] || "")}</textarea><div class="saved">${t("saved")}</div>
@@ -1112,13 +1122,21 @@ function itzuli(){
   <section class="band stone"><div class="wrap"><h2 style="margin-top:0">${tx(I.secs)}</h2><div class="cards c3">${cards}</div></div></section>
   <section class="band"><div class="wrap doc">${h2first(tx(I.hM))}<div class="box tip">${md(I.method)}</div></div></section>`;
 }
+/* egile bakoitzaren egiturak eta ariketa / construcciones que repite cada autor y ejercicio */
+function itzRep(E, G){
+  const n = G.length;
+  return `<details><summary>${tx(E.h)}</summary><p>${md(E.p)}</p><div class="scroll"><table class="stack rept"><thead><tr>${E.c.map(c => `<th>${tx(c)}</th>`).join("")}</tr></thead><tbody>${E.r.map(([k,u,la,tr,nm]) => `<tr><td class="k"><a href="#${u}">${md(nm || L.itz.eg[k])}</a><br><small class="note">${tx(E.n).replace("{k}", G.filter(([T]) => L.itz.tg[T.id].split(" ").includes(k)).length).replace("{n}", n)}</small></td><td><i lang="la" dir="ltr">${la}</i></td><td>${md(tr)}</td></tr>`).join("")}</tbody></table></div></details>
+    ${tolBox(E.k, tx(E.T), `<p>${md(E.D)}</p>${prtBar(["e","k"])}${exSet(E.k)}`)}`;
+}
 function itzGroup(g){
   const I = L.itz, X = I.groups[g], G = itzOf(g);
   ITX[g] ??= G[0][1];
-  const bt = X.works.map(([o,n]) => `<h3>${typeof n === "string" ? `<i lang="la">${n}</i>` : tx(n)}</h3><div class="pick" role="group" aria-label="${esc(typeof n === "string" ? n : tx(n))}">${G.map(([T,i],k) => T.o === o ? `<button type="button" class="c-butter" data-itx="${i}" aria-pressed="${ITX[g] === i}"><bdi>${k+1}.</bdi> ${tx(T.title)}</button>` : "").join("")}</div>`).join("");
+  const tg = T => (I.tg[T.id] || "").split(" ").filter(k => k && k !== "pas").map(k => tx(I.eg[k+"1"] || I.eg[k])).join(" · ");
+  const rf = T => (/(?:<bdi>|<\/i> )([IVX]+(?:, [\d·\- ]+)?)/.exec(tx(T.src)) || [])[1];
+  const bt = X.works.map(([o,n]) => `<h3>${typeof n === "string" ? `<i lang="la">${n}</i>` : tx(n)}</h3><div class="txl" role="group" aria-label="${esc(typeof n === "string" ? n : tx(n))}">${G.map(([T,i],k) => { const q = L.ariketak[T.id].map((_,j) => T.id+"-"+j).join(","); return T.o === o ? `<button type="button" data-itx="${i}" aria-pressed="${ITX[g] === i}"><b><bdi>${k+1}.</bdi> ${tx(T.title)}</b><small>${rf(T) && g !== "fabulae" ? `<bdi>${rf(T).trim()}</bdi> · ` : ""}${md(tg(T))}</small><bdi class="exn" data-exn="${q}">${exCount(q)}</bdi></button>` : ""; }).join("")}</div>`).join("");
   return phead(X.c, md(X.title), md(X.d), itzNav(g), ["lvl_dbh","lvl_b1","lvl_b2"].filter(l => G.some(([T]) => T.lv.includes(l))), buru("itzulpena")) + `
   <section class="band"><div class="wrap doc">${h2first(tx(g === "fabulae" ? I.whoF : I.who))}${md(X.who)}
-    <details><summary>${tx(I.hM)}</summary><div class="box tip">${md(I.method)}</div></details>
+    <details><summary>${tx(I.hM)}</summary><div class="box tip">${md(I.method)}</div></details>${I.rep[g] ? itzRep(I.rep[g], G) : ""}
     <h2>${tx(I.pick)}</h2>${bt}</div></section><div id="itzB">${itzText(L.testuak[ITX[g]])}</div>`;
 }
 
@@ -1231,15 +1249,16 @@ const exSize = k => k === "tl" ? L.tl.all.length : k === "an" ? L.analisia.lengt
 function prCat(){
   if(PRC) return PRC;
   const uk = id => L.units[id].ex.map(e => e.k).concat(L.units[id].rk || []).filter(k => k === "tl" || Array.isArray(L.ariketak[k]));
-  const un = id => ({id, href:id, keys:id === "deklinabideak" ? ["d1","d2","d3"] : uk(id), name:() => gShort(id)});
+  const un = id => ({id, href:id, keys:id === "kasuak" ? ["ks1","ks2","ks3"] : id === "deklinabideak" ? ["d1","d2","d3"] : uk(id), name:() => gShort(id)});
   const gp = (id, name, us) => ({id, name, us});
   const txt = g => itzOf(g).map(([T,i]) => ({id:T.id, href:g, i, keys:[T.id], name:() => tx(T.title)}));
+  const rep = g => ({id:L.itz.rep[g].k, href:g, keys:[L.itz.rep[g].k], name:() => tx(L.itz.rep[g].T)});
   return PRC = [
-    gp("gramatika", () => t("s_gram"), GRAM.filter(g => g !== "kasuak").map(un)),
+    gp("gramatika", () => t("s_gram"), GRAM.map(un)),
     gp("ariketak", () => t("s_praktika"), [{id:"e", href:"ariketak", keys:["e1","kf","e2","kt"], name:() => tx(L.pr.forms)}, {id:"an", href:"analisia", keys:["an"], name:() => t("an_T")}, {id:"wr", href:"idatzi", voc:1, wr:1, keys:[], name:() => tx(L.wr.pr)}]),
     gp("fabulae", () => `${t("s_itz")}${kl()} ${tx(L.itz.groups.fabulae.name)}`, txt("fabulae")),
-    gp("caesar", () => `${t("s_itz")}${kl()} ${tx(L.itz.groups.caesar.name)}`, txt("caesar")),
-    gp("eutropius", () => `${t("s_itz")}${kl()} ${tx(L.itz.groups.eutropius.name)}`, txt("eutropius")),
+    gp("caesar", () => `${t("s_itz")}${kl()} ${tx(L.itz.groups.caesar.name)}`, [rep("caesar"), ...txt("caesar")]),
+    gp("eutropius", () => `${t("s_itz")}${kl()} ${tx(L.itz.groups.eutropius.name)}`, [rep("eutropius"), ...txt("eutropius")]),
     gp("hiztegia", () => tx(L.hz.short), [{id:"hzm", href:"hiztegia", voc:"f", keys:[], name:() => `${tx(L.pr.cards)}${kl()} ${tx(L.hz.dk.f)}`}, {id:"hzc", href:"hiztegia", voc:"z", keys:[], name:() => `${tx(L.pr.cards)}${kl()} ${tx(L.hz.dk.z)}`}, {id:"hz", href:"hiztegia", keys:["hz1","hz2","hz3","hz4"], name:() => tx(L.pr.vex)}]),
     gp("latinismoak", () => t("s_latin"), [{id:"ln", href:"latinpraktika", keys:LNK, name:() => tx(L.ln.title)}]),
     gp("fonetika", () => t("s_fon"), FON.map(un)),
@@ -1449,6 +1468,9 @@ function prtUnit(id, key){
   if(id === "hutsak") return huList(huKeys(), (u,A) => h(`${prCat().find(g => g.us.includes(u)).name()} · ${u.name()}`, "") + `<ol class="pol">${A.map(([ex,i,c]) => `<li>${key ? "" : c}${prtItem(ex, i, key)}</li>`).join("")}</ol>`);
   if(id === "kronologia") return L.kr.ari.map(([k,T,D]) => h(T, D) + prtSet(k, key)).join("");
   if(id === "latinpraktika") return LNK.map((k,j) => h(L.ln.h[j], tx(L.ln.d).match(/^[^?؟]*[?؟]/)[0]) + prtSet(k, key)).join("") + (key ? "" : h(L.ln.hW) + `<p>${tx(L.ln.pick)} ${LN.q.map(i => `<i lang="la"><bdi>${esc(L.latin[i].la)}</bdi></i>`).join(" · ")}</p>` + prtLines(5));
+  if(L.itz.rep[id]){ const E = L.itz.rep[id]; return h(tx(E.T), E.D) + prtSet(E.k, key); }
+  if(id === "ebau"){ const V = L.ebau.ev; return (key ? "" : `<p>${md(V.p)}</p><div class="box"><p class="ttext" lang="la" dir="ltr">${V.la}</p><p class="note">${md(V.src)}</p></div>`) + V.it.map((x,i) => `<div class="pit"><h3><bdi>${i+1}.</bdi> ${md(x.q)}${key ? "" : ` <small class="note">(<bdi>${x.m}</bdi> ${tx(V.min)})</small>`}</h3>${key ? md(x.a) : prtLines([9,8,4,5,4,15][i])}</div>`).join(""); }
+  if(id === "kasuak") return L.kasuak.ari.map(([k,T,D]) => h(T, D) + prtSet(k, key)).join("");
   if(id === "deklinabideak"){ const D = L.decl; return ["d1","d2","d3"].map(k => h(D[k+"T"], D[k+"D"]) + prtSet(k, key)).join("") + h(D.d4T, D.d4D) + prtTask(key, D.text, D.prompt, D.model); }
   if(id === "ariketak"){ const E = L.ariketak.e3; return ["e1","kf","e2","kt"].map(k => (L.kp[k] ? h(...L.kp[k]) : h(t(`p_${k}T`), t(`p_${k}D`))) + prtSet(k, key)).join("") + h(t("p_e3T"), t("p_e3D")) + prtTask(key, "", E.prompt, E.model); }
   const U = L.units[id], T = U.task;
@@ -1479,7 +1501,7 @@ function prtTheory(id){
   const d = document.createElement("div");
   [...main.querySelectorAll("section.band")].slice(0, id === "deklinabideak" ? 2 : 1).forEach(s => d.append(...[...s.querySelector(".wrap").cloneNode(true).childNodes]));
   d.querySelectorAll(".egb").forEach(x => x.previousElementSibling?.matches("h2") && x.previousElementSibling.remove());
-  d.querySelectorAll(".pick,.btns,.tools,.egb,.gt2,.ut2,.prb,#paradigm,#conj,#gt,button.reset").forEach(x => x.remove());
+  d.querySelectorAll(".pick,.btns,.tools,.egb,.gt2,.ut2,.prb,.kzp,#paradigm,#conj,#gt,button.reset").forEach(x => x.remove());
   d.querySelectorAll(".sekb").forEach(x => x.remove()); d.querySelectorAll("details.sek").forEach(x => { x.firstElementChild.replaceWith(...x.firstElementChild.childNodes); x.replaceWith(...x.childNodes); });
   d.querySelectorAll("details").forEach(x => x.open = true);
   d.querySelectorAll("[id]").forEach(x => x.removeAttribute("id"));
@@ -1489,7 +1511,7 @@ function prtTheory(id){
 let PRTY = 0, PRTB = null;
 function prtOpen(k, tid, btn){
   const id = location.hash.slice(1), T = tid && L.testuak.find(x => x.id === tid), key = k === "k" || k === "ak";
-  const ttl = k === "c" ? saWho(L.bilbo.stops[BF.s]) : T ? tx(T.title) : main.querySelector("h1").innerHTML;
+  const ttl = k === "c" ? saWho(L.bilbo.stops[BF.s]) : T ? tx(T.title) : id === "ebau" ? tx(key ? L.ebau.ev.h : L.ebau.ev.hP) : main.querySelector("h1").innerHTML;
   const body = k === "h" ? prtRuta() : k === "c" ? prtFitxa() : k === "r" ? prtProg() : k === "w" ? hzPrint() : k === "t" ? prtTheory(id) : k[0] === "a" ? prtAn(key) : T ? prtText(T, key) : prtUnit(id, key);
   const el = document.createElement("div"); el.id = "prn";
   el.innerHTML = `<div class="pbar"><button type="button" class="btn" data-prx="p">${tx(PRT.b)}</button><button type="button" class="btn alt" data-prx="x">${tx(PRT.x)}</button></div>
@@ -1762,6 +1784,7 @@ main.addEventListener("click", e => {
     ITX[L.testuak[i].g] = i;
     document.querySelectorAll("button[data-itx]").forEach(x => x.setAttribute("aria-pressed", x === ix));
     document.getElementById("itzB").innerHTML = itzText(L.testuak[i]); { const o = main.querySelector(".toc ol"); if(o) o.innerHTML = tocLi(tocH()); }
+    const h = document.getElementById("itzT"); h.tabIndex = -1; h.focus({preventScroll:true}); h.scrollIntoView();
     return;
   }
   if(e.target.closest("button[data-hunext]")){ huDeal(); route(true); main.querySelector("h1").setAttribute("tabindex","-1"); main.querySelector("h1").focus({preventScroll:true}); return; }
@@ -1833,6 +1856,8 @@ main.addEventListener("click", e => {
     document.getElementById("gt").innerHTML = gtOut(u);
     return;
   }
+  const kz = e.target.closest("button[data-kz]");
+  if(kz){ const k = kz.dataset.kz; KZ.m = k; if(k === "o") KZ.o = (KZ.o + 1) % 6; else KZ.e ^= 1; document.getElementById("kzp").innerHTML = ksPr(); document.querySelector(`[data-kz="${k}"]`).focus(); return; }
   const cv = e.target.closest("button[data-cv]");
   if(cv){
     const [u,k,val] = cv.dataset.cv.split(":");

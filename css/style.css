@@ -1037,3 +1037,12 @@ label.ck,.pst2 .use{text-align:justify}
 main label:has(+textarea){display:block}
 @media(min-width:700px){body{hyphenate-limit-chars:9 4 4}}
 @media(min-width:700px){.phead p,.doc>p,.doc>ul>li,.doc>ol>li,.vall>p,.vall>ul>li,.vall>details>p,.box>p{-webkit-hyphens:none;hyphens:none}}
+.kzp .kzl{font-size:clamp(24px,3.4vw,32px);margin:.3em 0 .2em;text-align:start}.kzp .end{color:var(--w);font-weight:700}.kzp .btns{margin-top:14px}.tks{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}[dir=rtl] .tks{grid-template-columns:1fr}@media(min-width:900px){html:not([dir=rtl]) .tks{grid-template-columns:repeat(3,minmax(0,1fr))}[dir=rtl] .tks{grid-template-columns:repeat(2,minmax(0,1fr))}.tks.tks .paradigm td,.tks.tks .paradigm th{padding-inline:5px;font-size:15px}}
+/* testuen zerrenda / lista de textos */
+.txl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:0 22px;margin:4px 0 34px}
+.txl button{display:grid;grid-template-columns:1fr auto;gap:1px 12px;align-content:center;align-items:center;padding:11px 12px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;color:var(--ink);font:inherit;text-align:start;cursor:pointer}
+.txl button:hover{background:color-mix(in srgb,var(--w) 6%,transparent)}
+.txl b{font-size:17px}.txl small{grid-column:1;color:var(--soft);font-size:14.5px}.txl .exn{grid-row:1/3;grid-column:2}
+.txl button[aria-pressed=true]{background:color-mix(in srgb,var(--w) 13%,transparent);border-radius:10px;border-color:transparent}.txl button[aria-pressed=true] b{color:var(--w)}#itzT{scroll-margin-top:110px}#itzT:focus{outline:none}
+@media(min-width:700px){.rept{table-layout:fixed}.rept th:first-child{width:23%}.rept th:nth-child(2){width:33%}}
+@media(max-width:699px){.fct{grid-template-columns:1.5fr 1fr 1fr;gap:12px;padding-inline:0}.fct li{align-items:center;text-align:center;-webkit-hyphens:manual;hyphens:manual}}

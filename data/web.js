@@ -29,7 +29,7 @@ LATINA.web = {
   ebau:S("UPV/EHUren azterketa ofizialak eta nola prestatu.|Los exámenes oficiales de la UPV/EHU y cómo prepararlos.|Les examens officiels de l’UPV/EHU et comment s’y préparer.|الامتحانات الرسمية لجامعة UPV/EHU وكيف تستعدّ لها."),
   bilbo:S("Jainkoak Bilboko fatxadetan: ikerketa gidatua.|Dioses en las fachadas de Bilbao: una investigación guiada.|Des dieux sur les façades de Bilbao : une enquête guidée.|آلهة على واجهات بلباو: بحث موجَّه.")},
  n:{u:S("unitate|unidades|unités|وحدة"), a:S("ariketa|ejercicios|exercices|تمرينًا"), t:S("testu gidatu|textos guiados|textes guidés|نصًّا موجَّهًا"), m:S("mito|mitos|mythes|أسطورة"), h:S("hitz|palabras|mots|كلمة"), l:S("esamolde|expresiones|expressions|عبارة"), e:S("ikasturte|años de exámenes|années d’examens|سنة من الامتحانات"), s:S("geltoki|paradas|étapes|محطّة")},
- facts:[[S("ariketa autozuzentzaile|ejercicios que se corrigen solos|exercices autocorrigés|تمرين ذاتي التصحيح"),"ex"],[S("unitate|unidades|unités|وحدة"),"un"],[S("hizkuntza|idiomas|langues|لغات"),"la"],[S("erregistrorik eta iragarkirik gabe|sin registro ni anuncios|sans inscription ni publicité|بلا تسجيل ولا إعلانات"),"ze"]],
+ facts:[[S("ariketa autozuzentzaile|ejercicios que se corrigen solos|exercices autocorrigés|تمرين ذاتي التصحيح"),"ex"],[S("unitate|unidades|unités|وحدة"),"un"],[S("hizkuntza|idiomas|langues|لغات"),"la"]],
  foot:{
   t:S("Latina ikasteko webgune irekia, lau hizkuntzatan.|Una web abierta para aprender latín, en cuatro idiomas.|Un site ouvert pour apprendre le latin, en quatre langues.|موقع مفتوح لتعلّم اللاتينية بأربع لغات."),
   m:S("Webgunea|La web|Le site|الموقع"),
