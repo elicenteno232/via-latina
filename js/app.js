@@ -65,10 +65,11 @@ const secN = k => { const N = L.web.n, f = (n,u) => `<bdi>${n}</bdi> ${tx(N[u])}
 /* azaleko arkuak: atal bakoitzaren argazkia, img/argazkiak/arku/ karpetan / arcos de la portada: la foto de cada sección */
 const ARK = {gramatika:"bikotea", ariketak:"femina", itzulpena:"armada", fonetika:"apollo", mitologia:"proserpina", literatura:"antzerkia", historia:"augustus", artea:"panteoia", hiztegia:"vergilius", latinismoak:"cicero", ebau:"gaztea", bilbo:"diana"};
 /* atal bakoitzaren goiburuko obra (img/argazkiak/buru/ATALA.jpg) eta haren kreditua / obra de la cabecera de cada sección y su crédito */
-const BURU = {gramatika:"b-lectio", fonetika:"g-apollo", hiztegia:"b-vocabula", latinismoak:"prosa", mitologia:"m-proserpina", literatura:"antzerkia", historia:"exempla", artea:"arkitektura", ariketak:"b-exercitatio", itzulpena:"b-textus", ebau:"b-probatio", bilbo:"bi-mercurius"};
+const BURU = {gramatika:"b-lectio", fonetika:"g-apollo", hiztegia:"b-vocabula", latinismoak:"prosa", mitologia:"m-proserpina", literatura:"antzerkia", historia:"exempla", artea:"arkitektura", ariketak:"b-exercitatio", itzulpena:"b-textus", fabulae:"b-lyra", ebau:"b-probatio", bilbo:"bi-mercurius"};
 /* unitateen goiburua: argazkia badu, berea; bestela, atalarena / cabecera de cada unidad: su foto o, si no tiene, la obra de su sección */
 const buruU = id => buru(FON.includes(id) ? "fonetika" : HIST.includes(id) ? "historia" : id === "latinpraktika" ? "latinismoak" : ["analisia","idatzi"].includes(id) ? "ariketak" : "gramatika");
-const buru = k => BURU[k] ? `<figure class="obr"><img src="img/argazkiak/buru/${k === "gramatika" ? "gramatika-homero" : k}.jpg" alt=""><figcaption>${L.argOin(BURU[k])}</figcaption></figure>` : "";
+const BURF = {gramatika:"gramatika-homero", itzulpena:"itzulpena-poeta", fabulae:"fabulae-safo"};
+const buru = k => BURU[k] ? `<figure class="obr"><img src="img/argazkiak/buru/${BURF[k] || k}.jpg" alt=""><figcaption>${L.argOin(BURU[k])}</figcaption></figure>` : "";
 L.buru = buru; L.buruU = buruU; /* js/azalak.js */
 
 function home(){
@@ -1150,7 +1151,7 @@ function itzGroup(g){
   const I = L.itz, X = I.groups[g], G = itzOf(g);
   ITX[g] ??= G[0][1];
   const bt = X.works.map(([o,n]) => `<h3>${typeof n === "string" ? `<i lang="la">${n}</i>` : tx(n)}</h3><div class="txl" role="group" aria-label="${esc(typeof n === "string" ? n : tx(n))}">${G.map(([T,i],k) => T.o === o ? itzRow(T, `data-itx="${i}" aria-pressed="${ITX[g] === i}"`, `<bdi>${k+1}.</bdi> `) : "").join("")}</div>`).join("");
-  return phead(X.c, md(X.title), md(X.d), itzNav(g), ["lvl_dbh","lvl_b1","lvl_b2"].filter(l => G.some(([T]) => T.lv.includes(l))), buru("itzulpena")) + `
+  return phead(X.c, md(X.title), md(X.d), itzNav(g), ["lvl_dbh","lvl_b1","lvl_b2"].filter(l => G.some(([T]) => T.lv.includes(l))), buru(BURU[g] ? g : "itzulpena")) + `
   <section class="band"><div class="wrap doc">${h2first(tx(g === "fabulae" ? I.whoF : I.who))}${md(X.who)}
     <details><summary>${tx(I.hM)}</summary><div class="box tip">${md(I.method)}</div></details>${I.rep[g] ? itzRep(I.rep[g], G) : ""}
     <h2>${tx(I.pick)}</h2>${bt}</div></section><div id="itzB">${itzText(L.testuak[ITX[g]])}</div>`;

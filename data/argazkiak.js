@@ -33,7 +33,8 @@ const MU = {
  pal:S("Palatino Museoa, Erroma|Museo Palatino, Roma|Musée du Palatin, Rome|متحف البالاتين، روما"),
  wur:S("Martin von Wagner Museoa, Wurtzburgo|Museo Martin von Wagner, Wurzburgo|Musée Martin von Wagner, Wurtzbourg|متحف مارتن فون فاغنر، فورتسبورغ"),
  ors:S("Orsay Museoa, Paris|Museo de Orsay, París|Musée d’Orsay, Paris|متحف أورسيه، باريس"),
- cro:S("Crozatier Museoa, Le Puy-en-Velay|Museo Crozatier, Le Puy-en-Velay|Musée Crozatier, Le Puy-en-Velay|متحف كروزاتييه، لو بوي أون فوليه"),
+ lad:S("Lady Lever Art Gallery, Port Sunlight|Lady Lever Art Gallery, Port Sunlight|Lady Lever Art Gallery, Port Sunlight|معرض ليدي ليفر للفنون، بورت سنلايت"),
+ wal:S("Walters Art Museum, Baltimore|Walters Art Museum, Baltimore|Walters Art Museum, Baltimore|متحف والترز للفنون، بالتيمور"),
  pus:S("Puxkin Museoa, Mosku|Museo Pushkin, Moscú|Musée Pouchkine, Moscou|متحف بوشكين، موسكو"),
  ber:S("Antikensammlung, Berlin|Antikensammlung, Berlín|Antikensammlung, Berlin|مجموعة الآثار القديمة، برلين"),
 };
@@ -105,7 +106,8 @@ const F = {
   "b-lectio":["phi","Lawrence Alma-Tadema, «Homeroren irakurraldia» (1885)|Lawrence Alma-Tadema, «Lectura de Homero» (1885)|Lawrence Alma-Tadema, « Une lecture d’Homère » (1885)|لورنس ألما تاديما، «قراءة من هوميروس» (1885)","","PD","https://commons.wikimedia.org/wiki/File:Sir_Lawrence_Alma-Tadema,_English_(born_Netherlands)_-_A_Reading_from_Homer_-_Google_Art_Project.jpg"],
   "b-exercitatio":["ors","Gustave Boulanger, «Entsegua etxe ponpeiarrean» (1861)|Gustave Boulanger, «Ensayo en la casa pompeyana» (1861)|Gustave Boulanger, « Répétition dans la maison pompéienne » (1861)|غوستاف بولانجيه، «تمرين مسرحي في البيت البومبي» (1861)","","PD","https://commons.wikimedia.org/wiki/File:Gustave_Boulanger_-_R%C3%A9p%C3%A9tition_du_%22Joueur_de_fl%C3%BBte%22_et_de_la_%22Femme_de_Diom%C3%A8de%22_chez_le_prince_Napol%C3%A9on_-_Orsay_RF_1550.jpg"],
   "b-probatio":["lou","Nicolas Poussin, «Poetaren inspirazioa» (c. 1629)|Nicolas Poussin, «La inspiración del poeta» (c. 1629)|Nicolas Poussin, « L’Inspiration du poète » (v. 1629)|نيكولا بوسان، «إلهام الشاعر» (نحو 1629)","","PD","https://commons.wikimedia.org/wiki/File:L%27Inspiration_du_po%C3%A8te_-_circa_1629_-_Nicolas_Poussin_-_Louvre_-_RF_1774.jpg"],
-  "b-textus":["cro","Lionel Royer, «Vertzingetorix armak Zesarren oinetara botatzen» (1899)|Lionel Royer, «Vercingetórix arroja sus armas a los pies de César» (1899)|Lionel Royer, « Vercingétorix jette ses armes aux pieds de César » (1899)|ليونيل روايي، «فرسنجيتوريكس يلقي سلاحه عند قدمي قيصر» (1899)","","PD","https://commons.wikimedia.org/wiki/File:Lionel_Royer_-_Vercingetorix_Throwing_down_His_Weapons_at_the_feet_of_Julius_Caesar.jpg"],
+  "b-textus":["lad","Lawrence Alma-Tadema, «Poeta gogokoena» (1888)|Lawrence Alma-Tadema, «El poeta favorito» (1888)|Lawrence Alma-Tadema, « Le Poète favori » (1888)|لورنس ألما تاديما، «الشاعر المفضَّل» (1888)","","PD","https://commons.wikimedia.org/wiki/File:Favourite_Poet.jpg"],
+  "b-lyra":["wal","Lawrence Alma-Tadema, «Safo eta Alzeo» (1881)|Lawrence Alma-Tadema, «Safo y Alceo» (1881)|Lawrence Alma-Tadema, « Sappho et Alcée » (1881)|لورنس ألما تاديما، «سافو وألكايوس» (1881)","","PD","https://commons.wikimedia.org/wiki/File:Sir_Lawrence_Alma-Tadema,_RA,_OM_-_Sappho_and_Alcaeus_-_Walters_37159.jpg"],
   "b-vocabula":["ngl","Jean-Joseph Taillasson, «Virgilio, Eneida irakurtzen» (1787)|Jean-Joseph Taillasson, «Virgilio leyendo la Eneida» (1787)|Jean-Joseph Taillasson, « Virgile lisant l’Énéide » (1787)|جان جوزيف تاياسون، «فرجيليوس يقرأ الإنيادة» (1787)","","PD","https://commons.wikimedia.org/wiki/File:Virgil_Reading_the_Aeneid.jpg"],
   "gaztea":["pus","Urrezko koroadun gaztea, Egipto erromatarra (II. mendea)|Joven con corona de oro, Egipto romano (s. II)|Jeune homme à la couronne d’or, Égypte romaine (IIᵉ s.)|شابّ بإكليل من ذهب، مصر الرومانية (القرن 2)","","PD","https://commons.wikimedia.org/wiki/File:A_young_man_in_a_gold_wreath_-_Google_Art_Project.jpg"],
 };

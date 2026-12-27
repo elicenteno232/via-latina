@@ -1047,3 +1047,5 @@ main label:has(+textarea){display:block}
 @media(min-width:700px){.rept{table-layout:fixed}.rept th:first-child{width:23%}.rept th:nth-child(2){width:33%}}
 @media(max-width:699px){.fct{grid-template-columns:1.5fr 1fr 1fr;gap:12px;padding-inline:0}.fct li{align-items:center;text-align:center;-webkit-hyphens:manual;hyphens:manual}}
 .cards.cvs.c22{grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr))}#itk .txl{margin-top:16px;min-height:12em;align-content:start}
+[data-s=itzulpena] .obr img{--y:6%}
+@media(max-width:699px){[data-s=itzulpena] .obr img{--y:58%}}
