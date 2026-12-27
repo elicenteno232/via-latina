@@ -22,7 +22,16 @@ I.tg = {
  eu211:"aa cum rel inf", eu214:"cum pc inf rel", eu225:"cum inf ut rel pas", eu37:"rel ut pas", eu38:"aa in0", eu311:"rel ut inf pas", eu412:"cum pc rel pas",
  eu622:"pc rel pas", eu78:"aa rel pas", eu714:"aa pc rel ut", eu721:"cum ut inf", eu84:"aa quod inf pas",
  bg1:"rel quod", bg4:"aa pc cum", bg514:"rel", bg5:"pc cum rel", bg544:"aa cum", bg614:"inf", bg789:"aa inf", bc18:"aa rel inf", bc391:"aa pc cum ut", bc396:"aa pc cum", bc3104:"pc quod", rub:"aa pc",
- fa1:"pre", fa2:"pre", fa3:"ira", fa4:"ira quod", fa5:"ira pc inf"
+ fa1:"pre", fa2:"pre", fa3:"ira", fa4:"ira quod", fa5:"ira pc in0"
+};
+/* aurkibidea: irudiak eta egituraka bilatzeko testuak / índice: imágenes y búsqueda por construcción */
+I.ek = {
+ im:{fabulae:"m-icarus", caesar:"armada", eutropius:"exempla", hiztegia:"literaturamix"},
+ h:S("Edo aukeratu egitura bat|O elige una construcción|Ou choisis une construction|أو اختر تركيبًا"),
+ p:S("Gramatikan egitura bat ikasten ari bazara, hemen dituzu hura agertzen den testuak.|Si estás estudiando una construcción en Gramática, aquí tienes los textos en los que aparece.|Si tu étudies une construction en grammaire, voici les textes où elle apparaît.|إذا كنت تدرس تركيبًا في القواعد، فهذه هي النصوص التي يظهر فيها."),
+ pas:S("pasiboa|pasiva|passif|المجهول"),
+ u:S("Testu gidatuetan ikusteko|Para verlo en los textos guiados|Pour le voir dans les textes guidés|لتراه في النصوص الموجَّهة"),
+ up:S("Egitura hau testu hauetan agertzen da. Aukeratu bat eta itzuli esaldiz esaldi.|Esta construcción aparece en estos textos. Elige uno y tradúcelo frase a frase.|Cette construction apparaît dans ces textes. Choisis-en un et traduis-le phrase par phrase.|يظهر هذا التركيب في هذه النصوص. اختر واحدًا وترجمه جملةً جملة.")
 };
 /* Eutropioren testuak, garaika / por épocas */
 const EP = {e1:"eu12 eu115 eu117 eu120 eu25 eu26", e2:"eu211 eu214 eu225 eu37 eu38 eu311 eu412", e3:"eu622 eu78 eu714 eu721 eu84"};
