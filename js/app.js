@@ -449,7 +449,7 @@ function decl(){
 /* ---------- gramatika: aurkibidea eta unitateak ---------- */
 const GRAM = ["kasuak","deklinabideak","izenondoak","izenordainak","aditza","pasiboa","agintera","infinitiboak","erlatiboak","cum","ut","quod","baldintzak","denborazkoak","kausazkoak","konparaziozkoak","partizipioak","absolutua","gerundioa","eraketa","grekoa","morfologiamix","errepasoa"];
 const FON = ["ahoskera","prozesuak","bilakaera","tailerra","hitzak","euskara","fonetikamix"];
-const LIT = ["antzerkia","miles","poesia","prosa","idazleak","alegia","literaturamix"];
+const LIT = ["antzerkia","miles","poesia","prosa","idazleak","alegia","epigrama","literaturamix"];
 const HIST = ["aroak","exempla","gizartea","zuzenbidea","foroa","armada","erlijioa","bizimodua","egutegia","ikuskizunak","hispania","euskalerroma","historiamix"];
 const ART = ["arkitektura","eskultura","pintura"];
 const groupOf = id => ART.includes(id) ? "artea" : FON.includes(id) ? "fonetika" : LIT.includes(id) ? "literatura" : HIST.includes(id) ? "historia" : "gramatika";
@@ -639,6 +639,9 @@ CX.mil = () => pasList(L.mil);
 CX.poe = () => pasList(L.poe);
 CX.fer = () => pasList(L.fer);
 CX.fed = () => pasList(L.fed);
+CX.epf = () => pasList(L.epf);
+CX.epb = () => pasList(L.epb);
+CX.epm = () => pasList(L.epm);
 CX.pro = () => pasList(L.pro);
 CX.ema = () => pasList(L.ema);
 /* zenbakiak eta egutegia: bihurgailuak / conversores de números y de fechas (data/egutegia.js) */
