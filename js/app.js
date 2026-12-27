@@ -450,7 +450,7 @@ function decl(){
 const GRAM = ["kasuak","deklinabideak","izenondoak","izenordainak","aditza","pasiboa","agintera","infinitiboak","erlatiboak","cum","ut","quod","baldintzak","denborazkoak","kausazkoak","konparaziozkoak","partizipioak","absolutua","gerundioa","eraketa","grekoa","morfologiamix","errepasoa"];
 const FON = ["ahoskera","prozesuak","bilakaera","tailerra","hitzak","euskara","fonetikamix"];
 const LIT = ["antzerkia","miles","poesia","prosa","idazleak","literaturamix"];
-const HIST = ["aroak","exempla","gizartea","foroa","armada","erlijioa","bizimodua","egutegia","ikuskizunak","hispania","euskalerroma","historiamix"];
+const HIST = ["aroak","exempla","gizartea","zuzenbidea","foroa","armada","erlijioa","bizimodua","egutegia","ikuskizunak","hispania","euskalerroma","historiamix"];
 const ART = ["arkitektura","eskultura","pintura"];
 const groupOf = id => ART.includes(id) ? "artea" : FON.includes(id) ? "fonetika" : LIT.includes(id) ? "literatura" : HIST.includes(id) ? "historia" : "gramatika";
 const LIST = g => ({fonetika:FON, literatura:LIT, historia:HIST, artea:ART})[g] || GRAM;
@@ -464,7 +464,7 @@ const brief = o => { const P = md(o).replace(/<(?!\/?i\b)[^>]+>/g, "").replace(/
 /* multzoak: aurkibideko fitxak gaika / bloques: las fichas del índice, por temas */
 const GSETS = {
   gramatika:[[4,"Izena|El nombre|Le nom|الاسم"],[4,"Aditza|El verbo|Le verbe|الفعل"],[8,"Menpeko perpausak|Las oraciones subordinadas|Les propositions subordonnées|الجمل التابعة"],[3,"Partizipioak eta gerundioa|Participios y gerundio|Participes et gérondif|اسم الفاعل والمفعول و Gerundium"],[2,"Hitzen eraketa|La formación de las palabras|La formation des mots|تكوين الكلمات"],[2,"Errepasoa|Repaso|Révision|مراجعة"]],
-  historia:[[4,"Historia eta politika|Historia y política|Histoire et politique|التاريخ والسياسة"],[5,"Bizitza Erroman|La vida en Roma|La vie à Rome|الحياة في روما"],[2,"Hispania eta euskal lurraldeak|Hispania y las tierras vascas|L’Hispanie et les terres basques|هسبانيا وأراضي الباسك"],[1,"Errepasoa|Repaso|Révision|مراجعة"]]
+  historia:[[5,"Historia eta politika|Historia y política|Histoire et politique|التاريخ والسياسة"],[5,"Bizitza Erroman|La vida en Roma|La vie à Rome|الحياة في روما"],[2,"Hispania eta euskal lurraldeak|Hispania y las tierras vascas|L’Hispanie et les terres basques|هسبانيا وأراضي الباسك"],[1,"Errepasoa|Repaso|Révision|مراجعة"]]
 };
 function gsets(grp, cards){
   if(!GSETS[grp]) return `<div class="cards cvs">${cards.join("")}</div>`;
@@ -679,6 +679,7 @@ CX.hsp = () => pasList(L.hsp);
 CX.ebp = () => pasList(L.ebp);
 CX.arp = () => pasList(L.arp);
 CX.gip = () => pasList(L.gip);
+CX.zup = () => pasList(L.zup);
 CX.cur = () => `<ol class="cur">${L.cur.map((c,i) => `<li style="--s:${i}"><b><i lang="la">${c.la}</i> <span>${tx(c.n)}</span></b><p>${tx(c.d)}</p><small>${tx(L.curL.y).replace("#", c.y)} · ${tx(L.curL.k).replace("#", c.k)}</small></li>`).join("")}</ol>`;
 CX.aro = () => `<div class="aro">${L.aro.map(a => `<div style="flex-grow:${a.y};background:${a.c}"><b>${tx(a.n)}</b><span>${tx(a.d)}</span></div>`).join("")}</div>`;
 const htDate = (y, ad) => { const c = /^[IVX-]+$/.test(y), two = y.includes("-"), l = S.lang;
