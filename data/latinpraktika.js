@@ -73,7 +73,7 @@ Object.keys(D).forEach(k => { LATINA.ariketak[k] = D[k].trim().split("\n").map((
   const p = r.split("¦"); if(p.length !== 6) throw new Error("latinpraktika: " + r.slice(0,50));
   const n = LATINA.latin.findIndex(x => x.la === p[0] || x.la.startsWith(p[0] + " (")), w = LATINA.latin[n]; if(!w) throw new Error("latinpraktika, falta: " + p[0]);
   const s = {eu:p[2], es:p[3], fr:p[4], ar:p[5]}, [ok, ...o] = p[1].split(";"), a = POS[i % 8]; o.splice(a, 0, ok); ex[n] = {s, ok};
-  return {nl:1, s, o, a, h:ML(l => `${LIT[l]}: «${w.lit[l]}».`), tr:ML(l => `«${w.lit[l]}». ${w.use[l]}`)}; }); });
+  return {nl:1, s, o, a, h:ML(l => `${LIT[l]}${l === "fr" ? "\u00a0" : ""}: «${w.lit[l]}».`), tr:ML(l => `«${w.lit[l]}». ${w.use[l]}`)}; }); });
 LATINA.ln = {
  ex, lit:LIT, ids:Object.keys(ex).map(Number),
  title:S("Latinismoak lantzen¦Practica los latinismos¦Exerce-toi sur les latinismes¦تدرّب على العبارات اللاتينية"),

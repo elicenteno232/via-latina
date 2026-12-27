@@ -303,7 +303,7 @@ U.task.T = O("7. Zeregina: hitz-detektibea","7. Tarea: detective de palabras","7
 const gzN = s => s.normalize("NFD").replace(/[\u0304\u0306]/g, "").normalize("NFC");
 const gzW = la => { const w = LATINA.gz.words.find(w => gzN(w.la) === la); if(!w) throw new Error("gz hitza " + la); return w; };
 const gzStep = s => s.op ? `*${s.a}* → **${s.b}**` : `*${s.a}*`;
-const gzAll = w => w.st.map(gzStep).join("; ");
+const gzAll = w => w.st.map(gzStep).join(" · ");
 const gzHint = k => { const g = {}; ["eu","es","fr","ar"].forEach(l => g[l] = {eu:"Begiratu lege honi: ",es:"Fíjate en esta ley: ",fr:"Pense à cette loi : ",ar:"انتبه إلى هذا القانون: "}[l] + LATINA.gz.law[k][l] + "."); return g; };
 LATINA.ariketak.gz1 = [
  ["populum",["pueblo","pópulo","puepo"],0],["auriculam",["aurícula","oreja","orella"],1],["dominum",["domino","dono","dueño"],2],

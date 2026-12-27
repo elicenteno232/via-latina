@@ -4,7 +4,7 @@
 const {S, row, Q} = LATINA.mixh;
 const N = x => [x,x,x,x].join("|");
 const ch = x => N(`<bdi dir="ltr" lang="la">${x}</bdi>`);
-const cel = (t, x) => { const p = t.split("|"); return S(p.map(v => `${v}${v ? ": " : ""}<bdi dir="ltr">${x}</bdi>`).join("|")); };
+const cel = (t, x) => { const p = t.split("|"); return S(p.map((v,i) => `${v}${v ? (i === 2 ? "\u00a0: " : ": ") : ""}<bdi dir="ltr">${x}</bdi>`).join("|")); };
 const SIN = "Sinkopa|Síncopa|Syncope|الحذف الداخلي", APO = "Apokopea|Apócope|Apocope|حذف الآخر", PRO = "Protesia|Prótesis|Prothèse|إضافة صوت في البداية",
  EPE = "Epentesia|Epéntesis|Épenthèse|إقحام صوت", MET = "Metatesia|Metátesis|Métathèse|القلب المكاني", DIP = "Diptongazioa|Diptongación|Diphtongaison|التحوّل إلى صائت مزدوج",
  MON = "Monoptongazioa|Monoptongación|Monophtongaison|تحوّل المزدوج إلى صائت واحد", SON = "Ahostunketa|Sonorización|Sonorisation|التجهير", ABE = "Bokalaren irekitzea|Abertura de la vocal|Ouverture de la voyelle|انفتاح الصائت",

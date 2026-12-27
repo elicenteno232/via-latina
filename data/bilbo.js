@@ -39,7 +39,7 @@ route:[
  [{eu:"Testuingurua",es:"Contexto",fr:"Contexte",ar:"السياق"},
   {eu:"Bilboko Zabalgunean, XIX. mendearen amaieratik XX. mendearen erdialdera arte, banku, aseguru-etxe eta ikastetxe askok jainko eta alegoria klasikoak jarri zituzten fatxadetan. Egunero ondotik pasatzen gara, baina gutxitan galdetzen dugu zer esan nahi duten.",
    es:"En el Ensanche de Bilbao, entre finales del siglo XIX y mediados del XX, muchos bancos, aseguradoras y centros educativos colocaron dioses y alegorías clásicas en sus fachadas. Pasamos a su lado cada día, pero rara vez nos preguntamos qué significan.",
-   fr:"Dans l’Ensanche de Bilbao, de la fin du XIXe siècle au milieu du XXe, de nombreuses banques, compagnies d’assurances et écoles ont placé des dieux et des allégories classiques sur leurs façades. Nous passons devant chaque jour, sans nous demander ce qu’ils signifient.",
+   fr:"Dans l’Ensanche de Bilbao, de la fin du XIXᵉ siècle au milieu du XXᵉ, de nombreuses banques, compagnies d’assurances et écoles ont placé des dieux et des allégories classiques sur leurs façades. Nous passons devant chaque jour, sans nous demander ce qu’ils signifient.",
    ar:"في حيّ التوسعة (Ensanche) في بلباو، بين أواخر القرن التاسع عشر ومنتصف القرن العشرين، وضعت مصارف وشركات تأمين ومدارس كثيرة آلهةً ورموزًا كلاسيكية على واجهاتها. نمرّ بجانبها كل يوم، لكننا نادرًا ما نسأل عن معناها."}],
  [{eu:"Proposamenaren xedea",es:"Objetivo",fr:"Objectif",ar:"الهدف"},
   {eu:"Mitologia klasikoa ondare bizi gisa interpretatzea: jainko bakoitza ezagutzea (izena, atributuak, mitoa), eraikinaren funtzioarekin lotzea eta latinetik datozen hitzen bidez gure hizkuntzetan utzi duen arrastoa azaltzea.",

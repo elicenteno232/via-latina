@@ -47,10 +47,10 @@ const md = s => {
   /* arabieraz: latinezko laburdurak parentesi artean (+ Abl.) ez daitezen buelta ematen */
   return S.lang === "ar" ? h.replace(/<i lang="la"[^>]*>[^<]*<\/i>(?: \+ <i lang="la"[^>]*>[^<]*<\/i>)+/g, '<bdi dir="ltr">$&</bdi>').replace(/\(([^()؀-ۿ]+)\)/g, '<bdi dir="ltr">($1)</bdi>') : h;
 };
-const norm = s => String(s).replace(/\u00a0/g, " ").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f\u0640\u064b-\u065f]/g,"");
+const norm = s => String(s).replace(/\u00a0/g, " ").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f\u0640\u064b-\u065f]/g,"").replace(/ᵉ/g,"e").replace(/ʳ/g,"r");
 const CASES = ["nom","voc","acc","gen","dat","abl"];
 const caseName = k => tx(L.cases[k]);
-const dName = n => tx({eu:`${n}. deklinabidea`, es:`${n}.ª declinación`, fr:`${n}${n === 1 ? "re" : "e"} déclinaison`, ar:`التصريف ${n}`});
+const dName = n => tx({eu:`${n}. deklinabidea`, es:`${n}.ª declinación`, fr:`${n}${n === 1 ? "ʳᵉ" : "ᵉ"} déclinaison`, ar:`التصريف ${n}`});
 const DCOL = ["","c-rose","c-sky","c-mint","c-lav","c-butter"];
 
 /* ---------- ikuspegiak / vistas ---------- */
@@ -128,6 +128,8 @@ function theory(){
 const item = (ex,i) => L.ariketak[ex][i];
 /* #hutsak orrian galdera zuri dago berriz / en #hutsak la pregunta vuelve a estar en blanco */
 const HU = {q:null, ok:{}, bad:{}, seen:{}};
+/* helbidea: #orria edo #orria/ariketa / dirección: #página o #página/ejercicio */
+const hid = () => location.hash.slice(1).split("/")[0], hsub = () => location.hash.split("/")[1] || "";
 const exDone = key => HU.q ? HU.ok[key] : S.r[key];
 function optLabel(ex, it, j){
   if(ex === "e1") return caseName(CASES[j] ?? j);
@@ -152,7 +154,7 @@ function okText(ex, it){
   if(ex === "e1") lab = caseName(it.a);
   else if(!gap && ex !== "d1") lab = optLabel(ex, it, it.a);
   const quote = ex === "e1" || gap;
-  const tr = it.tr && it.tr !== it.o?.[it.a] ? `<span class="tr">${quote ? qt(md(it.tr)) : md(it.tr)}</span>` : "";
+  const pl = x => String(x ?? "").replace(/[*_]/g, "").trim(), tr = it.tr && pl(it.tr) !== pl(it.o?.[it.a]) ? `<span class="tr">${quote ? qt(md(it.tr)) : md(it.tr)}</span>` : "";
   return `${t("ok")} ${lab ? "<b>"+lab+"</b>" : ""}${tr}${it.x ? `<span class="tr">${md(it.h)}</span>` : ""}`;
 }
 function exBlock(ex, i){
@@ -172,13 +174,15 @@ function exBlock(ex, i){
 const exBi = ex => L.ariketak[ex].every((_,i) => { const it = item(ex,i); return String(it.s).replace(/[*_]/g,"").length <= 50 && !it.cue && (it.o || []).reduce((n,o) => n + String(tx(o)).length + 4, 0) <= 105; });
 const exSet = ex => `${meter(ex, L.ariketak[ex].length)}<div class="exq${exBi(ex) ? " bi" : ""}">${L.ariketak[ex].map((_,i) => exBlock(ex,i)).join("")}</div><div class="exf" data-exf="${ex}" role="status">${exFin(ex)}</div>`;
 /* ariketa osatuta: abisua eta hurrengoa / ejercicio completo: aviso y siguiente */
-const EXF = {fin:{eu:"Ariketa amaituta.", es:"Ejercicio terminado.", fr:"Exercice terminé.", ar:"انتهى التمرين."}, nx:{eu:"Hurrengoa", es:"Siguiente", fr:"Suivant", ar:"التالي"}};
-const exFin = ex => L.ariketak[ex].every((_,i) => S.r[ex+"-"+i]) ? `<p><b lang="la">Optime!</b> ${tx(EXF.fin)}</p><button type="button" class="btn" data-exnx></button>` : "";
+const EXF = {fin:{eu:"Ariketa amaituta.", es:"Ejercicio terminado.", fr:"Exercice terminé.", ar:"انتهى التمرين."}, nx:{eu:"Hurrengoa", es:"Siguiente", fr:"Suivant", ar:"التالي"}, a1:{eu:"Lehenengoan", es:"A la primera", fr:"Du premier coup", ar:"من المحاولة الأولى"}, lk:{eu:"Kopiatu esteka", es:"Copiar enlace", fr:"Copier le lien", ar:"نسخ الرابط"}, lkd:{eu:"Esteka kopiatuta", es:"Enlace copiado", fr:"Lien copié", ar:"نُسخ الرابط"}};
+/* lehenengo saiakeran asmatutakoak / aciertos sin ningún fallo antes */
+const exA1 = ex => Object.keys(S.r).filter(k => k.startsWith(ex+"-") && !S.w[k]).length;
+const exFin = ex => L.ariketak[ex].every((_,i) => S.r[ex+"-"+i]) ? `<p><b lang="la">Optime!</b> ${tx(EXF.fin)} ${tx(EXF.a1)}${kl()} <bdi>${exA1(ex)} / ${L.ariketak[ex].length}</bdi></p><button type="button" class="btn" data-exnx></button>` : "";
 const exNext = e => { const d = e.closest("details.exd"), A = [...main.querySelectorAll("details.exd:not(.psd,.prg)")]; return d && A[A.indexOf(d) + 1]; };
 const exFinNx = () => main.querySelectorAll("button[data-exnx]").forEach(b => { const n = exNext(b), h = n?.querySelector("summary :is(h2,h3)"); if(h) b.innerHTML = `${tx(EXF.nx)}${kl()} ${h.innerHTML}`; else b.remove(); });
 function meter(ex, n){
   const k = Object.keys(S.r).filter(x => x.startsWith(ex+"-")).length;
-  return `<div class="score" id="m-${ex}"><b>${t("score")}${kl()} ${k} / ${n}</b><div class="meter"><i style="width:${Math.round(k/n*100)}%"></i></div></div>`;
+  return `<div class="score" id="m-${ex}"><b>${t("score")}${kl()} ${k} / ${n}</b><div class="meter"><i style="width:${Math.round(k/n*100)}%"></i></div>${k && ex !== "an" && ex !== "tl" ? `<span class="a1">${tx(EXF.a1)}${kl()} <bdi>${exA1(ex)}</bdi></span>` : ""}${/^mx\d/.test(ex) ? "" : `<button type="button" class="lnk lkb" data-lk="${ex}">${tx(EXF.lk)}</button>`}</div>`;
 }
 const resetBtn = keys => `<button class="reset" type="button" data-reset="${keys}">${t("reset")}</button>`;
 function writing(id, prompt, model, crit){
@@ -216,7 +220,7 @@ function aLab(k, x){
   return tx(A.func[x]);
 }
 const aGood = (ans, v) => String(ans).split("/").includes(v);
-const declName = n => tx({eu:`${n}. deklinabidea`, es:`${n}.ª declinación`, fr:`${n === 1 ? "1re" : n+"e"} déclinaison`, ar:`التصريف ${n}`});
+const declName = n => tx({eu:`${n}. deklinabidea`, es:`${n}.ª declinación`, fr:`${n === 1 ? "1ʳᵉ" : n+"ᵉ"} déclinaison`, ar:`التصريف ${n}`});
 function anDesc(w){
   const A = L.anL, c = w.code.split(" "), k = c[0], l = S.lang;
   const num = w.num !== "-" ? tx(A.num[w.num]).toLowerCase() : "";
@@ -232,7 +236,7 @@ function anDesc(w){
   if(k === "c") return `${tx(A.form.conj)} · ${lem}`;
   if(k === "ad") return `${tx(A.form.adv)} · ${lem}`;
   const [, tn, md_, vc, pe] = c, T = tx(A.tense[tn]), M = tx(A.mood[md_]), V = vc !== "-" ? ` (${tx(A.voice[vc])})` : "";
-  const P = {eu:`${pe}. pertsona ${num}`, es:`${pe}.ª persona del ${num}`, fr:`${pe === "1" ? "1re" : pe+"e"} personne du ${num}`, ar:`الشخص ${pe} ${num}`}[l];
+  const P = {eu:`${pe}. pertsona ${num}`, es:`${pe}.ª persona del ${num}`, fr:`${pe === "1" ? "1ʳᵉ" : pe+"ᵉ"} personne du ${num}`, ar:`الشخص ${pe} ${num}`}[l];
   const TM = {eu:`${M} ${T}`, es:`${T} ${M}`, fr:`${T} ${M}`, ar:`${T} · ${M}`}[l];
   return `${P} · ${TM}${V} · ${lem}`;
 }
@@ -305,7 +309,7 @@ function decl(){
   const D = L.decl;
   const ids = D.ids.map(d => `<div class="${d.c}"><span class="num"><bdi>${d.n}.</bdi></span><span class="gen" lang="la">${d.gen}</span><i lang="la">${d.ex}</i><small>${md(d.g)}</small></div>`).join("");
   const pick = D.models.map((m,j) => `<button type="button" class="${DCOL[m.d]}" data-model="${j}" aria-pressed="${S.model === j}"><i lang="la">${m.la.split(",")[0]}</i></button>`).join("");
-  const notes = D.notes.map(n => `<div class="dcard ${n.c}"><h3><bdi>${n.n}.</bdi></h3><ul>${n.li.map(l => `<li>${md(l)}</li>`).join("")}</ul></div>`).join("");
+  const notes = D.notes.map(n => `<div class="dcard ${n.c}"><h3>${dName(n.n)}</h3><ul>${n.li.map(l => `<li>${md(l)}</li>`).join("")}</ul></div>`).join("");
   const all = [1,2,3,4,5].map(n => `<h3 class="dhead ${DCOL[n]}">${dName(n)} · <span lang="la">${D.ids[n-1].gen}</span></h3><div class="tgrid tdec">${D.models.filter(m => m.d === n).map(m => paradigm(m, false)).join("")}</div>`).join("");
   return phead("c-peach", tx(D.title), md(D.lead), gnav("deklinabideak") + prtBar(["t","e","k"]), undefined, buruU("deklinabideak")) + `
   <section class="band"><div class="wrap">
@@ -400,7 +404,7 @@ const CX = {
     return utable({head:[""].concat(ks.map(k => C.tn[k])), rows:P.map((p,i) => [p].concat(ks.map(k => "*"+C.forms(v,k,"act")[i]+"*")))});
   },
   all(u){
-    const C = L.conj, voice = CV[u].voice, R = C.verbs.filter(v => v.reg), P = pron(), head = [""].concat(R.map(v => v.n === "m" ? C.cj.m : v.n + (S.lang === "es" ? ".ª" : S.lang === "fr" ? (v.n === "1" ? "re" : "e") : S.lang === "ar" ? "" : ".")));
+    const C = L.conj, voice = CV[u].voice, R = C.verbs.filter(v => v.reg), P = pron(), head = [""].concat(R.map(v => v.n === "m" ? C.cj.m : v.n + (S.lang === "es" ? ".ª" : S.lang === "fr" ? (v.n === "1" ? "ʳᵉ" : "ᵉ") : S.lang === "ar" ? "" : ".")));
     const one = k => `<h3 class="vt">${tx(C.tn[k])}</h3><p class="note">${cFx(voice, k)}${C.tr[voice][k] ? ` — ${qt(tx(C.tr[voice][k]))}` : ""}</p>` + utable({head, rows:P.map((p,i) => [p].concat(R.map(v => "*"+C.forms(v,k,voice)[i]+"*")))});
     const nf = R.map(v => C.nonFinite(v, voice));
     const box = (m, body, open) => `<details class="vall"${open ? " open" : ""}><summary>${tx(C.mood[m])}</summary>${body}</details>`;
@@ -1229,7 +1233,7 @@ function hzInfo(){
 function hzKind(x){
   const Z = L.hz, [k,a,b,c] = x.k, A = L.anL;
   if(k === "n") return `${tx(A.g[a])} · ${declName(+b)}${c ? " · " + tx(Z.pl) : ""}`;
-  if(k === "v") return a === "-" ? tx(L.conj.irr) : `${a === "m" ? tx({eu:"3. jokoa (-io)", es:"3.ª conjugación (-io)", fr:"3e conjugaison (-io)", ar:"التصريف 3 (-io)"}) : tx(L.conj.cj[a])}${b ? " · " + tx(L.conj.dep) : ""}`;
+  if(k === "v") return a === "-" ? tx(L.conj.irr) : `${a === "m" ? tx({eu:"3. jokoa (-io)", es:"3.ª conjugación (-io)", fr:"3ᵉ conjugaison (-io)", ar:"التصريف 3 (-io)"}) : tx(L.conj.cj[a])}${b ? " · " + tx(L.conj.dep) : ""}`;
   if(k === "p") return `${tx(A.form.prep)} + ${x.k.slice(1).map(caseName).join(" / ")}`;
   return tx({a:Z.adj, num:Z.num, pr:Z.pron, c:A.form.conj, ad:A.form.adv}[k]);
 }
@@ -1445,7 +1449,7 @@ function prTry(id){
   bad.forEach(k => { delete S.r[k]; delete S.w[k]; }); save();
   if(u.i != null) ITX[u.href] = u.i;
   PRGO = bad[0] || "";
-  if(location.hash === "#"+u.href){ route(false); goQ(PRGO); PRGO = ""; }
+  if(hid() === u.href && !hsub()){ route(false); goQ(PRGO); PRGO = ""; }
   else location.hash = u.href;
 }
 
@@ -1580,7 +1584,7 @@ function prtTheory(id){
 }
 let PRTY = 0, PRTB = null;
 function prtOpen(k, tid, btn){
-  const id = location.hash.slice(1), T = tid && L.testuak.find(x => x.id === tid), key = k === "k" || k === "ak";
+  const id = hid(), T = tid && L.testuak.find(x => x.id === tid), key = k === "k" || k === "ak";
   const ttl = k === "c" ? saWho(L.bilbo.stops[BF.s]) : T ? tx(T.title) : id === "ebau" ? tx(key ? L.ebau.ev.h : L.ebau.ev.hP) : main.querySelector("h1").innerHTML;
   const body = k === "h" ? prtRuta() : k === "c" ? prtFitxa() : k === "r" ? prtProg() : k === "w" ? hzPrint() : k[0] === "l" ? latPrint(k === "lp") : k === "t" ? prtTheory(id) : k[0] === "a" ? prtAn(key) : T ? prtText(T, key) : prtUnit(id, key);
   const el = document.createElement("div"); el.id = "prn";
@@ -1593,7 +1597,7 @@ function prtOpen(k, tid, btn){
 function prtClose(quiet){
   const el = document.getElementById("prn"); if(!el) return;
   el.remove(); document.body.classList.remove("prn");
-  if(!quiet){ scrollTo(0, PRTY); PRTB?.focus({preventScroll:true}); }
+  scrollTo(0, PRTY); if(!quiet) PRTB?.focus({preventScroll:true});
 }
 document.addEventListener("keydown", e => { if(e.key === "Escape") prtClose(); });
 window.addEventListener("hashchange", () => prtClose(1));
@@ -1601,7 +1605,8 @@ window.addEventListener("hashchange", () => prtClose(1));
 /* ---------- bilaketa orokorra / buscador general ---------- */
 /* indizea: orri guztiak uneko hizkuntzan sortzen dira memorian eta izenburuka zatitzen; ariketak eta ereduak kanpo */
 const BL = {q:"", lang:"", ix:null, hit:[], go:null}, BLH = "h2,h3:not(.lg h3),h4,.proz>summary";
-const blW = q => norm(q).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+/* arabieraz izen batzuk bi eratara idazten dira / en árabe algunos nombres se escriben de dos formas */
+const blW = q => norm(q).replace(/هانيبال/g, "حنبعل").replace(/اوغسطس/g, "اغسطس").split(/[^\p{L}\p{N}]+/u).filter(Boolean);
 const blQ = q => { const a = blW(q), st = L.bl.stop[S.lang].split(" ").map(norm), b = a.filter(x => !st.includes(x)); return b.length ? b : a; };
 /* bi hitz «berdinak» dira erroa berdina badute (declinación ~ declinaciones) / dos palabras valen si comparten la raíz */
 const blAl = x => x.replace(/^(?:وال|بال|ال)(?=..)/, "");
@@ -1626,7 +1631,7 @@ function blIndex(){
     const D = T.content, title = D.querySelector("h1").textContent.trim(), sec = [{h:title, i:-1, x:""}], lead = D.querySelector(".lead,h1+p")?.textContent.trim() || "";
     if(["aurrerapena","hutsak","gramatika","fonetika","literatura","historia","artea"].includes(id)){ pages.push({id, title, lead, nt:norm(title), sec:[]}); return; }
     D.querySelectorAll(BLH).forEach((h,i) => h.dataset.hi = i);
-    D.querySelectorAll(".cov,.krc li a,.gnav,.crumb,.unav,.pnav,.prb,.pbar,.btns,.ex,.tags,.pick,.meter,.chips,.tools,.egb,.check,.saved+details,textarea,button,select,label,svg,h1,.exf,.fewb,#itzB,#hzCard,#hzStat,#hzList,#ehList,.exn").forEach(e => e.remove());
+    D.querySelectorAll(".cov,.krc li a,.gnav,.crumb,.unav,.pnav,.prb,.pbar,.btns,.ex,.tags,.pick,.score,.chips,.tools,.egb,.check,.saved+details,textarea,button,select,label,svg,h1,.exf,.fewb,#itzB,#hzCard,#hzStat,#hzList,#ehList,.exn").forEach(e => e.remove());
     D.querySelectorAll("p,li,td,th,div,h2,h3,h4,summary,tr,figcaption,br,.hleg b,.hleg i,.htl b,.krc b,.ph b,.ph span,.lgw i,.lgw span,.stop span,.stop b").forEach(e => e.tagName === "BR" ? e.after(" ") : e.append(" "));
     const w = document.createTreeWalker(D, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT); let head = null;
     while(w.nextNode()){
@@ -1716,7 +1721,7 @@ function sekDraw(id){
 }
 const sekAll = () => [...main.querySelectorAll("details.sek")], sekLab = () => { const b = main.querySelector("[data-seka]"); if(b) b.textContent = tx(SEKT[sekAll().every(d => d.open) ? "c" : "o"]); };
 main.addEventListener("toggle", e => { if(e.target.matches?.(".sek")) sekLab(); }, true);
-NARROW.addEventListener("change", () => { if(NARROW.matches) sekDraw(location.hash.slice(1)); else sekOff(); });
+NARROW.addEventListener("change", () => { if(NARROW.matches) sekDraw(hid()); else sekOff(); });
 function tocDraw(id){
   main.classList.remove("sided"); if(PORT.includes(id)) main.dataset.port = id; else delete main.dataset.port;
   const H = tocH(), A = main.dataset.port ? [...main.querySelectorAll(".band .cards>a.card")] : [];
@@ -1740,10 +1745,48 @@ addEventListener("scroll", () => { if(!SPYT) SPYT = requestAnimationFrame(spy); 
 
 const VIEWS = {hasiera:home, bilaketa, idatzi, analisia, latinpraktika, kronologia, gramatika:() => gram("gramatika"), fonetika:() => gram("fonetika"), literatura:() => gram("literatura"), historia:() => gram("historia"), artea:() => gram("artea"), kasuak:theory, deklinabideak:decl, ariketak:practice, mitologia:myth, bilbo:sa, latinismoak:latin, ebau, itzulpena:itzuli, caesar:() => itzGroup("caesar"), eutropius:() => itzGroup("eutropius"), fabulae:() => itzGroup("fabulae"), hiztegia, aurrerapena, hutsak, buruz};
 Object.keys(L.units).forEach(k => VIEWS[k] = () => unit(k));
+/* helbide okerra: abisua eta antzekoena / dirección equivocada: aviso y la página más parecida */
+const EZD = {h:{eu:"Orri hau ez dago", es:"Esta página no existe", fr:"Cette page n’existe pas", ar:"هذه الصفحة غير موجودة"}, p:{eu:"Baliteke esteka gaizki idatzita edo osatu gabe egotea.", es:"Puede que el enlace esté mal escrito o incompleto.", fr:"Le lien est peut-être mal écrit ou incomplet.", ar:"قد يكون الرابط مكتوبًا بشكل خاطئ أو ناقصًا."}, n:{eu:"Agian hau bilatzen zenuen:", es:"Quizá buscabas:", fr:"Tu cherchais peut-être :", ar:"ربما كنت تبحث عن:"}, a:{eu:"Azala", es:"Portada", fr:"Accueil", ar:"الصفحة الرئيسية"}};
+function ezDago(h){
+  let g = "", d = 3; h = norm(h); Object.keys(VIEWS).forEach(k => { const e = blLev(h, k, 2); if(e < d){ d = e; g = k; } });
+  if(g){ const T = document.createElement("template"); T.innerHTML = VIEWS[g](); g = `<p>${tx(EZD.n)} <a href="#${g}"><b>${T.content.querySelector("h1").innerHTML}</b></a></p>`; }
+  return `<section class="phead c-sky"><div class="wrap"><h1>${tx(EZD.h)}</h1><p class="lead">${tx(EZD.p)}</p>${g}${blForm("nfFind")}<div class="btns" style="margin-top:20px"><a class="btn alt" href="#hasiera">${tx(EZD.a)}</a></div></div></section>`;
+}
+/* atzera egitean, utzitako lekura itzuli: historiako sarrera bakoitzaren tokia eta irekita zeudenak /
+   al volver atrás, al mismo sitio: posición y apartados abiertos de cada entrada del historial */
+try{ history.scrollRestoration = "manual"; }catch(e){}
+let LK = "", LEKU = {}; try{ LEKU = JSON.parse(sessionStorage.getItem("vl-leku")) || {}; }catch(e){}
+const lkKeep = () => { if(LK) LEKU[LK] = {y:document.getElementById("prn") ? PRTY : Math.round(scrollY), t:[...TOL], d:Date.now()}; };
+const lkSave = () => { lkKeep(); const K = Object.keys(LEKU).sort((a,b) => LEKU[b].d - LEKU[a].d).slice(0,40); try{ sessionStorage.setItem("vl-leku", JSON.stringify(Object.fromEntries(K.map(k => [k, LEKU[k]])))); }catch(e){} };
+function lkIn(){
+  TOL.clear(); LK = history.state?.k || ""; const P = LEKU[LK];
+  if(!LK){ LK = Date.now().toString(36) + Math.random().toString(36).slice(2,6); try{ history.replaceState({k:LK}, ""); }catch(e){} }
+  if(P){ P.t.forEach(x => TOL.add(x)); SEKL = hid(); }
+  return P;
+}
+const lkOut = P => P ? scrollTo({top:P.y, behavior:"instant"}) : subGo();
+addEventListener("pagehide", lkSave); document.addEventListener("visibilitychange", () => { if(document.hidden) lkSave(); });
+/* ariketa zehatz baterako esteka / enlace a un ejercicio concreto */
+function subSet(){
+  const s = hsub(), T = s && L.testuak.find(x => s === x.id || s.startsWith(x.id+"-")); if(!s) return;
+  if(T) ITX[T.g] = L.testuak.indexOf(T);
+  if(hid() === "analisia"){ const q = /^an-(\d+)$/.exec(s), n = /^n([1-9])$/.exec(s); if(ANT[s]) AN.ty = s; else if(q && L.analisia[q[1]]){ AN.ty = ""; AN.lv = L.analisia[q[1]].lv; } else if(n && L.anL.lvl[n[1]-1]){ AN.ty = ""; AN.lv = n[1]-1; } }
+}
+function subGo(){
+  const s = hsub(); if(!s) return;
+  if(hid() === "analisia" && !/^an-/.test(s)){ const e = document.getElementById("anH"); if(e) blFlash(e); return; }
+  const q = document.getElementById(s), m = document.getElementById("m-"+s), e = q && main.contains(q) ? q : m && (m.closest("details.exd:not(.psd)")?.querySelector("summary") || m);
+  if(e){ const d = e.tagName === "SUMMARY" && e.parentElement; if(d) d.open = true; blFlash(e); }
+}
+async function lkCopy(b){
+  const x = b.dataset.lk, u = location.origin + location.pathname + "#" + hid() + "/" + (x === "an" ? AN.ty || "n" + (AN.lv + 1) : x);
+  try{ await navigator.clipboard.writeText(u); b.textContent = tx(EXF.lkd); }
+  catch(e){ const i = document.createElement("input"); i.readOnly = true; i.value = u; i.className = "lki"; i.setAttribute("aria-label", tx(EXF.lk)); b.replaceWith(i); i.focus(); i.select(); }
+}
 function route(scroll){
-  const id = VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : "hasiera";
+  const h = hid(), id = Object.hasOwn(VIEWS, h) ? h : h ? "" : "hasiera";
   if(id !== "hutsak") HU.q = null; else if(!HU.q) huDeal();
-  main.innerHTML = VIEWS[id]();
+  main.innerHTML = id ? VIEWS[id]() : ezDago(h);
   const navId = GRAM.includes(id) ? "gramatika" : FON.includes(id) ? "fonetika" : LIT.includes(id) ? "literatura" : HIST.includes(id) ? "historia" : ART.includes(id) ? "artea" : L.itz.groups[id] || id === "hiztegia" ? "itzulpena" : id === "idatzi" || id === "analisia" ? "ariketak" : id === "latinpraktika" ? "latinismoak" : id === "kronologia" ? "historia" : id === "hutsak" ? "aurrerapena" : id;
   document.documentElement.dataset.s = id === "hiztegia" ? id : navId; /* atalaren kolorea / color de la sección (css) */
   document.querySelectorAll(".nav a,.util a").forEach(a => {
@@ -1788,9 +1831,10 @@ function setLang(l){
 document.querySelector(".langs").addEventListener("click", e => {
   const b = e.target.closest("button[data-l]"); if(b) setLang(b.dataset.l);
 });
-window.addEventListener("hashchange", () => { PRDEL = 0; PRIN = null; PRMS = ""; TOL.clear(); menuSet(false); route(true); if(PRGO){ goQ(PRGO); PRGO = ""; } if(HZ.go){ HZ.go = 0; document.getElementById("itzT")?.scrollIntoView(); } if(PZGO){ pzOpen(PZGO); PZGO = ""; } if(EHF.go){ EHF.go = 0; document.getElementById("ehLaw")?.scrollIntoView({block:"center"}); } blGo(); });
+window.addEventListener("hashchange", () => { PRDEL = 0; PRIN = null; PRMS = ""; lkKeep(); const P = lkIn(); if(!P) subSet(); menuSet(false); route(!P); if(PRGO){ goQ(PRGO); PRGO = ""; } if(HZ.go){ HZ.go = 0; document.getElementById("itzT")?.scrollIntoView(); } if(PZGO){ pzOpen(PZGO); PZGO = ""; } if(EHF.go){ EHF.go = 0; document.getElementById("ehLaw")?.scrollIntoView({block:"center"}); } blGo(); lkOut(P); });
 
 main.addEventListener("click", e => {
+  const lk = e.target.closest("button[data-lk]"); if(lk){ lkCopy(lk); return; }
   const bg = e.target.closest("[data-big]"); if(bg) return bigOpen(bg.dataset.big);
   const wg = e.target.closest("a[data-wrgo]"); if(wg){ const [k,vo] = wg.dataset.wrgo.split(":"); WR.k = k; WR.md = "t"; if(vo) WR.vo = vo; if(k === "n") WR.n = S.model; return; }
   const ln = e.target.closest("button[data-ln]");
@@ -1829,6 +1873,7 @@ main.addEventListener("click", e => {
   const b = e.target.closest("button[data-ex]");
   if(b){
     const ex = b.dataset.ex, i = +b.dataset.i, it = item(ex,i);
+    if(b.dataset.v !== String(it.a) && exDone(ex+"-"+i)) return; /* asmatuta dago: azalpena ez da ezabatzen / ya acertada: la explicación se queda */
     const box = document.getElementById(ex+"-"+i), fb = box.querySelector(".fb");
     if(b.dataset.v === String(it.a)){
       box.querySelectorAll("button").forEach(x => x.classList.remove("no"));
@@ -2004,7 +2049,7 @@ addEventListener("scroll", () => { TOP.hidden = scrollY < 1400; }, {passive:true
 TOP.addEventListener("click", () => { scrollTo(0,0); main.focus({preventScroll:true}); });
 
 /* ---------- abiarazi / arranque ---------- */
-const start = d => { load(d); setLang(S.lang); };
+const start = d => { load(d); const P = lkIn(); subSet(); setLang(S.lang); lkOut(P); if(P){ const y = scrollY; document.fonts?.ready.then(() => requestAnimationFrame(() => { if(Math.abs(scrollY - y) < 3) lkOut(P); })); } };
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
 
 /* ---------- konexiorik gabe / sin conexión ---------- */

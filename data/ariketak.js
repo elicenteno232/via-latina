@@ -32,13 +32,13 @@ e1:[
   h:{eu:"Zerekin borrokatzen dira? Tresna adierazten du, eta latinak preposiziorik gabe adierazten du.", es:"¿Con qué luchan? Expresa el instrumento, y el latín lo hace sin preposición.", fr:"Avec quoi combattent-ils ? C’est le moyen, que le latin exprime sans préposition.", ar:"بماذا يقاتلون؟ الكلمة تدلّ على الأداة، واللاتينية تعبّر عنها بلا حرف جرّ."},
   tr:{eu:"Erromatarrek ezpatekin borrokatzen dute.", es:"Los romanos luchan con espadas.", fr:"Les Romains combattent avec des épées.", ar:"يقاتل الرومانُ بالسيوف."}},
  {s:"Puer sub arbore dormit.", w:"arbore", a:"abl",
-  h:{eu:"*sub* + lekua: non? Ez dago mugimendurik, egoera baizik. (*arbor* 3. deklinabidekoa da.)", es:"*sub* + lugar: ¿dónde? No hay movimiento, sino situación. (*arbor* es de la 3.ª declinación.)", fr:"*sub* + lieu : où ? Il n’y a pas de mouvement, seulement une position. (*arbor* est de la 3e déclinaison.)", ar:"*sub* + مكان: أين؟ لا توجد حركة بل موضع ثابت. (*arbor* من التصريف الثالث.)"},
+  h:{eu:"*sub* + lekua: non? Ez dago mugimendurik, egoera baizik. (*arbor* 3. deklinabidekoa da.)", es:"*sub* + lugar: ¿dónde? No hay movimiento, sino situación. (*arbor* es de la 3.ª declinación.)", fr:"*sub* + lieu : où ? Il n’y a pas de mouvement, seulement une position. (*arbor* est de la 3ᵉ déclinaison.)", ar:"*sub* + مكان: أين؟ لا توجد حركة بل موضع ثابت. (*arbor* من التصريف الثالث.)"},
   tr:{eu:"Mutilak zuhaitzaren azpian lo egiten du.", es:"El niño duerme bajo el árbol.", fr:"Le garçon dort sous l’arbre.", ar:"ينام الولدُ تحت الشجرة."}}
 ],
 e2:[
  {s:"Puer ___ videt.", o:["puella","puellam","puellae"], a:1,
   cue:{eu:"«neska» · osagarri zuzena", es:"«a la niña» · complemento directo", fr:"« la fille » · COD", ar:"«البنتَ» · مفعول به"},
-  h:{eu:"Osagarri zuzena behar dugu. Zein da akusatiboaren amaiera 1. deklinabidean?", es:"Necesitamos el complemento directo. ¿Cuál es la terminación del acusativo en la 1.ª declinación?", fr:"Il faut un COD. Quelle est la terminaison de l’accusatif à la 1re déclinaison ?", ar:"نحتاج إلى مفعول به. ما نهاية حالة Accusativus في التصريف الأول؟"},
+  h:{eu:"Osagarri zuzena behar dugu. Zein da akusatiboaren amaiera 1. deklinabidean?", es:"Necesitamos el complemento directo. ¿Cuál es la terminación del acusativo en la 1.ª declinación?", fr:"Il faut un COD. Quelle est la terminaison de l’accusatif à la 1ʳᵉ déclinaison ?", ar:"نحتاج إلى مفعول به. ما نهاية حالة Accusativus في التصريف الأول؟"},
   tr:{eu:"Mutilak neska ikusten du.", es:"El niño ve a la niña.", fr:"Le garçon voit la fille.", ar:"الولدُ يرى البنتَ."}},
  {s:"___ rosas amat.", o:["puellam","puella","puellis"], a:1,
   cue:{eu:"«neskak» · subjektua", es:"«la niña» · sujeto", fr:"« la fille » · sujet", ar:"«البنتُ» · فاعل"},
@@ -46,11 +46,11 @@ e2:[
   tr:{eu:"Neskak arrosak maite ditu.", es:"La niña ama las rosas.", fr:"La fille aime les roses.", ar:"البنتُ تحبّ الورود."}},
  {s:"Marcus librum ___ dat.", o:["dominum","domini","domino"], a:2,
   cue:{eu:"«nagusiari» · zehar-osagarria", es:"«al amo» · complemento indirecto", fr:"« au maître » · complément d’objet second", ar:"«للسيّد» · مفعول غير مباشر"},
-  h:{eu:"Nori ematen dio liburua? Datiboa behar da, 2. deklinabidean.", es:"¿A quién da el libro? Hace falta el dativo de la 2.ª declinación.", fr:"À qui donne-t-il le livre ? Il faut le datif de la 2e déclinaison.", ar:"لِمَن يعطي الكتاب؟ نحتاج إلى Dativus في التصريف الثاني."},
+  h:{eu:"Nori ematen dio liburua? Datiboa behar da, 2. deklinabidean.", es:"¿A quién da el libro? Hace falta el dativo de la 2.ª declinación.", fr:"À qui donne-t-il le livre ? Il faut le datif de la 2ᵉ déclinaison.", ar:"لِمَن يعطي الكتاب؟ نحتاج إلى Dativus في التصريف الثاني."},
   tr:{eu:"Markok liburua ematen dio nagusiari.", es:"Marco da el libro al amo.", fr:"Marcus donne le livre au maître.", ar:"يعطي ماركوس الكتابَ للسيّد."}},
  {s:"Canis cum ___ ludit.", o:["pueros","pueris","puerorum"], a:1,
   cue:{eu:"«mutilekin» · konpainia, plurala", es:"«con los niños» · compañía, plural", fr:"« avec les garçons » · accompagnement, pluriel", ar:"«مع الأولاد» · مصاحبة، جمع"},
-  h:{eu:"*cum* + ablatiboa. Begiratu taulan 2. deklinabideko ablatibo plurala.", es:"*cum* + ablativo. Busca en la tabla el ablativo plural de la 2.ª declinación.", fr:"*cum* + ablatif. Cherche dans le tableau l’ablatif pluriel de la 2e déclinaison.", ar:"*cum* + Ablativus. ابحث في الجدول عن جمع Ablativus في التصريف الثاني."},
+  h:{eu:"*cum* + ablatiboa. Begiratu taulan 2. deklinabideko ablatibo plurala.", es:"*cum* + ablativo. Busca en la tabla el ablativo plural de la 2.ª declinación.", fr:"*cum* + ablatif. Cherche dans le tableau l’ablatif pluriel de la 2ᵉ déclinaison.", ar:"*cum* + Ablativus. ابحث في الجدول عن جمع Ablativus في التصريف الثاني."},
   tr:{eu:"Txakurrak mutilekin jolasten du.", es:"El perro juega con los niños.", fr:"Le chien joue avec les garçons.", ar:"يلعب الكلبُ مع الأولاد."}},
  {s:"Villa ___ magna est.", o:["domino","dominum","domini"], a:2,
   cue:{eu:"«nagusiaren» · izenaren osagarria", es:"«del amo» · complemento del nombre", fr:"« du maître » · complément du nom", ar:"«السيّدِ» · مضاف إليه"},
@@ -58,7 +58,7 @@ e2:[
   tr:{eu:"Nagusiaren etxaldea handia da.", es:"La casa de campo del amo es grande.", fr:"La villa du maître est grande.", ar:"بيتُ السيّدِ الريفيّ كبير."}},
  {s:"___, veni!", o:["Marcus","Marce","Marcum"], a:1,
   cue:{eu:"«Marko!» · deia", es:"«¡Marco!» · llamada", fr:"« Marcus ! » · interpellation", ar:"«يا ماركوس!» · نداء"},
-  h:{eu:"Norbaiti deitzen diogu: bokatiboa. 2. deklinabidean, *-us* amaiera aldatu egiten da.", es:"Llamamos a alguien: vocativo. En la 2.ª declinación, la terminación *-us* cambia.", fr:"On appelle quelqu’un : vocatif. À la 2e déclinaison, la terminaison *-us* change.", ar:"نحن ننادي شخصًا: Vocativus. في التصريف الثاني تتغيّر النهاية *-us*."},
+  h:{eu:"Norbaiti deitzen diogu: bokatiboa. 2. deklinabidean, *-us* amaiera aldatu egiten da.", es:"Llamamos a alguien: vocativo. En la 2.ª declinación, la terminación *-us* cambia.", fr:"On appelle quelqu’un : vocatif. À la 2ᵉ déclinaison, la terminaison *-us* change.", ar:"نحن ننادي شخصًا: Vocativus. في التصريف الثاني تتغيّر النهاية *-us*."},
   tr:{eu:"Marko, zatoz!", es:"¡Marco, ven!", fr:"Marcus, viens !", ar:"يا ماركوس، تعالَ!"}}
 ],
 e3:{

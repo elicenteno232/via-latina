@@ -132,7 +132,7 @@ LATINA.ariketak.pz4 = [
 ["litteram","littera","litt’ra",["lintera","littere"],"letra","sin"]
 ].map(([la,a,ok,bad,z,k],i) => { const p = (i*2+1) % 3, o = [...bad]; o.splice(p, 0, ok);
  return {s:`*${la}* → ${a} → **?** → ${z}`, nl:1, o:o.map(x => ({es:x})), a:p,
-  h:L4(l => ({eu:"Prozesu honen bila zabiltza", es:"El proceso que buscas es", fr:"Le processus à chercher", ar:"العملية المطلوبة"})[l] + ": " + N[k].n[l] + "."),
+  h:L4(l => ({eu:"Prozesu honen bila zabiltza", es:"El proceso que buscas es", fr:"Le processus à chercher\u00a0", ar:"العملية المطلوبة"})[l] + ": " + N[k].n[l] + "."),
   tr:L4(l => `*${la}* → ${a} → **${ok}** → ${z}. ${N[k].n[l]}. ${N[k].what[l]}`)}; });
 
 /* ordena: [latina, emaitza, zuzena, okerrak, laguntza, azalpena] */

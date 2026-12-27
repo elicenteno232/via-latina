@@ -81,7 +81,7 @@ LATINA.fot = [
   tr:O("Senatuak eta erromatar herriak, Tito Vespasiano Augusto jainkotuari, Vespasiano jainkotuaren semeari.",
    "El Senado y el pueblo romano, al divino Tito Vespasiano Augusto, hijo del divino Vespasiano.",
    "Le Sénat et le peuple romain, au divin Titus Vespasien Auguste, fils du divin Vespasien.",
-   "مجلس الشيوخ والشعب الروماني إلى المؤلَّه تيتوس فسباسيانوس أوغسطس، ابن المؤلَّه فسباسيانوس."),
+   "مجلس الشيوخ والشعب الروماني إلى المؤلَّه تيتوس فسباسيانوس أغسطس، ابن المؤلَّه فسباسيانوس."),
   c:O("Lehen lerroa laburtuta: **SPQR**. *Divo Tito… filio*: datiboa, nori eskainia. Aditzik ez: *dedicavit* isilpean dago. *Divus*: hil ondoren jainko egindako enperadorea.",
    "La primera línea, abreviada: **SPQR**. *Divo Tito… filio*: dativo, a quién se dedica. No hay verbo: se sobreentiende *dedicavit*. *Divus*: emperador divinizado tras su muerte.",
    "La première ligne, abrégée : **SPQR**. *Divo Tito… filio* : datif, à qui c’est dédié. Pas de verbe : *dedicavit* est sous-entendu. *Divus* : empereur divinisé après sa mort.",

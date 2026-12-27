@@ -244,7 +244,7 @@ task:{k:"eh4", T:O("4. Zeregina: EBAU motako galdera","4. Tarea: pregunta tipo P
 /* 1. ariketa: pista eta azalpena hitzaren urratsetatik ateratzen dira */
 const ehW = la => LATINA.eh.words.find(w => w.la === la);
 const ehStep = s => s.op === "=" ? `*${s.a}* = **${s.b}**` : `*${s.a}* → **${s.b}**`;
-const ehAll = (w, l) => w.st.map(s => ehStep(s) + (l ? ` (${LATINA.eh.law[s.k][l].replace(/\*/g,"")})` : "")).join("; ");
+const ehAll = (w, l) => w.st.map(s => ehStep(s) + (l ? ` (${LATINA.eh.law[s.k][l].replace(/\*/g,"")})` : "")).join(" · ");
 LATINA.ariketak.eh1 = [
  ["pacem",["poz","bake","baso"],1],["castellum",["gaztelu","gaztaina","gazta"],0],["regem",["arraio","errege","erregai"],1],
  ["florem",["lore","poz","lur"],0],["honorem",["oinordeko","ohore","ohitura"],1],["librum",["libera","lubaki","liburu"],2],

@@ -15,7 +15,7 @@ legio, legionis|n f 3|legioa¦legión¦légion¦فيلق|legio¦legión¦légion
 castra, -orum|n n 2 pl|kanpamentua¦campamento¦camp¦معسكر|gaztelu¦castro, castillo¦château
 dux, ducis|n m 3|buruzagia, jenerala¦jefe, general¦chef, général¦قائد|duke¦duque¦duc
 imperator, imperatoris|n m 3|jenerala; enperadorea¦general; emperador¦général ; empereur¦قائد؛ إمبراطور|enperadore¦emperador¦empereur
-legatus, -i|n m 2|enbaxadorea; legatua¦embajador; legado¦ambassadeur ; légat¦سفير؛ نائب القائد|-¦legado¦légat
+legatus, -i|n m 2|mandataria, enbaxadorea; legatua¦embajador; legado¦ambassadeur ; légat¦سفير؛ نائب القائد|-¦legado¦légat
 eques, equitis|n m 3|zaldizkoa¦jinete¦cavalier¦فارس|-¦ecuestre¦équestre
 pedes, peditis|n m 3|oinezko soldadua¦soldado de infantería¦fantassin¦جندي مشاة|peoi¦peón¦piéton
 pugna, -ae|n f 1|borroka, gudua¦combate, batalla¦combat¦قتال|-¦pugna¦pugnace
@@ -372,14 +372,14 @@ const E = [
  ["duxit","duco","dux dico",0,"Perfektua da: *dux-* erroa eta *-it*.¦Es un perfecto: raíz *dux-* y *-it*.¦C’est un parfait : radical *dux-* et *-it*.¦هو Perfectum: الجذر *dux-* مع *-it*."],
  ["cepit","capio","caput caedo",2,"*cep-*: hirugarren forma nagusia duen aditza bilatu.¦*cep-*: busca el verbo que tiene ese perfecto.¦*cep-* : cherche le verbe qui a ce parfait.¦*cep-*: ابحث عن الفعل الذي له هذا الـPerfectum."],
  ["egit","ago","ager ego",1,"Perfektua da, eta erroko bokala aldatu da: *a* → *e*.¦Es un perfecto y ha cambiado la vocal de la raíz: *a* → *e*.¦C’est un parfait, et la voyelle du radical a changé : *a* → *e*.¦هو Perfectum وتغيّرت حركة الجذر: *a* → *e*."],
- ["agros","ager","ago annus",0,"*-os*: 2. deklinabideko akusatibo plurala.¦*-os*: acusativo plural de la 2.ª declinación.¦*-os* : accusatif pluriel de la 2e déclinaison.¦*-os*: Accusativus جمع من التصريف الثاني."],
+ ["agros","ager","ago annus",0,"*-os*: 2. deklinabideko akusatibo plurala.¦*-os*: acusativo plural de la 2.ª declinación.¦*-os* : accusatif pluriel de la 2ᵉ déclinaison.¦*-os*: Accusativus جمع من التصريف الثاني."],
  ["gessit","gero","genus ego",2,"*Bellum gessit*: «gerra egin zuen».¦*Bellum gessit*: «hizo la guerra».¦*Bellum gessit* : « il fit la guerre ».¦*Bellum gessit*: «خاض الحرب»."],
  ["tulit","fero","trado tres",0,"Aditz irregularra da: hiru erro guztiz desberdin ditu.¦Es un verbo irregular, con tres raíces totalmente distintas.¦C’est un verbe irrégulier, avec trois radicaux tout à fait différents.¦هو فعل شاذّ له ثلاثة جذور مختلفة تمامًا."],
  ["misit","mitto","miles mille",1,"Perfektua da: *mis-*. Pentsatu «misio» hitzean.¦Es un perfecto: *mis-*. Piensa en «misión».¦C’est un parfait : *mis-*. Pense à « mission ».¦هو Perfectum: *mis-*. فكّر في الكلمة الإسبانية «misión»."],
- ["itineribus","iter","interea inter",2,"*-ibus*: 3. deklinabideko datibo edo ablatibo plurala. Genitiboa: *itiner-is*.¦*-ibus*: dativo o ablativo plural de la 3.ª. Su genitivo es *itiner-is*.¦*-ibus* : datif ou ablatif pluriel de la 3e. Son génitif est *itiner-is*.¦*-ibus*: Dativus أو Ablativus جمع من التصريف الثالث. وGenitivus منه *itiner-is*."],
+ ["itineribus","iter","interea inter",2,"*-ibus*: 3. deklinabideko datibo edo ablatibo plurala. Genitiboa: *itiner-is*.¦*-ibus*: dativo o ablativo plural de la 3.ª. Su genitivo es *itiner-is*.¦*-ibus* : datif ou ablatif pluriel de la 3ᵉ. Son génitif est *itiner-is*.¦*-ibus*: Dativus أو Ablativus جمع من التصريف الثالث. وGenitivus منه *itiner-is*."],
  ["reliquit","relinquo","reliquus res",0,"*-it* aditz-amaiera da; beraz, ez da izenondoa.¦*-it* es una desinencia verbal: no es el adjetivo.¦*-it* est une désinence verbale : ce n’est pas l’adjectif.¦*-it* نهاية فعل: فليست الصفة."],
  ["peditum","pedes","peto pugna",1,"Genitibo plurala da. Zaldirik gabe borrokatzen direnak dira.¦Es un genitivo plural: los que luchan sin caballo.¦C’est un génitif pluriel : ceux qui combattent sans cheval.¦هو Genitivus جمع: من يقاتلون بلا خيل."],
- ["vicerunt","vinco","vicinus vir",2,"*-erunt*: perfektuko 3. pertsona plurala. *Veni, vidi, vici*.¦*-erunt*: 3.ª persona del plural del perfecto. *Veni, vidi, vici*.¦*-erunt* : 3e personne du pluriel du parfait. *Veni, vidi, vici*.¦*-erunt*: الغائبون في Perfectum. *Veni, vidi, vici*."]
+ ["vicerunt","vinco","vicinus vir",2,"*-erunt*: perfektuko 3. pertsona plurala. *Veni, vidi, vici*.¦*-erunt*: 3.ª persona del plural del perfecto. *Veni, vidi, vici*.¦*-erunt* : 3ᵉ personne du pluriel du parfait. *Veni, vidi, vici*.¦*-erunt*: الغائبون في Perfectum. *Veni, vidi, vici*."]
 ];
 const hzE = E => E.map(([f, k, o, a, h]) => { const x = by(k), O = o.split(" ").map(y => by(y).la); O.splice(a, 0, x.la); return {s:f, w:f, o:O, a, h:S(h), tr:x.m}; });
 A.hz2 = hzE(E);
@@ -389,7 +389,7 @@ A.hz3 = [["flos","fulgeo filia",0,"lore¦florero¦fleuriste"],["speculum","spect
   return {nl:1, s:per(l => Q[l](D[{eu:0, es:1, fr:2, ar:1}[l]])), o:O, a, h:per(l => H[l](x.m[l])), tr:per(l => `«${x.m[l]}»`)};
 });
 A.hz4 = hzE([
- ["patrem","pater","patria puer",1,"*-em*: 3. deklinabideko akusatibo singularra.¦*-em*: acusativo singular de la 3.ª declinación.¦*-em* : accusatif singulier de la 3e déclinaison.¦*-em*: Accusativus مفرد من التصريف الثالث."],
+ ["patrem","pater","patria puer",1,"*-em*: 3. deklinabideko akusatibo singularra.¦*-em*: acusativo singular de la 3.ª declinación.¦*-em* : accusatif singulier de la 3ᵉ déclinaison.¦*-em*: Accusativus مفرد من التصريف الثالث."],
  ["vidit","video","vivo verto",0,"Perfektua da: *vid-* erroa eta *-it*. *Veni, vidi, vici*.¦Es un perfecto: raíz *vid-* y *-it*. *Veni, vidi, vici*.¦C’est un parfait : radical *vid-* et *-it*. *Veni, vidi, vici*.¦هو Perfectum: الجذر *vid-* مع *-it*. *Veni, vidi, vici*."],
  ["lucem","lux","lex lyra",2,"Nominatiboko *-x* hizkiaren atzean *-c-* dago: *luc-*.¦Detrás de la *-x* del nominativo está la *-c-*: *luc-*.¦Derrière le *-x* du nominatif se cache le *-c-* : *luc-*.¦خلف *-x* في Nominativus يوجد *-c-*: *luc-*."],
  ["amisit","amitto","amo amicus",0,"Konposatua da: *a-* + *mitto*, *misi*.¦Es un compuesto: *a-* + *mitto*, *misi*.¦C’est un composé : *a-* + *mitto*, *misi*.¦فعل مركّب: *a-* + *mitto*، *misi*."],
@@ -399,7 +399,7 @@ A.hz4 = hzE([
  ["sanguine","sanguis","signum saxum",0,"Genitiboari begiratu: *sanguin-is*.¦Fíjate en el genitivo: *sanguin-is*.¦Regarde le génitif : *sanguin-is*.¦انظر إلى Genitivus: *sanguin-is*."],
  ["movit","moveo","moneo mordeo",2,"*moneo* aditzak *monui* egiten du; *mordeo* aditzak, *momordi*.¦*moneo* hace *monui*, y *mordeo* hace *momordi*.¦*moneo* fait *monui*, et *mordeo* fait *momordi*.¦*moneo* يصير *monui*، و*mordeo* يصير *momordi*."],
  ["quaesivit","quaero","quoque curro",0,"Cereresek alaba bilatu zuen: *quaesivit*. Pentsatu «kuestio» hitzean.¦Ceres buscó a su hija: *quaesivit*. Piensa en «cuestión».¦Cérès chercha sa fille : *quaesivit*. Pense à « question ».¦بحثت كيريس عن ابنتها: *quaesivit*. فكّر في الكلمة الإسبانية «cuestión»."],
- ["oculis","oculus","audio ala",1,"*-is*: 2. deklinabideko datibo edo ablatibo plurala.¦*-is*: dativo o ablativo plural de la 2.ª declinación.¦*-is* : datif ou ablatif pluriel de la 2e déclinaison.¦*-is*: Dativus أو Ablativus جمع من التصريف الثاني."],
+ ["oculis","oculus","audio ala",1,"*-is*: 2. deklinabideko datibo edo ablatibo plurala.¦*-is*: dativo o ablativo plural de la 2.ª declinación.¦*-is* : datif ou ablatif pluriel de la 2ᵉ déclinaison.¦*-is*: Dativus أو Ablativus جمع من التصريف الثاني."],
  ["momordit","mordeo","moveo moneo",2,"Perfektu bikoiztua: hasierako silaba errepikatzen da (*mo-mord-*).¦Perfecto con reduplicación: se repite la sílaba inicial (*mo-mord-*).¦Parfait à redoublement : la syllabe initiale est répétée (*mo-mord-*).¦Perfectum بتكرار المقطع الأوّل (*mo-mord-*)."]
 ]);
 })();

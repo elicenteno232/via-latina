@@ -44,7 +44,7 @@ LATINA.lgt = [
   c:O("Hemen ez dira erromatarrak: galiarrak eta belgikarrak dira. *Testudo* ez zen Erromarena bakarrik. *Testudine facta*: <a href=\"#absolutua\">ablatibo absolutua</a>.",
    "Aquí no son los romanos: son los galos y los belgas. La *testudo* no era solo de Roma. *Testudine facta*: <a href=\"#absolutua\">ablativo absoluto</a>.",
    "Ici, ce ne sont pas les Romains : ce sont les Gaulois et les Belges. La *testudo* n’était pas propre à Rome. *Testudine facta* : <a href=\"#absolutua\">ablatif absolu</a>.",
-   "ليسوا الرومان هنا، بل الغاليون والبلجيون. لم تكن *testudo* حكرًا على روما. *Testudine facta*: <a href=\"#absolutua\">ablativus absolutus</a>.")},
+   "ليسوا الرومان هنا، بل الغاليّون والبلجيون. لم تكن *testudo* حكرًا على روما. *Testudine facta*: <a href=\"#absolutua\">ablativus absolutus</a>.")},
  {h:SPLIT("4. Hamar kohorte eta arrano bat|4. Diez cohortes y un águila|4. Dix cohortes et un aigle|4. عشر كتائب ونسر واحد"), v:SPLIT("Vegezio, *Epitoma rei militaris* II, 6|Vegecio, *Epitoma rei militaris* II, 6|Végèce, *Epitoma rei militaris* II, 6|فيغيتيوس، *Epitoma rei militaris* II، 6"),
   la:["Sciendum autem est","in una legione decem cohortes esse debere."],
   tr:O("Jakin behar da legio batean hamar kohorte egon behar direla.",
@@ -226,7 +226,7 @@ A.lg4 = [
  ["Bularra eta bizkarra babestu nahi ditut.|Quiero protegerme el pecho y la espalda.|Je veux protéger ma poitrine et mon dos.|أريد حماية صدري وظهري.","pilum caligae lorica",2,"Katezkoa edo xaflazkoa.|De malla o de láminas.|En mailles ou en lames.|من حلقات أو صفائح."]
 ].map(([s,o,a,h]) => ({s:SPLIT(s), nl:1, o:o.split(" ").map(la), a, h:HH(h)}));
 A.lg5 = [
- ["*Testudo* erromatarrek bakarrik erabiltzen zuten.|Solo los romanos usaban la *testudo*.|Seuls les Romains employaient la *testudo*.|كان الرومان وحدهم يستعملون *testudo*.",1,"Zesarrek dio galiarrek ere bai.|César cuenta que los galos también.|César raconte que les Gaulois aussi.|يذكر قيصر أنّ الغاليين استعملوها أيضًا."],
+ ["*Testudo* erromatarrek bakarrik erabiltzen zuten.|Solo los romanos usaban la *testudo*.|Seuls les Romains employaient la *testudo*.|كان الرومان وحدهم يستعملون *testudo*.",1,"Zesarrek dio galiarrek ere bai.|César cuenta que los galos también.|César raconte que les Gaulois aussi.|يذكر قيصر أنّ الغاليّين استعملوها أيضًا."],
  ["*Auxilia*ko soldaduek herritartasuna lor zezaketen.|Los soldados de los *auxilia* podían conseguir la ciudadanía.|Les soldats des *auxilia* pouvaient obtenir la citoyenneté.|كان بإمكان جنود *auxilia* الحصول على المواطنة.",0,"25 urteren ondoren.|Tras 25 años.|Après 25 ans.|بعد 25 سنة."],
  ["Vegeziok *Si vis pacem, para bellum* idatzi zuen, hitzez hitz.|Vegecio escribió, palabra por palabra, *Si vis pacem, para bellum*.|Végèce a écrit mot pour mot *Si vis pacem, para bellum*.|كتب فيغيتيوس حرفيًّا *Si vis pacem, para bellum*.",1,"*Qui desiderat pacem, praeparet bellum*."],
  ["León hiria legio baten kanpamentua izan zen.|La ciudad de León fue el campamento de una legión.|La ville de León fut le camp d’une légion.|كانت مدينة ليون معسكر فيلق.",0,"*Legio VII Gemina*."],
