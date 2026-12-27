@@ -661,7 +661,7 @@ a.card.ready:hover{box-shadow:0 12px 24px -14px rgba(70,45,80,.5)}
 .hmap .sl.on{fill:#fffaf0;stroke:var(--ink);stroke-width:3px}
 
 /* ===== lerrokatzea, mitoen irudiak / alineación, ilustraciones de los mitos ===== */
-.lead,.doc p,.card .tx span{text-wrap:pretty}
+
 .phead .box{clear:both}
 @media(min-width:1000px){.wrap.doc{max-width:1240px}main:not(.sided) .wrap.doc>*{max-width:860px}}
 @media(max-width:1199px){.side:has(.few){display:none}}
@@ -1029,7 +1029,11 @@ main .sek>summary h2{flex:1;margin:0;padding:0;border:0;font-size:20px;line-heig
 .sag .arg{max-width:320px}@media(min-width:700px){.sagb.im{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,280px);gap:0 26px;align-items:start}.sagb .arg{order:2}[data-s=bilbo] .phead h1{font-size:clamp(28px,3.7vw,50px)}}
 @media(max-width:699px){[data-s=bilbo] .phead{--h:250px}}
 /* testu guztia justifikatuta, hitz luzeak zatituta tarte handirik ez uzteko / todo el texto justificado, con guiones para que no queden huecos; no títulos, botones ni formas latinas */
-body{text-align:justify;-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:7 3 3}h1,h2,h3,h4,h5,th,summary,label,.lead b,.tag,.gnav,.crumb,.pnav,.unav,.toc,.prb,.btns,.pick,footer li{text-align:start}h1,h2,h3,h4,h5,th,button,.btn,.chip,select,nav,.toc,.para,.ins,.tag,bdi,[lang=la],[lang=grc],i[lang],[dir=ltr]:not(html),.aks,.gr{-webkit-hyphens:manual;hyphens:manual}
+body{text-align:justify;-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:6 2 2}h1,h2,h3,h4,h5,th,summary,label,.lead b,.tag,.gnav,.crumb,.pnav,.unav,.toc,.prb,.btns,.pick,footer li{text-align:start}h1,h2,h3,h4,h5,th,button,.btn,.chip,select,nav,.toc,.para,.ins,.tag,bdi,[lang=la],[lang=grc],i[lang],[dir=ltr]:not(html),.aks,.gr{-webkit-hyphens:manual;hyphens:manual}
 label.ck,.pst2 .use{text-align:justify}
 /* erdiratutako taulak eta arkuak: lerro osoak justifikatuta, azkena erdian / tablas y arcos centrados: líneas completas justificadas, la última centrada */
 .para td:not(:first-child),.aks p,.arg figcaption{text-align:justify;text-align-last:center}.aks p{text-wrap:wrap;-webkit-hyphens:auto;hyphens:auto}.para td:not(:first-child):not([lang]){-webkit-hyphens:auto;hyphens:auto}
+.opts button,label.ck{-webkit-hyphens:auto;hyphens:auto}.opts button:lang(la),.opts [lang=la]{-webkit-hyphens:manual;hyphens:manual}
+main label:has(+textarea){display:block}
+@media(min-width:700px){body{hyphenate-limit-chars:9 4 4}}
+@media(min-width:700px){.phead p,.doc>p,.doc>ul>li,.doc>ol>li,.vall>p,.vall>ul>li,.vall>details>p,.box>p{-webkit-hyphens:none;hyphens:none}}

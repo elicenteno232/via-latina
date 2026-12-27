@@ -34,7 +34,7 @@ LATINA.bl.alias = {
  artea:S("arte, erromatar arte, monumentu|arte, arte romano, monumentos|art, art romain, monuments|فن, فن روماني"),
  latinismoak:S("latinismo, esamolde, latinezko esaldi|latinismo, expresiones latinas, frases latinas, frases latin, locuciones|latinisme, expressions latines, locutions|عبارات لاتينية"),
  hiztegia:S("hiztegi, hitz, lexiko, zerrenda, fitxa, karta|vocabulario, diccionario, palabras, lexico, tarjetas, lista palabras|vocabulaire, dictionnaire, mots, lexique, cartes|مفردات, معجم, كلمات"),
- ebau:S("ebau, azterketa, selektibitate, hautaproba, sarbide, unibertsitate, pau|pau, ebau, selectividad, examen, examenes, acceso universidad, evau, solucionario|examen, bac, universite, pau, corrige|امتحان, جامعة, ebau, pau"),
+ ebau:S("ebau, azterketa, azterketa ebatzia, azterketa eredua, selektibitate, hautaproba, sarbide, unibertsitate, pau|pau, ebau, selectividad, examen, examenes, acceso universidad, evau, solucionario, examen resuelto, modelo de examen, como responder|examen, bac, universite, pau, corrige|امتحان, جامعة, ebau, pau"),
  aurrerapena:S("aurrerapen, kopia, gorde, beste ordenagailu, emaitza, puntuazio, nota|progreso, copia, guardar, otro ordenador, resultados, puntuacion, notas|progres, copie, enregistrer, autre ordinateur, resultats, score, notes|تقدم, نسخة, نتائج"),
  hutsak:S("huts, akats, errore|fallos, errores, mis fallos|erreurs, fautes|أخطاء"),
  buruz:S("lizentzia, kreditu, pribatutasun, iturri, argazki|licencia, creditos, privacidad, fuentes, fotos|licence, credits, confidentialite, sources, photos|ترخيص, خصوصية, مصادر, صور"),

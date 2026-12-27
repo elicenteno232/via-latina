@@ -43,7 +43,7 @@ function arFlow(src){
   });
 }
 const md = s => {
-  const h = (S.lang === "ar" ? arFlow(tx(s)) : tx(s)).replace(/\(\d+[-–]\d+\)/g,'<span class="nw">$&</span>').replace(/\*\*\*([^*]+)\*\*\*/g,"<b>*$1*</b>").replace(/\*\*(.+?)\*\*/g,(m,x) => /^-\S{1,9}$/.test(x) ? `<b class="nw">${x}</b>` : `<b>${x}</b>`).replace(/\*(.+?)\*/g,(m,x) => `<i lang="la"${x.length < 28 ? ' class="nw"' : ""}>${x}</i>`);
+  const h = (S.lang === "ar" ? arFlow(tx(s)) : tx(s)).replace(/\(\d+[-–]\d+\)/g,'<span class="nw">$&</span>').replace(/\*\*\*([^*]+)\*\*\*/g,"<b>*$1*</b>").replace(/\*\*(.+?)\*\*/g,(m,x) => /^-\S{1,9}$/.test(x) ? `<b class="nw">${x}</b>` : `<b>${x}</b>`).replace(/\*(.+?)\*/g,(m,x) => `<i lang="la"${x.length < (S.lang === "ar" ? 28 : 14) ? ' class="nw"' : ""}>${x}</i>`);
   /* arabieraz: latinezko laburdurak parentesi artean (+ Abl.) ez daitezen buelta ematen */
   return S.lang === "ar" ? h.replace(/<i lang="la"[^>]*>[^<]*<\/i>(?: \+ <i lang="la"[^>]*>[^<]*<\/i>)+/g, '<bdi dir="ltr">$&</bdi>').replace(/\(([^()؀-ۿ]+)\)/g, '<bdi dir="ltr">($1)</bdi>') : h;
 };
@@ -1037,6 +1037,12 @@ function drawLatin(){
 }
 
 /* ---------- EBAU / PAU ---------- */
+/* adibide ebatzia: galdera, zure erantzuna, eredua eta berrikuspena / ejemplo resuelto: pregunta, tu respuesta, modelo y repaso */
+const ebEredu = () => { const E = L.ebau, V = E.ev, Q = E.qs.flat(); return `<h2>${tx(V.h)}</h2><p>${md(V.p)}</p><p>${md(V.t)}</p>
+    <div class="box q"><p class="ttext" lang="la" dir="ltr">${V.la}</p><p class="note">${md(V.src)}</p></div>
+    ${V.it.map((x,i) => { const k = "pb"+i, n = Q[i][0]; return `<details class="vall exd" data-tol="${k}"${!i || TOL.has(k) ? " open" : ""}><summary><h3>${tx(Q[i][1])}</h3><span class="exn"><bdi>${n} ${tx(E.pt[n > 1 ? 0 : 1])}</bdi> · <bdi>${x.m} ${tx(V.min)}</bdi></span></summary>
+      <p>${md(x.q)}</p><label for="${k}t"><b>${t("yours")}</b></label><textarea id="${k}t"${i % 5 ? ' class="tshort"' : ""} data-note="${k}t">${esc(S.notes[k+"t"] || "")}</textarea><div class="saved">${t("saved")}</div>
+      <details><summary>${tx(V.mod)}</summary>${md(x.a)}<p><b>${tx(i < 5 ? V.rev : V.fin)}</b></p>${checklist(k+"c", x.c)}</details></details>`; }).join("")}`; };
 function ebau(){
   const E = L.ebau;
   const lk = (p, lab) => `<a href="${EHU}${p}" target="_blank" rel="noopener">${tx(lab)}</a>`;
@@ -1050,6 +1056,7 @@ function ebau(){
     ${h2first(tx(E.hS))}${md(E.struct)}
     <h3>${tx(E.hB[0])}</h3><p>${md(E.pA)}</p>${qs(E.qs[0])}
     <h3>${tx(E.hB[1])}</h3>${qs(E.qs[1])}
+    ${ebEredu()}
     <h2>${tx(E.hG)}</h2>${md(E.gram)}
     <h2>${tx(E.hY)}</h2>
     ${tab(N)}${tolBox("ebz", `${Z[Z.length-1][0]} – ${Z[0][0]}`, tab(Z))}
@@ -1403,14 +1410,14 @@ function huMark(key, ok){
 /* euskarazko hitz luzeak silabaka zatitzeko marka ikusezinak: nabigatzaile askok ez dakite euskaraz zatitzen (testua justifikatuta dago) /
    guiones opcionales en euskera: muchos navegadores no saben partir palabras en euskera, y el texto va justificado */
 const euHy = w => {
-  const U = w.match(/tt|ts|tx|tz|dd|ll|rr|[bfgkp][lr]|[dt]r|\p{L}/gu), v = u => /^[aeiouü]$/.test(u); let o = "", n = 0;
-  U.forEach((u,i) => { if(n > 2 && w.length - n > 2 && !v(u) && i && U[i+1] && v(U[i+1])) o += "\u00ad"; o += u; n += u.length; });
+  const U = w.match(/tt|ts|tx|tz|dd|ll|rr|[bfgkp][lr]|[dt]r|\p{L}/gu), v = u => /^[aeiouü]$/i.test(u); let o = "", n = 0;
+  U.forEach((u,i) => { if(n > 1 && w.length - n > 1 && !v(u) && i && U[i+1] && v(U[i+1])) o += "\u00ad"; o += u; n += u.length; });
   return o;
 };
 const euHyph = r => { if(S.lang !== "eu" || !r.querySelectorAll) return;
   const w = document.createTreeWalker(r, NodeFilter.SHOW_TEXT), A = [];
-  while(w.nextNode()){ const n = w.currentNode, e = n.parentElement; if(/\p{Ll}{8}/u.test(n.data) && !n.data.includes("\u00ad") && e.closest("p,li,td,dd,blockquote,figcaption,.facts") && !e.closest("[lang]:not(html),button,label,summary,textarea,select,script,.ex,.toc,nav,bdi,h1,h2,h3,h4")) A.push(n); }
-  A.forEach(n => n.data = n.data.replace(/[\p{L}\p{N}]+/gu, w => /^\p{Ll}{8,}$/u.test(w) ? euHy(w) : w)); };
+  while(w.nextNode()){ const n = w.currentNode, e = n.parentElement; if(/\p{L}{6}/u.test(n.data) && !n.data.includes("\u00ad") && e.closest("p,li,td,dd,blockquote,figcaption,.facts,.opts button,label.ck,.s.nl,.tx") && !e.closest("[lang]:not(html),button:not(.opts button),label:not(.ck),summary,textarea,select,script,.toc,nav,bdi,h1,h2,h3,h4")) A.push(n); }
+  A.forEach(n => n.data = n.data.replace(/[\p{L}\p{N}]+/gu, w => /^\p{L}\p{Ll}{5,}$/u.test(w) ? euHy(w) : w)); };
 new MutationObserver(M => M.forEach(m => m.addedNodes.forEach(euHyph))).observe(document.body, {childList:true, subtree:true});
 
 const PRT = (S => ({
