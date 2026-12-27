@@ -873,7 +873,7 @@ main .band h2{color:var(--w)}
 .obr .big>svg{z-index:2;inset-block-end:14px;inset-inline-end:14px}
 @media(min-width:700px){.un .obr img{width:48%}[data-s=gramatika] .un .obr img{--x:88%;--y:22%}}
 .obr .o-idazleak{--y:24%}
-@media(min-width:700px){.obr .o-alegia{--x:14%}[dir=rtl] .obr .o-alegia{--x:34%}.obr .o-epigrama{--x:100%}[dir=rtl] .obr .o-epigrama{--x:0%}}
+@media(min-width:700px){.obr .o-alegia{--x:14%}[dir=rtl] .obr .o-alegia{--x:34%}.obr .o-epigrama{--x:100%}[dir=rtl] .obr .o-epigrama{--x:0%}[dir=rtl] .obr .o-satira{--x:82%}}
 @media(min-width:700px) and (max-width:1023px){[dir=ltr] .obr .o-epigrama{--x:80%}}
 @media(max-width:699px){.phead.un{--h:clamp(130px,34vw,200px)}.phead.un:has(.obr) .wrap{padding-top:calc(var(--h) + 2px);min-height:0}.obr .big{width:100%;height:var(--h);inset-block:0 auto}.obr .big>svg{inset-block:12px auto}}
 /* lege fonetikoak: adibide handia txartel bakoitzean / leyes fonéticas: un ejemplo grande en cada tarjeta */
