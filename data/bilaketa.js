@@ -92,6 +92,7 @@ LATINA.bl.alias = {
  kronologia:S("kronologia, data, denbora lerro|cronologia, fechas, linea tiempo|chronologie, dates, frise|تسلسل زمني"),
  analisia:S("aztertu esaldi, analisi sintaktiko, esaldi analisi, analisi|analisis sintactico, analisis oraciones, analisis, analizar|analyse syntaxique, analyse phrases, analyse|تحليل"),
  morfologiamix:S("analisi morfologiko|analisis morfologico|analyse morphologique|تحليل صرفي"),
+ ordenatu:S("ordenatu, ordenatu itzuli, itzuli latinera, esaldiak itzuli|ordenar, ordena traduce, ordenar oraciones, traducir latin, traducir frases, traducir oraciones, retroversion|ordre traduction, remets ordre traduis, remettre ordre, traduire latin, traduire phrases, theme latin|ترجمة الجمل, الترجمة إلى اللاتينية, رتب, ترتيب"),
  idatzi:S("idatzi formak, aditz ariketa, deklinabide ariketa|escribir formas, ejercicio verbo, ejercicio declinacion|ecrire formes, exercice verbe, exercice declinaison|كتابة الصيغ"),
  latinpraktika:S("latinismo ariketa|ejercicio latinismo, practicar latinismo|exercice latinisme|تمارين العبارات")
 };

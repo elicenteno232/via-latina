@@ -67,7 +67,7 @@ const ARK = {gramatika:"bikotea", ariketak:"femina", itzulpena:"armada", fonetik
 /* atal bakoitzaren goiburuko obra (img/argazkiak/buru/ATALA.jpg) eta haren kreditua / obra de la cabecera de cada sección y su crédito */
 const BURU = {gramatika:"b-lectio", fonetika:"g-apollo", hiztegia:"b-vocabula", latinismoak:"prosa", mitologia:"m-proserpina", literatura:"antzerkia", historia:"exempla", artea:"arkitektura", ariketak:"b-exercitatio", itzulpena:"b-textus", fabulae:"b-lyra", ebau:"b-probatio", bilbo:"bi-mercurius"};
 /* unitateen goiburua: argazkia badu, berea; bestela, atalarena / cabecera de cada unidad: su foto o, si no tiene, la obra de su sección */
-const buruU = id => buru(FON.includes(id) ? "fonetika" : HIST.includes(id) ? "historia" : id === "latinpraktika" ? "latinismoak" : ["analisia","idatzi"].includes(id) ? "ariketak" : "gramatika");
+const buruU = id => buru(FON.includes(id) ? "fonetika" : HIST.includes(id) ? "historia" : id === "latinpraktika" ? "latinismoak" : ["analisia","idatzi","ordenatu"].includes(id) ? "ariketak" : "gramatika");
 const BURF = {gramatika:"gramatika-homero", itzulpena:"itzulpena-poeta", fabulae:"fabulae-safo"};
 const buru = k => BURU[k] ? `<figure class="obr"><img src="img/argazkiak/buru/${BURF[k] || k}.jpg" alt=""><figcaption>${L.argOin(BURU[k])}</figcaption></figure>` : "";
 L.buru = buru; L.buruU = buruU; /* js/azalak.js */
@@ -284,13 +284,123 @@ function analisia(){
     <h2>${tx(P.hL)}</h2><div id="anB">${anSet()}</div>
     <div class="btns" style="margin-top:20px"><a class="btn alt" href="#kasuak">${t("toTheory")}</a><a class="btn alt" href="#deklinabideak">${t("toDecl")}</a><a class="btn alt" href="#aditza">${gShort("aditza")}</a>${resetBtn("an,ans")}</div></div></section>`;
 }
+/* ---------- ordenatu eta itzuli / ordena y traduce (#ordenatu): data/ordenatu.js ---------- */
+const OR = {i:0, st:"a", sel:[], tx:"", l:"", fb:"", ok:"", bad:0}, orIx = lv => L.or.it.map((x,i) => x.lv === lv ? i : -1).filter(i => i >= 0), orK = (st, i) => `or${st === "a" ? 1 : 2}-${i}`;
+/* mendeko perpausaren tokia / posición de la subordinada: [primera palabra, última] */
+const orSub = (it, x) => { const n = x.f.split(" ").length, a = it.w.findIndex((_,j) => it.w.slice(j, j + n).map(w => w.f).join(" ") === x.f); return [a, a + n - 1]; };
+const orLa = it => { const C = new Set(); it.sub.forEach(x => { const [a,b] = orSub(it, x); if(a === 0 || /^(rel|ptc)$/.test(x.type)){ C.add(b); if(a) C.add(a - 1); } }); return it.w.map((w,j) => esc(w.f) + (C.has(j) ? "," : "")).join(" ") + "."; };
+/* piezak nahasita, beti ordena berean / piezas mezcladas, siempre en el mismo orden */
+function orPcs(i){
+  const P = L.or.it[i].p[S.lang], A = P.ok.map((x,j) => ({x, j})).concat(P.no.map((b,j) => ({x:b.x, j:P.ok.length + j, b}))); let r = i * 7 + 3;
+  for(let k = A.length - 1; k > 0; k--){ r = (r * 31 + 17) % 101; const m = r % (k + 1); [A[k], A[m]] = [A[m], A[k]]; }
+  return A;
+}
+const orClr = () => { OR.sel = []; OR.tx = ""; OR.fb = ""; OR.ok = ""; OR.bad = 0; OR.l = S.lang; };
+const orLem = w => `<i lang="la"><bdi>${esc(w.lem)}</bdi></i>`;
+/* okerreko pieza bakoitzaren arrazoia, latinezko formatik / por qué no vale la pieza: lo dice la forma latina */
+function orWhy(it, b){
+  if(b.a === "s") return `<i lang="la"><bdi>${esc(it.sub[0].f)}</bdi></i>${kl()} ${aSub(it.sub[0])}`;
+  const w = it.w[b.i], g = {n:["num"], k:["form","num","fn"], t:["tense","mood"], m:["mood"], v:["voice"], p:["pers","num"]}[b.a];
+  return `<i lang="la"><bdi>${esc(w.f)}</bdi></i>${kl()} ${b.a === "w" ? `${orLem(w)}, ${qt(tx(w.m))}` : orLab(w, g)}`;
+}
+const orLab = (w, g) => g.filter(k => w[k] && w[k] !== "-").map(k => aLab(k, w[k])).join(" · ");
+function orChkA(){
+  const i = OR.i, it = L.or.it[i], P = it.p[S.lang], n = P.ok.length, U = L.or, bad = OR.sel.filter(j => j >= n), good = OR.sel.filter(j => j < n), key = orK("a", i);
+  let h = "";
+  if(bad.length) h = `<p><b>${tx(U.bad)}</b></p><ul>${bad.map(j => `<li>${qt(esc(P.no[j-n].x.replace(/,$/, "")))} — ${orWhy(it, P.no[j-n])}</li>`).join("")}</ul>`;
+  else if(good.length < n) h = `<p>${tx(U.mis)}</p>`;
+  else if(/^(fr|ar)$/.test(S.lang)){ const c = good.filter(j => !P.lib[j]); if(c.some((j,k) => k && j < c[k-1])) h = `<p>${tx(U.ord)}</p>`; }
+  orEnd(key, h);
+}
+/* hitz bat, bere forma onargarriak / una palabra y sus formas válidas: -erunt o -ere, a o ab */
+const orForms = f => { const x = wrN(f); return /erunt$/.test(x) ? [x, x.replace(/erunt$/, "ere")] : x === "a" ? ["a","ab"] : [x]; };
+function orChkB(){
+  const i = OR.i, it = L.or.it[i], U = L.or, key = orK("b", i), T = OR.tx.split(/[^\p{L}\p{M}]+/u).filter(Boolean).map(x => ({x, n:wrN(x)})).filter(y => !(y.n === "cum" && it.w.some(w => w.f === "virtute"))); /* magna (cum) virtute */
+  const E = it.w.flatMap((w,j) => w.f.split(" ").map((f,q) => ({w, j, f, F:orForms(f), q}))), ok = [], form = [], lack = []; let h = "";
+  E.forEach(e => { const m = T.find(y => !y.e && e.F.includes(y.n)); if(m){ m.e = e; e.t = m; ok.push(e); } });
+  E.filter(e => !e.t).forEach(e => {
+    const near = y => { let c = 0; while(c < y.n.length && y.n[c] === e.F[0][c]) c++; const lm = norm(e.w.lem).split(/[ ,]+/).map(wrN); return c >= Math.min(3, e.F[0].length - 2) && c >= 2 ? c : lm.includes(y.n) && y.n.length > 2 ? 2 : 0; };
+    const m = T.filter(y => !y.e).map(y => [near(y), y]).filter(z => z[0]).sort((a,b) => b[0] - a[0])[0];
+    if(m){ m[1].e = e; m[1].no = 1; e.t = m[1]; form.push(e); } else lack.push(e);
+  });
+  const ex = T.filter(y => !y.e), la = x => `<i lang="la"><bdi>${esc(x)}</bdi></i>`, all = w => orLab(w, ["form","pers","num","gen","tense","mood","voice","fn"].filter(k => !(k === "gen" && w.code[0] === "n") && !(k === "form" && !CASES.includes(w.form)) && !(k === "fn" && w.fn === "v")));
+  if(!T.length) h = `<p>${tx(U.pB)}</p>`;
+  else if(form.length || lack.length || ex.length){
+    if(ok.length) h += `<p class="orok">✓ ${tx(U.good)} ${ok.map(e => la(e.t.x)).join(", ")}</p>`;
+    if(form.length) h += `<p><b>${tx(U.form)}</b></p><ul>${form.map(e => `<li>${la(e.t.x)} → ${all(e.w) || orLem(e.w)}</li>`).join("")}</ul>`;
+    if(lack.length) h += `<p><b>${tx(U.lack)}</b></p><ul>${lack.map(e => `<li>${orLem(e.w)}, ${qt(tx(e.w.m))}${all(e.w) ? ` → ${all(e.w)}` : ""}</li>`).join("")}</ul>`;
+    if(ex.length) h += `<p><b>${tx(U.extra)}</b> ${ex.map(y => la(y.x)).join(", ")}</p>`;
+  }else{
+    /* elkarrekin joan behar dutenak / lo que tiene que ir junto: preposición y su nombre, subordinadas */
+    const pos = T.map(y => y.e.j), G = [];
+    it.w.forEach((w,j) => { if(w.form === "prep"){ let k = j + 1; while(k < it.w.length - 1 && it.w[k].code[0] !== "n") k++; G.push([j, k, "p"]); } });
+    it.sub.forEach(x => { const [a,b] = orSub(it, x); G.push([a, b, x.type === "rel" || it.w[a].f === "ut" ? "c" : it.w[a].form === "conj" ? "p" : ""]); });
+    const wrong = G.find(([a,b,k]) => { const Q = pos.map((j,q) => j >= a && j <= b ? q : -1).filter(q => q >= 0), f = pos.indexOf(a); return Q[Q.length-1] - Q[0] !== Q.length - 1 || (k === "c" && f !== Q[0]) || (k === "p" && f === Q[Q.length-1]); });
+    if(wrong) h = `<p>${tx(U.place)} ${la(it.w.slice(wrong[0], wrong[1] + 1).map(w => w.f).join(" "))}</p>`;
+  }
+  orEnd(key, h, T.length);
+}
+function orEnd(key, h, any = 1){
+  if(h){ if(any){ OR.bad++; prMark(key, 0); } OR.fb = h; OR.ok = ""; }
+  else{ S.r[key] = 1; prMark(key, 1); OR.fb = ""; OR.ok = 1; }
+  save(); orDraw(h ? "#orM" : "#orN");
+}
+const orMeter = () => { const N = L.or.it.length * 2, k = Object.keys(S.r).filter(x => /^or[12]-/.test(x)).length; return `<div class="score"><b>${t("score")}${kl()} ${k} / ${N}</b><div class="meter"><i style="width:${Math.round(k/N*100)}%"></i></div>${k ? `<span class="a1">${tx(EXF.a1)}${kl()} <bdi>${exA1("or1") + exA1("or2")}</bdi></span>` : ""}<button type="button" class="lnk lkb" data-lk="or">${tx(EXF.lk)}</button></div>`; };
+function orBox(){
+  if(OR.l !== S.lang) orClr();
+  const U = L.or, i = OR.i, it = U.it[i], lv = it.lv, I = orIx(lv), st = OR.st, key = orK(st, i), done = S.r[key], P = orPcs(i), dn = x => !!S.r[orK("a", x)] + !!S.r[orK("b", x)], q = I[I.indexOf(i) + 1] ?? orIx(lv + 1)[0];
+  const cap1 = j => { const x = P.find(p => p.j === OR.sel[j]).x; return esc(j ? x : cap(x)); };
+  const head = `${orMeter()}<div class="pick anp" role="group" aria-label="${esc(tx(U.lvH))}">${U.lvl.map((x,k) => { const A = orIx(k); return `<button type="button" class="c-mint" data-orlv="${k}" aria-pressed="${k === lv}">${tx(x)} <bdi>(${A.reduce((a,z) => a + dn(z), 0)}/${A.length * 2})</bdi></button>`; }).join("")}</div>
+  <div class="orn" role="group" aria-label="${esc(tx(U.list))}">${I.map((x,n) => `<button type="button" data-ori="${x}" aria-label="${esc(tx(U.nth).replace("{n}", n + 1))}${dn(x) === 2 ? " ✓" : ""}" aria-pressed="${x === i}"${dn(x) ? ` class="${dn(x) === 2 ? "ok" : "half"}"` : ""}>${n + 1}</button>`).join("")}</div>`;
+  const voc = `<details class="orv" data-tol="orv"${TOL.has("orv") || st === "b" ? " open" : ""}><summary>${tx(U.voc)}</summary><ul>${it.w.filter((w,j) => it.w.findIndex(y => y.lem === w.lem && y.code[0] === w.code[0]) === j).map(w => `<li>${orLem(w)}${kl()} ${tx(w.m)}</li>`).join("")}</ul></details>`;
+  const fb = OR.fb ? `<div class="fb no" id="orM" tabindex="-1">${OR.fb}</div>` : "";
+  const nx = q !== undefined ? `<button type="button" class="btn${st === "a" ? " alt" : ""}" data-ori="${q}">${tx(U.nx)}</button>` : "";
+  const an = `<details><summary>${tx(U.an)}</summary><ul>${it.w.map(w => `<li><b lang="la"><bdi>${esc(w.f)}</bdi></b>${kl()} ${anDesc(w)} — <b>${tx(L.anL.func[w.fn])}</b></li>`).join("")}${it.sub.map(x => `<li><i lang="la"><bdi>${esc(x.f)}</bdi></i>${kl()} ${aSub(x)} — <b>${tx(L.anL.sfn[x.fn])}</b></li>`).join("")}</ul></details>`;
+  let body;
+  if(st === "a"){
+    body = `<p class="orq" lang="la" dir="ltr"><i>${orLa(it)}</i></p>` + (done ? `<div class="fb ok" id="orN" tabindex="-1">${t("ok")} <span class="tr">${esc(tx(it.tr))}</span></div>${an}<div class="btns"><button type="button" class="btn" data-orst="b">${tx(U.toB)}</button>${nx}</div>`
+    : `<p>${tx(U.pA)}</p><div class="ora${OR.fb ? " no" : ""}" role="group" aria-label="${esc(tx(U.ans))}">${OR.sel.length ? OR.sel.map((j,k) => `<button type="button" data-orx="${k}"${OR.fb && j >= it.p[S.lang].ok.length ? ' class="no"' : ""}>${cap1(k)}</button>`).join("") : `<span class="note">${tx(U.emp)}</span>`}</div>
+      <div class="orp" role="group" aria-label="${esc(tx(U.pcs))}">${P.map(p => `<button type="button" data-orp="${p.j}"${OR.sel.includes(p.j) ? " disabled" : ""}>${esc(p.x)}</button>`).join("")}</div>${fb}
+      <div class="btns"><button type="button" class="btn" data-orc="a"${OR.sel.length ? "" : " disabled"}>${tx(U.chk)}</button><button type="button" class="btn alt" data-orc="x"${OR.sel.length ? "" : " disabled"}>${tx(U.clr)}</button></div>${voc}`);
+  }else{
+    body = `<p class="orq">${esc(tx(it.tr))}</p>` + (done ? `<div class="fb ok" id="orN" tabindex="-1">${t("ok")} <span class="tr">${tx(U.usual)} <i lang="la"><bdi>${orLa(it)}</bdi></i></span></div>${an}<div class="btns">${nx}</div>`
+    : `<p id="orH">${tx(U.pB)}</p><form data-orf><label for="orT"><b>${tx(U.inp)}</b></label><input id="orT" type="text" lang="la" dir="ltr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="orH" value="${esc(OR.tx)}">${fb}
+      <div class="btns"><button class="btn">${tx(U.chk)}</button>${OR.bad > 1 ? `<button type="button" class="btn alt" data-orc="s">${tx(U.see)}</button>` : ""}</div></form>${OR.ok === "s" ? `<p class="box tip"><b>${tx(U.sol)}${kl()}</b> <i lang="la"><bdi>${orLa(it)}</bdi></i></p>` : ""}${voc}`);
+  }
+  return `${head}<article class="ex orx" id="${key}"><h3>${tx(U.nth).replace("{n}", I.indexOf(i) + 1)}</h3>
+    <div class="pick" role="group" aria-label="${esc(tx(U.dir))}">${["a","b"].map(k => `<button type="button" data-orst="${k}" aria-pressed="${k === st}">${tx(U[k])}${S.r[orK(k, i)] ? " ✓" : ""}</button>`).join("")}</div>${body}</article>`;
+}
+function orDraw(foc){ document.getElementById("orB").innerHTML = orBox(); if(foc) (document.querySelector("#orB " + foc) || document.querySelector("#orB .orx h3"))?.focus({preventScroll:true}); }
+function ordenatu(){
+  const U = L.or, cr = `<nav class="crumb" aria-label="${esc(tx(L.web.here))}"><a href="#hasiera">${tx(L.web.home)}</a><span aria-hidden="true">›</span><a href="#ariketak">${secName("ariketak")}</a><span aria-hidden="true">›</span><span aria-current="page">${tx(U.title)}</span></nav>`;
+  return phead("c-mint", tx(U.title), tx(U.lead), cr + prtBar(["e","k"]), ["lvl_dbh","lvl_b1","lvl_b2"], buruU("ordenatu")) + `
+  <section class="band"><div class="wrap doc">${h2first(tx(U.lvH))}<div id="orB">${orBox()}</div>
+    <div class="btns" style="margin-top:20px"><a class="btn alt" href="#analisia">${tx(L.anP.title)}</a><a class="btn alt" href="#idatzi">${tx(L.wr.title)}</a>${resetBtn("or1,or2")}</div></div></section>`;
+}
+/* klik guztiak / clics; true: hemen amaitu da */
+function orClick(e){
+  const b = e.target.closest("button[data-orlv],button[data-ori],button[data-orst],button[data-orp],button[data-orx],button[data-orc]"); if(!b) return false; const d = b.dataset;
+  if(d.orlv){ const I = orIx(+d.orlv); OR.i = I.find(x => !S.r[orK("a", x)] || !S.r[orK("b", x)]) ?? I[0]; OR.st = S.r[orK("a", OR.i)] && !S.r[orK("b", OR.i)] ? "b" : "a"; orClr(); orDraw(`[data-orlv="${d.orlv}"]`); }
+  else if(d.ori){ const nx = b.classList.contains("btn"); OR.i = +d.ori; OR.st = "a"; orClr(); orDraw(nx ? "" : `[data-ori="${d.ori}"]`); if(nx){ const a = document.querySelector(".orx"); a.scrollIntoView({block:"start"}); a.tabIndex = -1; a.focus({preventScroll:true}); } }
+  else if(d.orst){ OR.st = d.orst; orClr(); orDraw(d.orst === "b" && !S.r[orK("b", OR.i)] ? "#orT" : `.pick [data-orst="${d.orst}"]`); }
+  else if(d.orp){ OR.sel.push(+d.orp); OR.fb = ""; orDraw(".orp button:not([disabled])"); }
+  else if(d.orx){ OR.sel.splice(+d.orx, 1); OR.fb = ""; orDraw(OR.sel.length ? `[data-orx="${Math.min(+d.orx, OR.sel.length - 1)}"]` : ".orp button"); }
+  else if(d.orc === "a") orChkA();
+  else if(d.orc === "x"){ OR.sel = []; OR.fb = ""; orDraw(".orp button"); }
+  else if(d.orc === "s"){ OR.ok = "s"; orDraw("#orT"); }
+  return true;
+}
+/* fitxa: aukeratutako maila eta noranzkoa / ficha: el nivel y la dirección elegidos */
+const orPrint = key => { const U = L.or, I = orIx(U.it[OR.i].lv), ln = '<p class="wl"></p>';
+  return `<h2>${tx(U.lvl[U.it[OR.i].lv])}</h2>${key ? "" : `<p>${tx(OR.st === "a" ? U.pA2 : U.pB2)}</p>`}<ol class="pol">${I.map(i => { const it = U.it[i], la = `<i lang="la"><bdi>${orLa(it)}</bdi></i>`; return `<li>${key ? `${la}<br>${esc(tx(it.tr))}` : OR.st === "a" ? `${la}${prtLines(1)}` : `${esc(tx(it.tr))}<br><small>${it.w.filter(w => w.form !== "prep" || 1).map(orLem).filter((x,j,A) => A.indexOf(x) === j).join(" · ")}</small>${prtLines(1)}`}</li>`; }).join("")}</ol>`; };
 function practice(){
   const A = L.ariketak, E3 = A.e3;
   return phead("c-mint", t("p_title"), t("p_lead"), prtBar(["e","k"]), undefined, buru("ariketak")) + `
   <section class="band"><div class="wrap doc">
     ${tolP()}${["e1","kf","e2","kt"].map(k => L.kp[k] ? tolEx(k, ...L.kp[k], "h2") : tolEx(k, t(`p_${k}T`), t(`p_${k}D`), "h2")).join("")}
     ${tolBox("e3", t("p_e3T"), `<p>${t("p_e3D")}</p>${writing("e3", E3.prompt, E3.model, E3.crit)}`, "h2")}
-    <div class="trio"><section><h2>${t("an_T")}</h2><p>${tx(L.anP.cta)}</p>${meter("an", L.analisia.length)}<div class="btns"><a class="btn" href="#analisia">${tx(L.anP.title)}</a></div></section>
+    <div class="trio lau"><section><h2>${t("an_T")}</h2><p>${tx(L.anP.cta)}</p>${meter("an", L.analisia.length)}<div class="btns"><a class="btn" href="#analisia">${tx(L.anP.title)}</a></div></section>
+    <section><h2>${tx(L.or.title)}</h2><p>${tx(L.or.cta)}</p><div class="btns"><a class="btn" href="#ordenatu">${tx(L.or.title)}</a></div></section>
     <section><h2>${tx(L.wr.title)}</h2><p>${tx(L.wr.cta)}</p><div class="btns"><a class="btn" href="#idatzi">${tx(L.wr.title)}</a></div></section>
     <section><h2>${tx(L.mx.ui.pT)}</h2><p>${tx(L.mx.ui.pD)}</p><div class="btns"><a class="btn" href="#errepasoa">${tx(L.mx.ui.go)}</a></div></section></div>
     <div class="btns" style="margin-top:20px"><a class="btn alt" href="#kasuak">${t("toTheory")}</a><a class="btn alt" href="#deklinabideak">${t("toDecl")}</a><a class="btn alt" href="#aditza">${gShort("aditza")}</a>${resetBtn("e1,kf,e2,kt,e3")}</div>
@@ -1319,7 +1429,7 @@ function hiztegia(){
 /* S.r: asmatuak · S.w: huts egindakoak (saiakera kopurua) · S.last: azken unitatea */
 let PRC = null, PRGO = "", PRDEL = 0, PRIN = null, PRMS = "";
 const nf = n => n.toLocaleString(S.lang === "ar" ? "en" : S.lang === "eu" ? "es" : S.lang, {useGrouping:"always"});
-const exSize = k => k === "tl" ? L.tl.all.length : k === "an" ? L.analisia.length : L.ariketak[k].length;
+const exSize = k => k === "tl" ? L.tl.all.length : k === "an" ? L.analisia.length : /^or[12]$/.test(k) ? L.or.it.length : L.ariketak[k].length;
 function prCat(){
   if(PRC) return PRC;
   const uk = id => L.units[id].ex.map(e => e.k).concat(L.units[id].rk || []).filter(k => k === "tl" || Array.isArray(L.ariketak[k]));
@@ -1329,7 +1439,7 @@ function prCat(){
   const rep = g => ({id:L.itz.rep[g].k, href:g, keys:[L.itz.rep[g].k], name:() => tx(L.itz.rep[g].T)});
   return PRC = [
     gp("gramatika", () => t("s_gram"), GRAM.map(un)),
-    gp("ariketak", () => t("s_praktika"), [{id:"e", href:"ariketak", keys:["e1","kf","e2","kt"], name:() => tx(L.pr.forms)}, {id:"an", href:"analisia", keys:["an"], name:() => t("an_T")}, {id:"wr", href:"idatzi", voc:1, wr:1, keys:[], name:() => tx(L.wr.pr)}]),
+    gp("ariketak", () => t("s_praktika"), [{id:"e", href:"ariketak", keys:["e1","kf","e2","kt"], name:() => tx(L.pr.forms)}, {id:"an", href:"analisia", keys:["an"], name:() => t("an_T")}, {id:"wr", href:"idatzi", voc:1, wr:1, keys:[], name:() => tx(L.wr.pr)}, {id:"or", href:"ordenatu", keys:["or1","or2"], name:() => tx(L.or.pr)}]),
     gp("fabulae", () => `${t("s_itz")}${kl()} ${tx(L.itz.groups.fabulae.name)}`, txt("fabulae")),
     gp("caesar", () => `${t("s_itz")}${kl()} ${tx(L.itz.groups.caesar.name)}`, [rep("caesar"), ...txt("caesar")]),
     gp("eutropius", () => `${t("s_itz")}${kl()} ${tx(L.itz.groups.eutropius.name)}`, [rep("eutropius"), ...txt("eutropius")]),
@@ -1448,14 +1558,14 @@ function prTry(id){
   const u = prUnits().find(x => x.id === id), bad = u.keys.flatMap(k => Array.from({length:exSize(k)}, (_,i) => k+"-"+i)).filter(k => S.w[k]);
   bad.forEach(k => { delete S.r[k]; delete S.w[k]; }); save();
   if(u.i != null) ITX[u.href] = u.i;
-  PRGO = bad[0] || "";
+  PRGO = bad[0] || ""; const o = /^or([12])-(\d+)$/.exec(PRGO); if(o){ OR.i = +o[2]; OR.st = o[1] === "1" ? "a" : "b"; orClr(); }
   if(hid() === u.href && !hsub()){ route(false); goQ(PRGO); PRGO = ""; }
   else location.hash = u.href;
 }
 
 /* ---------- hutsak / fallos ---------- */
 /* S.w-n dauden galderak, huts gehien dituen unitatetik hasita / las de S.w, empezando por la unidad con más fallos */
-const huUnits = () => prUnits().map(u => ({u, ks:u.keys.filter(k => k !== "tl" && k !== "an").flatMap(k => Array.from({length:exSize(k)}, (_,i) => k+"-"+i).filter(x => S.w[x]))})).filter(x => x.ks.length).sort((a,b) => b.ks.length - a.ks.length);
+const huUnits = () => prUnits().map(u => ({u, ks:u.keys.filter(k => k !== "tl" && k !== "an" && !/^or[12]$/.test(k)).flatMap(k => Array.from({length:exSize(k)}, (_,i) => k+"-"+i).filter(x => S.w[x]))})).filter(x => x.ks.length).sort((a,b) => b.ks.length - a.ks.length);
 const huKeys = () => huUnits().flatMap(x => x.ks);
 const huCut = key => { const j = key.lastIndexOf("-"); return [key.slice(0,j), +key.slice(j+1)]; };
 function huDeal(){
@@ -1537,6 +1647,7 @@ const prtSet = (ex, key, is) => `<ol class="pol">${(is || [...L.ariketak[ex].key
 function prtUnit(id, key){
   const h = (T, D) => `<h2>${md(T)}</h2>${key || !D ? "" : `<p>${md(D)}</p>`}`;
   if(id === "idatzi") return wrPrint(key);
+  if(id === "ordenatu") return orPrint(key);
   if(id === "mitologia"){ const M = L.mito; return M.ari.map(([k,T,D]) => h(T, D) + prtSet(k, key)).join("") + h(M.m1T, "") + prtSet("m1", key) + h(M.m2T) + prtTask(key, "", M.m2P, M.m2M); }
   if(id === "hiztegia") return ["hz1","hz2","hz3","hz4"].map((k,i) => h(tx(i % 2 ? L.hz.h2 : L.hz.h1) + (i > 1 ? ` (${tx(L.hz.hF)})` : ""), i < 2 ? tx(i ? L.hz.p2 : L.hz.p1) : "") + prtSet(k, key)).join("");
   if(id === "hutsak") return huList(huKeys(), (u,A) => h(`${prCat().find(g => g.us.includes(u)).name()} · ${u.name()}`, "") + `<ol class="pol">${A.map(([ex,i,c]) => `<li>${key ? "" : c}${prtItem(ex, i, key)}</li>`).join("")}</ol>`);
@@ -1743,7 +1854,7 @@ function spy(){ SPYT = 0;
 }
 addEventListener("scroll", () => { if(!SPYT) SPYT = requestAnimationFrame(spy); }, {passive:true});
 
-const VIEWS = {hasiera:home, bilaketa, idatzi, analisia, latinpraktika, kronologia, gramatika:() => gram("gramatika"), fonetika:() => gram("fonetika"), literatura:() => gram("literatura"), historia:() => gram("historia"), artea:() => gram("artea"), kasuak:theory, deklinabideak:decl, ariketak:practice, mitologia:myth, bilbo:sa, latinismoak:latin, ebau, itzulpena:itzuli, caesar:() => itzGroup("caesar"), eutropius:() => itzGroup("eutropius"), fabulae:() => itzGroup("fabulae"), hiztegia, aurrerapena, hutsak, buruz};
+const VIEWS = {hasiera:home, bilaketa, idatzi, analisia, ordenatu, latinpraktika, kronologia, gramatika:() => gram("gramatika"), fonetika:() => gram("fonetika"), literatura:() => gram("literatura"), historia:() => gram("historia"), artea:() => gram("artea"), kasuak:theory, deklinabideak:decl, ariketak:practice, mitologia:myth, bilbo:sa, latinismoak:latin, ebau, itzulpena:itzuli, caesar:() => itzGroup("caesar"), eutropius:() => itzGroup("eutropius"), fabulae:() => itzGroup("fabulae"), hiztegia, aurrerapena, hutsak, buruz};
 Object.keys(L.units).forEach(k => VIEWS[k] = () => unit(k));
 /* helbide okerra: abisua eta antzekoena / dirección equivocada: aviso y la página más parecida */
 const EZD = {h:{eu:"Orri hau ez dago", es:"Esta página no existe", fr:"Cette page n’existe pas", ar:"هذه الصفحة غير موجودة"}, p:{eu:"Baliteke esteka gaizki idatzita edo osatu gabe egotea.", es:"Puede que el enlace esté mal escrito o incompleto.", fr:"Le lien est peut-être mal écrit ou incomplet.", ar:"قد يكون الرابط مكتوبًا بشكل خاطئ أو ناقصًا."}, n:{eu:"Agian hau bilatzen zenuen:", es:"Quizá buscabas:", fr:"Tu cherchais peut-être :", ar:"ربما كنت تبحث عن:"}, a:{eu:"Azala", es:"Portada", fr:"Accueil", ar:"الصفحة الرئيسية"}};
@@ -1770,16 +1881,18 @@ addEventListener("pagehide", lkSave); document.addEventListener("visibilitychang
 function subSet(){
   const s = hsub(), T = s && L.testuak.find(x => s === x.id || s.startsWith(x.id+"-")); if(!s) return;
   if(T) ITX[T.g] = L.testuak.indexOf(T);
+  if(hid() === "ordenatu"){ const o = /^or-(\d+)$/.exec(s); if(o && L.or.it[o[1]-1]){ OR.i = o[1]-1; OR.st = "a"; orClr(); } }
   if(hid() === "analisia"){ const q = /^an-(\d+)$/.exec(s), n = /^n([1-9])$/.exec(s); if(ANT[s]) AN.ty = s; else if(q && L.analisia[q[1]]){ AN.ty = ""; AN.lv = L.analisia[q[1]].lv; } else if(n && L.anL.lvl[n[1]-1]){ AN.ty = ""; AN.lv = n[1]-1; } }
 }
 function subGo(){
   const s = hsub(); if(!s) return;
   if(hid() === "analisia" && !/^an-/.test(s)){ const e = document.getElementById("anH"); if(e) blFlash(e); return; }
+  if(hid() === "ordenatu"){ const e = document.querySelector(".orx"); if(e) blFlash(e); return; }
   const q = document.getElementById(s), m = document.getElementById("m-"+s), e = q && main.contains(q) ? q : m && (m.closest("details.exd:not(.psd)")?.querySelector("summary") || m);
   if(e){ const d = e.tagName === "SUMMARY" && e.parentElement; if(d) d.open = true; blFlash(e); }
 }
 async function lkCopy(b){
-  const x = b.dataset.lk, u = location.origin + location.pathname + "#" + hid() + "/" + (x === "an" ? AN.ty || "n" + (AN.lv + 1) : x);
+  const x = b.dataset.lk, u = location.origin + location.pathname + "#" + hid() + "/" + (x === "or" ? "or-" + (OR.i + 1) : x === "an" ? AN.ty || "n" + (AN.lv + 1) : x);
   try{ await navigator.clipboard.writeText(u); b.textContent = tx(EXF.lkd); }
   catch(e){ const i = document.createElement("input"); i.readOnly = true; i.value = u; i.className = "lki"; i.setAttribute("aria-label", tx(EXF.lk)); b.replaceWith(i); i.focus(); i.select(); }
 }
@@ -1787,7 +1900,7 @@ function route(scroll){
   const h = hid(), id = Object.hasOwn(VIEWS, h) ? h : h ? "" : "hasiera";
   if(id !== "hutsak") HU.q = null; else if(!HU.q) huDeal();
   main.innerHTML = id ? VIEWS[id]() : ezDago(h);
-  const navId = GRAM.includes(id) ? "gramatika" : FON.includes(id) ? "fonetika" : LIT.includes(id) ? "literatura" : HIST.includes(id) ? "historia" : ART.includes(id) ? "artea" : L.itz.groups[id] || id === "hiztegia" ? "itzulpena" : id === "idatzi" || id === "analisia" ? "ariketak" : id === "latinpraktika" ? "latinismoak" : id === "kronologia" ? "historia" : id === "hutsak" ? "aurrerapena" : id;
+  const navId = GRAM.includes(id) ? "gramatika" : FON.includes(id) ? "fonetika" : LIT.includes(id) ? "literatura" : HIST.includes(id) ? "historia" : ART.includes(id) ? "artea" : L.itz.groups[id] || id === "hiztegia" ? "itzulpena" : ["idatzi","analisia","ordenatu"].includes(id) ? "ariketak" : id === "latinpraktika" ? "latinismoak" : id === "kronologia" ? "historia" : id === "hutsak" ? "aurrerapena" : id;
   document.documentElement.dataset.s = id === "hiztegia" ? id : navId; /* atalaren kolorea / color de la sección (css) */
   document.querySelectorAll(".nav a,.util a").forEach(a => {
     if(a.getAttribute("href") === "#"+navId) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");
@@ -1835,6 +1948,7 @@ window.addEventListener("hashchange", () => { PRDEL = 0; PRIN = null; PRMS = "";
 
 main.addEventListener("click", e => {
   const lk = e.target.closest("button[data-lk]"); if(lk){ lkCopy(lk); return; }
+  if(orClick(e)) return;
   const bg = e.target.closest("[data-big]"); if(bg) return bigOpen(bg.dataset.big);
   const wg = e.target.closest("a[data-wrgo]"); if(wg){ const [k,vo] = wg.dataset.wrgo.split(":"); WR.k = k; WR.md = "t"; if(vo) WR.vo = vo; if(k === "n") WR.n = S.model; return; }
   const ln = e.target.closest("button[data-ln]");
@@ -1997,12 +2111,12 @@ main.addEventListener("click", e => {
     const hit = k => keys.some(p => k.startsWith(p+"-") || k.startsWith(p+"c") || k === p);
     Object.keys(S.r).filter(hit).forEach(k => delete S.r[k]);
     Object.keys(S.w).filter(hit).forEach(k => delete S.w[k]);
-    keys.forEach(k => delete S.notes[k]); if(keys.includes("tl")) TL = {}; if(keys.includes("hzv")){ S.v = {}; HZ.run = null; }
+    keys.forEach(k => delete S.notes[k]); if(keys.includes("tl")) TL = {}; if(keys.includes("or1")){ OR.i = 0; OR.st = "a"; orClr(); } if(keys.includes("hzv")){ S.v = {}; HZ.run = null; }
     Object.keys(S.checks).filter(hit).forEach(k => delete S.checks[k]);
     save(); route(false);
   }
 });
-main.addEventListener("submit", e => { const bf = e.target.closest("form[data-blf]");
+main.addEventListener("submit", e => { if(e.target.closest("form[data-orf]")){ e.preventDefault(); OR.tx = document.getElementById("orT").value; orChkB(); return; } const bf = e.target.closest("form[data-blf]");
   if(bf){ e.preventDefault(); BL.q = bf.querySelector("input").value.trim(); if(document.getElementById("blOut")){ document.getElementById("blOut").innerHTML = blOut(); bf.querySelector("input").blur(); } else location.hash = "bilaketa"; return; }
   const wf = e.target.closest("form[data-wrf]"); if(wf){ e.preventDefault(); wrCheck(wf.dataset.wrf); return; }
   if(e.target.closest("form[data-wrr]")){ e.preventDefault(); wrStep(); return; }
