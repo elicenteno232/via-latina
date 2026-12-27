@@ -2,7 +2,7 @@
    historiamix.js-ren ondoren kargatu: hango laguntzaileak (LATINA.mixh) erabiltzen ditu. "eu|es|fr|ar" */
 (() => {
 const {S, la, row, Q, W} = LATINA.mixh;
-const KO = "Komedia|Comedia|Comédie|كوميديا", EP = "Epika|Épica|Épopée|ملحمة", LI = "Lirika|Lírica|Poésie lyrique|شعر غنائي", OR = "Oratoria|Oratoria|Art oratoire|خطابة", HI = "Historiografia|Historiografía|Historiographie|تأريخ", BI = "Bidaia-kontakizuna|Relato de viaje|Récit de voyage|أدب رحلات";
+const KO = "Komedia|Comedia|Comédie|كوميديا", AL = "Alegia|Fábula|Fable|حكاية رمزية", EP = "Epika|Épica|Épopée|ملحمة", LI = "Lirika|Lírica|Poésie lyrique|شعر غنائي", OR = "Oratoria|Oratoria|Art oratoire|خطابة", HI = "Historiografia|Historiografía|Historiographie|تأريخ", BI = "Bidaia-kontakizuna|Relato de viaje|Récit de voyage|أدب رحلات";
 
 LATINA.units.literaturamix = {
 ins:"LITTERAE MIXTAE", c:"c-sky", lv:["lvl_b2"],
@@ -10,20 +10,22 @@ short:S("Errepaso mistoa|Repaso mixto|Révision mixte|مراجعة شاملة"),
 title:S("Errepaso mistoa: literatura osoa|Repaso mixto: toda la literatura|Révision mixte : toute la littérature|مراجعة شاملة: الأدب كلّه"),
 lead:S("Generoak, egileak, obrak eta testuak, denak nahasian. Huts egiten baduzu, webguneak esango dizu zein unitatetara itzuli.|Géneros, autores, obras y textos, todo mezclado. Si fallas, la web te dice a qué unidad volver.|Genres, auteurs, œuvres et textes, tout est mélangé. Si tu te trompes, le site te dit à quelle unité revenir.|أجناس ومؤلّفون وأعمال ونصوص، كلّها مختلطة. إن أخطأت يخبرك الموقع إلى أيّ وحدة تعود."),
 parts:[
- {h:S("Bost unitate, bost ideia|Cinco unidades, cinco ideas|Cinq unités, cinq idées|خمس وحدات وخمس أفكار"),
+ {h:S("Sei unitate, sei ideia|Seis unidades, seis ideas|Six unités, six idées|ستّ وحدات وستّ أفكار"),
   p:S("<p>Irakurri taula eta estali eskuineko zutabea: gogoratzen duzu ideia nagusia?</p>|<p>Lee la tabla y tapa la columna de la derecha: ¿recuerdas la idea principal?</p>|<p>Lis le tableau et cache la colonne de droite : te souviens-tu de l’idée principale ?</p>|<p>اقرأ الجدول ثمّ غطِّ عمود الأفكار: هل تتذكّر الفكرة الرئيسية؟</p>"),
   table:{head:[S("Unitatea|Unidad|Unité|الوحدة"), S("Ideia nagusia|Idea principal|Idée principale|الفكرة الرئيسية")], rows:[
    row("antzerkia","Greziar ereduak, latinez: Plautok barre eragin nahi du; Terentziok, pentsarazi.|Modelos griegos, en latín: Plauto quiere hacer reír; Terencio, hacer pensar.|Des modèles grecs, en latin : Plaute veut faire rire ; Térence, faire réfléchir.|نماذج يونانية باللاتينية: بلاوتوس يريد الإضحاك وتيرينتيوس يريد التفكير."),
    row("miles","Esklabo azkar batek soldadu harroputz bat garaitzen du: adimena indarraren gainetik.|Un esclavo astuto vence a un soldado fanfarrón: el ingenio puede más que la fuerza.|Un esclave rusé vainc un soldat fanfaron : l’intelligence l’emporte sur la force.|عبد ماكر يهزم جنديًا متبجّحًا: الذكاء يغلب القوّة."),
    row("poesia","Epikak herri baten jatorria kontatzen du; lirikak, norberaren sentimenduak.|La épica cuenta el origen de un pueblo; la lírica, los sentimientos propios.|L’épopée raconte l’origine d’un peuple ; la poésie lyrique, les sentiments personnels.|تروي الملحمة أصل شعب، ويروي الشعر الغنائي المشاعر الشخصية."),
    row("prosa","Hizlariak konbentzitu nahi du; historialariak, iragana azaldu eta irakatsi.|El orador quiere convencer; el historiador, explicar el pasado y enseñar.|L’orateur veut convaincre ; l’historien, expliquer le passé et enseigner.|يريد الخطيب أن يُقنع، ويريد المؤرّخ أن يفسّر الماضي ويعلّم."),
-   row("idazleak","Emakumeek ere idatzi zuten, baina haien testu gutxi iritsi zaizkigu.|Las mujeres también escribieron, pero nos han llegado pocos de sus textos.|Les femmes aussi ont écrit, mais peu de leurs textes nous sont parvenus.|كتبت النساء أيضًا، لكن لم يصلنا إلّا القليل من نصوصهنّ.")
+   row("idazleak","Emakumeek ere idatzi zuten, baina haien testu gutxi iritsi zaizkigu.|Las mujeres también escribieron, pero nos han llegado pocos de sus textos.|Les femmes aussi ont écrit, mais peu de leurs textes nous sont parvenus.|كتبت النساء أيضًا، لكن لم يصلنا إلّا القليل من نصوصهنّ."),
+   row("alegia","Animaliek hitz egiten dute, esklaboek esan ezin zutena esateko.|Los animales hablan para decir lo que los esclavos no podían decir.|Les animaux parlent pour dire ce que les esclaves ne pouvaient pas dire.|تتكلّم الحيوانات لتقول ما لا يستطيع العبيد قوله.")
   ]}},
  {h:S("Nor noizkoa da?|¿Quién es de cada época?|Qui est de quelle époque ?|من ينتمي إلى أيّ عصر؟"),
   table:{head:[S("Garaia|Época|Époque|العصر"), S("Egileak|Autores y autoras|Auteurs et autrices|المؤلّفون والمؤلّفات")], rows:[
    [S("K.a. III-II. mendeak|Siglos III-II a. C.|IIIᵉ-IIᵉ siècles av. J.-C.|القرنان 3-2 ق.م."), S("Livio Androniko, Plauto, Terentzio, Kornelia|Livio Andronico, Plauto, Terencio, Cornelia|Livius Andronicus, Plaute, Térence, Cornélie|ليفيوس أندرونيكوس وبلاوتوس وتيرينتيوس وكورنيليا")],
    [S("Errepublikaren amaiera|Final de la República|Fin de la République|أواخر الجمهورية"), S("Zizeron, Zesar, Salustio, Katulo, Hortentsia|Cicerón, César, Salustio, Catulo, Hortensia|Cicéron, César, Salluste, Catulle, Hortensia|شيشرون وقيصر وسالوستيوس وكاتولوس وهورتنسيا")],
    [S("Augustoren garaia|Época de Augusto|Époque d’Auguste|عصر أغسطس"), S("Virgilio, Horazio, Ovidio, Tito Livio, Sulpizia|Virgilio, Horacio, Ovidio, Tito Livio, Sulpicia|Virgile, Horace, Ovide, Tite-Live, Sulpicia|فرجيل وهوراس وأوفيد وتيتوس ليفيوس وسولبيكيا")],
+   [S("K.o. I. mendea|Siglo I d. C.|Iᵉʳ siècle apr. J.-C.|القرن 1 م."), S("Fedro, Seneka|Fedro, Séneca|Phèdre, Sénèque|فيدروس وسينيكا")],
    [S("K.o. II-IV. mendeak|Siglos II-IV d. C.|IIᵉ-IVᵉ siècles apr. J.-C.|القرون 2-4 م."), S("Klaudia Severa, Perpetua, Proba, Egeria|Claudia Severa, Perpetua, Proba, Egeria|Claudia Severa, Perpétue, Proba, Égérie|كلوديا سيفيرا وبيربيتوا وبروبا وإيجيريا")]
   ]}}
 ],
@@ -57,7 +59,8 @@ A.lx1 = [
  ["antzerkia","Mostellaria",[LI,KO,HI],1,"Mamu baten istorioa asmatzen du esklabo batek: Plautorena da.|Un esclavo se inventa la historia de un fantasma: es de Plauto.|Un esclave invente une histoire de fantôme : c’est de Plaute.|عبد يخترع قصّة شبح: وهي لبلاوتوس."],
  ["prosa","Origines (Cato)",[HI,OR,EP],0,"Latinezko prosan idatzitako lehen historia-lana.|La primera obra de historia en prosa latina.|La première œuvre d’histoire en prose latine.|أوّل عمل تاريخي بالنثر اللاتيني."],
  ["idazleak","Cento Vergilianus (Proba)",[KO,LI,EP],2,"Virgilioren hexametroekin osatuta dago, eta kontakizun luzea da.|Está hecho con hexámetros de Virgilio y es un relato largo.|Il est fait d’hexamètres de Virgile et c’est un long récit.|مؤلَّف من أبيات فرجيل السداسية وهو سرد طويل."],
- ["prosa","Pro Milone",[OR,LI,HI],0,"*Pro*: «-en alde». Defentsa-hitzaldia da.|*Pro*: «en defensa de». Es un discurso de defensa.|*Pro* : « en faveur de ». C’est un discours de défense.|*Pro*: «دفاعًا عن». إنّها خطبة دفاع."]
+ ["prosa","Pro Milone",[OR,LI,HI],0,"*Pro*: «-en alde». Defentsa-hitzaldia da.|*Pro*: «en defensa de». Es un discurso de defensa.|*Pro* : « en faveur de ». C’est un discours de défense.|*Pro*: «دفاعًا عن». إنّها خطبة دفاع."],
+ ["alegia","Vulpes et ciconia",[KO,LI,AL],2,"Bi animalia eta irakaspen bat: Fedrorena da.|Dos animales y una moraleja: es de Fedro.|Deux animaux et une morale : c’est de Phèdre.|حيوانان وعبرة: إنّها لفيدروس."]
 ].map(W);
 
 A.lx2 = [
@@ -70,7 +73,8 @@ A.lx2 = [
  ["idazleak","Augustoren garaiko poeta: 40 bertso baino ez zaizkigu iritsi.|Poeta de época de Augusto: solo nos han llegado 40 versos.|Poète du temps d’Auguste : seuls 40 vers nous sont parvenus.|من شعراء عصر أغسطس: لم يصلنا إلّا 40 بيتًا.",["Proba","Sulpicia","Hortensia"],1,"Haren poemak Tibuloren liburuan gorde dira.|Sus poemas se han conservado en el libro de Tibulo.|Ses poèmes ont été conservés dans le livre de Tibulle.|حُفظت القصائد في كتاب تيبولوس."],
  ["poesia","Hamabi liburuko poema bat utzi zuen amaitu gabe.|Dejó sin terminar un poema de doce libros.|Il laissa inachevé un poème en douze livres.|ترك قصيدة من اثني عشر كتابًا من دون أن يكملها.",["Vergilius","Ovidius","Horatius"],0,"Aeneis"],
  ["antzerkia","Haren 21 komedia gorde dira.|Se conservan 21 comedias suyas.|On conserve 21 de ses comédies.|حُفظت له 21 مسرحية هزلية.",["Terentius","Seneca","Plautus"],2,"Terentziorenak sei dira; Senekak tragediak idatzi zituen.|De Terencio hay seis; Séneca escribió tragedias.|De Térence, il y en a six ; Sénèque a écrit des tragédies.|لتيرينتيوس ستّ، وكتب سينيكا التراجيديا."],
- ["prosa","Galia konkistatu zuen, eta berak kontatu zuen.|Conquistó la Galia y él mismo lo contó.|Il conquit la Gaule et le raconta lui-même.|فتح بلاد الغال وروى ذلك بنفسه.",["Sallustius","Caesar","Livius"],1,"De bello Gallico"]
+ ["prosa","Galia konkistatu zuen, eta berak kontatu zuen.|Conquistó la Galia y él mismo lo contó.|Il conquit la Gaule et le raconta lui-même.|فتح بلاد الغال وروى ذلك بنفسه.",["Sallustius","Caesar","Livius"],1,"De bello Gallico"],
+ ["alegia","Auzi bat izan zuen, eta idatzi zuen Sejano salatari, lekuko eta epaile izan zela.|Tuvo un proceso y escribió que Sejano había sido acusador, testigo y juez.|Il eut un procès et écrivit que Séjan avait été accusateur, témoin et juge.|حوكم وكتب أنّ سيجانوس كان المدّعي والشاهد والقاضي.",["Phaedrus","Plautus","Ovidius"],0,"Tiberioren garaia da. Eskuizkribuen arabera, liberto bat zen.|Es la época de Tiberio. Según los manuscritos, era un liberto.|C’est l’époque de Tibère. Selon les manuscrits, c’était un affranchi.|إنّه عصر تيبيريوس. وبحسب المخطوطات كان عتيقًا."]
 ].map(Q);
 
 const EG = ["Egia|Verdadero|Vrai|صحيح","Gezurra|Falso|Faux|خطأ"];
@@ -84,7 +88,8 @@ A.lx3 = [
  ["poesia","Eneida hexametrotan idatzita dago.|La Eneida está escrita en hexámetros.|L’Énéide est écrite en hexamètres.|«الإنياذة» مكتوبة بالوزن السداسي.",0,"Epikaren neurria da, Homerorena bezala.|Es el metro de la épica, como en Homero.|C’est le mètre de l’épopée, comme chez Homère.|إنّه وزن الملحمة كما عند هوميروس."],
  ["prosa","Tito Livio jenerala izan zen, historialari bihurtu aurretik.|Tito Livio fue general antes de hacerse historiador.|Tite-Live fut général avant de devenir historien.|كان تيتوس ليفيوس قائدًا قبل أن يصير مؤرّخًا.",1,"Bizitza osoa idazten eman zuen.|Dedicó toda su vida a escribir.|Il consacra toute sa vie à écrire.|كرّس حياته كلّها للكتابة."],
  ["antzerkia","Senekaren tragediak dira osorik gorde diren latinezko bakarrak.|Las tragedias de Séneca son las únicas latinas que se conservan enteras.|Les tragédies de Sénèque sont les seules en latin conservées en entier.|تراجيديات سينيكا هي الوحيدة باللاتينية التي حُفظت كاملة.",0,"Tragediak komediak baino arrakasta txikiagoa izan zuen.|La tragedia tuvo menos éxito que la comedia.|La tragédie eut moins de succès que la comédie.|كان نجاح التراجيديا أقلّ من نجاح الكوميديا."],
- ["idazleak","Hortentsiaren hitzaldia latinez daukagu, berak esan zuen bezala.|Tenemos en latín el discurso de Hortensia tal como lo pronunció.|Nous avons en latin le discours d’Hortensia tel qu’elle l’a prononcé.|لدينا خطبة هورتنسيا باللاتينية كما ألقتها.",1,"Apianoren bertsioa daukagu, grezieraz.|Tenemos la versión de Apiano, en griego.|Nous avons la version d’Appien, en grec.|لدينا رواية أبيانوس باليونانية."]
+ ["idazleak","Hortentsiaren hitzaldia latinez daukagu, berak esan zuen bezala.|Tenemos en latín el discurso de Hortensia tal como lo pronunció.|Nous avons en latin le discours d’Hortensia tel qu’elle l’a prononcé.|لدينا خطبة هورتنسيا باللاتينية كما ألقتها.",1,"Apianoren bertsioa daukagu, grezieraz.|Tenemos la versión de Apiano, en griego.|Nous avons la version d’Appien, en grec.|لدينا رواية أبيانوس باليونانية."],
+ ["alegia","Fedrok prosan idatzi zituen alegiak.|Fedro escribió sus fábulas en prosa.|Phèdre écrivit ses fables en prose.|كتب فيدروس حكاياته نثرًا.",1,"Bertsotan: *versibus senariis*.|En verso: *versibus senariis*.|En vers : *versibus senariis*.|شعرًا: *versibus senariis*."]
 ].map(([u,s,a,h]) => Q([u,s,EG,a,h]));
 
 A.lx4 = [
@@ -95,7 +100,8 @@ A.lx4 = [
  ["idazleak","Dulcius urbe quid est?",["Cornelia","Egeria","Sulpicia"],2,"Ez du bere urtebetetzea landan igaro nahi, maitea hirian dagoela.|No quiere pasar su cumpleaños en el campo, lejos de su amado.|Elle ne veut pas passer son anniversaire à la campagne, loin de celui qu’elle aime.|لا تريد أن تمضي عيد ميلادها في الريف بعيدًا عن حبيبها."],
  ["poesia","dissimulare etiam sperasti, perfide",["Ovidius","Vergilius","Catullus"],1,"Didok Eneasi esaten dio.|Se lo dice Dido a Eneas.|C’est Didon qui parle à Énée.|تقولها ديدو لإينياس."],
  ["prosa","Nullo labore aut corpus fatigari aut animus vinci poterat",["Livius","Caesar","Cicero"],0,"Hanibalen erretratua da.|Es el retrato de Aníbal.|C’est le portrait d’Hannibal.|إنّه وصف حنبعل."],
- ["poesia","in frondem crines, in ramos bracchia crescunt",["Vergilius","Horatius","Ovidius"],2,"Neska bat zuhaitz bihurtzen da: eraldaketa bat.|Una chica se convierte en árbol: una metamorfosis.|Une jeune fille devient un arbre : une métamorphose.|فتاة تتحوّل إلى شجرة: إنّه تحوّل."]
+ ["poesia","in frondem crines, in ramos bracchia crescunt",["Vergilius","Horatius","Ovidius"],2,"Neska bat zuhaitz bihurtzen da: eraldaketa bat.|Una chica se convierte en árbol: una metamorfosis.|Une jeune fille devient un arbre : une métamorphose.|فتاة تتحوّل إلى شجرة: إنّه تحوّل."],
+ ["alegia","Nondum matura es; nolo acerbam sumere",["Catullus","Phaedrus","Plautus"],1,"Azeriak mahatsari esaten dio.|Se lo dice la zorra a la uva.|C’est le renard qui parle au raisin.|يقولها الثعلب للعنب."]
 ].map(W);
 
 A.lx5 = [

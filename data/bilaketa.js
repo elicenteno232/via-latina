@@ -68,6 +68,7 @@ LATINA.bl.alias = {
  miles:S("miles, soldadu harroputz, pirgopolinize|miles, soldado fanfarron, pirgopolinices|miles, soldat fanfaron|miles"),
  poesia:S("poesia, olerki, epika, lirika, virgilio, eneida, horazio, ovidio, katulo|poesia, poemas, epica, lirica, virgilio, eneida, horacio, ovidio, catulo|poesie, poemes, epopee, virgile, eneide, horace, ovide, catulle|شعر, فرجيل, أوفيد"),
  prosa:S("prosa, oratoria, zizeron, salustio, tito livio, historiografia|prosa, oratoria, ciceron, salustio, tito livio, historiografia|prose, oratoire, ciceron, salluste, tite live|نثر, شيشرون"),
+ alegia:S("alegia, fedro, esopo, ipuin, animalia, irakaspen, samaniego, mogel|fabula, fabulas, fedro, esopo, moraleja, animales, samaniego, mogel|fable, fables, phedre, esope, morale, animaux, la fontaine|حكاية, فيدروس, إيسوب, كليلة ودمنة, عبرة"),
  idazleak:S("emakume idazle, sulpicia, egeria|escritoras, mujeres escritoras, sulpicia, egeria|femmes ecrivains, sulpicia, egerie|كاتبات"),
  eraketa:S("aurrizki, atzizki, hitz eraketa, hitz familia, etimologia|prefijos, sufijos, formacion palabras, familias palabras, etimologia|prefixes, suffixes, formation mots, etymologie|سوابق, لواحق"),
  grekoa:S("greziera, greko, alfabeto, helenismo|griego, alfabeto, helenismos|grec, alphabet|يونانية"),

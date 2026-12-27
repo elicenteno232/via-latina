@@ -449,7 +449,7 @@ function decl(){
 /* ---------- gramatika: aurkibidea eta unitateak ---------- */
 const GRAM = ["kasuak","deklinabideak","izenondoak","izenordainak","aditza","pasiboa","agintera","infinitiboak","erlatiboak","cum","ut","quod","baldintzak","denborazkoak","kausazkoak","konparaziozkoak","partizipioak","absolutua","gerundioa","eraketa","grekoa","morfologiamix","errepasoa"];
 const FON = ["ahoskera","prozesuak","bilakaera","tailerra","hitzak","euskara","fonetikamix"];
-const LIT = ["antzerkia","miles","poesia","prosa","idazleak","literaturamix"];
+const LIT = ["antzerkia","miles","poesia","prosa","idazleak","alegia","literaturamix"];
 const HIST = ["aroak","exempla","gizartea","zuzenbidea","foroa","armada","erlijioa","bizimodua","egutegia","ikuskizunak","hispania","euskalerroma","historiamix"];
 const ART = ["arkitektura","eskultura","pintura"];
 const groupOf = id => ART.includes(id) ? "artea" : FON.includes(id) ? "fonetika" : LIT.includes(id) ? "literatura" : HIST.includes(id) ? "historia" : "gramatika";
@@ -637,6 +637,8 @@ CX.urrats = () => { const Z = L.proz, u = Z.ui; let n = 0;
 const pasList = A => `<div class="lat pas">${A.map((p,j) => `${A.length > 2 ? `<details class="vall exd psd" data-tol="ps-${j}"${!j || TOL.has("ps-"+j) ? " open" : ""}><summary><span class="pst2"><h3>${md(p.h)}</h3><span class="use">${md(p.v)}</span></span></summary>` : `<article class="lt eh"><h3>${md(p.h)}</h3><p class="use">${md(p.v)}</p>`}<p class="lv" lang="la" dir="ltr">${p.la.map(esc).join("<br>")}</p><details><summary>${tx(L.lit.trT)}</summary><p>${md(p.tr)}</p></details><p>${md(p.c)}</p>${A.length > 2 ? "</details>" : "</article>"}`).join("")}</div>`;
 CX.mil = () => pasList(L.mil);
 CX.poe = () => pasList(L.poe);
+CX.fer = () => pasList(L.fer);
+CX.fed = () => pasList(L.fed);
 CX.pro = () => pasList(L.pro);
 CX.ema = () => pasList(L.ema);
 /* zenbakiak eta egutegia: bihurgailuak / conversores de números y de fechas (data/egutegia.js) */
@@ -683,6 +685,7 @@ CX.zup = () => pasList(L.zup);
 CX.cur = () => `<ol class="cur">${L.cur.map((c,i) => `<li style="--s:${i}"><b><i lang="la">${c.la}</i> <span>${tx(c.n)}</span></b><p>${tx(c.d)}</p><small>${tx(L.curL.y).replace("#", c.y)} · ${tx(L.curL.k).replace("#", c.k)}</small></li>`).join("")}</ol>`;
 CX.aro = () => `<div class="aro">${L.aro.map(a => `<div style="flex-grow:${a.y};background:${a.c}"><b>${tx(a.n)}</b><span>${tx(a.d)}</span></div>`).join("")}</div>`;
 const htDate = (y, ad) => { const c = /^[IVX-]+$/.test(y), two = y.includes("-"), l = S.lang;
+  if(ad && +y > 999) return `<bdi>${y}</bdi>`;
   if(!c) return l === "eu" ? `K.${ad ? "o" : "a"}. ${y}` : l === "es" ? `${y} ${ad ? "d" : "a"}. C.` : l === "fr" ? `${y} ${ad ? "apr" : "av"}. J.-C.` : `<bdi>${y}</bdi> ${ad ? "م" : "ق.م."}`;
   return l === "eu" ? `${y}. mende${two ? "ak" : "a"}` : l === "es" ? `siglo${two ? "s" : ""} ${y}` : l === "fr" ? `${y.split("-").map(x => x + (x === "I" ? "ᵉʳ" : "ᵉ")).join("-")} s.` : `${two ? "القرنان" : "القرن"} <bdi>${y}</bdi> م`; };
 CX.htl = id => `<ol class="htl">${L.htl[id].map(([y,ad,x]) => `<li${ad ? ' class="ad"' : ""}><b>${htDate(y,ad)}</b><span>${md(SPLIT(x))}</span></li>`).join("")}</ol>${krLink()}`;
