@@ -124,13 +124,13 @@ a.card{transition:transform .15s}
 /* taulak / tablas */
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;margin:8px 0 18px;font-size:16px}
-th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:justify;vertical-align:top}
 th{background:var(--stone);font-weight:700}
 td.k{font-weight:700;white-space:nowrap}
 .para td,.para th{text-align:center}
 .para td:first-child,.para th:first-child{text-align:start}
 .end{color:var(--accent);font-weight:700}
-@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td,.stack th{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;background:none}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft);font-weight:600}.stack td:empty{display:none}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td,.stack th{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:justify;background:none}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft);font-weight:600}.stack td:empty{display:none}
  .stack:not(:has(thead)) td,.stack:not(:has(thead)) th{padding-inline-start:0}.stack:not(:has(thead)) th{color:var(--soft)}}
 
 /* kutxak / cajas */
@@ -149,12 +149,12 @@ label.ck input{width:24px;height:24px;margin-top:3px;accent-color:var(--accent-2
 
 /* ariketak / ejercicios */
 .ex{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0;background:var(--bg)}
-.ex .s{font-size:22px;font-family:var(--sans);margin-bottom:10px;direction:ltr;text-align:left;unicode-bidi:isolate}
-.ex .s.nl{direction:inherit;text-align:start;font-weight:600}
+.ex .s{font-size:22px;font-family:var(--sans);margin-bottom:10px;direction:ltr;text-align:justify;unicode-bidi:isolate}
+.ex .s.nl{direction:inherit;text-align:justify;font-weight:600}
 .ex mark{background:var(--butter);color:inherit;padding:0 4px;border-radius:4px;border-bottom:3px solid var(--gold)}
 .ex .cue{color:var(--soft);margin:-4px 0 10px}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
-.opts button{min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--stone);color:var(--ink);font-size:16px;text-align:start}
+.opts button{min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--stone);color:var(--ink);font-size:16px;text-align:justify}
 .opts button:hover{border-color:var(--accent-2)}
 .opts button.no{background:var(--no-bg);border-color:var(--no);color:var(--no)}
 .opts button.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok);font-weight:700}
@@ -175,18 +175,8 @@ summary{cursor:pointer;font-weight:700;min-height:28px}
 .saved{font-size:14px;color:var(--soft)}
 
 /* ikas-egoera / situación de aprendizaje */
-.sa-hero{background:linear-gradient(135deg,var(--lav),var(--sky))}
-.sa-hero .wrap{padding-block:clamp(28px,5vw,60px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
-.sa-hero .gq{border-inline-start:5px solid var(--accent-2);padding-inline-start:16px;font-size:clamp(19px,2.3vw,24px)}
-.sa-hero .lbl{color:var(--accent-2);font-weight:700;font-size:15px;margin-bottom:4px}
-@media(max-width:760px){.sa-hero .wrap{grid-template-columns:minmax(0,1fr)}}
-.route{list-style:none;margin:0;padding:18px 20px;background:var(--bg);border-radius:16px;border:2px solid var(--line);position:relative}
-.route li{position:relative;display:flex;align-items:center;gap:14px;padding:7px 0;font:600 19px/1.2 var(--serif)}
-.route li b{flex:none;width:44px;height:44px;border-radius:50%;background:var(--rose);color:var(--ink);display:grid;place-items:center;font:700 15px/1 var(--serif);position:relative;z-index:1}
-.route li:nth-child(3n+2) b{background:var(--mint)} .route li:nth-child(3n) b{background:var(--butter)}
-.route li:not(:last-child)::after{content:"";position:absolute;inset-inline-start:21px;top:44px;height:calc(100% - 30px);width:3px;background:var(--lav)}
 .facts{display:flex;flex-wrap:wrap;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:16px 0}
-.facts div{flex:1 1 200px;background:var(--bg);padding:12px 14px}
+.facts div{flex:1 1 250px;background:var(--bg);padding:12px 14px}
 .facts b{display:block;font-size:14px;color:var(--soft);font-weight:600}
 .stops{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:14px 0}
 .stop{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--bg);display:flex;flex-direction:column;gap:4px}
@@ -258,7 +248,7 @@ html[lang=ar] .myth .mh h3{font-family:var(--ar)}
 .lt.eh li.on{font-weight:600}
 .lat.pas{grid-template-columns:1fr}
 [dir=rtl] .lat.pas h3{direction:rtl}
-.lt .lv{font-style:italic;font-size:19px;line-height:1.55;margin:10px 0;direction:ltr;text-align:start;unicode-bidi:isolate}
+.lt .lv{font-style:italic;font-size:19px;line-height:1.55;margin:10px 0;direction:ltr;text-align:justify;unicode-bidi:isolate}
 .empty{padding:30px 0;color:var(--soft)}
 
 .note{font-size:14px;color:var(--soft)}
@@ -334,7 +324,7 @@ i.nw,b.nw,span.nw{white-space:nowrap}
 @media(max-width:430px){.vall{padding-inline:8px}.gt2 .gt{letter-spacing:-.02em}.gt2 td.k{white-space:normal}.gt2 .gt{font-size:13px}.gt2 td,.gt2 th{padding-inline:2px;width:auto}.gt2 td:first-child,.gt2 th:first-child{width:auto}.para:not(.gt) td,.para:not(.gt) th{padding-inline:4px}}
 
 /* itzulpen gidatua */
-.ttext{font-size:20px;line-height:1.7;margin:0;text-align:left;font-style:italic}
+.ttext{font-size:20px;line-height:1.7;margin:0;text-align:justify;font-style:italic}
 
 .twords{display:flex;flex-wrap:wrap;gap:4px 2px;text-align:left}
 .twords button{font:inherit;font-size:21px;font-style:italic;min-height:40px;padding:4px 7px;border:0;border-bottom:2px dotted var(--gold);background:none;color:var(--ink);border-radius:6px 6px 0 0;cursor:pointer}
@@ -343,7 +333,7 @@ i.nw,b.nw,span.nw{white-space:nowrap}
 .tcard{border-radius:12px;background:var(--stone);padding:12px 16px;margin:12px 0;min-height:48px}
 .tcard details{background:none;margin:8px 0 0;padding:6px 12px}
 .tcard p{margin:.4em 0}
-.tord{font-size:19px;text-align:left}
+.tord{font-size:19px;text-align:justify}
 textarea.tshort{min-height:84px}
 .tcard i[lang=la],.tcard b[lang=la]{white-space:nowrap;unicode-bidi:isolate}
 
@@ -803,17 +793,14 @@ a.card.ready:hover{box-shadow:0 12px 24px -14px rgba(70,45,80,.5)}
 .nav a[aria-current=page]{background:none;color:var(--w);box-shadow:inset 0 -4px 0 var(--w)}
 .aks a>i{color:var(--w)}
 /* goiburua / cabecera */
-.phead,.sa-hero{position:relative;background:var(--s);color:var(--ink);border-bottom:3px solid color-mix(in srgb,var(--w) 45%,var(--s))}
-.phead h1,.sa-hero h1{color:color-mix(in srgb,var(--w) 86%,#000)}
+.phead{position:relative;background:var(--s);color:var(--ink);border-bottom:3px solid color-mix(in srgb,var(--w) 45%,var(--s))}
+.phead h1{color:color-mix(in srgb,var(--w) 86%,#000)}
 .phead h1{font-size:clamp(34px,4.6vw,60px)}
 .phead .crumb,.phead .crumb a,.phead figcaption,.phead .arg a{color:var(--ink)}
-.phead .tag,.sa-hero .tag{background:#fffaf0;color:var(--ink);border-color:color-mix(in srgb,var(--w) 45%,transparent)}
-.phead .box,.phead .unav,.phead .pbar button,.phead .unav a,.sa-hero .route,.sa-hero .route a{color:var(--ink)}
+.phead .tag{background:#fffaf0;color:var(--ink);border-color:color-mix(in srgb,var(--w) 45%,transparent)}
+.phead .box,.phead .unav,.phead .pbar button,.phead .unav a{color:var(--ink)}
 .phead .btn.alt,.phead a.btn.alt{color:var(--w);border-color:var(--w)}
 .phead .btn:not(.alt){background:var(--w);color:#fff;border-color:var(--w)}
-.sa-hero .lbl{color:var(--w)}
-.sa-hero .gq{border-color:var(--gold)}
-.route li:not(:last-child)::after{background:#e4cfa3}
 .phead .insc{background:none;border-radius:0}
 .phi .cov{box-shadow:none}
 .phi .arg .cov{border:3px solid var(--gold);border-radius:4px}
@@ -833,7 +820,7 @@ a.card.ready:hover{box-shadow:0 12px 24px -14px rgba(70,45,80,.5)}
 @media(max-width:699px){
  .phead{--h:clamp(176px,44vw,260px)}
  .obr img,[dir=rtl] .obr img{--m:0deg;--a:0%;--b:55%;width:100%;height:var(--h);inset-block:0 auto}
- .phead .obr figcaption{top:calc(100% + 9px);inset-inline:max(16px,4vw);max-width:none;white-space:normal;text-align:start;font-size:13px}
+ .phead .obr figcaption{top:calc(100% + 9px);inset-inline:max(16px,4vw);max-width:none;white-space:normal;text-align:justify;font-size:13px}
  .phead:has(.obr) .wrap{padding-top:calc(var(--h) - 58px);padding-bottom:18px;min-height:0}
  .phead:has(.obr) h1{font-size:clamp(28px,8vw,40px);margin-block:8px 6px}
  .phead:has(.obr) .lead{font-size:16px;line-height:1.45;margin-bottom:0}
@@ -890,7 +877,7 @@ main .band h2{color:var(--w)}
 /* lege fonetikoak: adibide handia txartel bakoitzean / leyes fonéticas: un ejemplo grande en cada tarjeta */
 .lgs{display:flex;flex-wrap:wrap;gap:18px;margin:20px 0 28px}
 .lg{flex:1 1 230px;display:flex;flex-direction:column;background:#fffaf0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.lg>p{margin:0;padding:20px 20px 18px;background:var(--s);text-align:left;line-height:1.25}
+.lg>p{margin:0;padding:20px 20px 18px;background:var(--s);text-align:justify;line-height:1.25}
 .lgw,.lgw [lang]{font-family:var(--sans)!important}
 .lg>p>i{display:block;position:relative;z-index:1;margin-bottom:4px;font:italic 400 22px/1.3 var(--sans);color:color-mix(in srgb,var(--ink) 85%,transparent)}
 .lg>p>span{font-size:34px;font-weight:600;color:var(--ink)}
@@ -902,8 +889,8 @@ main .band h2{color:var(--w)}
 .lg h3{font-size:17px;line-height:1.4;font-weight:400;margin:0}
 .lg h3 b{color:var(--w)}
 .lg ul{list-style:none;margin:10px 0 0;padding:0;font-size:16px;line-height:1.75;color:var(--soft)}
-.lg li{text-align:left}.lg li b{color:var(--w)}
-[dir=rtl] .lg li,[dir=rtl] .lg>p{text-align:right}
+.lg li{text-align:justify}.lg li b{color:var(--w)}
+[dir=rtl] .lg li,[dir=rtl] .lg>p{text-align:justify}
 .exd{background:#fffaf0;margin:12px 0;padding:0 20px}
 .exd>summary{display:flex;align-items:center;gap:14px;padding:16px 0}
 .exd>summary::before{content:"";flex:none;width:9px;height:9px;border:solid var(--w);border-width:0 2.5px 2.5px 0;transform:rotate(-45deg);transition:transform .2s}
@@ -940,7 +927,7 @@ main .band h2{color:var(--w)}
 @media screen{main,dialog{--accent:var(--w);--accent-2:var(--w)}}
 /* pasarte tolestuak / pasajes plegados */
 .lat.pas:has(>.psd){gap:10px}.psd{margin:0}.pst2{flex:1;display:grid;gap:2px}.psd .use{font-size:15px;font-weight:400;color:var(--soft)}.psd>summary h3{direction:inherit}
-.psd>.lv{font-style:italic;line-height:1.55;direction:ltr;text-align:start;unicode-bidi:isolate;margin:0 0 14px;padding:2px 0 2px 18px;border-inline-start:3px solid var(--s);font-size:20px}
+.psd>.lv{font-style:italic;line-height:1.55;direction:ltr;text-align:justify;unicode-bidi:isolate;margin:0 0 14px;padding:2px 0 2px 18px;border-inline-start:3px solid var(--s);font-size:20px}
 .psd>details{background:var(--bg);margin:0 0 12px}.psd>p:last-child{margin-bottom:18px}
 /* praktika: hiru lantegi / tres talleres */
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:36px 0 8px}
@@ -1027,7 +1014,7 @@ main .sek>summary h2{flex:1;margin:0;padding:0;border:0;font-size:20px;line-heig
 @media(max-width:699px){.fct{grid-template-columns:auto auto;gap:16px 28px}.fct li{flex-direction:column;align-items:flex-start;gap:3px;max-width:11em}}
 /* oina / pie */
 .foot{background:var(--s);color:var(--ink);border-top-color:color-mix(in srgb,var(--w) 45%,var(--s))}
-@media print{.phead,.sa-hero{background:none;border-bottom:2px solid #000}.phead *,.sa-hero *,.card .ins,.card .ins *{color:#1d1a22!important}.obr{display:none}.phead:has(.obr) .wrap{min-height:0;display:block;padding-block:0}}
+@media print{.phead{background:none;border-bottom:2px solid #000}.phead *,.card .ins,.card .ins *{color:#1d1a22!important}.obr{display:none}.phead:has(.obr) .wrap{min-height:0;display:block;padding-block:0}}
 /* EBAU: galdera bakoitza, puntuak eta non praktikatu / cada pregunta, sus puntos y dónde practicarla */
 .ebq h4{margin:0;font-weight:700;color:inherit}.ebq .meta a{display:block}
 @media screen{.ebq .stop{grid-template-columns:62px minmax(0,1fr)}.ebq .stop .n{width:62px;height:auto;border-radius:12px;padding:8px 2px;font:600 13px/1.2 var(--sans);text-align:center}.ebq .stop .n b{font:700 24px/1.1 var(--serif)}.ebq .meta{font-size:16px}.ebq .meta a{padding:5px 0}}
@@ -1036,3 +1023,13 @@ main .sek>summary h2{flex:1;margin:0;padding:0;border:0;font-size:20px;line-heig
 @media screen and (min-width:1200px){.phead:has(.obr) .lead{max-width:560px}[data-s=ebau] .obr img{--a:11%;--b:42%}}
 .bln{display:block;margin-top:6px;font-weight:400}
 .prt{width:100%;margin-bottom:14px}.prt :is(th,td):not(:first-child){width:7em;text-align:center}.prt td{padding:6px 9px}#prMs p{margin-top:14px}
+.sag>summary .n{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--s);color:var(--w);font:700 16px/1 var(--serif)}.sag>summary h3 small{display:block;font:400 16px/1.4 var(--sans);color:var(--soft)}html[lang=ar] .sag>summary h3 small{font-family:var(--ar)}.sag .gr{margin:0 0 6px;color:var(--soft)}.bfb{background:#fffaf0;border:1px solid var(--line);border-radius:14px;padding:6px 20px 14px;margin-top:14px}.bfb label,.sag label{display:block;margin-top:14px}#saH blockquote{margin:0 0 18px;padding-inline-start:16px;border-inline-start:4px solid var(--gold)}
+.bfb .wrp{margin:14px 0 0}.bfb .wrp .pick{margin:4px 0 0}.bfb h3{margin:22px 0 2px}.bfb h3+.note{margin:0}.sag .box{padding:12px 16px;margin:14px 0}.sag .box p{margin:0}
+.sagq b{display:block;color:var(--w);font-size:15px;margin-bottom:4px}.sagq p{margin:0;padding-inline-start:16px;border-inline-start:4px solid var(--gold);font-size:clamp(17px,1.5vw,20px);line-height:1.45}[data-s=bilbo] .obr img{--y:20%}.sag .arg{margin:0 0 16px}.sag .arg img{display:block;width:100%;height:auto;border-radius:10px}.sag .big{display:block;width:100%}
+.sag .arg{max-width:320px}@media(min-width:700px){.sagb.im{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,280px);gap:0 26px;align-items:start}.sagb .arg{order:2}[data-s=bilbo] .phead h1{font-size:clamp(28px,3.7vw,50px)}}
+@media(max-width:699px){[data-s=bilbo] .phead{--h:250px}}
+/* testu guztia justifikatuta, hitz luzeak zatituta tarte handirik ez uzteko / todo el texto justificado, con guiones para que no queden huecos; no títulos, botones ni formas latinas */
+body{text-align:justify;-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:7 3 3}h1,h2,h3,h4,h5,th,summary,label,.lead b,.tag,.gnav,.crumb,.pnav,.unav,.toc,.prb,.btns,.pick,footer li{text-align:start}h1,h2,h3,h4,h5,th,button,.btn,.chip,select,nav,.toc,.para,.ins,.tag,bdi,[lang=la],[lang=grc],i[lang],[dir=ltr]:not(html),.aks,.gr{-webkit-hyphens:manual;hyphens:manual}
+label.ck,.pst2 .use{text-align:justify}
+/* erdiratutako taulak eta arkuak: lerro osoak justifikatuta, azkena erdian / tablas y arcos centrados: líneas completas justificadas, la última centrada */
+.para td:not(:first-child),.aks p,.arg figcaption{text-align:justify;text-align-last:center}.aks p{text-wrap:wrap;-webkit-hyphens:auto;hyphens:auto}.para td:not(:first-child):not([lang]){-webkit-hyphens:auto;hyphens:auto}

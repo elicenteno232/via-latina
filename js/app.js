@@ -65,7 +65,7 @@ const secN = k => { const N = L.web.n, f = (n,u) => `<bdi>${n}</bdi> ${tx(N[u])}
 /* azaleko arkuak: atal bakoitzaren argazkia, img/argazkiak/arku/ karpetan / arcos de la portada: la foto de cada sección */
 const ARK = {gramatika:"bikotea", ariketak:"femina", itzulpena:"armada", fonetika:"apollo", mitologia:"proserpina", literatura:"antzerkia", historia:"augustus", artea:"panteoia", hiztegia:"vergilius", latinismoak:"cicero", ebau:"gaztea", bilbo:"diana"};
 /* atal bakoitzaren goiburuko obra (img/argazkiak/buru/ATALA.jpg) eta haren kreditua / obra de la cabecera de cada sección y su crédito */
-const BURU = {gramatika:"b-lectio", fonetika:"g-apollo", hiztegia:"b-vocabula", latinismoak:"prosa", mitologia:"m-proserpina", literatura:"antzerkia", historia:"exempla", artea:"arkitektura", ariketak:"b-exercitatio", itzulpena:"b-textus", ebau:"b-probatio"};
+const BURU = {gramatika:"b-lectio", fonetika:"g-apollo", hiztegia:"b-vocabula", latinismoak:"prosa", mitologia:"m-proserpina", literatura:"antzerkia", historia:"exempla", artea:"arkitektura", ariketak:"b-exercitatio", itzulpena:"b-textus", ebau:"b-probatio", bilbo:"bi-mercurius"};
 /* unitateen goiburua: argazkia badu, berea; bestela, atalarena / cabecera de cada unidad: su foto o, si no tiene, la obra de su sección */
 const buruU = id => buru(FON.includes(id) ? "fonetika" : HIST.includes(id) ? "historia" : id === "latinpraktika" ? "latinismoak" : ["analisia","idatzi"].includes(id) ? "ariketak" : "gramatika");
 const buru = k => BURU[k] ? `<figure class="obr"><img src="img/argazkiak/buru/${k === "gramatika" ? "gramatika-homero" : k}.jpg" alt=""><figcaption>${L.argOin(BURU[k])}</figcaption></figure>` : "";
@@ -86,7 +86,7 @@ function home(){
 function buruz(){
   const A = L.web.about;
   return phead("c-lav", tx(A.t), md(A.lead), "", []) + `<section class="band"><div class="wrap doc">${A.s.map(([h,x],i) => (i ? `<h2>${tx(h)}</h2>` : h2first(tx(h))) + md(x)).join("")}
-    <h2>${tx(L.argT.t)}</h2><p>${tx(L.argT.p)}</p><details class="vall exd"><summary><h3>${tx({eu:"Argazki guztien zerrenda", es:"Lista de todas las fotografías", fr:"Liste de toutes les photographies", ar:"قائمة جميع الصور"})}</h3><bdi class="exn">${Object.keys(L.argazki).length}</bdi></summary><ul class="kred">${Object.keys(L.argazki).map(k => { const f = L.argazki[k]; return `<li>${L.argOin(k)}. ${f.a ? `${tx(L.argT.f)}${kl()} <bdi>${esc(f.a)}</bdi>. ` : ""}<small>${f.l === "CC0" ? "CC0" : tx(L.argT.pd)}</small></li>`; }).join("")}</ul></details></div></section>`;
+    <h2>${tx(L.argT.t)}</h2><p>${tx(L.argT.p)}</p><details class="vall exd"><summary><h3>${tx({eu:"Argazki guztien zerrenda", es:"Lista de todas las fotografías", fr:"Liste de toutes les photographies", ar:"قائمة جميع الصور"})}</h3><bdi class="exn">${Object.keys(L.argazki).length}</bdi></summary><ul class="kred">${Object.keys(L.argazki).map(k => { const f = L.argazki[k]; return `<li>${L.argOin(k)}. ${/BY/.test(f.l) ? "" : `${f.a ? `${tx(L.argT.f)}${kl()} <bdi>${esc(f.a)}</bdi>. ` : ""}<small>${argLz(f.l)}</small>`}</li>`; }).join("")}</ul></details></div></section>`;
 }
 
 const tags = (lv = ["lvl_dbh","lvl_b1"]) => `<div class="tags">${lv.map(k => `<span class="tag">${t(k)}</span>`).join("")}</div>`;
@@ -305,7 +305,7 @@ function decl(){
     ${h2first(tx(D.pT))}${wrCta("n")}${tolP()}
     ${["d1","d2","d3"].map(k => tolEx(k, D[k+"T"], D[k+"D"])).join("")}
     ${tolBox("d4", D.d4T, `<p>${md(D.d4D)}</p>
-    <p class="big" lang="la" style="direction:ltr;text-align:start;unicode-bidi:isolate"><i>${D.text}</i></p>
+    <p class="big" lang="la" style="direction:ltr;text-align:justify;unicode-bidi:isolate"><i>${D.text}</i></p>
     ${writing("d4", D.prompt, D.model, D.crit)}`)}
     <div class="btns" style="margin-top:20px"><a class="btn alt" href="#kasuak">${t("toTheory")}</a>${resetBtn("d1,d2,d3,d4")}</div>
   </div></section>`;
@@ -881,7 +881,7 @@ function unit(id){
   const parts = U.parts.map((p,j) => `${j ? `<h2>${md(p.h)}</h2>` : h2first(md(p.h))}${p.p ? md(p.p) : ""}${p.lg ? legeak(p) : p.table ? [].concat(p.table).map(utable).join("") : ""}${p.x ? CX[p.x](id) : ""}${p.p2 ? md(p.p2) : ""}`).join("");
   const mxK = e => L.mx.it.flatMap((c,i) => c.lv === e.lv ? ["mx1","mx2","mx3"].map(k => k+"-"+i) : []);
   const exs = (U.ex.length ? tolP() : "") + U.ex.map(e => tolBox(e.k, e.T, `<p>${md(e.D)}</p>${e.x ? CX[e.x](e.lv) : exSet(e.k)}`, "h3", e.x === "mx" ? mxK(e) : undefined)).join("");
-  const tsk = (T.text ? `<p class="big" lang="la" style="direction:ltr;text-align:start;unicode-bidi:isolate"><i>${T.text}</i></p>` : "") + writing(T.k, T.prompt, T.model, T.crit);
+  const tsk = (T.text ? `<p class="big" lang="la" style="direction:ltr;text-align:justify;unicode-bidi:isolate"><i>${T.text}</i></p>` : "") + writing(T.k, T.prompt, T.model, T.crit);
   const keys = U.ex.map(e => e.k).concat(T.k, U.rk || []).join(",");
   return phead(U.c, md(U.title), md(U.lead), gnav(id) + prtBar(["t","e","k"]), U.lv, L.azala[id](true)) + `
   <section class="band"><div class="wrap doc">${parts}
@@ -902,7 +902,8 @@ const begBox = id => { const q = L.begira[id]; return q ? `<h2>${tx(L.argT.look)
     <figure class="arg">${L.argBtn(id, `<img src="img/argazkiak/osorik/${id}.jpg" alt="" width="${q[2]}" height="${q[3]}" loading="lazy" decoding="async">`)}<figcaption>${L.argOin(id)}</figcaption></figure>
     <div><p><b>${md(q[0])}</b></p><details><summary>${tx(L.argT.ans)}</summary><p>${md(q[1])}</p></details></div></div>` : ""; };
 /* oina: obra (esteka fitxara) · museoa */
-L.argOin = k => { const f = L.argazki[k]; return `<a href="${esc(f.u)}" target="_blank" rel="noopener" title="${esc(tx(L.argT.n))}">${esc(tx(f.o))}</a>${f.m ? ` · ${esc(tx(f.m))}` : ""}`; };
+const argLz = l => /BY/.test(l) ? `<a href="https://creativecommons.org/licenses/by-sa/${l.slice(-3)}/" target="_blank" rel="noopener license"><bdi>${l}</bdi></a>` : l === "CC0" ? "CC0" : tx(L.argT.pd);
+L.argOin = k => { const f = L.argazki[k]; return `<a href="${esc(f.u)}" target="_blank" rel="noopener" title="${esc(tx(L.argT.n))}">${esc(tx(f.o))}</a>${f.m ? ` · ${esc(tx(f.m))}` : ""}${/BY/.test(f.l) ? ` · ${tx(L.argT.f)}${kl()} <bdi>${esc(f.a)}</bdi>, ${argLz(f.l)}` : ""}`; };
 L.argIrudi = (k, c, w, h, eager) => `<figure class="arg">${L.argBtn(k, `<img class="${c}" src="${L.argazki[k].src}" alt="" width="${w}" height="${h}"${eager ? "" : ` loading="lazy"`} decoding="async">`)}<figcaption>${L.argOin(k)}</figcaption></figure>`;
 /* irudia botoi bat da: sakatuta, obra osorik ikusten da / la imagen es un botón que abre la obra completa */
 L.argBtn = (k, img) => `<button type="button" class="big" data-big="${k}" aria-label="${esc(tx(L.argT.big))}: ${esc(tx(L.argazki[k].o))}">${img}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>`;
@@ -955,44 +956,54 @@ function myth(){
 }
 
 /* ---------- ikas-egoera ---------- */
+const BF = {s:0, l:"a"}, bfK = i => `bf${BF.s}${BF.l}${i}`, bfMi = {Ceres:1, Mercurius:1, Minerva:1};
+const bfN = () => { const n = [0,1,2,3].reduce((a,i) => a + lnWords(S.notes[bfK(i)] || ""), 0); return `<b${n > 150 ? ' class="hzno"' : ""}>${tx(L.bilbo.u.n).replace("{n}", `<bdi>${n}</bdi>`)}</b>`; };
+const saWho = s => `<i lang="la">${esc(s.who)}</i>`, saWhere = s => `${tx(s.place)} · ${esc(s.by)}`;
+function bfBox(){
+  const B = L.bilbo, U = B.u, s = B.stops[BF.s], bt = (k, v, on, x, al = "") => `<button type="button" class="chip" data-bf="${k}:${v}" aria-pressed="${on}"${al}>${x}</button>`;
+  return `<div class="wrp"><span class="note">${tx(U.st)}</span><div class="pick" role="group" aria-label="${esc(tx(U.st))}">${B.stops.map((x,i) => bt("s", i, i === BF.s, x.n, ` title="${esc(x.who)}"`)).join("")}</div></div>
+    <div class="wrp"><span class="note">${tx(U.lg)}</span><div class="pick" role="group" aria-label="${esc(tx(U.lg))}">${["a","b"].map(l => bt("l", l, l === BF.l, tx(U["l"+l]))).join("")}</div></div>
+    <h3>${s.n}. ${saWho(s)}</h3><p class="note">${saWhere(s)}</p>
+    ${B.fl.map((f,i) => `<label for="${bfK(i)}"><b>${tx(f)}</b></label><textarea id="${bfK(i)}" class="tshort" data-note="${bfK(i)}">${esc(S.notes[bfK(i)] || "")}</textarea>`).join("")}
+    <p class="note"><span id="bfN" role="status">${bfN()}</span> (${tx(U.ns)}) · ${t("saved")}</p>`;
+}
+const saHip = () => { const h = (S.notes.hip1 || "").trim(); return h ? `<p><b>${tx(L.bilbo.u.hyp)}${kl()}</b></p><blockquote>${esc(h).replace(/\n/g, "<br>")}</blockquote>` : ""; };
+/* papera: ibilbide-orria eta fitxa / papel: hoja de ruta y ficha */
+const prtRuta = () => { const B = L.bilbo, U = B.u; return B.stops.map(s => `<div class="pit"><h3>${s.n}. ${saWho(s)} · ${md(s.dom)}</h3><p class="note">${saWhere(s)}</p><p><b>${tx(U.look)}${kl()}</b> ${md(s.look)}</p><p><b>${tx(U.see)}</b></p>${prtLines(2)}<p><b>${tx(U.ver)}</b></p>${prtLines(1)}</div>`).join(""); };
+const prtFitxa = () => { const B = L.bilbo, U = B.u, s = B.stops[BF.s], v = (l,i) => (S.notes[`bf${BF.s}${l}${i}`] || "").trim(); return `<p>${saWhere(s)}</p>` + ["a","b"].map(l => `<h2>${tx(U["l"+l])}</h2>${B.fl.map((f,i) => `<div class="pit"><h3>${tx(f)}</h3>${v(l,i) ? `<p dir="auto">${esc(v(l,i)).replace(/\n/g, "<br>")}</p>` : prtLines(2)}</div>`).join("")}`).join(""); };
 function sa(){
-  const B = L.bilbo;
+  const B = L.bilbo, U = B.u, C = B.curr;
   const row = r => `<tr><th scope="row">${tx(r[0])}</th><td>${md(r[1])}</td></tr>`;
-  const stops = B.stops.map(s => `<div class="stop"><span class="n">${s.n}</span><span class="who">${esc(s.who)}</span><span>${md(s.dom)}</span><span class="sym">${md(s.sym)}</span><span class="meta">${tx(s.place)}<br>${esc(s.by)}</span></div>`).join("");
-  const line = B.stops.map(s => `<li><b>${s.n}</b> ${esc(s.who)}</li>`).join("");
-  const acts = B.acts.map(a => `<li><h3>${md(a.t)}</h3>${md(a.d)}<div class="m">${a.m.map(m => `<span><b>${tx(B.lab[m[0]])}${kl()}</b> ${md(m[1])}</span>`).join("")}</div></li>`).join("");
-  const C = B.curr;
-  return `<section class="sa-hero"><div class="wrap">
-    <div>${tags()}<h1>${tx(B.title)}</h1><p>${md(B.desc)}</p>
-    <div class="lbl">${tx(B.gqL)}</div><p class="gq">${md(B.gq)}</p></div>
-    <ol class="route" aria-label="${tx(B.h.stops)}">${line}</ol>
-  </div></section>
-  <section class="band"><div class="wrap">
-    ${h2first(tx(B.h.facts))}
+  const stops = B.stops.map((s,i) => { const k = "geld"+i; return `<details class="vall exd sag" data-tol="${k}" id="${k}"${TOL.has(k) ? " open" : ""}><summary><span class="n">${s.n}</span><h3>${saWho(s)} <small>${md(s.dom)}</small></h3></summary><div class="sagb${s.arg ? " im" : ""}">${s.arg ? L.argIrudi(s.arg, "", s.arg === "bi-ceres" ? 640 : 480, s.arg === "bi-ceres" ? 533 : 640) : ""}
+      <div><p class="gr"><span lang="grc" dir="ltr">${s.gr}</span></p>
+      <p><b>${tx(U.whe)}${kl()}</b> ${saWhere(s)}</p><p><b>${tx(U.att)}${kl()}</b> ${md(s.sym)}</p>
+      <div class="box q"><p><b>${tx(U.look)}.</b> ${md(s.look)}</p></div>
+      <p><b>${tx(U.wrd)}${kl()}</b> <bdi dir="ltr"><i lang="la">${s.la}</i></bdi>. ${tx(U.wrp)}</p>
+      <label for="bg${i}"><b>${tx(U.nt)}</b></label><textarea id="bg${i}" class="tshort" data-note="bg${i}">${esc(S.notes["bg"+i] || "")}</textarea>
+      ${s.who.split(" · ").some(w => bfMi[w]) ? `<p><a href="#mitologia">${tx(U.myt)}</a></p>` : ""}</div></div></details>`; }).join("");
+  const acts = B.acts.map(a => `<li><h4>${md(a.t)}</h4>${md(a.d)}<div class="m">${a.m.map(m => `<span><b>${tx(B.lab[m[0]])}${kl()}</b> ${md(m[1])}</span>`).join("")}</div></li>`).join("");
+  const teach = `<p>${md(B.desc)}</p><h3>${tx(B.h.facts)}</h3>
     <div class="facts">${B.facts.map(f => `<div><b>${tx(f[0])}</b>${md(f[1])}</div>`).join("")}</div>
-    <h2>${tx(B.h.route)}</h2>
-    <div class="scroll"><table class="stack"><tbody>${B.route.map(row).join("")}</tbody></table></div>
-    <h2>${tx(B.h.curr)}</h2>
-    <div class="cols">
-      <div><h3>${tx(C.keH)}</h3><ul>${C.ke.map(k => `<li>${md(k)}</li>`).join("")}</ul><p class="note">${md(C.critNote)}</p></div>
-      <div><h3>${tx(C.sbH)}</h3><ul>${C.sb.map(k => `<li>${md(k)}</li>`).join("")}</ul>
-      <h3>${tx(C.iduH)}</h3><p>${md(C.idu)}</p><h3>${tx(C.gjhH)}</h3><p>${md(C.gjh)}</p></div>
-    </div>
-    <h2>${tx(B.h.stops)}</h2><div class="stops">${stops}</div><p class="vnote"><span class="chk">${t("verify")}</span> ${md(B.stopsNote)}</p>
-    <h2>${tx(B.h.acts)}</h2><ol class="steps">${acts}</ol>
+    <h3>${tx(B.h.route)}</h3><div class="scroll"><table class="stack"><tbody>${B.route.map(row).join("")}</tbody></table></div>
+    <h3>${tx(B.h.curr)}</h3>
+    <div class="cols"><div><h4>${tx(C.keH)}</h4><ul>${C.ke.map(k => `<li>${md(k)}</li>`).join("")}</ul><p class="note">${md(C.critNote)}</p></div>
+      <div><h4>${tx(C.sbH)}</h4><ul>${C.sb.map(k => `<li>${md(k)}</li>`).join("")}</ul><h4>${tx(C.iduH)}</h4><p>${md(C.idu)}</p><h4>${tx(C.gjhH)}</h4><p>${md(C.gjh)}</p></div></div>
+    <h3>${tx(B.h.stops)}</h3><p>${tx(U.up)}</p>
+    <h3>${tx(B.h.acts)}</h3><ol class="steps">${acts}</ol>
+    <h3>${tx(B.h.eval)}</h3><p>${md(B.evalP)}</p>
+    <h3>${tx(B.h.cred)}</h3><div class="scroll"><table class="stack"><tbody>${B.cred.map(row).join("")}</tbody></table></div>`;
+  return phead("c-mint", tx(B.title), tx(U.lead), `<div class="sagq"><b>${tx(B.gqL)}</b><p>${md(B.gq)}</p></div>`, undefined, buru("bilbo")) + `
+  <section class="band"><div class="wrap doc">
+    ${h2first(tx(U.h1))}<p>${tx(U.p1)}</p>
+    <label for="hip1"><b>${md(B.hip1)}</b></label><textarea id="hip1" data-note="hip1">${esc(S.notes.hip1 || "")}</textarea><div class="saved">${t("saved")}</div>
+    <h2>${tx(U.h2)}</h2><p>${tx(U.p2)}</p>${prtBar(["h"])}
+    ${stops}<p class="vnote"><span class="chk">${t("verify")}</span> ${md(B.stopsNote)}</p>
+    <h2>${tx(U.h3)}</h2><p>${tx(U.p3)}</p>${prtBar(["c"])}<div id="bfB" class="bfb">${bfBox()}</div>
+    <h2>${tx(U.h4)}</h2><p>${tx(U.p4)}</p>${checklist("sa", B.crit)}
+    <div id="saH">${saHip()}</div>
+    <label for="hip2"><b>${md(B.hip2)}</b></label><textarea id="hip2" data-note="hip2">${esc(S.notes.hip2 || "")}</textarea><div class="saved">${t("saved")}</div>
   </div></section>
-  <section class="band stone"><div class="wrap doc">
-    ${h2first(tx(B.h.eval))}<p>${md(B.evalP)}</p>
-    ${checklist("sa", B.crit)}
-    <h3 style="margin-top:24px">${tx(B.h.student)}</h3>
-    <label for="hip1"><b>${md(B.hip1)}</b></label>
-    <textarea id="hip1" data-note="hip1">${esc(S.notes.hip1 || "")}</textarea>
-    <label for="hip2" style="display:block;margin-top:14px"><b>${md(B.hip2)}</b></label>
-    <textarea id="hip2" data-note="hip2">${esc(S.notes.hip2 || "")}</textarea>
-    <div class="saved">${t("saved")}</div>
-    <h2>${tx(B.h.cred)}</h2>
-    <div class="scroll"><table class="stack"><tbody>${B.cred.map(row).join("")}</tbody></table></div>
-  </div></section>`;
+  <section class="band stone"><div class="wrap doc">${tolBox("sat", U.hT, teach, "h2", [])}</div></section>`;
 }
 
 /* ---------- latinismoak ---------- */
@@ -1389,10 +1400,24 @@ function huMark(key, ok){
 }
 
 /* ---------- inprimatzeko orriak / fichas para imprimir ---------- */
+/* euskarazko hitz luzeak silabaka zatitzeko marka ikusezinak: nabigatzaile askok ez dakite euskaraz zatitzen (testua justifikatuta dago) /
+   guiones opcionales en euskera: muchos navegadores no saben partir palabras en euskera, y el texto va justificado */
+const euHy = w => {
+  const U = w.match(/tt|ts|tx|tz|dd|ll|rr|[bfgkp][lr]|[dt]r|\p{L}/gu), v = u => /^[aeiouü]$/.test(u); let o = "", n = 0;
+  U.forEach((u,i) => { if(n > 2 && w.length - n > 2 && !v(u) && i && U[i+1] && v(U[i+1])) o += "\u00ad"; o += u; n += u.length; });
+  return o;
+};
+const euHyph = r => { if(S.lang !== "eu" || !r.querySelectorAll) return;
+  const w = document.createTreeWalker(r, NodeFilter.SHOW_TEXT), A = [];
+  while(w.nextNode()){ const n = w.currentNode, e = n.parentElement; if(/\p{Ll}{8}/u.test(n.data) && !n.data.includes("\u00ad") && e.closest("p,li,td,dd,blockquote,figcaption,.facts") && !e.closest("[lang]:not(html),button,label,summary,textarea,select,script,.ex,.toc,nav,bdi,h1,h2,h3,h4")) A.push(n); }
+  A.forEach(n => n.data = n.data.replace(/[\p{L}\p{N}]+/gu, w => /^\p{Ll}{8,}$/u.test(w) ? euHy(w) : w)); };
+new MutationObserver(M => M.forEach(m => m.addedNodes.forEach(euHyph))).observe(document.body, {childList:true, subtree:true});
+
 const PRT = (S => ({
   b:S("Inprimatu¦Imprimir¦Imprimer¦طباعة"), t:S("Azalpena¦Explicación¦Explication¦الشرح"), e:S("Ariketak¦Ejercicios¦Exercices¦التمارين"), k:S("Erantzunak¦Soluciones¦Corrigé¦الإجابات"),
   a:S("Esaldiak aztertzeko¦Oraciones para analizar¦Phrases à analyser¦جمل للتحليل"), ak:S("Esaldien analisia: erantzunak¦Análisis de las oraciones: soluciones¦Analyse des phrases : corrigé¦تحليل الجمل: الإجابات"),
-  n:S("Izena¦Nombre¦Nom¦الاسم"), d:S("Data¦Fecha¦Date¦التاريخ"), x:S("Itxi¦Cerrar¦Fermer¦إغلاق"), w:S("Hiztegia¦Vocabulario¦Vocabulaire¦المفردات"), o:S("Hitza¦Palabra¦Mot¦الكلمة"), r:S("Laburpena¦Resumen¦Résumé¦ملخّص")
+  n:S("Izena¦Nombre¦Nom¦الاسم"), d:S("Data¦Fecha¦Date¦التاريخ"), x:S("Itxi¦Cerrar¦Fermer¦إغلاق"), w:S("Hiztegia¦Vocabulario¦Vocabulaire¦المفردات"), o:S("Hitza¦Palabra¦Mot¦الكلمة"), r:S("Laburpena¦Resumen¦Résumé¦ملخّص"),
+  h:S("Ibilbide-orria¦Hoja de ruta¦Feuille de route¦ورقة المسار"), c:S("Fitxa¦Ficha¦Fiche¦البطاقة")
 }))(s => { const p = s.split("¦"); return {eu:p[0], es:p[1], fr:p[2], ar:p[3]}; });
 const prtBar = (ks, id = "") => `<div class="prb" role="group" aria-label="${esc(tx(PRT.b))}"><span>${tx(PRT.b)}${kl()}</span>${ks.map(k => `<button type="button" data-prt="${k}:${id}">${tx(PRT[k])}</button>`).join("")}</div>`;
 const prtLines = n => `<div class="pln">${"<i></i>".repeat(n)}</div>`;
@@ -1457,11 +1482,11 @@ function prtTheory(id){
 let PRTY = 0, PRTB = null;
 function prtOpen(k, tid, btn){
   const id = location.hash.slice(1), T = tid && L.testuak.find(x => x.id === tid), key = k === "k" || k === "ak";
-  const ttl = T ? tx(T.title) : main.querySelector("h1").innerHTML;
-  const body = k === "r" ? prtProg() : k === "w" ? hzPrint() : k === "t" ? prtTheory(id) : k[0] === "a" ? prtAn(key) : T ? prtText(T, key) : prtUnit(id, key);
+  const ttl = k === "c" ? saWho(L.bilbo.stops[BF.s]) : T ? tx(T.title) : main.querySelector("h1").innerHTML;
+  const body = k === "h" ? prtRuta() : k === "c" ? prtFitxa() : k === "r" ? prtProg() : k === "w" ? hzPrint() : k === "t" ? prtTheory(id) : k[0] === "a" ? prtAn(key) : T ? prtText(T, key) : prtUnit(id, key);
   const el = document.createElement("div"); el.id = "prn";
   el.innerHTML = `<div class="pbar"><button type="button" class="btn" data-prx="p">${tx(PRT.b)}</button><button type="button" class="btn alt" data-prx="x">${tx(PRT.x)}</button></div>
-    <article class="k-${k}"><p class="phd">Via Latina · ${tx(PRT[k])}</p><h1>${ttl}</h1>${k === "e" || k === "a" || k === "r" ? `<p class="pnm">${tx(PRT.n)}${kl()} <span></span> ${tx(PRT.d)}${kl()} <span class="s"></span></p>` : ""}${body}</article>`;
+    <article class="k-${k}"><p class="phd">Via Latina · ${tx(PRT[k])}</p><h1>${ttl}</h1>${["e","a","r","h","c"].includes(k) ? `<p class="pnm">${tx(PRT.n)}${kl()} <span></span> ${tx(PRT.d)}${kl()} <span class="s"></span></p>` : ""}${body}</article>`;
   PRTY = scrollY; PRTB = btn; prtClose(1); document.body.append(el); document.body.classList.add("prn"); scrollTo(0,0);
   el.addEventListener("click", e => { const x = e.target.closest("[data-prx]"); if(x) x.dataset.prx === "p" ? window.print() : prtClose(); else if(e.target.closest("a")) prtClose(1); });
   el.querySelector("button").focus({preventScroll:true});
@@ -1583,7 +1608,7 @@ const NARROW = matchMedia("(max-width:699px)"), SEKT = {o:{eu:"Ireki atal guztia
 function sekOff(){ main.classList.remove("seks"); main.querySelector(".sekb")?.remove(); main.querySelectorAll("details.sek").forEach(d => { d.firstElementChild.replaceWith(...d.firstElementChild.childNodes); d.replaceWith(...d.childNodes); }); }
 let SEKL = "";
 function sekDraw(id){
-  const first = id !== SEKL; SEKL = id; main.classList.remove("seks"); if(!NARROW.matches || !(L.units[id] || id === "bilbo")) return;
+  const first = id !== SEKL; SEKL = id; main.classList.remove("seks"); if(!NARROW.matches || !L.units[id]) return;
   const W = main.querySelector(".band:not(.stone)>.wrap"), H = [...W.children].filter(e => e.tagName === "H2"); if(H.length < 4) return;
   if(first) TOL.add("sek0");
   H.forEach((h,i) => { const d = document.createElement("details"), y = document.createElement("summary"); d.className = "sek"; d.dataset.tol = "sek"+i; d.open = TOL.has("sek"+i);
@@ -1740,6 +1765,8 @@ main.addEventListener("click", e => {
     if(pd.dataset.prdel === "2"){ Object.assign(S, {r:{}, w:{}, v:{}, notes:{}, checks:{}, last:""}); TL = {}; WR.d = {}; WR.run = null; HZ.run = null; save(); }
     route(pd.dataset.prdel === "2"); document.querySelector("#prSure button")?.focus(); return;
   }
+  const bf = e.target.closest("button[data-bf]");
+  if(bf){ const [k,v] = bf.dataset.bf.split(":"); BF[k] = k === "s" ? +v : v; document.getElementById("bfB").innerHTML = bfBox(); document.querySelector(`[data-bf="${k}:${v}"]`).focus({preventScroll:true}); return; }
   const cp = e.target.closest("button[data-prcp]");
   if(cp){ const a = cp.dataset.prcp; if(a === "imp"){ document.getElementById("prFile").click(); return; }
     PRMS = a === "exp" ? prSave() : a === "no" ? "" : prJoin(PRIN, a === "sub"); PRIN = null; route(false); (document.querySelector("#prMs p") || document.querySelector('[data-prcp="imp"]'))?.focus(); return; }
@@ -1833,7 +1860,7 @@ main.addEventListener("input", e => {
   const el = e.target;
   const wf = el.closest("form[data-wrf]");
   if(wf){ const d = WR.d[wf.dataset.wrf], j = +el.id.slice(2); d.val[j] = el.value; if(d.st[j]){ d.st[j] = ""; el.parentElement.className = ""; el.removeAttribute("aria-invalid"); } }
-  if(el.dataset.note){ S.notes[el.dataset.note] = el.value; save(); if(el.dataset.note.startsWith("lnw")) document.getElementById("lnN").firstElementChild.outerHTML = lnCount(el.dataset.note); }
+  if(el.dataset.note){ S.notes[el.dataset.note] = el.value; save(); if(/^bf\d/.test(el.dataset.note)) document.getElementById("bfN").innerHTML = bfN(); if(el.dataset.note === "hip1") document.getElementById("saH").innerHTML = saHip(); if(el.dataset.note.startsWith("lnw")) document.getElementById("lnN").firstElementChild.outerHTML = lnCount(el.dataset.note); }
   if(el.dataset.join) document.getElementById("all-"+el.dataset.join).innerHTML = itzAll(L.testuak.find(x => x.id === el.dataset.join));
   if(el.id === "blFind"){ BL.q = el.value; document.getElementById("blOut").innerHTML = blOut(); }
   if(el.id === "bilatu") drawLatin();

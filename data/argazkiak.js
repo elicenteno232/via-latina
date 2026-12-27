@@ -1,8 +1,9 @@
-/* Argazkiak: jabari publikoa edo CC0, Wikimedia Commons / Fotografías: dominio público o CC0.
+/* Argazkiak: jabari publikoa edo CC0, Wikimedia Commons / Fotografías: dominio público o CC0; las de Bilbao (bi-…), también CC BY-SA: autoría y licencia siempre a la vista.
    gakoa: [museoa, obra (eu|es|fr|ar), argazkilaria, lizentzia, fitxa] · irudia: img/argazkiak/GAKOA.jpg */
 (() => {
 const S = s => { const a = s.split("|"); return {eu:a[0], es:a[1], fr:a[2], ar:a[3]}; };
 const MU = {
+ bil:S("Bilbo|Bilbao|Bilbao|بلباو"),
  cap:S("Kapitolioko Museoak, Erroma|Museos Capitolinos, Roma|Musées du Capitole, Rome|متاحف الكابيتول، روما"),
  lou:S("Louvre, Paris|Louvre, París|Louvre, Paris|اللوفر، باريس"),
  rom:S("Erroma|Roma|Rome|روما"),
@@ -37,6 +38,11 @@ const MU = {
  ber:S("Antikensammlung, Berlin|Antikensammlung, Berlín|Antikensammlung, Berlin|مجموعة الآثار القديمة، برلين"),
 };
 const F = {
+ "bi-melpomene":["bil","Melpomene, Paco Durrio|Melpómene, de Paco Durrio|Melpomène, de Paco Durrio|ملبوميني، لباكو دورّيو","MuseoBBAABilbao","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Melp%C3%B3mene_Durrio.jpg"],
+ "bi-ceres":["bil","Zeres eta Merkurio, Joaquín Lucarini|Ceres y Mercurio, de Joaquín Lucarini|Cérès et Mercure, de Joaquín Lucarini|كيريس وميركوريوس، لخواكين لوكاريني","Zarateman","CC0","https://commons.wikimedia.org/wiki/File:Bilbao_-_Gran_V%C3%ADa_n%C2%BA_55,_Ceres_y_Mercurio_(Joaqu%C3%ADn_Lucarini)_1.jpg"],
+ "bi-mercurius":["bil","Merkurio, Moisés de Huerta|Mercurio, de Moisés de Huerta|Mercure, de Moisés de Huerta|ميركوريوس، لمويسيس دي ويرتا","JAS","PD","https://commons.wikimedia.org/wiki/File:Mercurio_en_Bilbao.jpg"],
+ "bi-iustitia":["bil","Justizia, Joaquín Lucarini|La Justicia, de Joaquín Lucarini|La Justice, de Joaquín Lucarini|العدالة، لخواكين لوكاريني","Larrea","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Alegor%C3%ADa_de_La_Justicia.jpg"],
+ "bi-barros":["bil","Musa, Enrique Barros|Musa, de Enrique Barros|Muse, d’Enrique Barros|ربّة الفنون، لإنريكي بارّوس","Larrea","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Melp%C3%B3mene_de_Enrique_Barros.jpg"],
  "aroak":["cap","Kapitolioko otsemea|Loba capitolina|Louve du Capitole|ذئبة الكابيتول","Wilfredo Rodríguez","CC0","https://commons.wikimedia.org/wiki/File:Lupa_Capitolina,_Rome.jpg"],
  "exempla":["lou","Jacques-Louis David, «Sabinarrak» (1799)|Jacques-Louis David, «Las sabinas» (1799)|Jacques-Louis David, « Les Sabines » (1799)|جاك لوي دافيد، «السابينيّات» (1799)","","PD","https://commons.wikimedia.org/wiki/File:The_Intervention_of_the_Sabine_Women_-_David_(Louvre_INV_3691).jpg"],
  "gizartea":["lou","Herritarren errolda, Domizio Ahenobarboren «aldarean»|Censo de los ciudadanos, en el «altar» de Domicio Enobarbo|Le recensement des citoyens, « autel » de Domitius Ahenobarbus|إحصاء المواطنين على «مذبح» دوميتيوس أهينوباربوس","Jastrow","PD","https://commons.wikimedia.org/wiki/File:Altar_Domitius_Ahenobarbus_Louvre_n2.jpg"],
@@ -175,7 +181,7 @@ LATINA.begira = {
   S("Ezer ez: dena margotuta dago, gela txiki bat handiago ikusteko. Bigarren ponpeiar estiloa da, arkitektura-ilusioarena.|Nada: todo está pintado para que una habitación pequeña parezca mayor. Es el segundo estilo pompeyano, el de las arquitecturas fingidas.|Rien : tout est peint pour qu’une petite pièce paraisse plus grande. C’est le deuxième style pompéien, celui des architectures en trompe-l’œil.|لا شيء: كلّه مرسوم لتبدو الغرفة الصغيرة أكبر. إنّه الأسلوب البومبيّ الثاني، أسلوب العمارة الوهمية."), 1280, 610]
 };
 LATINA.argT = {t:S("Argazkien kredituak|Créditos de las fotografías|Crédits des photographies|مصادر الصور"),
- p:S("Argazkiak eta artelanen erreprodukzioak jabari publikokoak dira edo CC0 lizentzia dute. Wikimedia Commonsetik eta Metropolitan Museumetik hartu, moztu eta txikitu ditugu; obraren izenean sakatuta, jatorrizkoa ikus daiteke, osorik.|Las fotografías y reproducciones de obras de arte son de dominio público o tienen licencia CC0. Proceden de Wikimedia Commons y del Metropolitan Museum; están recortadas y reducidas. Al pulsar el nombre de la obra se ve la original completa.|Les photographies et reproductions d’œuvres d’art sont dans le domaine public ou sous licence CC0. Elles viennent de Wikimedia Commons et du Metropolitan Museum ; elles ont été recadrées et réduites. Clique sur le nom de l’œuvre pour voir l’original en entier.|الصور ونسخ الأعمال الفنية ملك عامّ أو برخصة CC0. مصدرها Wikimedia Commons ومتحف المتروبوليتان، وقد قُصّت وصُغّرت. اضغط على اسم العمل لترى الأصل كاملًا."),
+ p:S("Argazkiak eta artelanen erreprodukzioak jabari publikokoak dira edo CC0 lizentzia dute; Bilboko batzuek CC BY-SA lizentzia dute, eta egilea ondoan ageri da. Wikimedia Commonsetik eta Metropolitan Museumetik hartu, moztu eta txikitu ditugu; obraren izenean sakatuta, jatorrizkoa ikus daiteke, osorik.|Las fotografías y reproducciones de obras de arte son de dominio público o tienen licencia CC0; algunas de Bilbao tienen licencia CC BY-SA, con su autor al lado. Proceden de Wikimedia Commons y del Metropolitan Museum; están recortadas y reducidas. Al pulsar el nombre de la obra se ve la original completa.|Les photographies et reproductions d’œuvres d’art sont dans le domaine public ou sous licence CC0 ; certaines photos de Bilbao sont sous licence CC BY-SA, avec leur auteur à côté. Elles viennent de Wikimedia Commons et du Metropolitan Museum ; elles ont été recadrées et réduites. Clique sur le nom de l’œuvre pour voir l’original en entier.|الصور ونسخ الأعمال الفنية ملك عامّ أو برخصة CC0؛ وبعض صور بلباو برخصة CC BY-SA مع ذكر المصوّر بجانبها. مصدرها Wikimedia Commons ومتحف المتروبوليتان، وقد قُصّت وصُغّرت. اضغط على اسم العمل لترى الأصل كاملًا."),
  big:S("Ikusi osorik|Ver completa|Voir en entier|عرض كامل"), close:S("Itxi|Cerrar|Fermer|إغلاق"), look:S("Begiratu irudiari|Mira la imagen|Regarde l’image|تأمّل الصورة"), ans:S("Erantzuna|Respuesta|Réponse|الإجابة"),
  f:S("Argazkia|Foto|Photo|تصوير"), pd:S("jabari publikoa|dominio público|domaine public|ملك عامّ"), n:S("fitxa berrian irekitzen da|se abre en una pestaña nueva|s’ouvre dans un nouvel onglet|يُفتح في تبويب جديد")};
 })();
