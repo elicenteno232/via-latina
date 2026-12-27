@@ -767,13 +767,52 @@ function wrOut(){
   }
   return `<div class="wrps">${P}</div><div id="wrT">${tab ? wrTable(key) : wrRun()}</div>`;
 }
+/* laguntza hiru urratsetan / ayuda en tres pasos: erroa · kontuz · amaierak (data/idatzigehi.js) */
+function wrTips(T){
+  const [k,i,x,y] = T.key.split(":"), H = L.wr.h.k, C = L.conj;
+  if(k === "n"){ const m = L.decl.models[i], g3 = m.pl[3].split("|")[1], sfx = m.sg[0].split("|")[1];
+    return [m.g === "n" && "neu"].concat(m.d === 1 ? ["d1","da2"] : m.d === 2 ? [sfx === "us" ? "us" : !sfx && "er", "da"] : m.d === 3 ? [!sfx && (m.g === "n" ? "d3n" : "d3"), sfx === "e" ? "mare" : g3, "da2"] : m.d === 4 ? [m.g !== "n" && "d4", "uu"] : ["d5"]).filter(Boolean).map(z => H[z]); }
+  if(k === "a"){ const la = L.gt[WRU.a][i].la, a3 = /^(fortis|acer|felix)/.test(la);
+    return (/^altior/.test(la) ? ["a3m","cmp"] : a3 ? [/^acer/.test(la) && x === "sg" ? "a3s" : "a3m", "a3"] : ["b3", /^pulcher/.test(la) && x === "sg" && "pul"]).concat(x === "pl" && "neu").filter(Boolean).map(z => H[z]); }
+  if(k === "p"){ const w = L.gt[WRU.p][i].la.split(",")[0];
+    return (w === "hic" ? [x === "sg" ? "hic" : "hicp"] : w === "idem" ? ["idem"] : w === "duo" ? ["duo"] : w === "tres" ? ["tres"] : [x === "sg" ? "psg" : "ppl", x === "sg" && {is:"is", iste:"ud", ille:"ud", alius:"ud"}[w], w === "alius" && x === "sg" && "ali"]).filter(Boolean).map(z => H[z]); }
+  const v = C.verbs[i], w = v.la.split(",")[0], raw = T.cells[2].raw;
+  if(/ /.test(raw.split("|")[1] || "")){ const au = j => T.cells[j].raw.split(" ").pop(); return [H.part].map(o => Object.fromEntries(Object.entries(o).map(([l,z]) => [l, z.replace("{x}", [0,1,2].map(au).join(", "))]))); }
+  const ae = v.c === "a" || v.c === "e" || w === "eo", vol = /^(volo|nolo|malo)$/.test(w), irr = w === "sum" || w === "possum";
+  const z = y === "pres" ? (w === "possum" ? ["pos"] : w === "eo" ? ["eo"] : v.c === "x" ? ["irr"] : w === "fero" ? ["prF"] : v.c === "m" ? ["prI", x === "pas" && "prM"] : [{a:"prA", e:"prE", c:"prC", i:"prI"}[v.c], v.c === "c" && x === "pas" && "prP"])
+    : y === "fut" ? [irr ? (w === "possum" ? "pos" : "irr") : ae ? "fu1" : "fu3"] : y === "impf" ? [irr ? (w === "possum" ? "pos" : "irr") : ae ? "im1" : "im3"]
+    : y === "spres" ? [vol ? "s3" : irr ? (w === "possum" ? "pos" : "irr") : v.c === "a" ? "s1" : "s2", w === "eo" && "eo"] : y === "simpf" ? ["si"] : [{perf:"pe", futp:"fp", pqp:"pp", sperf:"sp", spqp:"sq"}[y]];
+  return z.filter(Boolean).map(q => H[q]);
+}
+function wrRoot(T){
+  const [k,i,x,y] = T.key.split(":"), R = L.wr.h.r, C = L.conj, F = T.cells.map(c => c.raw), st = f => f.includes("|") ? f.split("|")[0] : "", G = T.la.split(",").map(z => z.trim());
+  if(k === "n") return [R.n, G[1], st(L.decl.models[i].sg[3])];
+  if(k === "a") return /^altior/.test(T.la) ? [R.cmp, "", G[0]] : [R.a, G[1], st(T.g[0][3])];
+  if(k === "p") return F.filter(f => !f.includes("|")).length > F.length/2 ? [R.irr] : [R.a, G[1], st(T.g[1][1])];
+  const v = C.verbs[i], s = st(F[2]);
+  if(!s) return [R.irr];
+  if(/ /.test(F[2].split("|")[1])) return [R.part, "", s];
+  if(["perf","futp","pqp","sperf","spqp"].includes(y)) return [R.perf, G[3], s.replace("i(v)","iv")];
+  const inf = G[2] || "";
+  if(y === "simpf") return v.dep ? [R.infd, s + "e", s] : [R.inf, inf, s];
+  if(G[0] === "possum" || (y === "spres" && /^(volo|nolo|malo|eo)$/.test(G[0]))) return [R.spec, "", s];
+  if(v.c === "m") return [R.m, G[0], s];
+  return [R.pres, inf, y === "spres" && v.c === "a" ? v.th : s];
+}
+function wrHelp(key){
+  const T = wrT(key), H = L.wr.h, n = T.cols.length, op = WR.op?.key === key ? WR.op.s : [], [r, x, s] = wrRoot(T), end = T.cells.filter(c => c.raw.includes("|")).length > T.cells.length/2;
+  const plp = key.startsWith("p:") && key.endsWith("pl"), e = c => c.raw.includes("|") ? "-" + c.raw.split("|")[1] : plp ? c.raw : "—";   /* ii (ei) ez dago enuntziatuan / no está en el enunciado */
+  const B = [`<p>${md(tx(r).replace("{x}", x || "").replace(/\{s\}/g, s || ""))}</p>`, wrTips(T).map(q => `<p>${md(q)}</p>`).join(""),
+    end && `<table class="para wre">${T.cols[0] ? `<thead><tr><th></th>${T.cols.map(c => `<th>${c}</th>`).join("")}</tr></thead>` : ""}<tbody>${T.rows.map((q,ri) => `<tr><td class="k">${q}</td>${T.cols.map((_,ci) => `<td><i lang="la"><bdi>${e(T.cells[ri*n+ci])}</bdi></i></td>`).join("")}</tr>`).join("")}</tbody></table>${!plp && T.cells.some(c => !c.raw.includes("|")) ? `<p class="note">${tx(H.e0)}</p>` : ""}`];
+  return `<aside class="wrh" aria-labelledby="wrH"><h3 id="wrH">${tx(H.t)}</h3><p class="note">${tx(H.p)}</p>${B.map((b,j) => b ? `<details data-wrh="${key}|${j}"${op.includes(j) ? " open" : ""}><summary><bdi>${j+1}.</bdi> ${tx(H.h[j])}</summary>${b}</details>` : "").join("")}</aside>`;
+}
 function wrTable(key){
   const T = wrT(key), W = L.wr, d = WR.d[key] ||= {val:[], st:[]}, n = T.cols.length;
   const head = T.cols[0] ? `<thead><tr><th></th>${T.cols.map(c => `<th>${c}</th>`).join("")}</tr></thead>` : "";
-  return `${tags(T.lv)}<form class="paradigm ${T.c} wrf" data-wrf="${key}"><div class="ph"><b><i lang="la">${T.la}</i></b><span>${qt(T.m)} · ${T.sub}</span></div>
+  return `${tags(T.lv)}<div class="wrg">${wrHelp(key)}<form class="paradigm ${T.c} wrf" data-wrf="${key}"><div class="ph"><b><i lang="la">${T.la}</i></b><span>${qt(T.m)} · ${T.sub}</span></div>
     <table class="para wrt n${n}">${head}<tbody>${T.rows.map((r,ri) => `<tr><td class="k">${r}</td>${T.cols.map((c,ci) => { const j = ri*n + ci; return `<td data-l="${esc(c)}">${wrIn("wr"+j, T.cells[j].lab, d.val[j])}</td>`; }).join("")}</tr>`).join("")}</tbody></table>
     <div class="wrm" id="wrM" role="status"></div>
-    <div class="btns"><button class="btn" type="submit">${tx(W.check)}</button><button class="btn alt" type="button" data-wra="show">${tx(W.show)}</button><button class="reset" type="button" data-wra="again">${tx(W.again)}</button></div></form>`;
+    <div class="btns"><button class="btn" type="submit">${tx(W.check)}</button><button class="btn alt" type="button" data-wra="show">${tx(W.show)}</button><button class="reset" type="button" data-wra="again">${tx(W.again)}</button></div></form></div>`;
 }
 /* laukien egoera margotu / pintar el estado de cada casilla: ok · no · seen */
 function wrPaint(){
@@ -813,13 +852,13 @@ function wrRun(){
   const W = L.wr, R = WR.run || (wrDeal(), WR.run), num = (s, n) => tx(s).replace("{n}", `<bdi>${n}</bdi>`).replace(/ 10/, " <bdi>10</bdi>");
   if(R.i >= R.q.length) return `<div class="box wrr" role="status" tabindex="-1" id="wrE"><p class="wrq"><b>${num(W.end, R.q.length - R.miss.length)}</b></p>${R.miss.length ? `<h3>${tx(W.rev)}</h3><ul>${R.miss.map(x => { const T = wrT(x.key), c = T.cells[x.j]; return `<li><i lang="la">${T.la.split(",")[0]}</i> · ${c.lab}${T.k === "v" ? ` · ${T.sub}` : ""}: <b><i lang="la"><bdi>${wrShow(c.raw)}</bdi></i></b></li>`; }).join("")}</ul>` : `<p class="fb ok">${tx(W.perf)}</p>`}<div class="btns"><button type="button" class="btn" data-wra="more">${tx(W.more)}</button></div></div>`;
   const x = R.q[R.i], T = wrT(x.key), c = T.cells[x.j], end = R.st === "ok" || R.st === "seen";
-  return `<form class="box wrr" data-wrr="1"><p class="note"><bdi>${R.i+1} / ${R.q.length}</bdi></p><p class="wrq"><b><i lang="la">${T.la}</i></b> <span>${qt(T.m)}</span></p><p class="wra">${c.lab}${T.k === "v" ? `<br><span class="note">${T.sub}</span>` : ""}</p>
+  return `<div class="wrg">${wrHelp(x.key)}<form class="box wrr" data-wrr="1"><p class="note"><bdi>${R.i+1} / ${R.q.length}</bdi></p><p class="wrq"><b><i lang="la">${T.la}</i></b> <span>${qt(T.m)}</span></p><p class="wra">${c.lab}${T.k === "v" ? `<br><span class="note">${T.sub}</span>` : ""}</p>
     <label class="note" for="wrI">${tx(W.your)}</label><div class="tlr"><input id="wrI" type="text" lang="la" dir="ltr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="wrM" value="${esc(R.val)}"${end ? " readonly" : ""}><button class="btn" type="submit">${tx(end ? W.next : W.check)}</button></div>
-    <div id="wrM" role="status" class="fb ${R.st === "ok" ? "ok" : R.st === "no" ? "no" : ""}">${R.msg}</div>${R.tr && !end ? `<button type="button" class="reset" data-wra="seen">${tx(W.seen)}</button>` : ""}</form>`;
+    <div id="wrM" role="status" class="fb ${R.st === "ok" ? "ok" : R.st === "no" ? "no" : ""}">${R.msg}</div>${R.tr && !end ? `<button type="button" class="reset" data-wra="seen">${tx(W.seen)}</button>` : ""}</form></div>`;
 }
 function wrStep(){
   const R = WR.run, W = L.wr;
-  if(R.st === "ok" || R.st === "seen"){ Object.assign(R, {i:R.i+1, tr:0, st:"", msg:"", val:""}); wrDraw(); (document.getElementById("wrI") || document.getElementById("wrE")).focus(); return; }
+  if(R.st === "ok" || R.st === "seen"){ WR.op = null; Object.assign(R, {i:R.i+1, tr:0, st:"", msg:"", val:""}); wrDraw(); (document.getElementById("wrI") || document.getElementById("wrE")).focus(); return; }
   const x = R.q[R.i], T = wrT(x.key), c = T.cells[x.j]; R.val = document.getElementById("wrI").value;
   if(!R.val.trim()) return;
   if(c.ok.has(wrN(R.val))) Object.assign(R, {st:"ok", msg:`<b>${tx(W.ok)}${kl()}</b> <i lang="la"><bdi>${wrShow(c.raw)}</bdi></i>`});
@@ -885,6 +924,7 @@ const TOL = new Set(), exCount = ks => { const a = ks.split(","); return `${a.fi
 /* k: ariketa · T: izenburua · H: izenburuaren maila · ks: galderen gakoak (berez, ariketa osoa) */
 const tolBox = (k, T, body, H = "h3", ks = Array.isArray(L.ariketak[k]) ? L.ariketak[k].map((_,i) => k+"-"+i) : []) => `<details class="vall exd" data-tol="${k}"${TOL.has(k) ? " open" : ""}><summary><${H}>${md(T)}</${H}>${ks.length ? `<bdi class="exn" data-exn="${ks.join(",")}">${exCount(ks.join(","))}</bdi>` : ""}</summary>${body}</details>`;
 const tolEx = (k, T, D, H) => tolBox(k, T, (D ? `<p>${md(D)}</p>` : "") + exSet(k), H), tolP = () => `<p>${tx(L.gz.ui.open)}</p>`;
+main.addEventListener("toggle", e => { const q = e.target.dataset?.wrh; if(!q || !e.target.isConnected) return; const [k,j] = q.split("|"); if(WR.op?.key !== k) WR.op = {key:k, s:[]}; WR.op.s = WR.op.s.filter(x => x !== +j).concat(e.target.open ? +j : []); }, true);
 main.addEventListener("toggle", e => { const k = e.target.dataset?.tol; if(k) TOL[e.target.open ? "add" : "delete"](k); }, true);
 const goQ = id => { const e = document.getElementById(id); if(!e) return; for(let d = e.closest("details"); d; d = d.parentElement.closest("details")) d.open = true; e.scrollIntoView({block:"center"}); };
 function unit(id){

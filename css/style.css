@@ -385,7 +385,7 @@ textarea.tshort{min-height:84px}
 .wrp select{min-height:46px;font:inherit;padding:8px 12px;border-radius:10px;border:2px solid color-mix(in srgb,var(--ink) 20%,transparent);background:var(--bg);color:var(--ink);max-width:100%}
 .wrd{color:var(--ok);font-weight:700}
 .wrf{max-width:760px}.wrf .btns{padding:0 16px 16px;align-items:center}.wrf [hidden]{display:none}
-.wrt.n1{max-width:460px}.wrt td{position:relative;vertical-align:middle}.wrt td.k{width:1%;white-space:nowrap}
+.wrt.n1 td:not(.k){display:block;max-width:400px;border-bottom:0}.wrt.n1 tr{border-bottom:1px solid var(--line)}.wrt td{position:relative;vertical-align:middle}.wrt td.k{width:1%;white-space:nowrap}
 .wrt input{width:100%;min-width:0;box-sizing:border-box;min-height:44px;font:inherit;font-size:18px;font-style:italic;padding:6px 28px 6px 10px;border-radius:9px;border:2px solid color-mix(in srgb,var(--ink) 20%,transparent);background:var(--bg);color:var(--ink)}
 .wrt td.ok input{border-color:var(--ok);background:var(--ok-bg);color:var(--ok);font-weight:700}.wrt td.no input{border-color:var(--no)}.wrt td.seen input{background:var(--stone);color:var(--soft)}
 .wrt td.ok::after,.wrt td.no::after{position:absolute;right:18px;top:50%;transform:translateY(-50%);font-weight:700;pointer-events:none}.wrt td.ok::after{content:"✓";color:var(--ok)}.wrt td.no::after{content:"✗";color:var(--no)}
@@ -1051,3 +1051,10 @@ main label:has(+textarea){display:block}
 @media(max-width:699px){[data-s=itzulpena] .obr img{--y:58%}}
 .lt .lad{margin:10px 0 0;padding-inline-start:12px;border-inline-start:3px solid color-mix(in srgb,var(--w) 35%,transparent);font-size:16px;line-height:1.5}
 .ltp td{vertical-align:top}.ltp td:first-child{width:27%;text-align:start}.ltp td:nth-child(2){width:36%}
+/* idatzi: laguntza taularen ondoan / la ayuda, junto a la tabla */
+main:not(.sided) .wrap.doc>#wrB{max-width:none}
+.wrh{border:1px solid var(--line);border-radius:14px;background:#fffaf0;padding:16px 18px;margin:12px 0}.wrh h3{margin:0 0 2px;font-size:20px}.wrh>.note{margin:0 0 10px}
+.wrh details{margin:0;padding:12px 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none}.wrh summary{color:var(--w)}.wrh details p{margin:8px 0 0}.wrh details>:last-child{margin-bottom:4px}
+.wre{margin-top:8px;font-size:16px}.wre td,.wre th{padding:5px 6px}
+@media screen and (min-width:1100px){.wrg{display:grid;grid-template-columns:minmax(0,760px) minmax(300px,1fr);gap:0 32px;align-items:start}.wrg>.wrh{grid-column:2;grid-row:1}.wrg>form{grid-column:1;grid-row:1;margin-top:12px}}
+.wre td.k{white-space:normal}html[lang=ar] .wre{font-size:14px}html[lang=ar] .wre td,html[lang=ar] .wre th{padding:5px 3px;white-space:normal;overflow-wrap:anywhere}html[lang=ar] .wre td:not(.k){white-space:nowrap}
