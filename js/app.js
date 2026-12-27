@@ -1024,7 +1024,7 @@ function latin(){
   const chips = cats.map(c => `<button type="button" data-cat="${c}" aria-pressed="${S.cat === c}">${c === "*" ? t("l_all") : t("cat_"+c)}</button>`).join("");
   return `<section class="phead c-butter"><div class="wrap"><div class="phi">${buru("latinismoak")}</div><h1>${t("l_title")}</h1><p class="lead">${t("l_lead")}</p>
     <div class="tools"><input id="bilatu" type="search" placeholder="${esc(t("l_search"))}" aria-label="${esc(t("l_search"))}" autocomplete="off"></div>
-    <div class="chips" role="group">${chips}</div><div class="btns" style="margin-top:14px"><a class="btn" href="#latinpraktika">${tx(L.ln.title)}</a></div></div></section>
+    <div class="chips" role="group">${chips}</div><div class="btns" style="margin-top:14px"><a class="btn" href="#latinpraktika">${tx(L.ln.title)}</a></div>${prtBar(["l","lp"])}</div></section>
   <section class="band"><div class="wrap"><div class="box tip" id="lpau" hidden>${md(t("l_b2"))}<p style="margin-top:12px"><b>${t("l_b2m")}${kl()}</b> ${md(t("l_b2x"))}</p></div><p class="count" id="lcount" aria-live="polite"></p><h2 class="vh">${t("l_title")}</h2><div id="list"></div><div class="box tip" style="margin-top:24px">${md(t("l_fon"))}</div></div></section>`;
 }
 function latinRows(){
@@ -1040,12 +1040,15 @@ function drawLatin(){
   document.getElementById("lcount").textContent = rows.length + " " + t("l_count");
   const abc = x => { const c = norm(x.la)[0].toUpperCase(); return ["AB","CD","EFGH","I","JKLM","NO","PQ","RS","TUVXYZ"].find(g => g.includes(c)); }, AB = rows.length > 24 ? [...new Set(rows.map(abc))] : [], abn = g => { const c = rows.filter(x => abc(x) === g).map(x => norm(x.la)[0].toUpperCase()).sort(), a = c[0], z = c[c.length-1]; return a === z ? a : a + " – " + z; };
   const card = x => `<article class="lt"><h3 lang="la">${esc(x.la)}</h3>
-    <div class="lit">${qt(esc(tx(x.lit)))}</div><p class="use">${md(esc(tx(x.use)))}</p>
+    <div class="lit">${qt(esc(tx(x.lit)))}</div><p class="use">${md(esc(tx(x.use)))}</p><p class="lad">${md(esc(tx(x.ad)))}</p>
     <div class="src">${x.pau ? `<span class="cat">${t("cat_p")}</span>` : ""}<span>${t("cat_"+x.c)}</span>${x.src ? `<span class="lsr">${t("l_src")}${kl()} ${esc(x.src)}</span>` : ""}</div></article>`;
   const lat = A => `<div class="lat">${A.map(card).join("")}</div>`;
   list.innerHTML = rows.length ? (AB.length ? `<div class="abc" role="group" aria-label="A–Z" dir="ltr">${AB.map(l => `<button type="button" data-abc="${l}">${abn(l)}</button>`).join("")}</div>${AB.map((l,i) => { const R = rows.filter(x => abc(x) === l); return `<details class="vall exd psd abd" id="abc-${l}" data-tol="abc-${l}"${!i || TOL.has("abc-"+l) ? " open" : ""}><summary><span class="pst2"><h2 dir="ltr">${abn(l)}</h2><span class="use" lang="la" dir="ltr"><i>${R.slice(0,3).map(x => esc(x.la)).join(", ")}${R.length > 3 ? "…" : ""}</i></span></span><bdi class="exn">${R.length}</bdi></summary>${lat(R)}</details>`; }).join("")}` : lat(rows))
     : `<p class="empty">${t("l_none")}</p>`;
 }
+
+/* zerrenda inprimatzeko: esamoldea, erabilera eta adibidea / lista para imprimir: expresión, uso y ejemplo */
+const latPrint = pau => { const A = L.latin.filter(x => !pau || x.pau); return `<p>${pau ? t("cat_p") + " · " : ""}<bdi>${A.length}</bdi> ${t("l_count")}</p>${tx(PRT.lh).split("|").reduce((h,c,i,H) => h + `<th scope="col">${c}</th>` + (i === H.length-1 ? "</tr></thead><tbody>" : ""), `<table class="ltp"><thead><tr>`)}${A.map(x => `<tr><td><b lang="la" dir="ltr"><i>${esc(x.la)}</i></b><br>${qt(esc(tx(x.lit)))}</td><td>${md(esc(tx(x.use)))}</td><td>${md(esc(tx(x.ad)))}</td></tr>`).join("")}</tbody></table>`; };
 
 /* ---------- EBAU / PAU ---------- */
 /* adibide ebatzia: galdera, zure erantzuna, eredua eta berrikuspena / ejemplo resuelto: pregunta, tu respuesta, modelo y repaso */
@@ -1457,7 +1460,7 @@ const euHyph = r => { if(S.lang !== "eu" || !r.querySelectorAll) return;
 new MutationObserver(M => M.forEach(m => m.addedNodes.forEach(euHyph))).observe(document.body, {childList:true, subtree:true});
 
 const PRT = (S => ({
-  b:S("Inprimatu¦Imprimir¦Imprimer¦طباعة"), t:S("Azalpena¦Explicación¦Explication¦الشرح"), e:S("Ariketak¦Ejercicios¦Exercices¦التمارين"), k:S("Erantzunak¦Soluciones¦Corrigé¦الإجابات"),
+  b:S("Inprimatu¦Imprimir¦Imprimer¦طباعة"), l:S("Zerrenda osoa¦Lista completa¦Liste complète¦القائمة الكاملة"), lp:S("EBAU 2027ko zerrenda¦Lista de la PAU 2027¦Liste officielle 2027¦قائمة امتحان 2027"), lh:S("Esamoldea|Noiz erabiltzen da?|Adibidea¦Expresión|¿Cuándo se usa?|Ejemplo¦Expression|Quand l’emploie-t-on ?|Exemple¦العبارة|متى تُستعمل؟|مثال"), t:S("Azalpena¦Explicación¦Explication¦الشرح"), e:S("Ariketak¦Ejercicios¦Exercices¦التمارين"), k:S("Erantzunak¦Soluciones¦Corrigé¦الإجابات"),
   a:S("Esaldiak aztertzeko¦Oraciones para analizar¦Phrases à analyser¦جمل للتحليل"), ak:S("Esaldien analisia: erantzunak¦Análisis de las oraciones: soluciones¦Analyse des phrases : corrigé¦تحليل الجمل: الإجابات"),
   n:S("Izena¦Nombre¦Nom¦الاسم"), d:S("Data¦Fecha¦Date¦التاريخ"), x:S("Itxi¦Cerrar¦Fermer¦إغلاق"), w:S("Hiztegia¦Vocabulario¦Vocabulaire¦المفردات"), o:S("Hitza¦Palabra¦Mot¦الكلمة"), r:S("Laburpena¦Resumen¦Résumé¦ملخّص"),
   h:S("Ibilbide-orria¦Hoja de ruta¦Feuille de route¦ورقة المسار"), c:S("Fitxa¦Ficha¦Fiche¦البطاقة")
@@ -1529,7 +1532,7 @@ let PRTY = 0, PRTB = null;
 function prtOpen(k, tid, btn){
   const id = location.hash.slice(1), T = tid && L.testuak.find(x => x.id === tid), key = k === "k" || k === "ak";
   const ttl = k === "c" ? saWho(L.bilbo.stops[BF.s]) : T ? tx(T.title) : id === "ebau" ? tx(key ? L.ebau.ev.h : L.ebau.ev.hP) : main.querySelector("h1").innerHTML;
-  const body = k === "h" ? prtRuta() : k === "c" ? prtFitxa() : k === "r" ? prtProg() : k === "w" ? hzPrint() : k === "t" ? prtTheory(id) : k[0] === "a" ? prtAn(key) : T ? prtText(T, key) : prtUnit(id, key);
+  const body = k === "h" ? prtRuta() : k === "c" ? prtFitxa() : k === "r" ? prtProg() : k === "w" ? hzPrint() : k[0] === "l" ? latPrint(k === "lp") : k === "t" ? prtTheory(id) : k[0] === "a" ? prtAn(key) : T ? prtText(T, key) : prtUnit(id, key);
   const el = document.createElement("div"); el.id = "prn";
   el.innerHTML = `<div class="pbar"><button type="button" class="btn" data-prx="p">${tx(PRT.b)}</button><button type="button" class="btn alt" data-prx="x">${tx(PRT.x)}</button></div>
     <article class="k-${k}"><p class="phd">Via Latina · ${tx(PRT[k])}</p><h1>${ttl}</h1>${["e","a","r","h","c"].includes(k) ? `<p class="pnm">${tx(PRT.n)}${kl()} <span></span> ${tx(PRT.d)}${kl()} <span class="s"></span></p>` : ""}${body}</article>`;
