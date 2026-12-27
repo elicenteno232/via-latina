@@ -94,6 +94,7 @@ LATINA.bl.alias = {
  mitologia:S("jainko, mito, jupiter, juno, venus, marte, apolo, metamorfosi|dioses, mitos, jupiter, juno, venus, marte, apolo, metamorfosis|dieux, mythes, jupiter, junon, venus, mars, apollon|آلهة, أساطير"),
  caesar:S("zesar, galia, gerra zibil, bello gallico|cesar, galias, guerra civil, bello gallico|cesar, gaule, guerre civile, bello gallico|قيصر"),
  eutropius:S("eutropio, breviarium|eutropio, breviarium|eutrope, breviarium|أوتروبيوس"),
+ narrationes:S("a.2, ebau a.2, a2 aukera, orberg, ørberg, kontakizun|a.2, pau a.2, opcion a2, orberg, ørberg, relatos|a.2, option a2, orberg, ørberg, recits|a.2, حكايات, الخيار a.2"),
  fabulae:S("testu errazak, latin erraza|textos faciles, latin facil, textos sencillos|textes faciles|نصوص سهلة"),
  kronologia:S("kronologia, data, denbora lerro|cronologia, fechas, linea tiempo|chronologie, dates, frise|تسلسل زمني"),
  analisia:S("aztertu esaldi, analisi sintaktiko, esaldi analisi, analisi|analisis sintactico, analisis oraciones, analisis, analizar|analyse syntaxique, analyse phrases, analyse|تحليل"),

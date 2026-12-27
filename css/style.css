@@ -1048,7 +1048,10 @@ main label:has(+textarea){display:block}
 .txl button[aria-pressed=true]{background:color-mix(in srgb,var(--w) 13%,transparent);border-radius:10px;border-color:transparent}.txl button[aria-pressed=true] b{color:var(--w)}#itzT{scroll-margin-top:110px}#itzT:focus{outline:none}
 @media(min-width:700px){.rept{table-layout:fixed}.rept th:first-child{width:23%}.rept th:nth-child(2){width:33%}}
 @media(max-width:699px){.fct{grid-template-columns:1.5fr 1fr 1fr;gap:12px;padding-inline:0}.fct li{align-items:center;text-align:center;-webkit-hyphens:manual;hyphens:manual}}
-.cards.cvs.c22{grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr))}#itk .txl{margin-top:16px;min-height:12em;align-content:start}
+.cards.cvs.c22{grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr))}
+/* azken fitxa bakarrik geratzen denean, zabalera osoan / la última tarjeta, si queda suelta, a lo ancho */
+@media(min-width:760px){.cards.cvs.c22>.card:last-child:nth-child(odd){grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr}.cards.cvs.c22>.card:last-child:nth-child(odd) .cov{grid-row:1/3;width:100%;height:100%;object-fit:cover}}
+#itk .txl{margin-top:16px;min-height:12em;align-content:start}
 [data-s=itzulpena] .obr img{--y:6%}
 @media(max-width:699px){[data-s=itzulpena] .obr img{--y:58%}}
 .lt .lad{margin:10px 0 0;padding-inline-start:12px;border-inline-start:3px solid color-mix(in srgb,var(--w) 35%,transparent);font-size:16px;line-height:1.5}

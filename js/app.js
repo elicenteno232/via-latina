@@ -1310,7 +1310,7 @@ function itzuli(){
 }
 /* testu baten lerroa: izenburua, pasartea, egiturak eta asmatuak / fila de un texto: título, pasaje, construcciones y aciertos */
 const itzTg = T => L.itz.tg[T.id].split(" ").filter(k => k !== "pas").map(k => tx(L.itz.eg[k+"1"] || L.itz.eg[k])).join(" · ");
-const itzRf = T => T.g === "fabulae" ? "" : ((/(?:<bdi>|<\/i> )([IVX]+(?:, [\d·\- ]+)?)/.exec(tx(T.src)) || [])[1] || "").trim();
+const itzRf = T => T.g === "fabulae" || T.g === "narrationes" ? "" : ((/(?:<bdi>|<\/i> )([IVX]+(?:, [\d·\- ]+)?)/.exec(tx(T.src)) || [])[1] || "").trim();
 function itzRow(T, attr, n = "", who){
   const q = L.ariketak[T.id].map((_,j) => T.id+"-"+j).join(","), r = itzRf(T);
   return `<button type="button" ${attr}><b>${n}${tx(T.title)}</b><small>${[who ? tx(L.itz.groups[T.g].name) + (r ? `${T.g === "caesar" ? `, <i lang="la" dir="ltr">${T.o === "bc" ? "De bello civili" : "De bello Gallico"}</i>` : ""} <bdi>${r}</bdi>` : "") : r && `<bdi>${r}</bdi>`, !who && md(itzTg(T))].filter(Boolean).join(" · ")}</small><bdi class="exn" data-exn="${q}">${exCount(q)}</bdi></button>`;
@@ -1318,7 +1318,7 @@ function itzRow(T, attr, n = "", who){
 /* egitura bat duten testuak / textos en los que aparece una construcción */
 const ITK = ["aa","pc","rel","cum","inf","ut","quod","pas"], ITU = {absolutua:"aa", partizipioak:"pc", erlatiboak:"rel", cum:"cum", infinitiboak:"inf", ut:"ut", quod:"quod", pasiboa:"pas"};
 let itk = "aa";
-const itzOn = k => L.testuak.map((T,i) => [T,i]).filter(([T]) => { const g = L.itz.tg[T.id].split(" "); return g.includes(k) || k === "inf" && g.includes("in0"); }).sort((a,b) => ["fabulae","eutropius","caesar"].indexOf(a[0].g) - ["fabulae","eutropius","caesar"].indexOf(b[0].g));
+const itzOn = k => L.testuak.map((T,i) => [T,i]).filter(([T]) => { const g = L.itz.tg[T.id].split(" "); return g.includes(k) || k === "inf" && g.includes("in0"); }).sort((a,b) => ["fabulae","narrationes","eutropius","caesar"].indexOf(a[0].g) - ["fabulae","narrationes","eutropius","caesar"].indexOf(b[0].g));
 const itzList = k => `<div class="txl">${itzOn(k).map(([T,i]) => itzRow(T, `data-hzgo="${i}"`, "", 1)).join("")}</div>`;
 const itzKn = k => { const x = md(tx(k === "pas" ? L.itz.ek.pas : k === "inf" ? L.itz.eg.inf1 : L.itz.eg[k])); return k === "ut" || k === "cum" ? `<bdi dir="ltr">${x}</bdi>` : x; };
 const itzKl = () => `<div class="pick" role="group" aria-label="${esc(tx(L.itz.ek.h))}">${ITK.map(k => `<button type="button" data-itk="${k}" aria-pressed="${k === itk}">${itzKn(k)} <bdi>(${itzOn(k).length})</bdi></button>`).join("")}</div>${itzList(itk)}`;
@@ -1333,9 +1333,9 @@ function itzRep(E, G){
 function itzGroup(g){
   const I = L.itz, X = I.groups[g], G = itzOf(g);
   ITX[g] ??= G[0][1];
-  const bt = X.works.map(([o,n]) => `<h3>${typeof n === "string" ? `<i lang="la">${n}</i>` : tx(n)}</h3><div class="txl" role="group" aria-label="${esc(typeof n === "string" ? n : tx(n))}">${G.map(([T,i],k) => T.o === o ? itzRow(T, `data-itx="${i}" aria-pressed="${ITX[g] === i}"`, `<bdi>${k+1}.</bdi> `) : "").join("")}</div>`).join("");
+  const bt = X.works.map(([o,n]) => `<h3>${typeof n === "string" ? `<i lang="la">${n}</i>` : md(n)}</h3><div class="txl" role="group" aria-label="${esc((typeof n === "string" ? n : tx(n)).replace(/\*/g, ""))}">${G.map(([T,i],k) => T.o === o ? itzRow(T, `data-itx="${i}" aria-pressed="${ITX[g] === i}"`, `<bdi>${k+1}.</bdi> `) : "").join("")}</div>`).join("");
   return phead(X.c, md(X.title), md(X.d), itzNav(g), ["lvl_dbh","lvl_b1","lvl_b2"].filter(l => G.some(([T]) => T.lv.includes(l))), buru(BURU[g] ? g : "itzulpena")) + `
-  <section class="band"><div class="wrap doc">${h2first(tx(g === "fabulae" ? I.whoF : I.who))}${md(X.who)}
+  <section class="band"><div class="wrap doc">${h2first(tx(g === "fabulae" || g === "narrationes" ? I.whoF : I.who))}${md(X.who)}
     <details><summary>${tx(I.hM)}</summary><div class="box tip">${md(I.method)}</div></details>${I.rep[g] ? itzRep(I.rep[g], G) : ""}
     <h2>${tx(I.pick)}</h2>${bt}</div></section><div id="itzB">${itzText(L.testuak[ITX[g]])}</div>`;
 }
@@ -1348,11 +1348,11 @@ function hzInfo(){
   if(HZX) return HZX;
   const W = L.hz.W, by = {}; W.forEach(x => { (by[x.w] ??= []).push(x); x.n = 0; x.f = 0; x.t = {}; x.ex = x.exf = null; });
   let all = 0, hit = 0;
-  L.testuak.forEach((T,i) => T.s.forEach((P,p) => { const len = P.w.length, F = T.g === "fabulae"; P.w.forEach((w,j) => {
-    if(!F) all++;
+  L.testuak.forEach((T,i) => T.s.forEach((P,p) => { const len = P.w.length, F = T.g === "fabulae", N = T.g === "narrationes"; P.w.forEach((w,j) => {
+    if(!F && !N) all++;
     const c = by[w.lem.split(/[ ,;(]/)[0].toLowerCase()]; if(!c) return;
     const k = w.code.split(" ")[0], x = c.length > 1 ? c.find(y => y.k[0] === k) || c[0] : c[0];
-    const q = F ? "exf" : "ex"; if(F) x.f++; else { x.z = true; hit++; } x.t[T.id] ??= {i, p, j, len}; x.n++; if(!x[q] || len < x[q].len) x[q] = {i, p, j, len};
+    const q = F ? "exf" : "ex"; if(F) x.f++; else if(!N){ x.z = true; hit++; } x.t[T.id] ??= {i, p, j, len}; x.n++; if(!x[q] || len < x[q].len) x[q] = {i, p, j, len};
   }); }));
   return HZX = {p:hit/all, all, hit};
 }
@@ -1368,7 +1368,7 @@ const hzTimes = x => x.n === 1 ? tx(L.hz.once) : `<bdi>${x.n}</bdi> ${tx(L.hz.ti
 /* bi sorta: z = Zesar eta Eutropio, f = mitoak (hitz batzuk bietan daude) / dos colecciones */
 const hzDeck = d => { hzInfo(); return L.hz.W.filter(x => d === "f" ? x.f : d === "z" ? x.z : x.t[d]); };
 const hzTxt = () => L.testuak.find(T => T.id === HZ.d), hzDk = () => { const T = hzTxt(); return tx(T ? T.title : L.hz.dk[HZ.d]); };
-const hzSel = () => `<p class="hzt1"><label for="hzTx">${tx(L.hz.hT)}</label> <select id="hzTx"><option value="">${tx(L.hz.allT)}</option>${["fabulae","caesar","eutropius"].map(g => `<optgroup label="${esc(tx(L.itz.groups[g].name))}">${itzOf(g).map(([T]) => `<option value="${T.id}"${HZ.d === T.id ? " selected" : ""}>${esc(tx(T.title).replace(/\*/g, ""))}</option>`).join("")}</optgroup>`).join("")}</select></p>`;
+const hzSel = () => `<p class="hzt1"><label for="hzTx">${tx(L.hz.hT)}</label> <select id="hzTx"><option value="">${tx(L.hz.allT)}</option>${["fabulae","narrationes","caesar","eutropius"].map(g => `<optgroup label="${esc(tx(L.itz.groups[g].name))}">${itzOf(g).map(([T]) => `<option value="${T.id}"${HZ.d === T.id ? " selected" : ""}>${esc(tx(T.title).replace(/\*/g, ""))}</option>`).join("")}</optgroup>`).join("")}</select></p>`;
 const hzPool = g => hzDeck(HZ.d).filter(x => g === "*" || x.g === g);
 const shuf = a => { for(let i = a.length-1; i > 0; i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; };
 /* txanda: lehenik huts egindakoak, gero behin asmatuak, gero berriak / primero las falladas, luego las acertadas una vez, luego las nuevas */
@@ -1457,6 +1457,7 @@ function prCat(){
     gp("gramatika", () => t("s_gram"), GRAM.map(un)),
     gp("ariketak", () => t("s_praktika"), [{id:"e", href:"ariketak", keys:["e1","kf","e2","kt"], name:() => tx(L.pr.forms)}, {id:"an", href:"analisia", keys:["an"], name:() => t("an_T")}, {id:"wr", href:"idatzi", voc:1, wr:1, keys:[], name:() => tx(L.wr.pr)}, {id:"or", href:"ordenatu", keys:["or1","or2"], name:() => tx(L.or.pr)}]),
     gp("fabulae", () => `${t("s_itz")}${kl()} ${tx(L.itz.groups.fabulae.name)}`, txt("fabulae")),
+    gp("narrationes", () => `${t("s_itz")}${kl()} ${tx(L.itz.groups.narrationes.name)}`, txt("narrationes")),
     gp("caesar", () => `${t("s_itz")}${kl()} ${tx(L.itz.groups.caesar.name)}`, [rep("caesar"), ...txt("caesar")]),
     gp("eutropius", () => `${t("s_itz")}${kl()} ${tx(L.itz.groups.eutropius.name)}`, [rep("eutropius"), ...txt("eutropius")]),
     gp("hiztegia", () => tx(L.hz.short), [{id:"hzm", href:"hiztegia", voc:"f", keys:[], name:() => `${tx(L.pr.cards)}${kl()} ${tx(L.hz.dk.f)}`}, {id:"hzc", href:"hiztegia", voc:"z", keys:[], name:() => `${tx(L.pr.cards)}${kl()} ${tx(L.hz.dk.z)}`}, {id:"hz", href:"hiztegia", keys:["hz1","hz2","hz3","hz4"], name:() => tx(L.pr.vex)}]),
@@ -1685,6 +1686,8 @@ function prtText(T, key){
   const la = P => P.w.map(w => esc(w.f)).join(" ");
   const voc = T.s.flatMap(P => P.w).filter(w => !seen.has(w.lem) && seen.add(w.lem)).map(w => `<span><i lang="la"><bdi>${esc(w.lem)}</bdi></i>: ${md(w.m)}</span>`).join("; ");
   const hz = `<h3>${tx(PRT.w)}</h3><p class="pvo">${voc}</p>`;
+  /* A.2: azterketan bezala, laguntzarik gabe / como en el examen, sin ayudas */
+  if(T.g === "narrationes" && !key) return `${md(T.ctx)}<div class="box"><p class="ttext" lang="la" dir="ltr">${T.s.map(la).join(" ")}</p></div><h2>${md(L.ebau.ev.it[0].q)}</h2>${prtLines(9)}<h2>${tx(I.hE)}</h2>${md(T.exam.p)}${prtLines(11)}`;
   return (key ? "" : `${md(T.ctx)}<div class="box"><p class="ttext" lang="la" dir="ltr">${T.s.map(la).join(" ")}</p></div>${T.arg ? hz : ""}`) + T.s.map((P,p) => { const is = [...Q.keys()].filter(i => Q[i].p === p);
     return `<div class="pit"><h3>${sn(p)}</h3><p lang="la" dir="ltr"><i>${la(P)}</i></p>${prtSet(T.id, key, is)}${key ? `<p><b>${tx(I.lit)}${kl()}</b> ${tx(P.lit)}</p><p><b>${tx(I.free)}${kl()}</b> ${tx(P.free)}</p>${md(P.n)}` : `<p><b>${tx(I.yours)}</b></p>${prtLines(2)}`}</div>`; }).join("") +
     `<h2>${tx(T.hE || I.hE)}</h2>${key ? md(T.exam.sol) : md(T.exam.p) + prtLines(T.arg ? 4 : 6) + (T.arg ? "" : hz)}`;
@@ -1733,7 +1736,9 @@ window.addEventListener("hashchange", () => prtClose(1));
 /* indizea: orri guztiak uneko hizkuntzan sortzen dira memorian eta izenburuka zatitzen; ariketak eta ereduak kanpo */
 const BL = {q:"", lang:"", ix:null, hit:[], go:null}, BLH = "h2,h3:not(.lg h3),h4,.proz>summary";
 /* arabieraz izen batzuk bi eratara idazten dira / en árabe algunos nombres se escriben de dos formas */
-const blW = q => norm(q).replace(/هانيبال/g, "حنبعل").replace(/اوغسطس/g, "اغسطس").split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+/* azterketako galderen kodeak (A.2, B.3) hitz bakarra dira / los códigos de pregunta del examen son una sola palabra */
+const BLK = /^[abc]\d$/;
+const blW = q => norm(q).replace(/هانيبال/g, "حنبعل").replace(/اوغسطس/g, "اغسطس").replace(/(^|[^\p{L}\p{N}])([abc])\.\s?(\d)(?![\p{L}\p{N}])/gu, "$1$2$3").split(/[^\p{L}\p{N}]+/u).filter(Boolean);
 const blQ = q => { const a = blW(q), st = L.bl.stop[S.lang].split(" ").map(norm), b = a.filter(x => !st.includes(x)); return b.length ? b : a; };
 /* bi hitz «berdinak» dira erroa berdina badute (declinación ~ declinaciones) / dos palabras valen si comparten la raíz */
 const blAl = x => x.replace(/^(?:وال|بال|ال)(?=..)/, "");
@@ -1779,11 +1784,11 @@ function blIndex(){
   return BL.ix = {pages, words};
 }
 /* hitz-hasieran bilatzen da; arabieraz, edonon (artikulua itsatsita doa) */
-const blRe = k => new RegExp((S.lang === "ar" ? "()" : "(^|[^\\p{L}\\p{N}])") + k, "gu");
+const blRe = k => BLK.test(k) ? new RegExp(`(^|[^\\p{L}\\p{N}])${k[0]}\\.?${k[1]}(?![\\p{L}\\p{N}])`, "gu") : new RegExp((S.lang === "ar" ? "()" : "(^|[^\\p{L}\\p{N}])") + k, "gu");
 function blMark(s, ks, len){
   let n = "", at = []; for(let i = 0; i < s.length; i++) for(const c of norm(s[i])){ n += c; at.push(i); }
   const on = new Set(); let first = -1;
-  ks.forEach(k => { for(const m of n.matchAll(blRe(k))){ const p = m.index + m[1].length; if(first < 0 || p < first) first = p; for(let j = 0; j < k.length; j++) on.add(at[p + j]); } });
+  ks.forEach(k => { for(const m of n.matchAll(blRe(k))){ const p = m.index + m[1].length; if(first < 0 || p < first) first = p; for(let j = 0; j < m[0].length - m[1].length; j++) on.add(at[p + j]); } });
   let a = 0, b = s.length;
   if(len && b > len){ a = Math.max(0, (first < 0 ? 0 : at[first]) - 60); if(a) a = s.indexOf(" ", a) + 1; b = Math.min(b, a + len); if(b < s.length) b = Math.max(s.lastIndexOf(" ", b), a + 1); }
   let o = a ? "… " : "", open = false;
@@ -1870,7 +1875,7 @@ function spy(){ SPYT = 0;
 }
 addEventListener("scroll", () => { if(!SPYT) SPYT = requestAnimationFrame(spy); }, {passive:true});
 
-const VIEWS = {hasiera:home, bilaketa, idatzi, analisia, ordenatu, latinpraktika, kronologia, gramatika:() => gram("gramatika"), fonetika:() => gram("fonetika"), literatura:() => gram("literatura"), historia:() => gram("historia"), artea:() => gram("artea"), kasuak:theory, deklinabideak:decl, ariketak:practice, mitologia:myth, bilbo:sa, latinismoak:latin, ebau, itzulpena:itzuli, caesar:() => itzGroup("caesar"), eutropius:() => itzGroup("eutropius"), fabulae:() => itzGroup("fabulae"), hiztegia, aurrerapena, hutsak, buruz};
+const VIEWS = {hasiera:home, bilaketa, idatzi, analisia, ordenatu, latinpraktika, kronologia, gramatika:() => gram("gramatika"), fonetika:() => gram("fonetika"), literatura:() => gram("literatura"), historia:() => gram("historia"), artea:() => gram("artea"), kasuak:theory, deklinabideak:decl, ariketak:practice, mitologia:myth, bilbo:sa, latinismoak:latin, ebau, itzulpena:itzuli, caesar:() => itzGroup("caesar"), eutropius:() => itzGroup("eutropius"), fabulae:() => itzGroup("fabulae"), narrationes:() => itzGroup("narrationes"), hiztegia, aurrerapena, hutsak, buruz};
 Object.keys(L.units).forEach(k => VIEWS[k] = () => unit(k));
 /* helbide okerra: abisua eta antzekoena / dirección equivocada: aviso y la página más parecida */
 const EZD = {h:{eu:"Orri hau ez dago", es:"Esta página no existe", fr:"Cette page n’existe pas", ar:"هذه الصفحة غير موجودة"}, p:{eu:"Baliteke esteka gaizki idatzita edo osatu gabe egotea.", es:"Puede que el enlace esté mal escrito o incompleto.", fr:"Le lien est peut-être mal écrit ou incomplet.", ar:"قد يكون الرابط مكتوبًا بشكل خاطئ أو ناقصًا."}, n:{eu:"Agian hau bilatzen zenuen:", es:"Quizá buscabas:", fr:"Tu cherchais peut-être :", ar:"ربما كنت تبحث عن:"}, a:{eu:"Azala", es:"Portada", fr:"Accueil", ar:"الصفحة الرئيسية"}};

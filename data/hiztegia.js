@@ -315,7 +315,7 @@ LATINA.hz = {
  title:S("Oinarrizko hiztegia¦Vocabulario básico¦Vocabulaire de base¦المفردات الأساسية"),
  short:S("Hiztegia¦Vocabulario¦Vocabulaire¦المفردات"),
  lead:S("Webguneko testuetan gehien agertzen diren hitzak eta azterketarako oinarrizkoak. Bakoitzak bere enuntziatua, esanahia eta hitz-familia ditu.¦Las palabras que más salen en los textos de esta web, con otras básicas para el examen. Cada una lleva su enunciado, su significado y su familia de palabras.¦Les mots les plus fréquents des textes de ce site, et d’autres mots de base pour l’examen. Chacun avec sa forme de dictionnaire, son sens et sa famille de mots.¦أكثر الكلمات ورودًا في نصوص هذا الموقع مع كلمات أساسية أخرى للامتحان. لكلّ كلمة صيغتها المعجمية ومعناها وعائلتها."),
- card:S("Mitoetako, Zesarren eta Eutropioren hitzak, errepaso-kartekin.¦Las palabras de los mitos, de César y de Eutropio, con tarjetas de repaso.¦Les mots des mythes, de César et d’Eutrope, avec des cartes de révision.¦كلمات الأساطير وقيصر وأوتروبيوس مع بطاقات للمراجعة."),
+ card:S("Testu gidatuetako hitzak, errepaso-kartekin.¦Las palabras de los textos guiados, con tarjetas de repaso.¦Les mots des textes guidés, avec des cartes de révision.¦كلمات النصوص الموجَّهة مع بطاقات للمراجعة."),
  words:S("hitz¦palabras¦mots¦كلمة"),
  cov:S("{n} hitz hauekin webguneko testuetako 10 hitzetatik {p} inguru ezagutuko dituzu.¦Con estas {n} palabras reconocerás unas {p} de cada 10 palabras de los textos de la web.¦Avec ces {n} mots, tu reconnaîtras environ {p} mots sur 10 dans les textes du site.¦بهذه الكلمات ({n}) ستتعرّف على نحو {p} من كلّ 10 كلمات في نصوص الموقع."),
  dH:S("Zein testutarako?¦¿Para qué textos?¦Pour quels textes ?¦لأيّ نصوص؟"),

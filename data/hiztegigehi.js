@@ -311,14 +311,83 @@ usque|ad|-raino¦hasta¦jusque¦حتّى
 primum|ad|lehenik; lehen aldiz¦en primer lugar; por primera vez¦d’abord ; pour la première fois¦أوّلًا؛ لأوّل مرّة|-¦primero¦premier
 civiliter|ad|adeitasunez, hiritar gisa¦con sencillez, como un ciudadano¦simplement, en citoyen¦بلطف، كمواطن|zibil¦civil, civilmente¦civil, civilement`
 };
+
+/* EBAUko A.2 aukerako kontakizunetako hitzak (narrationes.js): ez dira Zesarren eta Eutropioren sortakoak (z gabe) / palabras de los relatos de A.2 */
+const N2 = {
+gerra:`
+latro, latronis|n m 3|lapurra, gaizkilea¦ladrón, bandido¦brigand¦لصّ، قاطع طريق|-¦ladrón, latrocinio¦larron`,
+jendea:`
+homo, hominis|n m 3|gizakia, gizona¦ser humano, hombre¦être humain, homme¦إنسان، رجل|-¦hombre, homínido¦homme, hominidé
+servus, -i|n m 2|esklaboa¦esclavo¦esclave¦عبد|-¦siervo, servicio¦serf, service
+pastor, pastoris|n m 3|artzaina¦pastor¦berger¦راعٍ|-¦pastor, pastoral¦pasteur, pâtre
+geminus, -i|n m 2|bikia¦gemelo¦jumeau¦توأم|-¦gemelo, geminado¦jumeau, gémeau
+senex, senis|n m 3|zaharra, agurea¦anciano¦vieillard¦شيخ مسنّ|-¦senil, senado¦sénile, sénat
+hospes, hospitis|n m 3|gonbidatua, atzerritarra¦huésped, forastero¦hôte, étranger¦ضيف، غريب|ospitale¦huésped, hospital¦hôte, hôpital
+mortalis, -is|n m 3|hilkorra, gizakia¦mortal, ser humano¦mortel, être humain¦فانٍ، إنسان|-¦mortal¦mortel
+maritus, -i|n m 2|senarra¦marido¦mari¦زوج|-¦marido, marital¦mari, marital
+procus, -i|n m 2|ezkongaia¦pretendiente¦prétendant¦خاطب|-¦-¦-`,
+mundua:`
+domus, -us|n f 4|etxea¦casa¦maison¦بيت|domestiko¦doméstico, domicilio¦domestique, domicile
+casa, -ae|n f 1|etxola¦choza, cabaña¦cabane¦كوخ|kasino¦casa¦chez, case
+pons, pontis|n m 3|zubia¦puente¦pont¦جسر|-¦puente, pontífice¦pont, pontife
+templum, -i|n n 2|tenplua¦templo¦temple¦معبد|tenplu¦templo, contemplar¦temple, contempler
+periculum, -i|n n 2|arriskua¦peligro¦danger¦خطر|-¦peligro¦péril
+ripa, -ae|n f 1|ibaiertza¦orilla¦rive¦ضفّة|-¦riba, ribera¦rive, rivière
+spelunca, -ae|n f 1|leizea, kobazuloa¦cueva¦grotte¦كهف|-¦espelunca, espeleología¦spéléologie
+arena, -ae|n f 1|area; hondarra (anfiteatrokoa)¦arena¦sable ; arène¦رمل؛ ساحة|harea¦arena¦arène
+leo, leonis|n m 3|lehoia¦león¦lion¦أسد|lehoi¦león, leonino¦lion, léonin
+lupa, -ae|n f 1|otsemea¦loba¦louve¦ذئبة|-¦loba, lobo¦louve, loup
+grex, gregis|n m 3|artaldea¦rebaño¦troupeau¦قطيع|-¦grey, gregario¦grégaire
+pes, pedis|n m 3|oina, hanka¦pie, pata¦pied, patte¦قدم، ساق|pedal¦pie, pedal¦pied, pédale
+tergum, -i|n n 2|bizkarra, atzealdea¦espalda¦dos¦ظهر|-¦tergiversar¦tergiverser
+spina, -ae|n f 1|arantza¦espina¦épine¦شوكة|-¦espina¦épine
+tela, -ae|n f 1|oihala, ehuna¦tela¦toile¦نسيج|-¦tela¦toile
+opus, operis|n n 3|lana, obra¦obra, trabajo¦œuvre, ouvrage¦عمل|obra¦obra, operar¦œuvre, opérer
+forma, -ae|n f 1|itxura, forma¦forma, aspecto¦forme, apparence¦شكل، هيئة|forma¦forma, horma¦forme
+hospitium, -ii|n n 2|ostatua, abegia¦hospitalidad, alojamiento¦hospitalité¦ضيافة|-¦hospicio¦hospice`,
+izenondoak:`
+parvus, -a, -um|a|txikia¦pequeño¦petit¦صغير|-¦párvulo¦-
+pauper, pauperis|a|txiroa¦pobre¦pauvre¦فقير|-¦pobre, depauperado¦pauvre, paupérisme
+beatus, -a, -um|a|zoriontsua¦feliz, dichoso¦heureux¦سعيد|-¦beato¦béat
+absens, absentis|a|kanpoan dagoena¦ausente¦absent¦غائب|-¦ausente, absentismo¦absent
+viginti|num|hogei¦veinte¦vingt¦عشرون|-¦veinte¦vingt`,
+aditzak:`
+credo, -ere, credidi, creditum|v 3|sinetsi, uste izan¦creer¦croire¦صدّق، اعتقد|-¦creer, crédito¦croire, crédit
+intellego, -ere, intellexi, intellectum|v 3|ulertu¦comprender¦comprendre¦فهم|-¦inteligente, intelecto¦intelligent, intellect
+porto, -are, portavi, portatum|v 1|eraman¦llevar¦porter¦حمل|-¦portar, portátil¦porter, portable
+nutrio, -ire, nutrivi, nutritum|v 4|elikatu¦alimentar, criar¦nourrir¦غذّى|-¦nutrir, nodriza¦nourrir, nutrition
+sumo, -ere, sumpsi, sumptum|v 3|hartu¦tomar¦prendre¦أخذ|-¦asumir, consumir¦assumer, consommer
+sto, stare, steti, statum|v 1|zutik egon¦estar de pie¦se tenir debout¦وقف|-¦estar, estable¦stable, station
+rescindo, -ere, rescidi, rescissum|v 3|moztu, bota¦cortar, derribar¦couper, abattre¦قطع، هدم|-¦rescindir¦rescinder
+trano, -are, tranavi, tranatum|v 1|igeri zeharkatu¦cruzar a nado¦traverser à la nage¦عبر سباحةً|-¦nadar¦natation
+suspendo, -ere, suspendi, suspensum|v 3|zintzilikatu¦colgar¦suspendre¦علّق|-¦suspender¦suspendre
+vulnero, -are, vulneravi, vulneratum|v 1|zauritu¦herir¦blesser¦جرح|-¦vulnerar, vulnerable¦vulnérable
+extraho, -ere, extraxi, extractum|v 3|atera¦sacar, extraer¦extraire, retirer¦انتزع|-¦extraer¦extraire
+parco, -ere, peperci|v 3|(+ dat.) barkatu, kalterik ez egin¦(+ dat.) perdonar, no hacer daño¦(+ dat.) épargner¦(مع Dativus) عفا عن|-¦parco¦-
+agnosco, -ere, agnovi, agnitum|v 3|ezagutu¦reconocer¦reconnaître¦تعرّف على|-¦-¦-
+postulo, -are, postulavi, postulatum|v 1|eskatu, exijitu¦pedir, exigir¦demander, exiger¦طالب|-¦postular¦postuler
+exspecto, -are, exspectavi, exspectatum|v 1|itxaron¦esperar¦attendre¦انتظر|-¦expectativa¦expectative
+nubo, -ere, nupsi, nuptum|v 3|(+ dat.) ezkondu (emakumea)¦(+ dat.) casarse (la mujer)¦(+ dat.) épouser (la femme)¦(مع Dativus) تزوّجت|-¦nupcias, nupcial¦noces, nuptial
+texo, -ere, texui, textum|v 3|ehundu¦tejer¦tisser¦نسج|testu¦tejer, texto¦tisser, texte
+perficio, -ere, perfeci, perfectum|v m|burutu, amaitu¦acabar, terminar¦achever¦أنجز، أتمّ|-¦perfecto¦parfait
+perago, -ere, peregi, peractum|v 3|bete, igaro¦completar, pasar¦accomplir, écouler¦أكمل، أمضى|-¦-¦-
+punio, -ire, punivi, punitum|v 4|zigortu¦castigar¦punir¦عاقب|-¦punible, impune¦punir, impuni`,
+txikiak:`
+postquam|c|ondoren, -nean¦después de que¦après que¦بعد أن
+semper|ad|beti¦siempre¦toujours¦دائمًا|-¦siempre, sempiterno¦sempiternel
+frustra|ad|alferrik¦en vano¦en vain¦عبثًا|-¦frustrar¦frustrer
+umquam|ad|inoiz¦alguna vez, nunca¦jamais¦أبدًا
+interdiu|ad|egunez¦de día¦le jour¦نهارًا
+noctu|ad|gauez¦de noche¦la nuit¦ليلًا`
+};
 const seen = new Set(W.map(x => x.id)), G = Z.groups.map(g => g.id);
-Object.entries(N).forEach(([g, rows]) => { if(!G.includes(g)) throw new Error("hiztegigehi: " + g);
+[[N, true], [N2, false]].forEach(([X, z]) => Object.entries(X).forEach(([g, rows]) => { if(!G.includes(g)) throw new Error("hiztegigehi: " + g);
   rows.trim().split("\n").forEach(r => {
     const [la, k, m, d] = r.split("|"), f = d ? d.split("¦").map(x => x.trim()) : ["-","-","-"], w = la.split(/[ ,;(]/)[0].toLowerCase();
     if(!m || f.length !== 3) throw new Error("hiztegigehi: " + r);
     const id = seen.has(w) ? w+"2" : w; if(seen.has(id)) throw new Error("hiztegigehi, bikoitza: " + id); seen.add(id);
-    W.push({id, w, la, k:k.split(" "), m:S(m), d:{eu:f[0], es:f[1], fr:f[2]}, g, z:true});
-  }); });
+    W.push({id, w, la, k:k.split(" "), m:S(m), d:{eu:f[0], es:f[1], fr:f[2]}, g, ...(z && {z})});
+  }); }));
 
 Object.assign(Z, {
  hT:S("Testu bakarra¦Un solo texto¦Un seul texte¦نصّ واحد"),
